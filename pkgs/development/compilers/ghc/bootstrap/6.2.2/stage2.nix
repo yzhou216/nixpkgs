@@ -170,8 +170,9 @@ let
         }
         attempt() {
           rm -f "$hc" "$hi"
+          case "$1" in -O0|-Onot) limit=0 ;; *) limit=${toString modTimeout} ;; esac # Only a compile with a fallback has a limit
           ( cd "$SRC"; ulimit -v 8000000
-            timeout ${toString modTimeout} ${ghc} +RTS -K50M -RTS "-B$top" -v1 -C \
+            timeout "$limit" ${ghc} +RTS -K50M -RTS "-B$top" -v1 -C \
               -cpp -fglasgow-exts -I. -IcodeGen -InativeGen -Iparser -DOMIT_NATIVE_CODEGEN \
               '-#include' '"hschooks.h"' -recomp $idirs $1 $extra -o "$hc" -ohi "$hi" "$srcf" ) < /dev/null > "$log" 2>&1
         }

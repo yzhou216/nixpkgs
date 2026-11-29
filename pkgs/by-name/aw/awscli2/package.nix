@@ -8,8 +8,7 @@
   fetchpatch,
   installShellFiles,
   nix-update-script,
-  testers,
-  awscli2,
+  versionCheckHook,
   addBinToPathHook,
   writableTmpDirAsHomeHook,
   cacert,
@@ -53,16 +52,16 @@ let
   };
 
 in
-py.pkgs.buildPythonApplication rec {
+py.pkgs.buildPythonApplication (finalAttrs: {
   pname = "awscli2";
-  version = "2.36.31"; # N.B: if you change this, check if overrides are still up-to-date
+  version = "2.39.3"; # N.B: if you change this, check if overrides are still up-to-date
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "aws";
     repo = "aws-cli";
-    tag = version;
-    hash = "sha256-OTLezXSBAlgyrd7O8MGWsylBSOYxb01ljINbpLhLWDE=";
+    tag = finalAttrs.version;
+    hash = "sha256-HEQ73GYAi/MS24mNYoC3Cth4fZcLw5Q8hV7/ZF0GByU=";
   };
 
   postPatch = ''
@@ -166,6 +165,9 @@ py.pkgs.buildPythonApplication rec {
     # Integration tests require networking
     "tests/integration"
 
+    # Needs localstub, a mock server that is not packaged
+    "tests/blackbox"
+
     # Disable slow tests (only run unit tests)
     "tests/backends"
     "tests/functional"
@@ -175,6 +177,9 @@ py.pkgs.buildPythonApplication rec {
     # Requires networking (socket binding not possible in sandbox)
     "test_is_socket"
     "test_is_special_file_warning"
+
+    # Creates an awscrt S3 client, which needs the system trust store
+    "test_upper_bound_matches_what_awscrt_accepts"
 
     # Disable slow tests
     "test_details_disabled_for_choice_wo_details"
@@ -190,20 +195,18 @@ py.pkgs.buildPythonApplication rec {
       # Excludes 1.x versions from the Github tags list
       extraArgs = [
         "--version-regex"
-        "^(2\\.(.*))"
+        "^(2\\..*)"
       ];
     };
-    tests.version = testers.testVersion {
-      package = awscli2;
-      command = "aws --version";
-      inherit version;
-    };
   };
+
+  nativeInstallCheckInputs = [ versionCheckHook ];
+  doInstallCheck = true;
 
   meta = {
     description = "Unified tool to manage your AWS services";
     homepage = "https://aws.amazon.com/cli/";
-    changelog = "https://github.com/aws/aws-cli/blob/${version}/CHANGELOG.rst";
+    changelog = "https://github.com/aws/aws-cli/blob/${finalAttrs.version}/CHANGELOG.rst";
     license = lib.licenses.asl20;
     maintainers = with lib.maintainers; [
       davegallant
@@ -212,4 +215,4 @@ py.pkgs.buildPythonApplication rec {
     ];
     mainProgram = "aws";
   };
-}
+})

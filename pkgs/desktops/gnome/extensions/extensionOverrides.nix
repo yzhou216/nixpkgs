@@ -13,7 +13,6 @@
   gobject-introspection,
   gsound,
   hddtemp,
-  libgda6,
   libgtop,
   libhandy,
   liquidctl,
@@ -30,7 +29,6 @@
   xdg-utils,
   gtk4,
   desktop-file-utils,
-  xdg-user-dirs,
   libglycin,
   libglycin-gtk4,
 }:
@@ -73,24 +71,19 @@ lib.trivial.pipe super [
   }))
 
   (patchExtension "caffeine@patapon.info" (old: {
-    meta.maintainers = with lib.maintainers; [ eperuffo ];
+    meta = old.meta // {
+      maintainers = with lib.maintainers; [ eperuffo ];
+    };
   }))
 
   (patchExtension "copyous@boerdereinar.dev" (old: {
     buildInputs = [
-      libgda6
       gsound
     ];
     preInstall = ''
-      sed -i "1i import GIRepository from 'gi://GIRepository';\nGIRepository.Repository.dup_default().prepend_search_path('${libgda6}/lib/girepository-1.0');\nGIRepository.Repository.dup_default().prepend_search_path('${gsound}/lib/girepository-1.0');\n" lib/preferences/dependencies/dependencies.js
-      sed -i "1i import GIRepository from 'gi://GIRepository';\nGIRepository.Repository.dup_default().prepend_search_path('${libgda6}/lib/girepository-1.0');\n" lib/database/entryTracker.js
       sed -i "1i import GIRepository from 'gi://GIRepository';\nGIRepository.Repository.dup_default().prepend_search_path('${gsound}/lib/girepository-1.0');\n" lib/common/sound.js
       sed -i "1i import GIRepository from 'gi://GIRepository';\nGIRepository.Repository.dup_default().prepend_search_path('${gsound}/lib/girepository-1.0');\n" lib/preferences/general/feedbackSettings.js
     '';
-  }))
-
-  (patchExtension "dash-to-dock@micxgx.gmail.com" (old: {
-    meta.maintainers = with lib.maintainers; [ rhoriguchi ];
   }))
 
   (patchExtension "ddterm@amezin.github.com" (old: {
@@ -232,7 +225,9 @@ lib.trivial.pipe super [
         typelibPath = lib.makeSearchPath "/lib/girepository-1.0" [ libgtop ];
       })
     ];
-    meta.maintainers = with lib.maintainers; [ andersk ];
+    meta = old.meta // {
+      maintainers = with lib.maintainers; [ andersk ];
+    };
   }))
 
   (patchExtension "user-theme-x@tuberry.github.io" (old: {

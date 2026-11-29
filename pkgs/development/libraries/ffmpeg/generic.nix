@@ -67,6 +67,7 @@
     # Clang for our ppc64 targets needs cc-wrapper to work
     && !(stdenv.buildPlatform.isPower64 && stdenv.buildPlatform.isBigEndian),
   withCudaNVCC ? withFullDeps && withUnfree && config.cudaSupport,
+  withCurl ? withHeadlessDeps && lib.versionAtLeast version "9.1", # remote fetching via curl
   withCuvid ? withHeadlessDeps && withNvcodec,
   withDav1d ? withHeadlessDeps, # AV1 decoder (focused on speed and correctness)
   withDavs2 ? withFullDeps && withGPL, # AVS2 decoder
@@ -75,6 +76,7 @@
   withDvdnav ? withHeadlessDeps && withGPL && lib.versionAtLeast version "7", # needed for DVD demuxing
   withDvdread ? withHeadlessDeps && withGPL && lib.versionAtLeast version "7", # needed for DVD demuxing
   withFdkAac ? withFullDeps && (!withGPL || withUnfree), # Fraunhofer FDK AAC de/encoder
+  withFdkXheAac ? withFullDeps && (!withGPL || withUnfree) && lib.versionAtLeast version "9.1", # Fraunhofer FDK XHE AAC de/encoder
   withNvcodec ?
     withHeadlessDeps
     && (
@@ -121,10 +123,10 @@
   withOpenal ? withFullDeps, # OpenAL 1.1 capture support
   withOpenapv ? withHeadlessDeps && lib.versionAtLeast version "8.0", # APV encoding support
   withOpencl ? withHeadlessDeps,
-  withOpenColorIO ? withFullDeps && lib.versionAtLeast version "8.1", # Color Managment
+  withOpenColorIO ? withFullDeps && lib.versionAtLeast version "8.1", # Color Management
   withOpencoreAmrnb ? withFullDeps && withVersion3, # AMR-NB de/encoder
   withOpencoreAmrwb ? withFullDeps && withVersion3, # AMR-WB decoder
-  withOpengl ? withFullDeps && !stdenv.hostPlatform.isDarwin, # OpenGL rendering
+  withOpengl ? withFullDeps && !stdenv.hostPlatform.isDarwin && lib.versionOlder version "9.1", # OpenGL rendering
   withOpenh264 ? withFullDeps, # H.264/AVC encoder
   withOpenjpeg ? withHeadlessDeps, # JPEG 2000 de/encoder
   withOpenmpt ? withHeadlessDeps, # Tracked music files decoder
@@ -136,7 +138,7 @@
   withRav1e ? withFullDeps, # AV1 encoder (focused on speed and safety)
   withRist ? withHeadlessDeps, # Reliable Internet Stream Transport (RIST) protocol
   withRtmp ? false, # RTMP[E] support via librtmp
-  withRubberband ? withFullDeps && withGPL && !stdenv.hostPlatform.isFreeBSD, # Rubberband filter
+  withRubberband ? withHeadlessDeps && withGPL && !stdenv.hostPlatform.isFreeBSD, # Rubberband filter
   withSamba ? withFullDeps && !stdenv.hostPlatform.isDarwin && withGPLv3, # Samba protocol
   withSdl2 ? withSmallDeps,
   withShaderc ?
@@ -264,6 +266,7 @@
   celt,
   chromaprint,
   codec2,
+  curl,
   dav1d,
   davs2,
   fdk_aac,
@@ -517,12 +520,20 @@ stdenv.mkDerivation (
           hash = "sha256-peIXXU5+5DRQc3Xdpz5V+xIN7Vohs0Dlal6mHiMryXc=";
         })
       ]
-      ++ optionals (lib.versionAtLeast version "8") [
+      ++ optionals (lib.versionOlder version "8.1.3") [
+        # Fix CVE-2026-125209
+        (fetchpatch2 {
+          name = "dvdsubenc-byte-alignment.patch";
+          url = "https://git.ffmpeg.org/gitweb/ffmpeg.git/patch/8702f12c9daa199cc4d7c17164b13c3cdcdc2436";
+          hash = "sha256-TxBJ8tZUILIbfcpt8PnRYj5uVFO3ZYafOx7PiV3fiuU=";
+        })
+      ]
+      ++ optionals (lib.versionAtLeast version "8" && lib.versionOlder version "9.1") [
         # compatibility with openapv 1.1. remove when >8.1.3 and >9.0.2
         # https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/24663
         (fetchpatch2 {
           name = "openapv-1.1-compat.patch";
-          url = "https://code.ffmpeg.org/FFmpeg/FFmpeg/commit/c54710db21c1827dbc3e47658a562525af0fe528.patch";
+          url = "https://git.ffmpeg.org/gitweb/ffmpeg.git/patch/c54710db21c1827dbc3e47658a562525af0fe528";
           hash = "sha256-ENpPDEHtl3kj/UF52hfV+LwvO7CUaK8UvTy+OAYlWFw=";
         })
       ];
@@ -646,6 +657,11 @@ stdenv.mkDerivation (
       (enableFeature withCuda "cuda")
       (enableFeature withCudaLLVM "cuda-llvm")
       (enableFeature withCudaNVCC "cuda-nvcc")
+    ]
+    ++ optionals (versionAtLeast version "9.1") [
+      (enableFeature withCurl "libcurl")
+    ]
+    ++ [
       (enableFeature withCuvid "cuvid")
       (enableFeature withDav1d "libdav1d")
       (enableFeature withDavs2 "libdavs2")
@@ -658,6 +674,11 @@ stdenv.mkDerivation (
     ]
     ++ [
       (enableFeature withFdkAac "libfdk-aac")
+    ]
+    ++ optionals (versionAtLeast version "9.1") [
+      (enableFeature withFdkXheAac "libfdk_xhe_aac")
+    ]
+    ++ [
       (enableFeature withNvcodec "ffnvcodec")
       (enableFeature withFlite "libflite")
       (enableFeature withFontconfig "fontconfig")
@@ -725,7 +746,11 @@ stdenv.mkDerivation (
     ++ [
       (enableFeature withOpencoreAmrnb "libopencore-amrnb")
       (enableFeature withOpencoreAmrwb "libopencore-amrwb")
+    ]
+    ++ optionals (lib.versionOlder version "9.1") [
       (enableFeature withOpengl "opengl")
+    ]
+    ++ [
       (enableFeature withOpenh264 "libopenh264")
       (enableFeature withOpenjpeg "libopenjpeg")
       (enableFeature withOpenmpt "libopenmpt")
@@ -909,13 +934,14 @@ stdenv.mkDerivation (
         cuda_cudart
         cuda_nvcc
       ]
+      ++ optionals withCurl [ curl ]
       ++ optionals withDav1d [ dav1d ]
       ++ optionals withDavs2 [ davs2 ]
       ++ optionals withDc1394 ([ libdc1394 ] ++ (lib.optional stdenv.hostPlatform.isLinux libraw1394))
       ++ optionals withDrm [ libdrm ]
       ++ optionals withDvdnav [ libdvdnav ]
       ++ optionals withDvdread [ libdvdread ]
-      ++ optionals withFdkAac [ fdk_aac ]
+      ++ optionals (withFdkAac || withFdkXheAac) [ fdk_aac ]
       ++ optionals withNvcodec [
         (if (lib.versionAtLeast version "6") then nv-codec-headers-12 else nv-codec-headers)
       ]

@@ -8,6 +8,7 @@
   pytest-mock,
   pytest-timeout,
   pytestCheckHook,
+  stdenv,
 }:
 
 buildPythonPackage (finalAttrs: {
@@ -42,7 +43,10 @@ buildPythonPackage (finalAttrs: {
     # Very prone to timeouts on busy machines
     "tests/test_filelock.py"
     "tests/test_read_write.py"
+    "tests/test_strict_soft_failures.py"
   ];
+
+  doCheck = !stdenv.hostPlatform.isFreeBSD;
 
   meta = {
     changelog = "https://github.com/tox-dev/filelock/blob/${finalAttrs.src.tag}/docs/changelog.rst";

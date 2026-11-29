@@ -1,6 +1,5 @@
 {
   lib,
-  stdenv,
   buildPythonPackage,
   fetchFromGitHub,
 
@@ -37,7 +36,7 @@ buildPythonPackage (finalAttrs: {
   pyproject = true;
 
   src = fetchFromGitHub {
-    owner = "facebook";
+    owner = "meta";
     repo = "ax";
     tag = finalAttrs.version;
     hash = "sha256-8Q/p74rzMAciNUjaTJtf6duslc3TXT7MIjcHt2sffqI=";
@@ -130,10 +129,6 @@ buildPythonPackage (finalAttrs: {
     # Timeout
     "test_efficient_loo_cv_with_fully_bayesian_model"
     "test_fitting_auxiliary_experiment_dataset"
-  ]
-  ++ lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64) [
-    # flaky
-    "test_gen_with_expanded_parameter_space"
   ];
 
   pythonImportsCheck = [ "ax" ];
@@ -141,7 +136,7 @@ buildPythonPackage (finalAttrs: {
   meta = {
     description = "Platform for understanding, managing, deploying, and automating adaptive experiments";
     homepage = "https://ax.dev/";
-    changelog = "https://github.com/facebook/Ax/releases/tag/${finalAttrs.src.tag}";
+    changelog = "https://github.com/meta/Ax/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ veprbl ];
   };

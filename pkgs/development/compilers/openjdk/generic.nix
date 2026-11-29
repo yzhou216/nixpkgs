@@ -47,7 +47,6 @@
 
   liberation_ttf,
   cacert,
-  jre-generate-cacerts,
 
   nixpkgs-openjdk-updater,
 
@@ -133,6 +132,24 @@ let
   # should concat to this list below instead
   patchesForVersion = lib.concatAttrValues (builtins.mapAttrs findApplicable allPatches);
 
+  isCross = stdenv.hostPlatform != stdenv.buildPlatform;
+
+  isNativeBuild = stdenv.buildPlatform == stdenv.hostPlatform;
+
+  supportedPlatforms = [
+    "i686-linux"
+    "x86_64-linux"
+    "aarch64-linux"
+  ]
+  ++ lib.optionals atLeast11 [
+    "armv7l-linux"
+    "armv6l-linux"
+    "powerpc64le-linux"
+  ]
+  ++ lib.optionals atLeast17 [
+    "riscv64-linux"
+  ];
+
   tagPrefix = if atLeast11 then "jdk-" else "jdk";
   version = lib.removePrefix "refs/tags/${tagPrefix}" source.src.rev;
   versionSplit = builtins.match (if atLeast11 then "(.+)+(.+)" else "(.+)-b(.+)") version;
@@ -154,6 +171,8 @@ let
   jdk-bootstrap' = jdk-bootstrap.override {
     # when building a headless jdk, also bootstrap it with a headless jdk
     gtkSupport = !headless;
+    # its trust store is never used, and regenerating it would rebuild OpenJDK
+    regenerateCacerts = false;
   };
 in
 
@@ -199,10 +218,6 @@ stdenv.mkDerivation (finalAttrs: {
   ]
   ++ lib.optionals (!atLeast11) [
     lndir
-  ]
-  ++ lib.optionals (!atLeast11 && !stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
-    # Certificates generated using keytool in `installPhase`
-    buildPackages.jdk8
   ]
   ++ lib.optionals atLeast21 [
     ensureNewerSourcesForZipFilesHook
@@ -255,7 +270,7 @@ stdenv.mkDerivation (finalAttrs: {
   # JDK's build system attempts to specifically detect
   # and special-case WSL, and we don't want it to do that,
   # so pass the correct platform names explicitly
-  configurePlatforms = lib.optionals atLeast17 [
+  configurePlatforms = [
     "build"
     "host"
   ];
@@ -277,6 +292,7 @@ stdenv.mkDerivation (finalAttrs: {
     "--with-zlib=system"
     "--with-giflib=system"
   ]
+  ++ lib.optional (atLeast11 && isCross) "--with-build-jdk=${jdk-bootstrap'.home}"
   ++ (
     if atLeast23 then
       [
@@ -343,14 +359,15 @@ stdenv.mkDerivation (finalAttrs: {
       configureFlags+=("--with-jobs=''${NIX_BUILD_CORES}")
     ''
     # Build lib/security/cacerts from cacert instead of the bundled CA list.
-    # It goes into the java.base jmod, so jlink images also get it.
-    # Like upstream, write a PKCS12 store without a password: the JDK opens
+    # JDK 8's keytool writes its default JKS format for this list.
+    # For JDK 11+ it goes into the java.base jmod, so jlink images also get it.
+    # Like upstream it is a PKCS12 store without a password: the JDK opens
     # cacerts without one, and cannot read password-protected certificates.
-    + lib.optionalString atLeast11 ''
+    + ''
       mkdir "$NIX_BUILD_TOP/cacerts-gen"
       pushd "$NIX_BUILD_TOP/cacerts-gen"
       JAVA_TOOL_OPTIONS="-Dkeystore.pkcs12.certProtectionAlgorithm=NONE -Dkeystore.pkcs12.macAlgorithm=NONE" \
-        ${jre-generate-cacerts} ${jdk-bootstrap'.home}/bin/keytool ${cacert}/etc/ssl/certs/ca-bundle.crt
+        ${buildPackages.jre-generate-cacerts} ${lib.getExe' jdk-bootstrap' "keytool"} ${cacert}/etc/ssl/certs/ca-bundle.crt
       popd
       configureFlags+=("--with-cacerts-file=$NIX_BUILD_TOP/cacerts-gen/cacerts")
     '';
@@ -506,17 +523,6 @@ stdenv.mkDerivation (finalAttrs: {
         fi
       done
     ''
-    # Generate certificates.
-    + ''
-      cd $jre/lib/openjdk/jre/lib/security
-      rm cacerts
-      ${jre-generate-cacerts} ${
-        if stdenv.buildPlatform.canExecute stdenv.hostPlatform then
-          "$jre/lib/openjdk/jre/bin/keytool"
-        else
-          "keytool"
-      } ${cacert}/etc/ssl/certs/ca-bundle.crt
-    ''
   );
 
   preFixup =
@@ -568,19 +574,16 @@ stdenv.mkDerivation (finalAttrs: {
     ];
     teams = [ lib.teams.java ];
     mainProgram = "java";
-    platforms = [
-      "i686-linux"
-      "x86_64-linux"
-      "aarch64-linux"
-    ]
-    ++ lib.optionals atLeast11 [
-      "armv7l-linux"
-      "armv6l-linux"
-      "powerpc64le-linux"
-    ]
-    ++ lib.optionals atLeast17 [
-      "riscv64-linux"
-    ];
+
+    # Cross builds only need a bootstrap JDK for the build platform.
+    platforms =
+      if isNativeBuild then
+        lib.intersectLists jdk-bootstrap.meta.platforms supportedPlatforms
+      else if lib.meta.availableOn stdenv.buildPlatform jdk-bootstrap then
+        supportedPlatforms
+      else
+        [ ];
+
     # OpenJDK 8 was broken for musl at 2024-01-17. Tracking issue:
     # https://github.com/NixOS/nixpkgs/issues/281618
     # error: ‘isnanf’ was not declared in this scope

@@ -2387,13 +2387,9 @@ let
 
     Rhdf5lib =
       let
-        hdf5 = pkgs.hdf5.overrideAttrs (attrs: {
-          cmakeFlags = (attrs.cmakeFlags or [ ]) ++ [ "-DHDF5_ENABLE_ROS3_VFD:BOOL=TRUE" ];
-          buildInputs = (attrs.buildInputs or [ ]) ++ [ pkgs.curl ];
-          postInstall = (attrs.postInstall or "") + ''
-            cp src/libhdf5.settings $dev/lib
-          '';
-        });
+        hdf5 = pkgs.hdf5.override {
+          ros3Support = true;
+        };
       in
       old.Rhdf5lib.overrideAttrs (attrs: {
         propagatedBuildInputs = (attrs.propagatedBuildInputs or [ ]) ++ [
@@ -3019,6 +3015,12 @@ let
       '';
     });
 
+    sf = old.sf.overrideAttrs (attrs: {
+      configureFlags = [
+        "--with-proj-lib=${pkgs.lib.getLib pkgs.proj}/lib"
+      ];
+    });
+
     slfm = old.slfm.overrideAttrs (attrs: {
       env = (attrs.env or { }) // {
         PKG_LIBS = "-L${pkgs.blas}/lib -lblas -L${pkgs.lapack}/lib -llapack";
@@ -3057,6 +3059,12 @@ let
       env = (attrs.env or { }) // {
         NIX_LDFLAGS = (attrs.env.NIX_LDFLAGS or "") + " -lm";
       };
+    });
+
+    terra = old.terra.overrideAttrs (attrs: {
+      configureFlags = [
+        "--with-proj-lib=${pkgs.lib.getLib pkgs.proj}/lib"
+      ];
     });
 
     tesseract = old.tesseract.overrideAttrs (_: {
@@ -3104,6 +3112,12 @@ let
         substituteInPlace configure \
           --replace-fail '[ ! -d "/sys/module/apparmor" ]' 'false'
       '';
+    });
+
+    vapour = old.vapour.overrideAttrs (attrs: {
+      configureFlags = [
+        "--with-proj-lib=${pkgs.lib.getLib pkgs.proj}/lib"
+      ];
     });
 
     vegan3d = old.vegan3d.overrideAttrs (attrs: {

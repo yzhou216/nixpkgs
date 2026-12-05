@@ -1,4 +1,5 @@
 {
+  bashNonInteractive,
   faust,
   libjack2,
   cargo,
@@ -13,6 +14,12 @@
 faust.wrapWithBuildEnv {
 
   baseName = "faust2jackrust";
+
+  strictDeps = true;
+
+  buildInputs = [
+    bashNonInteractive # Shebang of faust2jackrust
+  ];
 
   propagatedBuildInputs = [
     libjack2

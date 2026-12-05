@@ -1,4 +1,5 @@
 {
+  bashNonInteractive,
   faust,
   flac,
   lame,
@@ -12,6 +13,12 @@
 faust.wrapWithBuildEnv {
 
   baseName = "faust2sndfile";
+
+  strictDeps = true;
+
+  buildInputs = [
+    bashNonInteractive # Shebang of faust2sndfile
+  ];
 
   propagatedBuildInputs = [
     flac

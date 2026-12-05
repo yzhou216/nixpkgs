@@ -5,11 +5,13 @@
   gitUpdater,
   replaceVars,
   testers,
+  bashNonInteractive,
   bluez,
   cmake,
   dbus-test-runner,
   dpkg,
   gdb,
+  gettext,
   glib,
   kdePackages,
   # Used on Qt6
@@ -171,10 +173,8 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail "\''${CMAKE_INSTALL_LIBDIR}/qt\''${QT_VERSION_MAJOR}/plugins" "\''${CMAKE_INSTALL_PREFIX}/${qtbase.qtPluginPrefix}"
   '';
 
-  # With strictDeps
-  # - QMake only picks up Qt dependencies from nativeBuildInputs
-  # - Qt6's CMake module seems to struggle with picking up other Qt modules from buildInputs
-  strictDeps = false;
+  # With strictDeps, Qt6's CMake module seems to struggle with picking up other Qt modules from buildInputs
+  strictDeps = !withQt6;
 
   nativeBuildInputs = [
     perl
@@ -189,6 +189,7 @@ stdenv.mkDerivation (finalAttrs: {
     spirv-tools
   ]
   ++ lib.optionals (!withQt6) [
+    gettext # msgfmt
     qmake
   ];
 
@@ -205,6 +206,10 @@ stdenv.mkDerivation (finalAttrs: {
     # Will prolly want this in the future, but needs porting to Qt6
     qtpim
     qtsystems
+
+    # Shebangs of the installed profiling scripts
+    bashNonInteractive
+    python3
   ]
   ++ lib.optionals withQt6 [
     bluez

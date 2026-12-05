@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   gmp,
   libx11,
   libpthread-stubs,
@@ -26,12 +27,18 @@ stdenv.mkDerivation rec {
     hash = "sha256-jZxPzVhMRo0n4PI8NoNlhyhEUglMSxxATCDEuBBGLcs=";
   };
 
+  strictDeps = true;
+
+  nativeBuildInputs = [
+    perl
+    texliveBasic
+  ];
+
   buildInputs = [
+    bashNonInteractive # Shebangs of gpflog and xgp
     gmp
     libx11
-    perl
     readline
-    texliveBasic
   ]
   ++ lib.optionals withThread [
     libpthread-stubs
@@ -41,6 +48,7 @@ stdenv.mkDerivation rec {
   configureFlags = [
     "--with-gmp=${lib.getDev gmp}"
     "--with-readline=${lib.getDev readline}"
+    "--with-runtime-perl=${lib.getExe perl}"
   ]
   ++ lib.optional withThread "--mt=pthread";
 

@@ -3,6 +3,7 @@
   stdenv,
   fetchurl,
   autoreconfHook,
+  bashNonInteractive,
   libuuid,
   zlib,
 
@@ -32,7 +33,10 @@ let
         "doc"
       ];
 
+      strictDeps = true;
+
       buildInputs = [
+        bashNonInteractive # Shebang of xapian-config
         libuuid
         zlib
       ];

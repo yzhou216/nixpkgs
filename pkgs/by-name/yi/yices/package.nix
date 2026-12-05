@@ -33,11 +33,15 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail '"/usr/bin/mktemp -t out"' "mktemp"
   '';
 
-  nativeBuildInputs = [ autoreconfHook ];
+  strictDeps = true;
+
+  nativeBuildInputs = [
+    autoreconfHook
+    gperf
+  ];
   buildInputs = [
     cudd
     gmp-static
-    gperf
     libpoly
   ];
   configureFlags = [

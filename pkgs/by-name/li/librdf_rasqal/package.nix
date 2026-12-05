@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   librdf_raptor2,
   gmp,
   pkg-config,
@@ -19,9 +20,12 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-aSTJrGVwvSQalmn4O0Z8cooyJHC/NPSy2k9pSSzP2Xw=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ pkg-config ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of rasqal-config
     gmp
     libxml2
   ];

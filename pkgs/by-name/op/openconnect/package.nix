@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitLab,
+  bashNonInteractive,
   pkg-config,
   gnutls,
   p11-kit,
@@ -40,7 +41,8 @@ stdenv.mkDerivation (finalAttrs: {
     "--with-vpnc-script=${vpnc-scripts}/bin/vpnc-script"
     "--disable-nls"
     "--without-openssl-version-check"
-  ];
+  ]
+  ++ lib.optional useDefaultExternalBrowser "--with-external-browser=${lib.getExe' xdg-utils "xdg-open"}";
 
   # Not finding iconv on Darwin
   env = {
@@ -48,6 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   buildInputs = [
+    bashNonInteractive # Shebangs of libexec scripts
     gmp
     libxml2
     stoken
@@ -59,6 +62,9 @@ stdenv.mkDerivation (finalAttrs: {
     pcsclite
   ]
   ++ lib.optional useDefaultExternalBrowser xdg-utils;
+
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     autoreconfHook

@@ -1,5 +1,6 @@
 {
   lib,
+  bashNonInteractive,
   fetchurl,
   net-tools,
   openssl,
@@ -33,7 +34,10 @@ stdenv.mkDerivation rec {
       "--disable-dccp"
     ];
 
+  strictDeps = true;
+
   buildInputs = [
+    bashNonInteractive # Shebangs of socat-broker.sh, socat-chain.sh and socat-mux.sh
     openssl
     readline
   ];

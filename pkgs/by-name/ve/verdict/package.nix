@@ -17,11 +17,13 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-4buaRxZGznC70GxGjyVdLMJVxwMReNh5IroO1qkBLuQ=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
   ];
 
-  nativeCheckInputs = [
+  checkInputs = [
     gtest
   ];
 

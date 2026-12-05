@@ -26,6 +26,8 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "0cjp6xdcnzh6kka42w9g0w2ihqjlq8yl8hjm9wsfnixk6qwgch5h";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     intltool
@@ -37,6 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
     gtk3
     enchant
     isocodes
+    vala # For vapigen.pc and share/vala/Makefile.vapigen
   ];
   propagatedBuildInputs = [ enchant ];
 

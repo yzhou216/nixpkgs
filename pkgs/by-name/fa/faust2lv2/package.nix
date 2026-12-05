@@ -10,6 +10,8 @@ faust.wrapWithBuildEnv {
 
   baseName = "faust2lv2";
 
+  strictDeps = true;
+
   buildInputs = [
     bash
   ];

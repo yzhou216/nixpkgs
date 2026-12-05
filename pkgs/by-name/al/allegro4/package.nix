@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   texinfo,
   libxext,
   xorgproto,
@@ -39,12 +40,15 @@ stdenv.mkDerivation rec {
     ./encoding.patch
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
+    texinfo
   ];
   buildInputs = [
-    texinfo
+    bashNonInteractive # Shebang of allegro-config
     libxext
     xorgproto
     libx11

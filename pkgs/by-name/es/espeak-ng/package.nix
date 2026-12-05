@@ -92,6 +92,8 @@ stdenv.mkDerivation rec {
     ln -s ${ucd-tools}/libucd.a src/ucd-tools/libucd.a
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoconf
     automake
@@ -121,6 +123,10 @@ stdenv.mkDerivation rec {
     (lib.cmakeBool "USE_LIBSONIC" sonicSupport)
     (lib.cmakeBool "USE_MBROLA" mbrolaSupport)
     (lib.cmakeBool "USE_SPEECHPLAYER" speechPlayerSupport)
+  ]
+  # Gates the mbrola voice data, otherwise looked up in PATH
+  ++ lib.optionals mbrolaSupport [
+    (lib.cmakeFeature "MBROLA_BIN" (lib.getExe' mbrola "mbrola"))
   ]
   # Point CMake to the native build’s binary dir when cross compiling
   ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [

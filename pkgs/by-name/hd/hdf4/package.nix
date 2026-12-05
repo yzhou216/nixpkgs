@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   cmake,
   ninja,
   libjpeg,
@@ -28,6 +29,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-Q2VKwkp/iroStrOnwHI8d/dtMWkMoJesBVBVChwNa30=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     ninja
@@ -35,6 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optional fortranSupport gfortran;
 
   buildInputs = [
+    bashNonInteractive # Shebang of h4cc
     libjpeg
     zlib
   ]

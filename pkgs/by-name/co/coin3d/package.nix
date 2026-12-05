@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   fetchpatch,
+  bashNonInteractive,
   boost,
   cmake,
   libGL,
@@ -42,9 +43,12 @@ stdenv.mkDerivation (finalAttrs: {
     ./set-have-glu.patch
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [ cmake ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of coin-config
     boost
     libGL
     libGLU

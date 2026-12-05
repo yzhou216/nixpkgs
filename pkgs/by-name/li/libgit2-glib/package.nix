@@ -31,6 +31,8 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "l0I6d5ACs76HUcdfnXkEnfzMo2FqJhWfwWJIZ3K6eF8=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     meson
     ninja
@@ -39,6 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
     gtk-doc
     gobject-introspection
     gi-docgen
+    python3
   ];
 
   propagatedBuildInputs = [

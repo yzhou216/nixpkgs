@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   fetchpatch2,
+  bashNonInteractive,
   cmake,
   gfortran,
   tk,
@@ -36,12 +37,15 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail "<tk-private/generic/tkInt.h>" "<tkInt.h>"
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     gfortran
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of adf2hdf, hdf2adf and cgnsupdate
     hdf5
   ]
   ++ lib.optionals withTools [

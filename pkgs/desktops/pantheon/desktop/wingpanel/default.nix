@@ -15,6 +15,7 @@
   libgee,
   granite,
   gettext,
+  hicolor-icon-theme,
   mutter,
   wayland,
   json-glib,
@@ -41,8 +42,11 @@ stdenv.mkDerivation rec {
     pkg-config
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     gettext
+    hicolor-icon-theme # Populates XDG_ICON_DIRS from buildInputs
     meson
     ninja
     pkg-config

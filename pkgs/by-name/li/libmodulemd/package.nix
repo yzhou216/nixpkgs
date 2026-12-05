@@ -55,6 +55,8 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     meson
@@ -70,6 +72,7 @@ stdenv.mkDerivation (finalAttrs: {
     rpm
     file # for libmagic
     glib
+    gtk-doc # Looked for with pkg-config
   ];
 
   mesonFlags = [

@@ -2,6 +2,7 @@
   stdenv,
   fetchFromGitHub,
   lib,
+  bashNonInteractive,
   gettext,
   glib,
   pkg-config,
@@ -48,6 +49,7 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   buildInputs = [
+    bashNonInteractive # Shebang of the test_spawn helper search-name.sh
     glib
     polkit
     python3
@@ -60,6 +62,9 @@ stdenv.mkDerivation (finalAttrs: {
   ]
   ++ lib.optional enableSystemd systemdLibs
   ++ lib.optional enableBashCompletion bash-completion;
+
+  strictDeps = true;
+
   nativeBuildInputs = [
     gobject-introspection
     glib
@@ -73,6 +78,7 @@ stdenv.mkDerivation (finalAttrs: {
     docbook_xml_dtd_42
     libxml2
     ninja
+    python3
   ];
 
   mesonFlags = [

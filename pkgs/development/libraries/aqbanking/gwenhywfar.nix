@@ -9,6 +9,7 @@
   pkg-config,
   gettext,
   which,
+  bashNonInteractive,
 
   # GUI support
   gtk3,
@@ -35,6 +36,7 @@ stdenv.mkDerivation rec {
   configureFlags = [
     "--with-openssl-includes=${openssl.dev}/include"
     "--with-openssl-libs=${lib.getLib openssl}/lib"
+    "--with-libgcrypt-prefix=${lib.getDev libgcrypt}"
   ];
 
   preConfigure = ''
@@ -69,13 +71,17 @@ stdenv.mkDerivation rec {
         configure
     '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     gettext
     which
+    qt5.qtbase # moc, rcc and uic
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of gwenhywfar-config
     gtk3
     qt5.qtbase
     gnutls

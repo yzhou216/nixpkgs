@@ -31,12 +31,15 @@ stdenv.mkDerivation (finalAttrs: {
     sed '1i#include <stddef.h>' -i lib/identity/identity.rl
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
-    arpa2cm
     doxygen
     graphviz
+    krb5 # For compile_et
     pkg-config
+    ragel
   ];
 
   propagatedBuildInputs = [
@@ -47,6 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    arpa2cm
     krb5
   ];
 

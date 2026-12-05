@@ -20,6 +20,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-VACe7/RnKgoA3qRIWmjFhCW+GVk9qUGp4+tSXMTo8Bk=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     meson
     ninja
@@ -30,6 +32,9 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeCheckInputs = [
     pkg-config
+  ];
+
+  checkInputs = [
     check
   ];
 

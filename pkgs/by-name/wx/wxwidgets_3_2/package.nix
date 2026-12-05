@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   curl,
   expat,
   fetchFromGitHub,
@@ -56,9 +57,12 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-vBxFhzM0ZYV8KIEahhLVdOIRTohj9itG8iyLDAn6/NU=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ pkg-config ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of wx-config
     gst_all_1.gst-plugins-base
     gst_all_1.gstreamer
     libpng

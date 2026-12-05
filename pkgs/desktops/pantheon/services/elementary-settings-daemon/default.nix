@@ -36,6 +36,8 @@ stdenv.mkDerivation rec {
     hash = "sha256-npHSj+Zq0fqWVjr5kl/C96gfziLMNOeXxCUgxFGht/s=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     desktop-file-utils
     gobject-introspection

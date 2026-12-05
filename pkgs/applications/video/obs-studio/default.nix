@@ -107,6 +107,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   separateDebugInfo = true;
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     addDriverRunpath
     cmake
@@ -114,7 +116,6 @@ stdenv.mkDerivation (finalAttrs: {
     pkg-config
     wrapGAppsHook3
     qt6.wrapQtAppsHook
-    kdePackages.extra-cmake-modules
   ]
   ++ optional scriptingSupport swig
   ++ optional cudaSupport autoAddDriverRunpath;
@@ -149,6 +150,7 @@ stdenv.mkDerivation (finalAttrs: {
     qrcodegencpp
     uthash
     nv-codec-headers-12
+    kdePackages.extra-cmake-modules
   ]
   ++ optionals scriptingSupport [
     luajit

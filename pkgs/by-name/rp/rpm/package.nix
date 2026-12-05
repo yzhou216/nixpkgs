@@ -2,6 +2,7 @@
   stdenv,
   lib,
   pkg-config,
+  bashNonInteractive,
   cmake,
   fetchFromGitHub,
   zlib,
@@ -63,6 +64,8 @@ stdenv.mkDerivation (finalAttrs: {
   ];
   separateDebugInfo = true;
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
@@ -71,6 +74,7 @@ stdenv.mkDerivation (finalAttrs: {
     scdoc
   ];
   buildInputs = [
+    bashNonInteractive # Shebangs of installed scripts
     bzip2
     zlib
     zstd
@@ -97,6 +101,10 @@ stdenv.mkDerivation (finalAttrs: {
     "-DWITH_SELINUX=OFF"
 
     "-DCMAKE_INSTALL_LOCALSTATEDIR=/var"
+
+    # Paths in the macros file, otherwise looked up in PATH
+    "-D__GPG=${lib.getExe gnupg}"
+    "-D__ZSTD=${lib.getExe zstd}"
   ]
   ++ lib.optionals (!stdenv.hostPlatform.isLinux) [
     "-DWITH_CAP=OFF"

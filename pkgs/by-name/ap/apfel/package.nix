@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   cmake,
   gfortran,
   lhapdf,
@@ -26,12 +27,17 @@ stdenv.mkDerivation (finalAttrs: {
     ./cmake.patch
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
+    gfortran
+    lhapdf # lhapdf-config
+    python3
     swig
   ];
   buildInputs = [
-    gfortran
+    bashNonInteractive # Shebang of apfel-config
     lhapdf
     python3
     zlib

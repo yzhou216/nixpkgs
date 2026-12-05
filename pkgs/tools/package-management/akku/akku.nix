@@ -32,8 +32,11 @@ stdenv.mkDerivation rec {
     hash = "sha256-AhdbhAO1etkyyFyHevnq5dBX8q/3mHy7lF0Keo84x2U=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
+    guile_3_0_10
     pkg-config
   ];
 

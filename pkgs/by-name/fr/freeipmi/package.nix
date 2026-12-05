@@ -4,6 +4,7 @@
   lib,
   stdenv,
   argp-standalone,
+  bashNonInteractive,
   libgcrypt,
   readline,
   libgpg-error,
@@ -21,7 +22,10 @@ stdenv.mkDerivation (finalAttrs: {
 
   depsBuildBuild = [ buildPackages.stdenv.cc ];
 
+  strictDeps = true;
+
   buildInputs = [
+    bashNonInteractive # Shebangs of the wrapper and init scripts
     libgcrypt
     readline
     libgpg-error

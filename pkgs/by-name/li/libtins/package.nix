@@ -37,14 +37,18 @@ stdenv.mkDerivation rec {
     chmod -R a+w googletest
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
-    gtest
   ];
   buildInputs = [
     openssl
     libpcap
     boost
+  ];
+  checkInputs = [
+    gtest
   ];
 
   cmakeFlags = [

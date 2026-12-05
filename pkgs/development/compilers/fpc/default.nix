@@ -2,6 +2,7 @@
   lib,
   stdenv,
   apple-sdk,
+  bashNonInteractive,
   fetchurl,
   gawk,
   fetchpatch,
@@ -33,7 +34,10 @@ stdenv.mkDerivation rec {
     sha256 = "85ef993043bb83f999e2212f1bca766eb71f6f973d362e2290475dbaaf50161f";
   };
 
+  strictDeps = true;
+
   buildInputs = [
+    bashNonInteractive # Shebang of samplecfg
     startFPC
     gawk
   ]

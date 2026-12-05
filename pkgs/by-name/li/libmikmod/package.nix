@@ -20,7 +20,10 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-eyTkFGiw3+f64RBK5qDXxS4Epl4YUbJoxwdOTQZoWlM=";
   };
 
-  buildInputs = [ texinfo ] ++ optional stdenv.hostPlatform.isLinux alsa-lib;
+  strictDeps = true;
+
+  nativeBuildInputs = [ texinfo ];
+  buildInputs = optional stdenv.hostPlatform.isLinux alsa-lib;
   propagatedBuildInputs = optional stdenv.hostPlatform.isLinux libpulseaudio;
 
   outputs = [

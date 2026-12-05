@@ -1,5 +1,6 @@
 {
   lib,
+  bashNonInteractive,
   fetchFromGitHub,
   fetchzip,
   nodejs,
@@ -26,7 +27,12 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     sha256 = "sha256-kFa+kmnBerTB7fY/IvfAFy/4LWvrl9lrRHMOUdOZ+Wg=";
   };
 
-  buildInputs = lib.optionals withNode [ nodejs ];
+  strictDeps = true;
+
+  buildInputs =
+    lib.optionals withNode [ nodejs ]
+    # Shebang of libexec/yarn/bin/yarn
+    ++ lib.optional (lib.meta.availableOn stdenvNoCC.hostPlatform bashNonInteractive) bashNonInteractive;
 
   installPhase = ''
     mkdir -p $out/{bin,libexec/yarn/,share/bash-completion/completions/}

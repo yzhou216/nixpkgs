@@ -27,20 +27,23 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-cs+MEnOi1bwA52fiTIlGGzYjy5/m/FdoK55WSADR/gQ=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     autoreconfHook
     makeWrapper
-  ];
-  buildInputs = [
-    zimg
-    libass
     (python3.withPackages (
       ps: with ps; [
         sphinx
         cython
       ]
     ))
+  ];
+  buildInputs = [
+    zimg
+    libass
+    python3
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     (darwinMinVersionHook "13.3")

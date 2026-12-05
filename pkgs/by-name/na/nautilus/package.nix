@@ -78,6 +78,8 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     blueprint-compiler
     desktop-file-utils

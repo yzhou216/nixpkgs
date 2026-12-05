@@ -42,6 +42,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-NsTrJ2271v8vMMyiEef+4Rs0KBOkSkKPjfoJdgQU0ds=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     gettext
     perl
@@ -62,6 +64,9 @@ stdenv.mkDerivation (finalAttrs: {
     libgudev
     libstartup_notification
     xfconf
+  ]
+  ++ lib.optionals withIntrospection [
+    vala # For vapigen.pc and share/vala/Makefile.vapigen
   ];
 
   propagatedBuildInputs = [

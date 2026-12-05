@@ -19,9 +19,12 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-4qmE8P3hweX3lSmMKdiuCIKDE8jw8smiOO9AEkSXCEM=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     gfortran
+    mpi
   ];
 
   buildInputs = [

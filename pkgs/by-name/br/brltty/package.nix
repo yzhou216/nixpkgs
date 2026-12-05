@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  gettext,
   pkg-config,
   python3,
   bluez,
@@ -31,8 +32,11 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-gi3iyHtECf3wLWFU0bRoVsNTnT6onGWu80MPJ3Nnf3Y=";
   };
 
+  strictDeps = true;
   depsBuildBuild = [ pkg-config ];
   nativeBuildInputs = [
+    gettext
+    pkg-config
     python3.pkgs.cython
     python3.pkgs.setuptools
     tcl # One of build scripts require tclsh

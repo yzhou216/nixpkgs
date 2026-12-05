@@ -1,4 +1,5 @@
 {
+  bashNonInteractive,
   fetchFromGitHub,
   glib,
   gobject-introspection,
@@ -42,6 +43,8 @@ stdenv.mkDerivation (finalAttrs: {
   # https://github.com/linuxmint/xapp/issues/169#issuecomment-1574962071
   mesonBuildType = "debugoptimized";
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     meson
     ninja
@@ -53,6 +56,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of xfce4-set-wallpaper and 80xapp-gtk3-module.sh
     (python3.withPackages (
       ps: with ps; [
         pygobject3

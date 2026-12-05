@@ -32,12 +32,15 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail "\''${CMAKE_INSTALL_PREFIX}/include" "\''${CMAKE_INSTALL_INCLUDEDIR}"
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     cmake
   ]
   ++ lib.optionals pythonSupport [
     swig
+    python3
     python3.pkgs.wrapPython
   ];
 

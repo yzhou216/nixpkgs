@@ -32,9 +32,13 @@ perl.pkgs.toPerlModule (
       hash = "sha256-aP0rmDlILn6VC8Tg7HpRXbxL9+KD/PRTbXnbQ7HgPEg=";
     });
 
+    strictDeps = true;
+
     nativeBuildInputs = [
       pkg-config
       autoreconfHook
+      perl
+      groff
     ];
 
     buildInputs = [
@@ -43,7 +47,6 @@ perl.pkgs.toPerlModule (
       libxml2
       pango
       cairo
-      groff
     ]
     ++ lib.optionals stdenv.hostPlatform.isDarwin [
       tcl

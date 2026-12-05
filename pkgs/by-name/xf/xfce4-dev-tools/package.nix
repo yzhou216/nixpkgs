@@ -3,6 +3,7 @@
   lib,
   fetchFromGitLab,
   autoreconfHook,
+  bashNonInteractive,
   docbook_xsl,
   libxslt,
   meson,
@@ -30,6 +31,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-eUfNa/9ksLCKtVwBRtHaVl7Yl95tukUaDdoLNfeR+Ew=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     docbook_xsl
@@ -42,6 +45,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of xdt-autogen and the xfce-* scripts
     python3 # for xdt-gen-visibility
   ];
 

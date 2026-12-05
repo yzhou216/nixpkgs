@@ -25,8 +25,9 @@ stdenv.mkDerivation rec {
     hash = "sha256-y/Ria/R8jC+Zu5bHnlqM7JozNzyt6i/Bu/4E5uFbbjw=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
-    bash-completion
     pkg-config
     perl
     autoreconfHook
@@ -41,6 +42,7 @@ stdenv.mkDerivation rec {
   );
 
   buildInputs = [
+    bash-completion
     gnutls
     libxml2
   ]

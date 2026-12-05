@@ -22,7 +22,11 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-ZcvG00JP3BoFv1PIeAhZyr7t1zANhTVluBZQqEbWCvY=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
+    doxygen
+    gperf
     perl
     pkg-config
   ];
@@ -30,8 +34,6 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     boost
     cppunit
-    doxygen
-    gperf
     icu
     lcms2
     librevenge

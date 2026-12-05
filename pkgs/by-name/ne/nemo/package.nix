@@ -1,5 +1,6 @@
 {
   fetchFromGitHub,
+  bashNonInteractive,
   glib,
   gobject-introspection,
   meson,
@@ -58,7 +59,10 @@ stdenv.mkDerivation (finalAttrs: {
     "man"
   ];
 
+  strictDeps = true;
+
   buildInputs = [
+    bashNonInteractive # Shebangs of nemo-action-layout-editor and nemo-epub2text
     glib
     gtk3
     cinnamon-desktop

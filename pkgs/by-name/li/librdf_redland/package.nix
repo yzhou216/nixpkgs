@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   pkg-config,
   openssl,
   libxslt,
@@ -29,6 +30,8 @@ stdenv.mkDerivation rec {
     hash = "sha256-3hhH97WQIcFr3HKrtNji2Rh81hJNaRVvMybdNO4ENoE=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     perl
     pkg-config
@@ -36,6 +39,7 @@ stdenv.mkDerivation rec {
   ++ lib.optional withPostgresql libpq.pg_config;
 
   buildInputs = [
+    bashNonInteractive # Shebang of redland-config
     openssl
     libxslt
     curl

@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   libusb-compat-0_1,
 }:
 
@@ -14,7 +15,13 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "13l39f6k6gff30hsgh0wa2z422g9pyl91rh8a8zz6f34k2sxaxii";
   };
 
-  buildInputs = [ libusb-compat-0_1 ];
+  strictDeps = true;
+
+  buildInputs = [
+    libusb-compat-0_1
+  ]
+  # Shebang of libftdi-config
+  ++ lib.optional (lib.meta.availableOn stdenv.hostPlatform bashNonInteractive) bashNonInteractive;
 
   propagatedBuildInputs = [ libusb-compat-0_1 ];
 

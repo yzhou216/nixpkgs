@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   numactl,
   pkg-config,
   udevCheckHook,
@@ -18,11 +19,16 @@ stdenv.mkDerivation (finalAttrs: {
 
   enableParallelBuilding = true;
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     udevCheckHook
   ];
-  buildInputs = [ numactl ];
+  buildInputs = [
+    bashNonInteractive # Shebang of libpsm2-compat.cmds
+    numactl
+  ];
 
   makeFlags = [
     # Disable blanket -Werror to avoid build failures

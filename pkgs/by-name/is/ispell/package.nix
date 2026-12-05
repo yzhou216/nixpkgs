@@ -3,6 +3,7 @@
   stdenv,
   fetchurl,
   bison,
+  bashNonInteractive,
   ncurses,
 }:
 
@@ -15,8 +16,12 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-F8kWM9TIB1rMUDFjoWRj/FSrHHRTKArTnNPbdceD66Y=";
   };
 
+  strictDeps = true;
+
+  nativeBuildInputs = [ bison ];
+
   buildInputs = [
-    bison
+    bashNonInteractive # Shebangs of findaffix, munchlist and tryaffix
     ncurses
   ];
 

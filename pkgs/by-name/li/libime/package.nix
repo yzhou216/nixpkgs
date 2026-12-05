@@ -47,14 +47,16 @@ stdenv.mkDerivation (finalAttrs: {
     ln -s ${dict} data/$(stripHash ${dict})
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
-    kdePackages.extra-cmake-modules
     python3
   ];
 
   buildInputs = [
+    kdePackages.extra-cmake-modules
     zstd
     boost
     fcitx5

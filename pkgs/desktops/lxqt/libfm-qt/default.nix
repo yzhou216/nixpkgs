@@ -11,6 +11,7 @@
   lxqt-build-tools,
   lxqt-menu-data,
   pkg-config,
+  qtbase,
   qttools,
   wrapQtAppsHook,
   gitUpdater,
@@ -27,6 +28,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-mKn70TQt8/P94EVcHsLBansb0wQqWd4fIyDtI+STCpQ=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
@@ -42,6 +45,7 @@ stdenv.mkDerivation (finalAttrs: {
     libpthread-stubs
     libxcb
     lxqt-menu-data
+    qtbase
   ];
 
   passthru.updateScript = gitUpdater { };

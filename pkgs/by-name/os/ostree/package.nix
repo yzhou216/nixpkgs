@@ -81,6 +81,8 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoconf
     automake
@@ -138,6 +140,10 @@ stdenv.mkDerivation (finalAttrs: {
   ]
   ++ lib.optionals withComposefs [
     "--with-composefs"
+  ]
+  # Gates the gjs-based installed tests
+  ++ lib.optionals withGjs [
+    "ac_cv_path_GJS=${lib.getExe gjs}"
   ];
 
   makeFlags = [

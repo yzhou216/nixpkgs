@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchzip,
+  bashNonInteractive,
   pkg-config,
   libbpf,
   cmake,
@@ -20,11 +21,14 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-+vydbVzkM+VUROo3Zo+XJeJMkvwtwEIS/4GgxmqvAZE=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
   ];
   buildInputs = [
+    bashNonInteractive # Shebangs of btfdiff and fullcircle
     elfutils
     zlib
     libbpf

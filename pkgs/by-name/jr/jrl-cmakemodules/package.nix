@@ -4,6 +4,7 @@
   fetchFromGitHub,
   nix-update-script,
   cmake,
+  bashNonInteractive,
 
   # docs
   doxygen,
@@ -39,7 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
   version = "2.4.0";
 
   __structuredAttrs = true;
-  srictDeps = true;
+  strictDeps = true;
 
   src = fetchFromGitHub {
     owner = "jrl-umi3218";
@@ -50,12 +51,20 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = [ cmake ];
 
+  # Shebangs of fix-license.sh and git-archive-all.sh
+  buildInputs = [ bashNonInteractive ];
+
   cmakeFlags = [
     (lib.cmakeBool "JRL_CMAKEMODULES_GENERATE_API_DOC" true)
     (lib.cmakeBool "JRL_CMAKEMODULES_BUILD_TESTS" finalAttrs.finalPackage.doCheck)
   ];
 
   doCheck = true;
+
+  nativeCheckInputs = [
+    python3Packages.python
+    python3Packages.pytest
+  ];
 
   checkInputs = [
     catch2_3
@@ -66,7 +75,6 @@ stdenv.mkDerivation (finalAttrs: {
     python3Packages.boost
     python3Packages.nanobind
     python3Packages.numpy
-    python3Packages.pytest
     simde
     suitesparse
   ]

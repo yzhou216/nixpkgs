@@ -2,6 +2,7 @@
   stdenv,
   lib,
   fetchFromGitHub,
+  bashNonInteractive,
   cmake,
   pkg-config,
   zlib,
@@ -66,6 +67,8 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail 'set (FLTK_CONFIG_PATH FLTK.framework/Resources/CMake)' 'set (FLTK_CONFIG_PATH ''${FLTK_DATADIR}/fltk)'
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
@@ -85,7 +88,9 @@ stdenv.mkDerivation (finalAttrs: {
     ]
     ++ lib.optionals stdenv.hostPlatform.isLinux [
       fontconfig
-    ];
+    ]
+    # Shebang of fltk-config
+    ++ [ bashNonInteractive ];
 
   propagatedBuildInputs = [
     zlib

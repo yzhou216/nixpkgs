@@ -23,6 +23,7 @@
   dtach,
   openssl,
   bash,
+  bashNonInteractive,
   fetchpatch,
   gdb,
   man,
@@ -50,8 +51,12 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
+    gnupg # Crypto feature checks of configure
+    perl # Post-processing of the notmuch.3 API man page
     doxygen # (optional) api docs
     pythonPackages.sphinx # (optional) documentation -> doc/INSTALL
     texinfo # (optional) documentation -> doc/INSTALL
@@ -62,12 +67,11 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optional withSfsexp makeWrapper;
 
   buildInputs = [
-    gnupg # undefined dependencies
+    bashNonInteractive # Shebang of notmuch-emacs-mua
     xapian
     gmime3
     talloc
     zlib # dependencies described in INSTALL
-    perl
     pythonPackages.python
   ]
   ++ lib.optional withRuby ruby
@@ -107,6 +111,8 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optional (!withEmacs) "--without-emacs"
   ++ lib.optional withEmacs "--emacslispdir=${placeholder "emacs"}/share/emacs/site-lisp"
   ++ lib.optional (!withRuby) "--without-ruby";
+
+  env.XAPIAN_CONFIG = "${lib.getDev xapian}/bin/xapian-config";
 
   # Notmuch doesn't use autoconf and consequently doesn't tag --bindir and
   # friends

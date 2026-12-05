@@ -4,6 +4,7 @@
   buildPackages,
   fetchurl,
   autoreconfHook,
+  bashNonInteractive,
   gettext,
   pkg-config,
   icu,
@@ -37,6 +38,8 @@ stdenv.mkDerivation (finalAttrs: {
     "man"
   ];
 
+  strictDeps = true;
+
   depsBuildBuild = [ buildPackages.stdenv.cc ];
   nativeBuildInputs = [
     autoreconfHook
@@ -46,6 +49,7 @@ stdenv.mkDerivation (finalAttrs: {
     liburcu # required by crc32selftest
   ];
   buildInputs = [
+    bashNonInteractive # Shebangs of xfs_admin, fsck.xfs and other scripts
     readline
     icu
     inih

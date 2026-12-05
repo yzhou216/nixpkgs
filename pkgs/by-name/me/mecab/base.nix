@@ -1,4 +1,8 @@
-{ fetchFromGitHub, libiconv }:
+{
+  bashNonInteractive,
+  fetchFromGitHub,
+  libiconv,
+}:
 
 finalAttrs: {
   version = "0.996";
@@ -11,7 +15,12 @@ finalAttrs: {
     rootDir = "mecab";
   };
 
-  buildInputs = [ libiconv ];
+  strictDeps = true;
+
+  buildInputs = [
+    bashNonInteractive # Shebang of mecab-config
+    libiconv
+  ];
 
   configureFlags = [
     "--with-charset=utf8"

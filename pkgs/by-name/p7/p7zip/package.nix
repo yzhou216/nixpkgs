@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   enableUnfree ? false,
 }:
 
@@ -52,6 +53,11 @@ stdenv.mkDerivation (finalAttrs: {
   + lib.optionalString stdenv.hostPlatform.isDarwin ''
     cp makefile.macosx_llvm_64bits makefile.machine
   '';
+
+  strictDeps = true;
+
+  # Shebangs of the 7z, 7za and 7zr wrapper scripts
+  buildInputs = [ bashNonInteractive ];
 
   enableParallelBuilding = true;
   env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang "-Wno-error=c++11-narrowing";

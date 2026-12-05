@@ -108,9 +108,6 @@ clangStdenv.mkDerivation (finalAttrs: {
   ++ optionals ffmpegSupport [
     ffmpeg
   ]
-  ++ optionals apeSupport [
-    yasm
-  ]
   ++ optionals artworkSupport [
     imlib2
   ]
@@ -142,12 +139,17 @@ clangStdenv.mkDerivation (finalAttrs: {
     curl
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     intltool
     libtool
     pkg-config
     wrapGAppsHook3
+  ]
+  ++ optionals apeSupport [
+    yasm
   ];
 
   enableParallelBuilding = true;

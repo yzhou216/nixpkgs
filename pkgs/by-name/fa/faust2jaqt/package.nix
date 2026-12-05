@@ -33,6 +33,8 @@ faust.wrapWithBuildEnv {
     "faust2jackserver"
   ];
 
+  strictDeps = true;
+
   buildInputs = [
     bash
   ];

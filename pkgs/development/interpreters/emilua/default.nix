@@ -6,6 +6,7 @@
   fetchFromGitLab,
   re2c,
   gperf,
+  coreutils,
   gawk,
   pkg-config,
   boost,
@@ -50,6 +51,14 @@ stdenv.mkDerivation (finalAttrs: {
     openssl
     cereal
   ];
+
+  # Shebang of emilua_gperf.awk
+  buildInputs = [
+    coreutils
+    gawk
+  ];
+
+  strictDeps = true;
 
   nativeBuildInputs = [
     re2c

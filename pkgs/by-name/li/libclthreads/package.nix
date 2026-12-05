@@ -13,6 +13,8 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "0cbs1w89q8wfjrrhvxf6xk0y02nkjl5hd0yb692c8ma01i6b2nf6";
   };
 
+  strictDeps = true;
+
   patchPhase = ''
     cd source
     # don't run ldconfig:

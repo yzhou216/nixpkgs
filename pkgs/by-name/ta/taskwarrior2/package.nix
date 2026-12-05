@@ -37,12 +37,17 @@ stdenv.mkDerivation (finalAttrs: {
       --replace "xdg-open" "${lib.getBin xdg-utils}/bin/xdg-open"
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
-    libuuid
-    gnutls
     python3
     installShellFiles
+  ];
+
+  buildInputs = [
+    libuuid
+    gnutls
   ];
 
   cmakeFlags = [

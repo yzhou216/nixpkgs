@@ -34,10 +34,13 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-KYBHImdGQgf/IZ5FMhzrbBTeZF76AIP3RjVPT3w0oT8=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
     doxygen
+    python3
   ];
 
   buildInputs = [

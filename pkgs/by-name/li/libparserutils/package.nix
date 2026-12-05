@@ -16,8 +16,11 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-MX7VxxjxeSe1chl0uuXeMsP9bQVdsTGtMbQxKgMu0Tk=";
   };
 
+  strictDeps = true;
+
+  nativeBuildInputs = [ perl ];
+
   buildInputs = [
-    perl
     netsurf-buildsystem
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [

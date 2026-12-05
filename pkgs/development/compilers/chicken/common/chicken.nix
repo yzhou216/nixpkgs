@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   makeWrapper,
   darwin,
   replaceVars,
@@ -254,12 +255,17 @@ stdenv.mkDerivation (finalAttrs: {
       ]
   );
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     makeWrapper
   ]
   # To compile csc anew, which must be done by the same version of CHICKEN.
   ++ lib.optionals isCrossChicken [ buildChicken ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [ darwin.autoSignDarwinBinariesHook ];
+
+  # Shebang of feathers
+  buildInputs = [ bashNonInteractive ];
 
   # The libraries to link programs for the target with depend on the target's
   # PLATFORM, so they are taken from the runtime built with it rather than

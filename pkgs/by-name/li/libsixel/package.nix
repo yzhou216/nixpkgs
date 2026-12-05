@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   meson,
   ninja,
   gdk-pixbuf,
@@ -33,7 +34,12 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-obzBZAknN3N7+Bvtd0+JHuXcemVb7wRv+Pt4VjS6Bck=";
   };
 
-  buildInputs = lib.optionals withGd [
+  strictDeps = true;
+
+  buildInputs = [
+    bashNonInteractive # Shebang of libsixel-config
+  ]
+  ++ lib.optionals withGd [
     gdk-pixbuf
     gd
   ];

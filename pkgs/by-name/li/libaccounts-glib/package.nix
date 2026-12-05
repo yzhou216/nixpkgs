@@ -39,8 +39,9 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-mLhcwp8rhCGSB1K6rTWT0tuiINzgwULwXINfCbgPKEg=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
-    check
     docbook_xml_dtd_43
     docbook_xsl
     glibcLocales
@@ -56,6 +57,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    check # Tests are built unconditionally
     glib
     libxml2
     libxslt

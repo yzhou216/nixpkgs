@@ -23,6 +23,8 @@ mkDerivation {
     hash = "sha256-R85oqU3hL3qFHp2NoAceLNHjOw7PzKxYoPipmLdzMU4=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     perl
     qmake

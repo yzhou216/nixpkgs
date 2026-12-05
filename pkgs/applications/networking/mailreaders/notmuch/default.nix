@@ -169,6 +169,7 @@ stdenv.mkDerivation (finalAttrs: {
     bash
     gdb
     man
+    xapian # xapian-delve and xapian-metadata for T400, T530 and T670
   ]
   # for the test T-850.sh for notmuch-git, which is skipped when notmuch is
   # built without sexp-support

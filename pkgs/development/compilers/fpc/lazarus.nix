@@ -18,7 +18,6 @@
   gdb,
   gnumake,
   binutils,
-  bashNonInteractive,
   withQt ? false,
   qtbase ? null,
   libqtpas ? null,
@@ -105,7 +104,6 @@ stdenv.mkDerivation {
   '';
 
   buildInputs = [
-    bashNonInteractive # Shebangs of scripts under share
     fpc
     stdenv.cc
   ]
@@ -119,10 +117,7 @@ stdenv.mkDerivation {
   #  Fatal: (1018) Compilation aborted
   enableParallelBuilding = false;
 
-  strictDeps = true;
-
   nativeBuildInputs = [
-    fpc
     makeWrapper
   ]
   ++ lib.optional withQt wrapQtAppsHook;

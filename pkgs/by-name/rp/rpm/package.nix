@@ -88,6 +88,7 @@ stdenv.mkDerivation (finalAttrs: {
     gnupg
   ]
   ++ lib.optional stdenv.cc.isClang llvmPackages.openmp
+  ++ lib.optional stdenv.hostPlatform.isDarwin gettext # libintl
   ++ lib.optionals stdenv.hostPlatform.isLinux [
     libcap
     audit

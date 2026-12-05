@@ -2,7 +2,6 @@
   stdenv,
   lib,
   fetchurl,
-  bashNonInteractive,
   libdv,
   libjpeg,
   libpng,
@@ -39,11 +38,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   hardeningDisable = [ "format" ];
 
-  strictDeps = true;
-
   nativeBuildInputs = [ pkg-config ];
   buildInputs = [
-    bashNonInteractive # Shebangs of lav2mpeg, mpegtranscode and other scripts
     libdv
     libjpeg
     libpng

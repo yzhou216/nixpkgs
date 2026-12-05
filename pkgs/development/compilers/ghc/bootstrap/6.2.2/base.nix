@@ -1,7 +1,7 @@
-# libraries/base compiled by stage 1, one module at a time in dependency order,
-# retrying with -fno-strictness when the MicroHs stack or heap runs out.  The
-# five modules the tarball lacks are generated first: GHC/PrimopWrappers.hs by
-# genprimopcode and four .hsc files by an hsc2hs compiled with MicroHs.
+# libraries/base compiled by stage 1, one module at a time in dependency order.
+# The five modules the tarball lacks are generated first: GHC/PrimopWrappers.hs
+# by genprimopcode and four .hsc files by an hsc2hs compiled with MicroHs.  This
+# base serves only stages 2 to 5; the installed compiler builds its own.
 {
   lib,
   stdenv,
@@ -105,7 +105,19 @@ stdenv.mkDerivation {
   pname = "ghc-6.2.2-base";
   version = "6.2.2";
 
-  dontUnpack = true;
+  src = "${tree}/libraries/base";
+  sourceRoot = "base";
+
+  # An installed layout for stage 1's -B flag, with this base as its library
+  postUnpack = ''
+    mkdir -p topdir/libraries
+    cp ${chainFiles}/base/topdir/package.conf topdir/package.conf
+    cp ${chainFiles}/base/topdir/ghc-usage.txt topdir/ghc-usage.txt
+    cp ${lib.getExe unlit} topdir/unlit
+    ln -s ${includes} topdir/includes
+    ln -s ${rts}/lib topdir/rts
+    ln -s "$PWD/$sourceRoot" topdir/libraries/base
+  '';
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -119,19 +131,6 @@ stdenv.mkDerivation {
     runHook preBuild
 
     ulimit -s unlimited
-
-    topdir="$PWD/topdir"
-    mkdir -p libraries "$topdir"
-    cp -r ${tree}/libraries/base libraries/base
-    chmod -R u+w libraries
-    cp ${chainFiles}/base/topdir/package.conf "$topdir/package.conf"
-    cp ${chainFiles}/base/topdir/ghc-usage.txt "$topdir/ghc-usage.txt"
-    cp ${lib.getExe unlit} "$topdir/unlit"
-    ln -s ${includes} "$topdir/includes"
-    ln -s ${rts}/lib "$topdir/rts"
-    ln -s ../libraries "$topdir/libraries"
-    cd libraries/base
-
     ${lib.getExe tree.genprimopcode} --make-haskell-wrappers \
       < ${tree}/ghc/compiler/prelude/primops.txt > GHC/PrimopWrappers.hs
     # HsBase.h has K&R definitions
@@ -141,12 +140,6 @@ stdenv.mkDerivation {
         -Iinclude -I${includes} -I. "$hscModule.hsc"
     done
 
-    compile() {
-      timeout 1800 ${lib.getExe stage1} +RTS -K5M -RTS "-B$topdir" -v1 -C \
-        -fglasgow-exts -cpp -Iinclude '-#include' HsBase.h -funbox-strict-fields \
-        -package-name base -O "$@" "$sourceFile" > "$log" 2>&1
-    }
-    mkdir -p ../../logs ../../obj
     sh ${chainFiles}/tools/base-rebuild-order.sh . ${includes} ${chainFiles}/base/after-hsc2hs.txt > "$NIX_BUILD_TOP/base-order.txt"
     # The order comes from the modules' imports, so check that it has every
     # module in the directories libraries/base/Makefile builds
@@ -154,40 +147,36 @@ stdenv.mkDerivation {
     for dir in . $dirs; do ls "$dir" | sed -n "s|^\(.*\)\.l\{0,1\}hs$|$dir/\1|p"; done |
       sed 's|^\./||; s|/|.|g' | sort > "$NIX_BUILD_TOP/base-modules.txt"
     sort "$NIX_BUILD_TOP/base-order.txt" | diff - "$NIX_BUILD_TOP/base-modules.txt"
+    # MicroHs does no strictness analysis, so on some modules GHC's demand
+    # analyser builds up thunks until the MicroHs stack or heap runs out.
+    # -fno-strictness skips the analysis.
+    mkdir ../obj
     for module in $(cat "$NIX_BUILD_TOP/base-order.txt"); do
-      modulePath=$(echo "$module" | tr . /); log="../../logs/$module.log"
+      modulePath=$(echo "$module" | tr . /)
       if [ -f "$modulePath.lhs" ]; then sourceFile="$modulePath.lhs"; else sourceFile="$modulePath.hs"; fi
-      status=0; compile || status=$?; note=
-      # MicroHs does no strictness analysis, so on a few modules GHC's demand
-      # analyser builds up thunks until the MicroHs stack or heap runs out, and
-      # -fno-strictness skips that analysis.  Running out exits with status 1,
-      # like a compile error, so only the message tells them apart.
-      if grep -qE 'ERR: stack overflow|ERR: heap exhausted|stack overflow: use \+RTS' "$log"; then
-        status=0; compile -fno-strictness || status=$?; note=" [-fno-strictness]"
-      fi
-      if [ "$status" != 0 ] || [ ! -f "$modulePath.hc" ] || [ ! -f "$modulePath.hi" ]; then cat "$log"; echo "FAILED: $module"; exit 1; fi
-      echo "base $module: OK$note"
+      ${lib.getExe stage1} +RTS -K5M -RTS "-B$NIX_BUILD_TOP/topdir" -v1 -C \
+        -fglasgow-exts -cpp -Iinclude '-#include' HsBase.h -funbox-strict-fields \
+        -package-name base -O -fno-strictness "$sourceFile"
 
       # -fwrapv is mandatory
       cc -c -x c -std=gnu89 -O -fwrapv -w -fno-pie -DNO_REGS -DUSE_MINIINTERPRETER \
         -D__GLASGOW_HASKELL__=622 -I${includes} -Iinclude -I. -include ${includes}/Stg.h \
-        "$modulePath.hc" -o "../../obj/$(echo "$module" | tr . _).o"
+        "$modulePath.hc" -o "../obj/$(echo "$module" | tr . _).o"
     done
 
     # cbits/*.c without ilxstubs and consUtils, and the Control.Concurrent stub
     cflags="-std=gnu89 -O -w -fno-pie -DNO_REGS -DUSE_MINIINTERPRETER -DCOMPILING_STDLIB
             -D__GLASGOW_HASKELL__=622 -I${includes} -I${tree}/ghc/rts"
-    mkdir ../../cbits
+    mkdir ../cbits
     for cFile in cbits/*.c; do
       name=$(basename "$cFile" .c)
       case "$name" in ilxstubs|consUtils) continue ;; esac
-      cc -c $cflags -Iinclude "$cFile" -o "../../cbits/$name.o"
+      cc -c $cflags -Iinclude "$cFile" -o "../cbits/$name.o"
     done
-    cc -c $cflags -Iinclude -I. Control/Concurrent_stub.c -o ../../Control_Concurrent_stub.o
+    cc -c $cflags -Iinclude -I. Control/Concurrent_stub.c -o ../Control_Concurrent_stub.o
 
-    ar rcs ../../libHSbase.a ../../obj/*.o ../../Control_Concurrent_stub.o
-    ar rcs ../../libHSbase_cbits.a ../../cbits/*.o
-    cd ../..
+    ar rcs ../libHSbase.a ../obj/*.o ../Control_Concurrent_stub.o
+    ar rcs ../libHSbase_cbits.a ../cbits/*.o
 
     runHook postBuild
   '';
@@ -195,8 +184,9 @@ stdenv.mkDerivation {
   installPhase = ''
     runHook preInstall
 
-    install -Dm644 -t "$out/lib" libHSbase.a libHSbase_cbits.a
-    cp -r --parents libraries/base "$out"
+    install -Dm644 -t "$out/lib" ../libHSbase.a ../libHSbase_cbits.a
+    mkdir "$out/libraries"
+    cp -r . "$out/libraries/base"
 
     runHook postInstall
   '';

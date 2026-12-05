@@ -5,8 +5,10 @@
 # primop tables, main/Config.hs and ghc/includes the tree regenerated.
 # Lexer.hs stays the shipped alex output, whose Addr# tables a native GHC reads.
 #
-# Stage 1 compiles the modules one by one in dependency order.  Some modules
-# crash it at -O and are retried with -fno-strictness, then -O0.
+# Stage 1 compiles the modules one by one in dependency order, all with
+# -fno-strictness: MicroHs does no strictness analysis, so on some modules
+# GHC's demand analyser builds up thunks until the MicroHs stack or heap runs
+# out.  Stages 3 to 5 compile at plain -O.
 {
   lib,
   stdenv,
@@ -24,6 +26,8 @@
 let
   stage1Ghc = lib.getExe stage1;
 
+  # parser/Ctype.lhs gets its Latin-1 comments spelled in ASCII, since stage 1
+  # reads source as UTF-8
   src =
     runCommand "ghc-6.2.2-stage2-src"
       {
@@ -41,6 +45,7 @@ let
         cp ${tree.primops}/primop-*.hs-incl "$compilerDir/"
         substitute ${tree.config}/Config.hs "$compilerDir/main/Config.hs" \
           --replace-fail 'cBooterVersion        = "4.08.2"' 'cBooterVersion        = "6.2.2"'
+        patch -d "$compilerDir" -p1 < ${chainFiles}/stage2/fixups/parser/Ctype.lhs.patch
         rm -r "$out/ghc/includes"
         cp -r --no-preserve=mode ${tree}/ghc/includes "$out/ghc/includes"
       '';
@@ -75,7 +80,10 @@ let
     pname = "ghc-6.2.2-haskell98";
     version = "6.2.2";
 
-    dontUnpack = true;
+    inherit src;
+    sourceRoot = "${src.name}/libraries/haskell98";
+
+    postUnpack = mkTopdir "\"$PWD/$sourceRoot\"";
 
     __structuredAttrs = true;
     strictDeps = true;
@@ -84,20 +92,20 @@ let
       runHook preBuild
 
       ulimit -s unlimited
-      cp -r --no-preserve=mode ${src}/libraries/haskell98 haskell98
-      ${mkTopdir "\"$PWD/haskell98\""}
-      cd haskell98
-      for module in Ix Array Bits CError CForeign CPUTime CString CTypes Char Complex \
-                    Directory ForeignPtr IO Int List Locale MarshalAlloc MarshalArray \
-                    MarshalError MarshalUtils Maybe Monad Ptr Random Ratio StablePtr \
-                    Storable System Time Word; do
-        (ulimit -v 8000000; timeout 1800 ${stage1Ghc} +RTS -K20M -RTS "-B$NIX_BUILD_TOP/topdir" \
-           -v1 -C -O -package-name haskell98 -package base "$module.hs") > "$module.log" 2>&1 \
-          || { cat "$module.log"; echo "FAILED: $module"; exit 1; }
+      # Dependency order, from the modules' imports of each other
+      for file in *.hs; do
+        module=''${file%.hs}
+        echo "$module $module"
+        for dependency in $(sed -n 's/^import *\([A-Z][A-Za-z.]*\).*/\1/p' "$file"); do
+          if [ -f "$dependency.hs" ]; then echo "$dependency $module"; fi
+        done
+      done | tsort > order
+      for module in $(cat order); do
+        ${stage1Ghc} +RTS -K20M -RTS "-B$NIX_BUILD_TOP/topdir" -v1 -C -O \
+          -package-name haskell98 -package base "$module.hs"
         cc -c -x c -std=gnu89 -O -fwrapv -w -fno-pie -DNO_REGS -DUSE_MINIINTERPRETER \
           -D__GLASGOW_HASKELL__=602 -I${src}/ghc/includes -I${src}/libraries/base/include \
           -include ${src}/ghc/includes/Stg.h "$module.hc" -o "$module.o"
-        echo "haskell98 $module: OK"
       done
       ar rcs libHShaskell98.a *.o
 
@@ -119,21 +127,21 @@ let
   };
 
   # Compiles every module of `order` to .hi and .hc.  The defaults are stage
-  # 2's; stages 3 to 5 pass a native compiler, without the fix-ups for what the
-  # MicroHs runtime cannot read and without stage 1's per-module flags.
+  # 2's; stages 3 to 5 pass a native compiler and plain -O.
   mkHc =
     {
       stage ? "stage2",
       ghc ? stage1Ghc,
-      fixups ? true,
-      flags ? "${chainFiles}/stage2/flags.tsv",
-      modTimeout ? 3600,
+      optFlags ? "-O -fno-strictness",
     }:
     stdenv.mkDerivation {
       pname = "ghc-6.2.2-${stage}-hc";
       version = "6.2.2";
 
-      dontUnpack = true;
+      inherit src;
+      sourceRoot = "${src.name}/ghc/compiler";
+
+      postUnpack = mkTopdir haskell98;
 
       __structuredAttrs = true;
       strictDeps = true;
@@ -142,57 +150,34 @@ let
         runHook preBuild
 
         ulimit -s unlimited
-        ${mkTopdir haskell98}
-        topdir="$PWD/topdir"; outDir="$PWD/${stage}"
-        mkdir -p ${stage} logs
-        cp -r --no-preserve=mode ${src}/ghc src
-        compilerSrc="$PWD/src/compiler"
-        ${lib.optionalString fixups ''fixupsDir="$PWD/fixups"; sh ${chainFiles}/tools/make-fixups.sh "$compilerSrc" ${chainFiles}/stage2/fixups "$fixupsDir"''}
+        # The output directories, with the .hi-boot files beside the .hi files
         importDirs=
-        for dir in utils basicTypes types hsSyn prelude rename typecheck deSugar coreSyn \
-                   specialise simplCore stranal stgSyn simplStg codeGen absCSyn main \
-                   profiling parser cprAnalysis compMan ndpFlatten; do
-          mkdir -p "$outDir/$dir"; importDirs="$importDirs -i$outDir/$dir"
-          for bootFile in "$compilerSrc/$dir"/*.hi-boot*; do [ -f "$bootFile" ] && ln -s "$bootFile" "$outDir/$dir/"; done
+        for dir in $(cut -f2 ${order} | sed 's|/[^/]*$||' | sort -u); do
+          mkdir -p "${stage}/$dir"; importDirs="$importDirs -i${stage}/$dir"
+          for bootFile in "$dir"/*.hi-boot*; do [ -f "$bootFile" ] && ln -s "$PWD/$bootFile" "${stage}/$dir/"; done
         done
+        # The per-module options of ghc/compiler/Makefile
         moduleFlags() {
           case "$1" in
+            # Binary and BinIface are slow to compile and to run without -O
             utils/Binary.hs) echo "-funbox-strict-fields -O" ;;
+            main/BinIface.hs|utils/FastMutInt.lhs) echo "-O" ;;
+            # Generated parsers
             main/ParsePkgConf.hs|parser/Parser.hs) echo "-fno-warn-incomplete-patterns" ;;
             parser/Lexer.hs) echo "-funbox-strict-fields" ;;
-            main/BinIface.hs|utils/FastMutInt.lhs) echo "-O" ;;
+            # CSE can common up top-level IORefs
             compMan/CompManager.lhs|main/CmdLineOpts.lhs|main/DriverFlags.hs|main/DriverMkDepend.hs|main/DriverPipeline.hs|main/DriverState.hs|main/DriverUtil.hs|main/Finder.lhs|main/SysTools.lhs) echo "-fno-cse" ;;
+            # Includes the primop tables, which the recompilation check does not see
             prelude/PrimOp.lhs) echo "-no-recomp" ;;
           esac
         }
-        attempt() {
-          rm -f "$hcFile" "$hiFile"
-          ( cd "$compilerSrc"; ulimit -v 8000000
-            timeout ${toString modTimeout} ${ghc} +RTS -K50M -RTS "-B$topdir" -v1 -C \
-              -cpp -fglasgow-exts -I. -IcodeGen -InativeGen -Iparser -DOMIT_NATIVE_CODEGEN \
-              '-#include' '"hschooks.h"' -recomp $importDirs $1 $extraFlags -o "$hcFile" -ohi "$hiFile" "$sourceFile" ) < /dev/null > "$log" 2>&1
-        }
-        retryable() {
-          [ "$1" = 124 ] || [ "$1" = 137 ] || [ "$1" = 134 ] || [ "$1" = 139 ] || \
-            grep -q -e 'ERR:' -e panic -e impossible -e exhausted -e 'stack overflow' \
-                    -e Killed -e Segmentation -e 'out of memory' "$log"
-        }
         while read -r module path; do
-          dir=$(dirname "$path"); hcFile="$outDir/$dir/$module.hc"; hiFile="$outDir/$dir/$module.hi"; log="$PWD/logs/$module.log"
-          extraFlags=$(moduleFlags "$path")
-          sourceFile="$path"${lib.optionalString fixups ''; [ -f "$fixupsDir/$path" ] && sourceFile="$fixupsDir/$path"''}
-          case "$path" in parser/Parser.hs) optFlags=-Onot ;; *) optFlags=-O ;; esac
-          seedFlags=$(awk -F'\t' -v m="$module" '$1==m {print $2}' ${flags} | tail -1)
-          case "$seedFlags" in *-fno-strictness*) optFlags="-O -fno-strictness" ;; -O0) optFlags=-O0 ;; esac
-          status=0; attempt "$optFlags" || status=$?
-          if [ "$status" != 0 ] && retryable "$status"; then
-            case "$optFlags" in -O0|-Onot) ;; *)
-              case "$optFlags" in *-fno-strictness*) ;; *) optFlags="$optFlags -fno-strictness"; status=0; attempt "$optFlags" || status=$? ;; esac
-              if [ "$status" != 0 ] && retryable "$status"; then optFlags=-O0; status=0; attempt "$optFlags" || status=$?; fi ;;
-            esac
-          fi
-          if [ "$status" != 0 ] || [ ! -f "$hcFile" ] || [ ! -f "$hiFile" ]; then cat "$log"; echo "FAILED: $module"; exit 1; fi
-          echo "${stage} $module: OK ($optFlags)"
+          case "$path" in parser/Parser.hs) moduleOptFlags=-Onot ;; *) moduleOptFlags="${optFlags}" ;; esac
+          dir=$(dirname "$path")
+          ${ghc} +RTS -K50M -RTS "-B$NIX_BUILD_TOP/topdir" -v1 -C \
+            -cpp -fglasgow-exts -I. -IcodeGen -InativeGen -Iparser -DOMIT_NATIVE_CODEGEN \
+            '-#include' '"hschooks.h"' -recomp $importDirs $moduleOptFlags $(moduleFlags "$path") \
+            -o "${stage}/$dir/$module.hc" -ohi "${stage}/$dir/$module.hi" "$path"
         done < ${order}
 
         runHook postBuild
@@ -226,7 +211,7 @@ let
       pname = "ghc-6.2.2-${stage}";
       version = "6.2.2";
 
-      dontUnpack = true;
+      inherit src;
 
       __structuredAttrs = true;
       strictDeps = true;
@@ -237,20 +222,19 @@ let
         runHook preBuild
 
         ulimit -s unlimited
-        compilerDir=${src}/ghc/compiler
         cflags="-std=gnu89 -O -w -fno-pie -DNO_REGS -DUSE_MINIINTERPRETER -D__GLASGOW_HASKELL__=602
-                -I${src}/ghc/includes -I$compilerDir/parser -I$compilerDir -I${src}/libraries/base/include"
-        mkdir obj
+                -Ighc/includes -Ighc/compiler/parser -Ighc/compiler -Ilibraries/base/include"
+        mkdir obj bin
         for hcFile in $(cd ${hc}/${stage} && find . -name '*.hc' | sort); do
-          cc -c -x c $cflags -fwrapv -include ${src}/ghc/includes/Stg.h \
+          cc -c -x c $cflags -fwrapv -include ghc/includes/Stg.h \
             "${hc}/${stage}/$hcFile" -o "obj/$(echo "''${hcFile#./}" | tr / _ | sed 's/\.hc$//').o"
         done
-        cc -c $cflags "$compilerDir/parser/hschooks.c" -o obj/c_hschooks.o
-        cc -c $cflags "$compilerDir/cbits/rawSystem.c" -o obj/c_rawSystem.o
+        cc -c $cflags ghc/compiler/parser/hschooks.c -o obj/c_hschooks.o
+        cc -c $cflags ghc/compiler/cbits/rawSystem.c -o obj/c_rawSystem.o
 
         # The -u symbols of the rts package's extra_ld_opts
         undefinedSymbols=$(grep -o '"-u", "[A-Za-z_0-9]*"' ${chainFiles}/stage2/topdir/package.conf | sed 's/"-u", "\(.*\)"/-u \1/')
-        cc -no-pie -o ghc obj/*.o -L${haskell98} -L${base}/lib -L${rts}/lib \
+        cc -no-pie -o bin/ghc obj/*.o -L${haskell98} -L${base}/lib -L${rts}/lib \
           -lHShaskell98 -lHSbase -lHSbase_cbits -lHSrts -lm -lgmp -ldl $undefinedSymbols
 
         ${mkTopdir haskell98}
@@ -261,7 +245,7 @@ let
       installPhase = ''
         runHook preInstall
 
-        install -D ghc "$out/bin/ghc"
+        install -D bin/ghc "$out/bin/ghc"
         cp -r topdir "$out/topdir"
 
         runHook postInstall

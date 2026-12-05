@@ -15,9 +15,7 @@ let
   hc = stage2.mkHc {
     stage = name;
     ghc = lib.getExe compiler;
-    fixups = false;
-    flags = "/dev/null";
-    modTimeout = 1800;
+    optFlags = "-O";
   };
 in
 if link then

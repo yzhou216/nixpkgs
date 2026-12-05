@@ -27,8 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail 'greaterThan(QT_VERSION, 6.1)' 'versionAtLeast(QT_VERSION, 6.2)'
   '';
 
-  # QMake can't find qtmultimedia in buildInputs
-  strictDeps = false;
+  strictDeps = true;
 
   nativeBuildInputs = [
     qmake

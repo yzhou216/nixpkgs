@@ -64,8 +64,7 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail 'unittests.depends' '# unittests.depends'
   '';
 
-  # QMake doesn't handle strictDeps well
-  strictDeps = false;
+  strictDeps = true;
 
   nativeBuildInputs = [
     doxygen

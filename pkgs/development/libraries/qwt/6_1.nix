@@ -22,6 +22,7 @@ stdenv.mkDerivation rec {
     qtsvg
     qttools
   ];
+  strictDeps = true;
   nativeBuildInputs = [ qmake ];
 
   postPatch = ''

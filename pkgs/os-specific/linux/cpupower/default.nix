@@ -2,6 +2,7 @@
   lib,
   stdenv,
   buildPackages,
+  bashNonInteractive,
   kernel,
   pciutils,
   gettext,
@@ -12,11 +13,16 @@ stdenv.mkDerivation {
   pname = "cpupower";
   inherit (kernel) version src patches;
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     gettext
     which
   ];
-  buildInputs = [ pciutils ];
+  buildInputs = [
+    bashNonInteractive # Shebangs of the installed scripts
+    pciutils
+  ];
 
   postPatch = ''
     cd tools/power/cpupower

@@ -23,8 +23,11 @@ stdenv.mkDerivation (finalAttrs: {
     "dev"
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
+    mpi # For mpicc
     pkg-config
   ];
 

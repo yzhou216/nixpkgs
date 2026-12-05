@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   jdk,
   ant,
   git,
@@ -22,11 +23,17 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-vPzKrgnX6BCQmn9aOVWWpFLC6SbPBHZhZ+oL1LCbvmo=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     ant
     jdk
     git # Required by build.xml to manage the build revision
     unzip
+  ];
+
+  buildInputs = [
+    bashNonInteractive # Shebang of rtg
   ];
 
   buildPhase = ''

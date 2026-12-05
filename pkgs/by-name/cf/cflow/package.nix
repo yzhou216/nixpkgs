@@ -22,12 +22,15 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail "/usr/bin/cpp" "${stdenv.cc.cc}/bin/cpp"
   '';
 
-  buildInputs = [
-    gettext
-  ]
-  ++
+  strictDeps = true;
+
+  nativeBuildInputs =
     # We don't have Emacs/GTK/etc. on {Dar,Cyg}win.
     lib.optional (!(lib.lists.any (x: stdenv.hostPlatform.system == x) [ "i686-cygwin" ])) emacs;
+
+  buildInputs = [
+    gettext
+  ];
 
   doCheck = true;
 

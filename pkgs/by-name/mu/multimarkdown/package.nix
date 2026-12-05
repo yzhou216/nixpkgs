@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchFromGitHub,
   cmake,
   perl,
@@ -22,11 +23,16 @@ stdenv.mkDerivation (finalAttrs: {
     patchShebangs tools/enumsToPerl.pl
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     perl
     pkg-config
   ];
+
+  # Shebangs of markdown, mmd and mmd2* scripts
+  buildInputs = lib.optional (lib.meta.availableOn stdenv.hostPlatform bashNonInteractive) bashNonInteractive;
 
   meta = {
     homepage = "https://fletcher.github.io/MultiMarkdown-6/introduction.html";

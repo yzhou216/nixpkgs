@@ -43,6 +43,9 @@
   ffmpeg,
   autoconf,
   automake,
+  bashNonInteractive,
+  libintl,
+  xtrans,
   libuuid,
   libxkbcommon,
   pipewire,
@@ -155,8 +158,10 @@ stdenv.mkDerivation (finalAttrs: {
     '';
 
   buildInputs = [
+    bashNonInteractive # Shebangs of vncsession-start and the Darwin vncviewer script
     fltk
     gnutls
+    libintl
     libjpeg_turbo
     pixman
     gawk
@@ -193,6 +198,8 @@ stdenv.mkDerivation (finalAttrs: {
     ]
   );
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     gettext
@@ -205,6 +212,7 @@ stdenv.mkDerivation (finalAttrs: {
       libtool
       makeWrapper
       util-macros
+      xtrans # xtrans.m4 for autoreconf of the Xvnc server
       zlib
     ]
     ++ xorg-server.nativeBuildInputs

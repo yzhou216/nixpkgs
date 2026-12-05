@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchurl,
   ncurses,
 }:
@@ -14,7 +15,12 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-8TcB69VC500PyDsqeHaoErB9IeQ0ACde1lsayGAgS9Q=";
   };
 
-  buildInputs = [ ncurses ];
+  strictDeps = true;
+
+  buildInputs = [
+    bashNonInteractive # Shebang of regina-config
+    ncurses
+  ];
 
   configureFlags = [
     "--libdir=$(out)/lib"

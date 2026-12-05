@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  glib,
   pkg-config,
   gtk3,
 }:
@@ -15,7 +16,12 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-gGkuw1AnGZXhR9x1mSnN1507ZF5rXvqmtX9NLQXoR+U=";
   };
 
-  nativeBuildInputs = [ pkg-config ];
+  strictDeps = true;
+
+  nativeBuildInputs = [
+    glib # glib-genmarshal
+    pkg-config
+  ];
   buildInputs = [ gtk3 ];
 
   meta = {

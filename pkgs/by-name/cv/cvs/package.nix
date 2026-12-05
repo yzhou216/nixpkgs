@@ -6,6 +6,7 @@
   texinfo,
   nano,
   autoreconfHook,
+  bashNonInteractive,
 }:
 
 let
@@ -41,10 +42,15 @@ stdenv.mkDerivation {
     "format"
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     texinfo
   ];
+
+  # Shebangs of rcs2log and contrib scripts
+  buildInputs = lib.optional (lib.meta.availableOn stdenv.hostPlatform bashNonInteractive) bashNonInteractive;
 
   # Fix build with gcc15
   # https://savannah.nongnu.org/bugs/index.php?66726

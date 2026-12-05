@@ -60,8 +60,7 @@ stdenv.mkDerivation (finalAttrs: {
           '= ${if withQt6 then "${qttools}/libexec" else "${lib.getDev qttools}/bin"}/qhelpgenerator'
     '';
 
-  # QMake
-  strictDeps = false;
+  strictDeps = true;
 
   nativeBuildInputs = [
     doxygen
@@ -69,6 +68,10 @@ stdenv.mkDerivation (finalAttrs: {
     pkg-config
     qmake
     writableTmpDirAsHomeHook # to stop doxygen from complaining
+  ];
+
+  buildInputs = [
+    qtbase
   ];
 
   propagatedBuildInputs = [

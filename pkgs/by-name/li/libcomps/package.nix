@@ -38,8 +38,9 @@ stdenv.mkDerivation (finalAttrs: {
       --replace "@PYTHON_INSTALL_DIR@" "$out/${python3.sitePackages}"
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
-    check
     cmake
     doxygen
     python3
@@ -47,8 +48,10 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    check
     expat
     libxml2
+    python3
     zlib
   ];
 

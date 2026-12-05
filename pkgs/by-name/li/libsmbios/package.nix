@@ -32,17 +32,22 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     doxygen
     gettext
-    libxml2
     help2man
     perl
     pkg-config
+    python3
   ];
 
-  buildInputs = [ python3 ];
+  buildInputs = [
+    libxml2
+    python3
+  ];
 
   configureFlags = [ "--disable-graphviz" ];
 

@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitLab,
+  bashNonInteractive,
   cmake,
   cgal,
   boost,
@@ -23,6 +24,7 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   buildInputs = [
+    bashNonInteractive # Shebang of sfcgal-config
     cgal
     boost
     eigen
@@ -30,6 +32,8 @@ stdenv.mkDerivation (finalAttrs: {
     nlohmann_json
     gmp
   ];
+
+  strictDeps = true;
 
   nativeBuildInputs = [ cmake ];
 

@@ -1,5 +1,6 @@
 {
   lib,
+  bashNonInteractive,
   fetchFromGitHub,
   fetchurl,
   makeBinaryWrapper,
@@ -62,11 +63,16 @@ stdenv.mkDerivation (finalAttrs: {
 
   buildFlags = [ "release" ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     makeBinaryWrapper
     which
     cmake
   ];
+
+  # Shebangs of the vendor build scripts, run in installPhase and installed
+  buildInputs = [ bashNonInteractive ];
 
   installPhase = ''
     runHook preInstall

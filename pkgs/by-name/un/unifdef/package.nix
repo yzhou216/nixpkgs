@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -17,6 +18,12 @@ stdenv.mkDerivation (finalAttrs: {
     # Fix build with gcc15
     # https://github.com/fanf2/unifdef/pull/19
     ./unifdef-fix-build-with-gcc15.patch
+  ];
+
+  strictDeps = true;
+
+  buildInputs = [
+    bashNonInteractive # Shebang of unifdefall
   ];
 
   makeFlags = [

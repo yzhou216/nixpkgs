@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   unzip,
 }:
 
@@ -14,7 +15,12 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "1qr9arfdkjf7q11xhvxwzmhxqz3nhcjkyb8zzfjpz9jm54q0rc7m";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ unzip ];
+
+  # Shebang of lib3ds-config
+  buildInputs = [ bashNonInteractive ];
 
   meta = {
     description = "Library for managing 3D-Studio Release 3 and 4 \".3DS\" files";

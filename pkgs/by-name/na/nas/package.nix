@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   bison,
   flex,
   gccmakedep,
@@ -24,6 +25,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-t4hK+zj+7AOhlr07fpxHuAPIMOzRDXRV6cl+Eiw3lEw=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     bison
     flex
@@ -32,6 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of checkmail
     libxau
     libxaw
     libxext

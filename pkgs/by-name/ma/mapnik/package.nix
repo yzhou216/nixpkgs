@@ -6,6 +6,7 @@
   buildPackages,
   cmake,
   pkg-config,
+  bashNonInteractive,
   boost,
   cairo,
   freetype,
@@ -63,6 +64,8 @@ stdenv.mkDerivation (finalAttrs: {
     ./use-sparsehash-package.patch
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
@@ -89,7 +92,9 @@ stdenv.mkDerivation (finalAttrs: {
     protozero
     sparsehash
     openssl
-  ];
+  ]
+  # Shebang of mapnik-config
+  ++ lib.optional (lib.meta.availableOn stdenv.hostPlatform bashNonInteractive) bashNonInteractive;
 
   cmakeFlags = [
     # Save time by not building some development-related code.
@@ -115,7 +120,8 @@ stdenv.mkDerivation (finalAttrs: {
   # C++ version.
   preBuild = ''
     cd ..
-    env CXX_STD=17 ${buildPackages.scons}/bin/scons utils/mapnik-config
+    env CXX_STD=17 ${buildPackages.scons}/bin/scons utils/mapnik-config \
+      GDAL_CONFIG=${lib.getExe' gdal "gdal-config"}
     cd build
   '';
 

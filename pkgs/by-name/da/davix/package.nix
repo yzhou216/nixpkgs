@@ -30,11 +30,13 @@ in
 stdenv.mkDerivation (finalAttrs: {
   version = "0.8.10";
   pname = "davix" + lib.optionalString enableThirdPartyCopy "-copy";
+  strictDeps = true;
   nativeBuildInputs = [
     cmake
     pkg-config
     python3
-  ];
+  ]
+  ++ lib.optional enableThirdPartyCopy gsoap; # wsdl2h and soapcpp2
   buildInputs = [
     curl
     libxml2

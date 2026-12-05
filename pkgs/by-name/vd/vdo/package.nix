@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   installShellFiles,
   libuuid,
   lvm2_dmeventd, # <libdevmapper-event.h>
@@ -21,11 +22,14 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-y3u9f17jMV9dwhfJrsW/GOqszVNvPLDyETfku1t3Djo=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     installShellFiles
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of adaptlvm and vdorecover
     libuuid
     lvm2_dmeventd
     zlib

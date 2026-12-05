@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -12,6 +13,11 @@ stdenv.mkDerivation (finalAttrs: {
     url = "mirror://sourceforge/log4cpp/log4cpp-${finalAttrs.version}.tar.gz";
     sha256 = "sha256-aWETZZ5CZUBiUnSoslEFLMBDBtjuXEKgx2OfOcqQydY=";
   };
+
+  strictDeps = true;
+
+  # Shebang of log4cpp-config
+  buildInputs = [ bashNonInteractive ];
 
   enableParallelBuilding = true;
 

@@ -35,12 +35,15 @@ stdenv.mkDerivation (finalAttrs: {
       hash = "sha256-BplSqQv8ztWMpiX/M3/3wvf6LsPTBglh48gHlUoM6rw=";
     })
   ];
+  strictDeps = true;
   nativeBuildInputs = [
     autoreconfHook
     bison
     flex
     pkg-config
     perl
+    protobuf_21 # protoc
+    python3
   ];
   buildInputs = [
     # required for ola-ftdidmx plugin (support for 'dumb' FTDI devices)

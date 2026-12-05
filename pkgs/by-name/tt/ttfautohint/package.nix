@@ -28,6 +28,8 @@ stdenv.mkDerivation (finalAttrs: {
       substituteInPlace configure --replace-fail "macx-g++" "macx-clang"
     '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     perl

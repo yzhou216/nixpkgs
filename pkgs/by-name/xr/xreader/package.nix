@@ -43,6 +43,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-2MgSz8dS6TFyjf7eFJQyxz/+sxeZA3spKvaE6disFUo=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     shared-mime-info
     wrapGAppsHook3

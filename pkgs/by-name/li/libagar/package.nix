@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   pkg-config,
   libtool,
   gettext,
@@ -32,18 +33,23 @@ stdenv.mkDerivation (finalAttrs: {
   configureFlags = [
     "--enable-nls=no"
     "--with-jpeg=${libjpeg.dev}"
+    "--with-png=${lib.getDev libpng}"
+    "--with-sdl=${lib.getDev SDL}"
     "--with-gl=${libGL}"
     "--with-mysql=${libmysqlclient}"
   ];
+
+  strictDeps = true;
 
   nativeBuildInputs = [
     pkg-config
     libtool
     gettext
+    perl
   ];
 
   buildInputs = [
-    perl
+    bashNonInteractive # Shebangs of agar-config scripts
     libxinerama
     SDL
     libGL

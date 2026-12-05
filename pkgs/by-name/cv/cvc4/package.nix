@@ -27,21 +27,23 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "1rhs4pvzaa1wk00czrczp58b2cxfghpsnq534m0l3snnya2958jp";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     cmake
+    git
+    python3.pkgs.toml
+    swig
+    antlr3_4
+    jdk
+    python3
   ];
   buildInputs = [
     gmp
-    git
-    python3.pkgs.toml
     readline
-    swig
     libantlr3c
-    antlr3_4
     boost
-    jdk
-    python3
   ]
   ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [ cln ];
   configureFlags = [

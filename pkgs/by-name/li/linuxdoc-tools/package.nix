@@ -60,21 +60,25 @@ stdenv.mkDerivation (finalAttrs: {
     popd
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     flex
     which
     makeWrapper
-  ];
-
-  buildInputs = [
     opensp
     groff
     texinfo
     perl
-    gnused
-    coreutils
   ]
   ++ lib.optionals withLatex [ texliveMedium ];
+
+  buildInputs = [
+    flex # Library libfl linked by rtf2rtf
+    perl
+    gnused
+    coreutils
+  ];
 
   meta = {
     description = "Toolset for processing LinuxDoc DTD SGML files";

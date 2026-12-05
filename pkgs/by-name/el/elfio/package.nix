@@ -32,9 +32,11 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [ cmake ];
 
-  nativeCheckInputs = [
+  checkInputs = [
     boost
     gtest
   ];

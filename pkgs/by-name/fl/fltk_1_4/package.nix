@@ -2,6 +2,7 @@
   stdenv,
   lib,
   fetchFromGitHub,
+  bashNonInteractive,
   cmake,
   pkg-config,
   zlib,
@@ -74,6 +75,8 @@ stdenv.mkDerivation (finalAttrs: {
     patchShebangs documentation/make_*
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
@@ -96,7 +99,9 @@ stdenv.mkDerivation (finalAttrs: {
     ]
     ++ lib.optionals stdenv.hostPlatform.isLinux [
       fontconfig
-    ];
+    ]
+    # Shebang of fltk-config
+    ++ [ bashNonInteractive ];
 
   propagatedBuildInputs = [
     zlib

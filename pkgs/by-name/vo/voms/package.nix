@@ -8,6 +8,7 @@
   flex,
   pkg-config,
   # Build inputs
+  bashNonInteractive,
   expat,
   gsoap,
   openssl,
@@ -34,6 +35,8 @@ stdenv.mkDerivation (finalAttrs: {
     inherit externalEtc;
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     bison
@@ -42,6 +45,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of the scripts in share/voms and the init script
     expat
     gsoap
     openssl

@@ -9,6 +9,7 @@
   lapack,
   gmpxx,
   fetchpatch2,
+  bashNonInteractive,
 }:
 
 assert (!blas.isILP64) && (!lapack.isILP64);
@@ -44,6 +45,8 @@ stdenv.mkDerivation rec {
 
   enableParallelBuilding = true;
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     pkg-config
@@ -51,6 +54,7 @@ stdenv.mkDerivation rec {
   ++ lib.optionals doCheck nativeCheckInputs;
 
   buildInputs = [
+    bashNonInteractive # Shebang of fflas-ffpack-config
     givaro
     blas
     lapack

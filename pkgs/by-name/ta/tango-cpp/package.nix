@@ -26,13 +26,15 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-bxP3UH2efUyrOSIHs5SgXWsm+ZvL1lUVJeYxUZT92GQ=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
-    cppzmq
-    tango-idl
+    omniorb # omniidl
   ];
 
   buildInputs = [
+    cppzmq
     curl
     libjpeg
     omniorb
@@ -42,6 +44,7 @@ stdenv.mkDerivation (finalAttrs: {
       enableHttp = true;
     })
     protobuf
+    tango-idl
     zeromq
   ];
 

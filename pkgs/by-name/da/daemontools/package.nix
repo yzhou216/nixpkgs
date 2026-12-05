@@ -1,6 +1,7 @@
 {
   fetchurl,
   bash,
+  bashNonInteractive,
   glibc,
   lib,
   stdenv,
@@ -35,7 +36,13 @@ stdenv.mkDerivation (finalAttrs: {
     "man"
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [ installShellFiles ];
+
+  buildInputs = [
+    bashNonInteractive # Shebang of svscanboot
+  ];
 
   configurePhase = ''
     runHook preConfigure

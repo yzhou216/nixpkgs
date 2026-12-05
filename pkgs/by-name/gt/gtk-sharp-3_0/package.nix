@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   fetchpatch,
+  bashNonInteractive,
   meson,
   ninja,
   pkg-config,
@@ -23,10 +24,13 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-I15XpW2NotOK1gExCNgJOHd6QVGW9mGkWfeHfJGdLwI=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     meson
     ninja
     pkg-config
+    mono # mcs and gacutil
   ];
 
   mesonFlags = [
@@ -34,6 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of gapi3-codegen, gapi3-fixup and gapi3-parser
     mono
     glib
     pango

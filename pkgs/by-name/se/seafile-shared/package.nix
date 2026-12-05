@@ -30,8 +30,9 @@ stdenv.mkDerivation (finalAttrs: {
     substituteInPlace scripts/breakpad.py --replace-fail "from __future__ import print_function" ""
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
-    libwebsockets
     autoreconfHook
     vala
     pkg-config
@@ -46,6 +47,7 @@ stdenv.mkDerivation (finalAttrs: {
     libsearpc
     libevent
     curl
+    libwebsockets
   ];
 
   configureFlags = [

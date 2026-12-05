@@ -65,12 +65,12 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   __structuredAttrs = true;
+  strictDeps = true;
 
   nativeBuildInputs = [
     autoreconfHook
     docbook_xsl
     gettext
-    gtest
     libxslt
     pkg-config
     rake
@@ -98,6 +98,8 @@ stdenv.mkDerivation (finalAttrs: {
   ++ optionals withGUI [ cmark ]
   ++ optionals stdenv.hostPlatform.isLinux [ qt6.qtwayland ];
 
+  checkInputs = [ gtest ];
+
   postPatch = ''
     # autoupdate is not needed but it silences a ton of pointless warnings
     patchShebangs . > /dev/null
@@ -118,6 +120,7 @@ stdenv.mkDerivation (finalAttrs: {
     "--with-gettext"
     "--with-extra-includes=${getDev utf8cpp}/include/utf8cpp"
     "--with-extra-libs=${getLib utf8cpp}/lib"
+    "--with-qmake6=${lib.getExe' qt6.qtbase "qmake6"}"
     (enableFeature withGUI "gui")
   ];
 

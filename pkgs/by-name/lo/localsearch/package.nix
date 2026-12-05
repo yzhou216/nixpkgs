@@ -16,6 +16,7 @@
   pkg-config,
   vala,
   wrapGAppsNoGuiHook,
+  bashNonInteractive,
   bzip2,
   dbus,
   exempi,
@@ -59,6 +60,8 @@ stdenv.mkDerivation (finalAttrs: {
     ./tracker-landlock-nix-store-permission.patch
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     asciidoc
     docbook-xsl-nons
@@ -80,6 +83,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   # TODO: add libenca, libosinfo
   buildInputs = [
+    bashNonInteractive # Shebang of localsearch3-test-sandbox
     bzip2
     dbus
     exempi

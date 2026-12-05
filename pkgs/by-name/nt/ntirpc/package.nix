@@ -37,6 +37,8 @@ stdenv.mkDerivation (finalAttrs: {
       "/etc/netconfig" "$out/etc/netconfig"
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [ cmake ];
   buildInputs = [
     krb5
@@ -48,6 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   cmakeFlags = [
+    "-DKRB5_C_CONFIG=${lib.getDev krb5}/bin/krb5-config"
     "-DUSE_MONITORING=ON"
     "-DUSE_RPC_RDMA=ON"
     "-DUSE_TLS=ON"

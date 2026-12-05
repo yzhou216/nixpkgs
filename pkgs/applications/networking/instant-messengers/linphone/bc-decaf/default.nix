@@ -10,8 +10,10 @@ stdenv.mkDerivation {
   # version retrieved from `HISTORY.txt`
   version = "1.0.2-unstable-2025-06-25";
 
-  nativeBuildInputs = [ cmake ];
-  buildInputs = [
+  strictDeps = true;
+
+  nativeBuildInputs = [
+    cmake
     python3
   ];
 

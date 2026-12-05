@@ -18,12 +18,16 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-cdf9URJUXANhTIbpmeBycaicmNb6YS4sOZc2u1lshUc=";
   };
 
-  nativeBuildInputs = [ pkg-config ];
+  strictDeps = true;
+
+  nativeBuildInputs = [
+    pkg-config
+    doxygen
+  ];
 
   buildInputs = [
     boost
     cppunit
-    doxygen
     icu
     librevenge
   ];

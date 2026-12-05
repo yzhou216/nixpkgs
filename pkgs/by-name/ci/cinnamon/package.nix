@@ -141,6 +141,8 @@ stdenv.mkDerivation (finalAttrs: {
     glib-networking # for goa
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     gobject-introspection
     meson

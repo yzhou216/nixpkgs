@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   autoreconfHook,
+  bashNonInteractive,
   strace,
   which,
 }:
@@ -27,9 +28,13 @@ stdenv.mkDerivation (finalAttrs: {
     patchShebangs .
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
   ];
+
+  buildInputs = [ bashNonInteractive ];
 
   nativeCheckInputs = [
     strace

@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   libx11,
   libxext,
   libxt,
@@ -17,7 +18,10 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "025m7ha89q29swkc7s38knnbn8ysl24g2h5s7imfxflm91psj7sg";
   };
 
+  strictDeps = true;
+
   buildInputs = [
+    bashNonInteractive # Shebang of xosd-config
     libx11
     libxext
     libxt

@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   coreutils,
   gnugrep,
   util-linux,
@@ -35,6 +36,11 @@ stdenv.mkDerivation (finalAttrs: {
     url = "https://pm-utils.freedesktop.org/releases/pm-utils-${finalAttrs.version}.tar.gz";
     sha256 = "02qc6zaf7ams6qcc470fwb6jvr4abv3lrlx16clqpn36501rkn4f";
   };
+
+  strictDeps = true;
+
+  # Shebangs of the installed scripts
+  buildInputs = [ bashNonInteractive ];
 
   configureFlags = [ "--sysconfdir=/etc" ];
 

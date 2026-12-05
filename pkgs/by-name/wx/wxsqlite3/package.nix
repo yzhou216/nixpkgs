@@ -20,6 +20,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   enableParallelBuilding = true;
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
   ];
@@ -28,6 +30,8 @@ stdenv.mkDerivation (finalAttrs: {
     sqlite
     wxwidgets_3_2
   ];
+
+  configureFlags = [ "--with-wx-config=${lib.getExe' (lib.getDev wxwidgets_3_2) "wx-config"}" ];
 
   doCheck = true;
 

@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   fetchpatch,
+  bashNonInteractive,
   netcdf,
   hdf5,
   curl,
@@ -35,11 +36,14 @@ stdenv.mkDerivation (finalAttrs: {
     appendToVar cmakeFlags "-Dabs_top_srcdir=$(readlink -f ./)"
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     ninja
   ];
   buildInputs = [
+    bashNonInteractive # Shebang of ncxx4-config
     netcdf
     hdf5
     curl

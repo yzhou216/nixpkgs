@@ -27,6 +27,8 @@ stdenv.mkDerivation (finalAttrs: {
     touch ChangeLog
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     gfortran

@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   autoreconfHook,
+  bashNonInteractive,
   perl,
 }:
 
@@ -17,10 +18,15 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-JhEiWM3q8X+eEBHxv8k9yYOaTGoJOzI+/iFYC0gZJJs=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     perl
   ];
+
+  # Shebang of chardet-config
+  buildInputs = [ bashNonInteractive ];
 
   enableParallelBuilding = true;
 

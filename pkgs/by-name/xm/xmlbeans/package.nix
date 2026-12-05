@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchzip,
   jre_headless,
 }:
@@ -15,6 +16,11 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-AeV+s0VfBgb0YbsY6dNJeqcsguZhDmjuyqXT/415a3k=";
     stripRoot = false;
   };
+
+  strictDeps = true;
+
+  # Shebangs of scomp, svalidate and the other scripts
+  buildInputs = [ bashNonInteractive ];
 
   postPatch = ''
     cp -r apache-xmlbeans-*/* .

@@ -53,6 +53,8 @@ stdenv.mkDerivation (finalAttrs: {
       --replace "<drm_fourcc.h>" "<libdrm/drm_fourcc.h>"
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     meson
     ninja
@@ -85,8 +87,9 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeCheckInputs = [
     cmake
-    doctest
   ];
+
+  checkInputs = [ doctest ];
 
   # CMake is just used for finding doctest.
   dontUseCmakeConfigure = true;

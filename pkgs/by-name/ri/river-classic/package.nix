@@ -1,4 +1,5 @@
 {
+  bashNonInteractive,
   callPackage,
   fetchFromCodeberg,
   lib,
@@ -41,6 +42,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   deps = callPackage ./build.zig.zon.nix { };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     wayland-scanner
@@ -50,6 +53,7 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optional withManpages scdoc;
 
   buildInputs = [
+    bashNonInteractive # Shebang of example/init
     libGL
     libevdev
     libinput
@@ -58,6 +62,7 @@ stdenv.mkDerivation (finalAttrs: {
     udev
     wayland
     wayland-protocols
+    wayland-scanner
     wlroots
   ]
   ++ lib.optional xwaylandSupport libx11;

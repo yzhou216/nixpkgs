@@ -36,7 +36,6 @@
   wayland-protocols,
   wayland-scanner,
   wrapGAppsHook3,
-  xorg-server,
   xwayland,
   zenity,
 }:
@@ -64,6 +63,8 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     desktop-file-utils
     meson
@@ -71,7 +72,7 @@ stdenv.mkDerivation (finalAttrs: {
     pkg-config
     python3
     wrapGAppsHook3
-    xorg-server # for cvt command
+    libxcvt # cvt
     gobject-introspection
     wayland-scanner
   ];
@@ -91,7 +92,6 @@ stdenv.mkDerivation (finalAttrs: {
     libinput
     libstartup_notification
     libwacom
-    libxcvt
     libxdamage
     libxkbcommon
     pipewire

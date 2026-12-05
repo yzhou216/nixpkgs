@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   unstableGitUpdater,
+  bashNonInteractive,
   openssl,
   nss,
   nspr,
@@ -71,7 +72,10 @@ stdenv.mkDerivation {
   ]
   ++ lib.optionals (!enableUnfree) [ "--without-unrar" ];
 
+  strictDeps = true;
+
   buildInputs = [
+    bashNonInteractive # Shebangs of mailer and makechr
     openssl
     nss
     nspr
@@ -88,6 +92,7 @@ stdenv.mkDerivation {
   ];
   nativeBuildInputs = [
     gcc
+    python3Packages.python # Runs opencl_generate_dynamic_loader.py
     python3Packages.wrapPython
     perl
     makeWrapper

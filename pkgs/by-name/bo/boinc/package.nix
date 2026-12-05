@@ -38,6 +38,8 @@ stdenv.mkDerivation rec {
     hash = "sha256-cgRjlTTgjTwsrNoLRed61BwrSCTSQLEGNmmoyLXTm7g=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     libtool
     automake
@@ -81,7 +83,10 @@ stdenv.mkDerivation rec {
     "--disable-server"
     "--sysconfdir=${placeholder "out"}/etc"
   ]
-  ++ lib.optionals headless [ "--disable-manager" ];
+  ++ lib.optionals headless [ "--disable-manager" ]
+  ++ lib.optionals (!headless) [
+    "--with-wx-config=${lib.getExe' (lib.getDev wxwidgets_3_2) "wx-config"}"
+  ];
 
   postInstall = ''
     install --mode=444 -D 'client/scripts/boinc-client.service' "$out/etc/systemd/system/boinc.service"

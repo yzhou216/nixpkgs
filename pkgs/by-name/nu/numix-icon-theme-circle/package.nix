@@ -19,7 +19,12 @@ stdenvNoCC.mkDerivation rec {
     sha256 = "sha256-zkUqbM120mZ4UzBXPEDtSO1cauRNG7wxPM3AmtINWEU=";
   };
 
-  nativeBuildInputs = [ gtk3 ];
+  strictDeps = true;
+
+  nativeBuildInputs = [
+    gtk3
+    hicolor-icon-theme # Setup hook symlinks inherited parent icon themes
+  ];
 
   propagatedBuildInputs = [
     numix-icon-theme

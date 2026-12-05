@@ -9,6 +9,7 @@
   gmp,
   mpfr,
   libsForQt5,
+  bashNonInteractive,
   enableGist ? true,
 }:
 
@@ -25,6 +26,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   enableParallelBuilding = true;
   dontWrapQtApps = true;
+  strictDeps = true;
   nativeBuildInputs = [
     bison
     cmake
@@ -35,7 +37,9 @@ stdenv.mkDerivation (finalAttrs: {
     gmp
     mpfr
   ]
-  ++ lib.optional enableGist libsForQt5.qtbase;
+  ++ lib.optional enableGist libsForQt5.qtbase
+  # Shebang of mzn-gecode
+  ++ lib.optional (lib.meta.availableOn stdenv.hostPlatform bashNonInteractive) bashNonInteractive;
 
   meta = {
     license = lib.licenses.mit;

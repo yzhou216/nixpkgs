@@ -4,6 +4,7 @@
   fetchurl,
   fetchpatch,
   autoreconfHook,
+  bashNonInteractive,
   libiconv,
 }:
 
@@ -24,8 +25,13 @@ stdenv.mkDerivation (finalAttrs: {
     ./gettext-0.25.patch
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [ autoreconfHook ];
-  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ libiconv ];
+  buildInputs = [
+    bashNonInteractive # Shebang of kakasi-config
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [ libiconv ];
 
   configureFlags = [ "CFLAGS=-std=gnu17" ];
 

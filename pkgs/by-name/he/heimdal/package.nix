@@ -17,6 +17,7 @@
   openssl,
   db,
   libedit,
+  libxcrypt,
   pam,
   libmicrohttpd,
   cjson,
@@ -61,6 +62,8 @@ stdenv.mkDerivation {
     "info"
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     pkg-config
@@ -75,6 +78,7 @@ stdenv.mkDerivation {
   buildInputs = [
     db
     libedit
+    libxcrypt # crypt() for libroken
     pam
   ]
   ++ lib.optionals withCJSON [ cjson ]

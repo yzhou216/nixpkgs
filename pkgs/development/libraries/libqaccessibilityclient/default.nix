@@ -16,11 +16,15 @@ stdenv.mkDerivation rec {
     hash = "sha256-TFDESGItycUEHtENp9h7Pk5xzLSdSDGoSSEdQjxfXTM=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
-    kdePackages.extra-cmake-modules
   ];
-  buildInputs = [ qtbase ];
+  buildInputs = [
+    kdePackages.extra-cmake-modules
+    qtbase
+  ];
   cmakeFlags = [ "-DQT_MAJOR_VERSION=6" ];
 
   outputs = [

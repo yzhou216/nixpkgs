@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   autoconf-archive,
   autoreconfHook,
   pkg-config,
@@ -46,19 +47,22 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoconf-archive
     autoreconfHook
     pkg-config
     gettext
+    dbus-glib # dbus-binding-tool
     docbook-xsl-nons
     libxslt # xsltproc
-    xtrans
     mate-common # mate-common.m4 macros
     wrapGAppsHook3
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of mate-wm
     dbus-glib
     systemdLibs
     libsm
@@ -69,6 +73,7 @@ stdenv.mkDerivation (finalAttrs: {
     hicolor-icon-theme
     libepoxy
     polkit
+    xtrans
   ];
 
   enableParallelBuilding = true;

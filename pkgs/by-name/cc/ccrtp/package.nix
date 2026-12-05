@@ -17,6 +17,8 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "17ili8l7zqbbkzr1rcy4hlnazkf50mds41wg6n7bfdsx3c7cldgh";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ pkg-config ];
   propagatedBuildInputs = [
     ucommon
@@ -26,6 +28,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   configureFlags = [
     "--disable-demos"
+    "ac_cv_path_LIBGCRYPT_CONFIG=${lib.getExe' (lib.getDev libgcrypt) "libgcrypt-config"}"
   ];
 
   doCheck = true;

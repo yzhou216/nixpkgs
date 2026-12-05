@@ -18,8 +18,13 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-bW6HD9WLOWizli6LnrkFZKxiT8IdN0QESlok+xCFz1w=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
+  ];
+
+  buildInputs = [
     lua
   ];
 

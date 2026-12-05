@@ -82,6 +82,9 @@ stdenv.mkDerivation rec {
     # file that's installed is needed by compilers, not runtime.
     # If we ever need both, we should probably have a separate "etc" output.
     "--sysconfdir=${placeholder "dev"}/etc"
+
+    # Shebang of parkill
+    "ac_cv_path_PERL=${lib.getExe perl}"
   ]
   ++ lib.optionals pmixSupport [
     "--with-pmix"
@@ -89,10 +92,13 @@ stdenv.mkDerivation rec {
 
   enableParallelBuilding = true;
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoconf
     automake
     gfortran
+    perl
     python3
     removeReferencesTo
   ];

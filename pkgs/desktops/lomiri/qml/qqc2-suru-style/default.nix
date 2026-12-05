@@ -43,10 +43,14 @@ stdenv.mkDerivation (finalAttrs: {
 
   __structuredAttrs = true;
 
-  # QMake can't find Qt modules from buildInputs
-  strictDeps = withQt6;
+  strictDeps = true;
 
-  nativeBuildInputs = lib.optionals (!withQt6) [ qmake ] ++ lib.optionals withQt6 [ cmake ];
+  nativeBuildInputs =
+    lib.optionals (!withQt6) [
+      qmake
+      qtdeclarative # qmlcachegen
+    ]
+    ++ lib.optionals withQt6 [ cmake ];
 
   propagatedBuildInputs = [
     qtdeclarative

@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   libtool,
   perl,
   pkg-config,
@@ -21,6 +22,8 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "1y4laraq37kw8hc8jlzgcw7y37bfd0n71q0sy3d3z6yg7zh2prxi";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     libtool
     perl
@@ -29,6 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of gnurl-config
     gnutls
     zlib
     libidn2

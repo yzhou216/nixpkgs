@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   cmake,
   kwindowsystem,
   layer-shell-qt,
@@ -33,6 +34,8 @@ stdenv.mkDerivation rec {
     hash = "sha256-j88JppO6js8GjFVferp1C/E01JD7tbNc0g5/BoaFxUI=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
@@ -42,6 +45,7 @@ stdenv.mkDerivation rec {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of startlxqt
     kwindowsystem
     layer-shell-qt
     libxdmcp
@@ -54,6 +58,10 @@ stdenv.mkDerivation rec {
     qtwayland
     qtxdg-tools
     xdg-user-dirs
+  ];
+
+  cmakeFlags = [
+    "-DXdgUserDirsUpdate_EXECUTABLE=${lib.getExe' xdg-user-dirs "xdg-user-dirs-update"}"
   ];
 
   passthru.updateScript = gitUpdater { };

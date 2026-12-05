@@ -9,6 +9,7 @@
   python3,
   wayland-scanner,
   wrapGAppsHook4,
+  bashNonInteractive,
   libadwaita,
   libhandy,
   libxkbcommon,
@@ -85,8 +86,10 @@ stdenv.mkDerivation (finalAttrs: {
     forceFetchGit = true;
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
-    libadwaita
+    gobject-introspection
     meson
     ninja
     pkg-config
@@ -98,6 +101,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of phosh-session
     evince
     phoc
     libhandy
@@ -117,6 +121,7 @@ stdenv.mkDerivation (finalAttrs: {
     gnome-desktop
     gnome-session
     gtk4
+    libadwaita
     pam
     systemdLibs
     upower

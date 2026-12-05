@@ -48,10 +48,13 @@ stdenv.mkDerivation (finalAttrs: {
     ./mc64ad_dist-stub.patch
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
     gfortran
+    mpi
   ];
 
   buildInputs = [

@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   autoreconfHook,
+  bashNonInteractive,
   docbook2x,
   libarchive,
   libcap_ng,
@@ -24,12 +25,15 @@ stdenv.mkDerivation (finalAttrs: {
   };
   enableParallelBuilding = true;
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     docbook2x
     pkg-config
   ];
   buildInputs = [
+    bashNonInteractive # Shebangs of icecc-create-env and icecc-test-env
     libarchive
     libcap_ng
     lzo

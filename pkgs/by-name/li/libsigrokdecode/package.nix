@@ -20,16 +20,19 @@ stdenv.mkDerivation {
     hash = "sha256-aW0llB/rziJxLW3OZU1VhxeM3MDWsaMVVgvDKZzdiIY=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     autoreconfHook
+    python3
   ];
   buildInputs = [
     glib
     python3
     libxcrypt
   ];
-  nativeCheckInputs = [ check ];
+  checkInputs = [ check ];
   doCheck = true;
 
   meta = {

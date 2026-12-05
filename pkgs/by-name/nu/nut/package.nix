@@ -3,6 +3,7 @@
   stdenv,
   autoreconfHook,
   avahi,
+  bashNonInteractive,
   coreutils,
   fetchurl,
   freeipmi,
@@ -80,6 +81,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   buildInputs = [
     avahi
+    bashNonInteractive # Shebangs of upsdrvsvcctl, nutshutdown and other scripts
     freeipmi
     gd
     glib
@@ -95,6 +97,8 @@ stdenv.mkDerivation (finalAttrs: {
     libgpiod_1
     udev
   ];
+
+  strictDeps = true;
 
   nativeBuildInputs = [
     autoreconfHook

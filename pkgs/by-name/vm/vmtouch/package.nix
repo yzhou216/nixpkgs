@@ -16,7 +16,9 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "08da6apzfkfjwasn4dxrlfxqfx7arl28apdzac5nvm0fhvws0dxk";
   };
 
-  buildInputs = [ perl ];
+  strictDeps = true;
+
+  nativeBuildInputs = [ perl ];
 
   makeFlags = [ "PREFIX=$(out)" ];
 

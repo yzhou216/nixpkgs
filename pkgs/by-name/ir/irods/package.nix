@@ -2,6 +2,7 @@
   lib,
   llvmPackages,
   fetchFromGitHub,
+  bashNonInteractive,
   cmake,
   ninja,
   bison,
@@ -31,6 +32,8 @@ llvmPackages.stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-gYwuXWRf5MZv3CTUq/RDlU9Ekbw4jZJmSgWRBKqdKJo=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     ninja
@@ -39,6 +42,8 @@ llvmPackages.stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of packaging/*.sh, scripts/*.sh and hello.template
+    flex # FlexLexer.h
     libarchive
     pam
     unixodbc

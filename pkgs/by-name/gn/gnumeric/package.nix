@@ -20,6 +20,7 @@
   fetchpatch,
   gettext,
   yelp-tools,
+  gobject-introspection,
 }:
 
 let
@@ -57,6 +58,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   configureFlags = [ "--disable-component" ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     gettext
@@ -70,6 +73,7 @@ stdenv.mkDerivation (finalAttrs: {
     libxml2 # xmllint
     python.pythonOnBuildForHost
     wrapGAppsHook3
+    gobject-introspection # Setup hook populating GI_TYPELIB_PATH of the wrappers
   ];
 
   # ToDo: optional libgda, introspection?

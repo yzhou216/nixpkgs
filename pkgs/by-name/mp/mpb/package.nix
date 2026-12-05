@@ -28,10 +28,15 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-naxVKD7pxefb/ht5Pa4e/T9eDzlZ0raNYPSvKNaZUn8=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     gfortran
     pkg-config
+    guile
+    libctl # gen-ctl-io
+    perl
   ];
 
   buildInputs = [
@@ -41,7 +46,6 @@ stdenv.mkDerivation (finalAttrs: {
     hdf5
     libctl
     guile
-    perl
   ];
 
   # Required for build with gcc-14

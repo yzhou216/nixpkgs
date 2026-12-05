@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   cmake,
 }:
 
@@ -22,7 +23,13 @@ stdenv.mkDerivation (finalAttrs: {
     done
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [ cmake ];
+
+  buildInputs = [
+    bashNonInteractive # Shebang of cgreen-debug
+  ];
 
   meta = {
     homepage = "https://github.com/cgreen-devs/cgreen";

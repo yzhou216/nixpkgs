@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   cmake,
 }:
 
@@ -23,8 +24,14 @@ stdenv.mkDerivation (finalAttrs: {
       --replace "clhep_ensure_out_of_source_build()" ""
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
+  ];
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of clhep-config and the other *-config scripts
   ];
 
   meta = {

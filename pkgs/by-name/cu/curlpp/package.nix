@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   cmake,
   curl,
 }:
@@ -21,7 +22,11 @@ stdenv.mkDerivation (finalAttrs: {
     ./curl_8_10_build_failure.patch
   ];
 
-  buildInputs = [ curl ];
+  buildInputs = [
+    bashNonInteractive # Shebang of curlpp-config
+    curl
+  ];
+  strictDeps = true;
   nativeBuildInputs = [ cmake ];
 
   meta = {

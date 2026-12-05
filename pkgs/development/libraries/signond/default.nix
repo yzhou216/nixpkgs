@@ -20,6 +20,8 @@ stdenv.mkDerivation {
     hash = "sha256-0FcSVF6cPuFEU9h7JIbanoosW/B4rQhFPOq7iBaOdKw=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     qmake
     doxygen

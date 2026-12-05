@@ -36,10 +36,13 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-h3SerjOhQSB9GwC+IzttgEWYLtMkntS5ja4fOpdf6hU=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     itstool
     intltool
+    libxml2 # xmllint
     wrapGAppsHook3
   ];
 

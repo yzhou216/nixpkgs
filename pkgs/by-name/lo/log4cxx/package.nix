@@ -4,6 +4,7 @@
   fetchurl,
   libtool,
   cmake,
+  pkg-config,
   libxml2,
   cppunit,
   boost,
@@ -35,9 +36,11 @@ stdenv.mkDerivation (finalAttrs: {
     db
     expat
   ];
+  strictDeps = true;
   nativeBuildInputs = [
     libtool
     cmake
+    pkg-config
   ];
 
   meta = {

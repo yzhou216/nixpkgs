@@ -31,13 +31,13 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
-  buildInputs = [
-    gnulib
-    perl
-  ];
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoconf
     automake
+    gnulib
+    perl
   ];
 
   preConfigure = ''

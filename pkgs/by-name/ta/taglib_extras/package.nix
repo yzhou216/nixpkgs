@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   cmake,
   taglib,
   zlib,
@@ -23,13 +24,20 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
-  buildInputs = [ taglib ];
-  nativeBuildInputs = [
-    cmake
+  buildInputs = [
+    bashNonInteractive # Shebang of taglib-extras-config
+    taglib
     zlib
   ];
 
-  cmakeFlags = [ (lib.strings.cmakeFeature "CMAKE_POLICY_VERSION_MINIMUM" "3.5") ];
+  strictDeps = true;
+
+  nativeBuildInputs = [ cmake ];
+
+  cmakeFlags = [
+    (lib.strings.cmakeFeature "CMAKE_POLICY_VERSION_MINIMUM" "3.5")
+    (lib.strings.cmakeFeature "TAGLIBCONFIG_EXECUTABLE" (lib.getExe' taglib "taglib-config"))
+  ];
 
   # Workaround for upstream bug https://bugs.kde.org/show_bug.cgi?id=357181
   preConfigure = ''

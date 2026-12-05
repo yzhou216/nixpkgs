@@ -3,6 +3,7 @@
   stdenv,
   fetchurl,
   fetchpatch,
+  bashNonInteractive,
   cctools,
   disablePosixThreads ? false,
 }:
@@ -24,7 +25,13 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
-  buildInputs = lib.optional stdenv.hostPlatform.isDarwin cctools;
+  strictDeps = true;
+
+  # For nmedit, called by libtool
+  nativeBuildInputs = lib.optional stdenv.hostPlatform.isDarwin cctools;
+
+  # Shebang of libmcrypt-config
+  buildInputs = lib.optional (lib.meta.availableOn stdenv.hostPlatform bashNonInteractive) bashNonInteractive;
 
   configureFlags =
     lib.optionals disablePosixThreads [ "--disable-posix-threads" ]

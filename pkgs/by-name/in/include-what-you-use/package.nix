@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   cmake,
   llvmPackages_23,
   python3,
@@ -26,6 +27,8 @@ stdenv.mkDerivation rec {
     patchShebangs .
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = with llvmPackages; [
     cmake
     llvm.dev
@@ -36,6 +39,7 @@ stdenv.mkDerivation rec {
     libclang
     clang-unwrapped
     python3
+    bashNonInteractive # Shebang of the include-what-you-use wrapper
   ];
 
   clang = llvmPackages.clang;

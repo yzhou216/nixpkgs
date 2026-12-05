@@ -3,6 +3,7 @@
   stdenv,
   autoreconfHook,
   fetchFromGitHub,
+  bashNonInteractive,
   bzip2,
   xz,
   zlib,
@@ -30,7 +31,10 @@ stdenv.mkDerivation (finalAttrs: {
     bzip2
     xz
     zlib
-  ];
+  ]
+  # Shebang of io_lib-config
+  ++ lib.optional (lib.meta.availableOn stdenv.hostPlatform bashNonInteractive) bashNonInteractive;
+  strictDeps = true;
   nativeBuildInputs = [ autoreconfHook ];
 
   # autoreconfHook does not descend into htscodecs folder

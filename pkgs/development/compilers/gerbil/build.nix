@@ -1,6 +1,7 @@
 {
   gccStdenv,
   lib,
+  bashNonInteractive,
   coreutils,
   openssl,
   zlib,
@@ -35,7 +36,11 @@ stdenv.mkDerivation rec {
   # or give up and delete all tentative support for static libraries.
   #buildInputs_staticLibraries = map makeStaticLibraries buildInputs_libraries;
 
-  buildInputs = buildInputs_libraries;
+  strictDeps = true;
+
+  buildInputs = buildInputs_libraries ++ [
+    bashNonInteractive # Shebang of gambuild-C
+  ];
 
   postPatch = ''
     patchShebangs . ;

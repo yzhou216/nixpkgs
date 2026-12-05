@@ -55,6 +55,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-8pbFxmKIZjXUzVl+isCvzeeYK+RIZTPCt/CVsmi+hmg=";
   };
 
+  strictDeps = true;
+
   depsBuildBuild = [
     pkg-config
   ];

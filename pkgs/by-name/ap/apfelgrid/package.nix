@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   autoreconfHook,
   apfel,
   applgrid,
@@ -21,8 +22,16 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "0l0cyxd00kmb5aggzwsxg83ah0qiwav0shbxkxwrz3dvw78n89jk";
   };
 
-  nativeBuildInputs = [ autoreconfHook ];
+  strictDeps = true;
+
+  nativeBuildInputs = [
+    autoreconfHook
+    apfel # apfel-config
+    applgrid # applgrid-config
+    lhapdf # lhapdf-config
+  ];
   buildInputs = [
+    bashNonInteractive # Shebang of apfelgrid-config
     apfel
     applgrid
     lhapdf

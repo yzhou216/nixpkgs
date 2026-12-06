@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   coreutils,
   fetchFromGitHub,
   makeWrapper,
@@ -55,6 +56,8 @@ let
 
       inherit src;
 
+      strictDeps = true;
+
       nativeBuildInputs = [
         makeWrapper
         pkg-config
@@ -63,6 +66,7 @@ let
         which
       ];
       buildInputs = [
+        bashNonInteractive # Shebangs of faust-config, faustpath and the faust2* scripts
         llvm
         emscripten
         openssl

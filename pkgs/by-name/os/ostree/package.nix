@@ -2,6 +2,7 @@
   stdenv,
   lib,
   fetchurl,
+  bashNonInteractive,
   pkg-config,
   gtk-doc,
   nixosTests,
@@ -81,6 +82,8 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoconf
     automake
@@ -100,6 +103,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of grub2-15_ostree and the installed tests
     curl
     glib
     e2fsprogs
@@ -138,6 +142,10 @@ stdenv.mkDerivation (finalAttrs: {
   ]
   ++ lib.optionals withComposefs [
     "--with-composefs"
+  ]
+  # Gates the gjs-based installed tests
+  ++ lib.optionals withGjs [
+    "ac_cv_path_GJS=${lib.getExe gjs}"
   ];
 
   makeFlags = [

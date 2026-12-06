@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   gmp,
   gwenhywfar,
   libtool,
@@ -35,7 +36,10 @@ stdenv.mkDerivation {
     }' configure
   '';
 
+  strictDeps = true;
+
   buildInputs = [
+    bashNonInteractive # Shebang of aqbanking-config
     gmp
     gwenhywfar
     libtool

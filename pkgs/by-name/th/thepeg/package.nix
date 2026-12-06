@@ -4,6 +4,7 @@
   fetchurl,
   fetchpatch,
   autoreconfHook,
+  bashNonInteractive,
   boost,
   fastjet,
   gsl,
@@ -30,9 +31,12 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [ autoreconfHook ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of thepeg-config
     boost
     fastjet
     gsl
@@ -43,8 +47,10 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   configureFlags = [
+    "--with-fastjet=${fastjet}"
     "--with-hepmc=${hepmc3}"
     "--with-hepmcversion=3"
+    "--with-lhapdf=${lhapdf}"
     "--with-rivet=${rivet}"
     "--without-javagui"
   ];

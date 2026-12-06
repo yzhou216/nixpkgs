@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   automake,
   autoconf,
   libtool,
@@ -22,12 +23,15 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-MPNIkgsBG/ZtsGYTRO258oCYR/RVFN3xav+UizMFeV0=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     automake
     autoconf
     pkg-config
   ];
   buildInputs = [
+    bashNonInteractive # Shebang of dnet-config
     check
     libtool
   ];

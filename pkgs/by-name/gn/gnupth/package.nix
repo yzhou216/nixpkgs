@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -12,6 +13,11 @@ stdenv.mkDerivation (finalAttrs: {
     url = "mirror://gnu/pth/pth-${finalAttrs.version}.tar.gz";
     sha256 = "0ckjqw5kz5m30srqi87idj7xhpw6bpki43mj07bazjm2qmh3cdbj";
   };
+
+  strictDeps = true;
+
+  # Shebang of pth-config
+  buildInputs = lib.optional (lib.meta.availableOn stdenv.hostPlatform bashNonInteractive) bashNonInteractive;
 
   preConfigure =
     lib.optionalString stdenv.hostPlatform.isAarch32 ''

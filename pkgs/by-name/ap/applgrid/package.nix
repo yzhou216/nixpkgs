@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   gfortran,
   hoppet,
   lhapdf,
@@ -41,10 +42,16 @@ stdenv.mkDerivation (finalAttrs: {
     sed -i appl_grid/serialise_base.h -e '1i#include <cstdint>'
   '';
 
-  nativeBuildInputs = [ gfortran ];
+  strictDeps = true;
+
+  nativeBuildInputs = [
+    gfortran
+    hoppet # hoppet-config
+  ];
 
   # For some reason zlib was only needed after bump to gfortran8
   buildInputs = [
+    bashNonInteractive # Shebang of applgrid-config
     hoppet
     lhapdf
     root

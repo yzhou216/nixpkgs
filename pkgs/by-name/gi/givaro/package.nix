@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   fetchpatch2,
+  bashNonInteractive,
   automake,
   autoconf,
   libtool,
@@ -32,12 +33,17 @@ stdenv.mkDerivation rec {
 
   enableParallelBuilding = true;
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     autoconf
     automake
   ];
-  buildInputs = [ libtool ];
+  buildInputs = [
+    bashNonInteractive # Shebang of givaro-config
+    libtool
+  ];
   propagatedBuildInputs = [ gmpxx ];
 
   configureFlags = [

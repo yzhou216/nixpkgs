@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   gfortran,
   zlib,
 }:
@@ -17,8 +18,13 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-4Qj5JreEA1LkCAunGRTTQD7YEYNk+HcQ4iH97DIO4gA=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ gfortran ];
-  buildInputs = [ zlib ];
+  buildInputs = [
+    bashNonInteractive # Shebang of qcdnum-config
+    zlib
+  ];
 
   env.FFLAGS = toString [
     "-std=legacy" # fix build with gfortran 10

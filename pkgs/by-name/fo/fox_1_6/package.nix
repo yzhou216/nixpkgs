@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   libpng,
   libjpeg,
   libtiff,
@@ -27,6 +28,8 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "08w98m6wjadraw1pi13igzagly4b2nfa57kdqdnkjfhgkvg1bvv5";
   };
 
+  strictDeps = true;
+
   buildInputs = [
     libpng
     libjpeg
@@ -41,6 +44,7 @@ stdenv.mkDerivation (finalAttrs: {
     libGL
     libxfixes
     xinput
+    bashNonInteractive # Shebang of fox-config
   ];
 
   doCheck = true;

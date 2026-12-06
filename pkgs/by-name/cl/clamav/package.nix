@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   pkg-config,
   cmake,
   zlib,
@@ -40,6 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   enableParallelBuilding = true;
+  strictDeps = true;
   nativeBuildInputs = [
     cmake
     pkg-config
@@ -50,6 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
     python3
   ];
   buildInputs = [
+    bashNonInteractive # Shebang of clamav-config
     zlib
     bzip2
     libxml2
@@ -77,7 +80,7 @@ stdenv.mkDerivation (finalAttrs: {
   # Fails on darwin with sandboxing
   doCheck = !(stdenv.hostPlatform.isDarwin);
 
-  checkInputs = [
+  nativeCheckInputs = [
     python3.pkgs.pytest
   ];
 

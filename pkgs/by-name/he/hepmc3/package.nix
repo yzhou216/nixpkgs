@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   cmake,
   coreutils,
   root,
@@ -26,12 +27,15 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-CCQBYLDyjcMpOqTWHOZeLWfNWXrPb6ykOfLkZiX355M=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
   ]
   ++ lib.optional enablePython python.pkgs.pythonImportsCheckHook;
 
   buildInputs = [
+    bashNonInteractive # Shebang of HepMC3-config
     root_py
   ]
   ++ lib.optional enablePython python;

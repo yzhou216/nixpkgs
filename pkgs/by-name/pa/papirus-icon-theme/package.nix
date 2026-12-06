@@ -21,8 +21,11 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     hash = "sha256-ZmZefBzwtHVV49BUWgHihSnwGQbKFek3+HpUjjXJ36c=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     gtk3
+    hicolor-icon-theme # Setup hook symlinks inherited parent icon themes
     papirus-folders
   ];
 

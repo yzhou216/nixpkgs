@@ -6,6 +6,7 @@
   tzdata,
   autoreconfHook,
   openssl,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -45,11 +46,14 @@ stdenv.mkDerivation (finalAttrs: {
       --replace '::getenv("TZDIR")' '"${tzdata}/share/zoneinfo"'
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of cxxtools-config
     openssl
   ];
 

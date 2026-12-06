@@ -4,6 +4,7 @@
   fetchurl,
   gnustep-libobjc,
   which,
+  bashNonInteractive,
 }:
 
 clangStdenv.mkDerivation (finalAttrs: {
@@ -28,7 +29,14 @@ clangStdenv.mkDerivation (finalAttrs: {
     "GNUSTEP_INSTALLATION_DOMAIN=SYSTEM"
   ];
 
-  buildInputs = [ gnustep-libobjc ];
+  strictDeps = true;
+
+  nativeBuildInputs = [ which ]; # Called by make install to find gzip
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of installed scripts
+    gnustep-libobjc
+  ];
 
   propagatedBuildInputs = [ which ];
 

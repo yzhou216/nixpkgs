@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   cmake,
   pkg-config,
   libglut,
@@ -25,12 +26,15 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-NcxdTKra+YkLt/iu9+1QCeQZLV3/qlhma2Ns/+ZYVsk=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of survive-websocketd
     libglut
     lapack
     libusb1

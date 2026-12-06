@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   pkg-config,
   gnutls,
 }:
@@ -15,7 +16,13 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "6ac9f76c2af010f97e916e4bae1cece341dc64ca28e3881ff4ddc3bc334060d7";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ pkg-config ];
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of commoncpp-config and ucommon-config
+  ];
 
   # use C++14 Standard until error handling code gets updated upstream
   env.CXXFLAGS = toString [ "-std=c++14" ];

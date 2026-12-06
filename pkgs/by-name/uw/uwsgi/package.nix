@@ -102,6 +102,8 @@ stdenv.mkDerivation (finalAttrs: {
     ./additional-php-ldflags.patch
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     makeWrapper
     pkg-config
@@ -142,6 +144,10 @@ stdenv.mkDerivation (finalAttrs: {
       "--library-path=${php-embed.extensions.session}/lib/php/extensions/"
       "-l:session.so"
     ];
+    UWSGICONFIG_PHPPATH = "${php-embed.unwrapped.dev}/bin/php-config";
+  }
+  // lib.optionalAttrs (lib.any (x: x.name == "rack") needed) {
+    UWSGICONFIG_RUBYPATH = lib.getExe ruby;
   };
 
   passthru = {
@@ -154,6 +160,8 @@ stdenv.mkDerivation (finalAttrs: {
       substituteInPlace "$f" \
         --replace pkg-config "$PKG_CONFIG"
     done
+    substituteInPlace uwsgiconfig.py \
+      --replace-fail pcre2-config "${lib.getDev pcre2}/bin/pcre2-config"
     sed -e "s/ + php_version//" -i plugins/php/uwsgiplugin.py
   '';
 

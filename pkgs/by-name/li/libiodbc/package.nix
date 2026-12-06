@@ -3,6 +3,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   pkg-config,
   gtk2,
   useGTK ? config.libiodbc.gtk or false,
@@ -21,8 +22,13 @@ stdenv.mkDerivation (finalAttrs: {
     "--disable-libodbc"
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [ pkg-config ];
-  buildInputs = lib.optionals useGTK [ gtk2 ];
+  buildInputs = [
+    bashNonInteractive # Shebang of iodbc-config
+  ]
+  ++ lib.optionals useGTK [ gtk2 ];
 
   # temporary workaround for compile error with GCC 15
   # https://github.com/openlink/iODBC/issues/113

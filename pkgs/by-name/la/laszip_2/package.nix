@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   cmake,
 }:
 
@@ -22,7 +23,12 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail 'cmake_minimum_required(VERSION 2.6.0)' 'cmake_minimum_required(VERSION 3.10)'
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [ cmake ];
+
+  # Shebang of laszip-config
+  buildInputs = [ bashNonInteractive ];
 
   meta = {
     description = "Turn quickly bulky LAS files into compact LAZ files without information loss";

@@ -22,8 +22,13 @@
   installShellFiles,
   git,
   unzip,
-  dmdBootstrap ? callPackage ./bootstrap.nix { },
-  dmdBin ? "${dmdBootstrap}/bin",
+  ldc,
+  # DMD is written in D.  On x86_64-linux, it is built with LDC, which is
+  # bootstrapped from source, elsewhere with an upstream binary release.
+  dmdBootstrap ?
+    if stdenv.hostPlatform.system == "x86_64-linux" then ldc else callPackage ./bootstrap.nix { },
+  # Command of dmdBootstrap that takes the options of DMD
+  hostDmd ? "${dmdBootstrap}/bin/${if dmdBootstrap.pname == "ldc" then "ldmd2" else "dmd"}",
 }:
 
 let
@@ -151,8 +156,8 @@ stdenv.mkDerivation (finalAttrs: {
     export buildJobs=$NIX_BUILD_CORES
     [ -z "$enableParallelBuilding" ] && buildJobs=1
 
-    ${dmdBin}/rdmd dmd/compiler/src/build.d -j$buildJobs $buildFlags \
-      HOST_DMD=${dmdBin}/dmd
+    ${hostDmd} -run dmd/compiler/src/build.d -j$buildJobs $buildFlags \
+      HOST_DMD=${hostDmd}
     make -C dmd/druntime -j$buildJobs DMD=${pathToDmd} $buildFlags
     echo ${tzdata}/share/zoneinfo/ > TZDatabaseDirFile
     echo ${lib.getLib curl}/lib/libcurl${stdenv.hostPlatform.extensions.sharedLibrary} \
@@ -176,7 +181,7 @@ stdenv.mkDerivation (finalAttrs: {
     [ -z "$enableParallelChecking" ] && checkJobs=1
 
     CC=$CXX HOST_DMD=${pathToDmd} NIX_ENFORCE_PURITY= \
-      ${dmdBin}/rdmd dmd/compiler/test/run.d -j$checkJobs
+      ${hostDmd} -i -Idmd/compiler/test -run dmd/compiler/test/run.d -j$checkJobs
 
     NIX_ENFORCE_PURITY= \
       make -C phobos unittest -j$checkJobs $checkFlags \
@@ -209,10 +214,12 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   preFixup = ''
-    find $out/bin -type f -exec ${removeReferencesTo}/bin/remove-references-to -t ${dmdBin}/dmd '{}' +
+    find $out/bin -type f -exec ${removeReferencesTo}/bin/remove-references-to ${
+      lib.concatMapStringsSep " " (output: "-t ${output}") dmdBootstrap.all
+    } '{}' +
   '';
 
-  disallowedReferences = [ dmdBootstrap ];
+  disallowedReferences = dmdBootstrap.all;
 
   passthru = {
     inherit dmdBootstrap;

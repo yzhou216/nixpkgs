@@ -33,6 +33,11 @@ let
 
   patches = [
     ./static-link.patch
+    # On RISC-V, libtcc1.a does long double arithmetic in software and calls
+    # memcpy and memmove, which a static link then lacks: a program that only
+    # calls strtold fails to link, so configure finds no strtold.  Not
+    # upstream yet.
+    ./libc-after-libtcc1.patch
   ];
 
   meta = {

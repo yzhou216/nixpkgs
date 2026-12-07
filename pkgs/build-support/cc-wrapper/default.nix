@@ -606,6 +606,10 @@ stdenvNoCC.mkDerivation {
     ln -sf ${cc} $out/nix-support/gprconfig-gnat-unwrapped
   ''
 
+  + optionalString cc.langD or false ''
+    wrap ${targetPrefix}gdc $wrapper $ccPath/${targetPrefix}gdc
+  ''
+
   + optionalString cc.langFortran or false ''
     if [ -e $ccPath/${targetPrefix}gfortran ]; then
       wrap ${targetPrefix}gfortran $wrapper $ccPath/${targetPrefix}gfortran
@@ -755,10 +759,12 @@ stdenvNoCC.mkDerivation {
       + optionalString (!isArocc && !(isAlireGNAT && targetPlatform.isDarwin)) ''
         echo "-B${libc_lib}${libc.libdir or "/lib/"}" >> $out/nix-support/libc-crt1-cflags
       ''
-      + ''
+      # GDC does not take the include options of the C family.  A GCC with D finds
+      # the libc headers without them, through --with-native-system-header-dir.
+      + optionalString (!(cc.langD or false)) ''
         include "${systemIncludeFlag}" "${libc_dev}${libc.incdir or "/include"}" >> $out/nix-support/libc-cflags
       ''
-      + optionalString isGNU ''
+      + optionalString (isGNU && !(cc.langD or false)) ''
         for dir in "${cc}"/lib/gcc/*/*/include-fixed; do
           include '-idirafter' ''${dir} >> $out/nix-support/libc-cflags
         done

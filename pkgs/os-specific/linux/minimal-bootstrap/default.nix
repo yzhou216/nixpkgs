@@ -234,6 +234,10 @@ lib.makeScope
           bash = bash_2_05;
           tinycc = tinycc-musl;
           gnused = gnused-mes;
+          # gnutar-mes cannot restore mtimes, as utime is a stub in mes-libc,
+          # so doc/sed.1 can come out older than its sources and make wants
+          # help2man to regenerate it
+          gnutar = gnutar-musl;
         };
 
         gnused-mes = callPackage ./gnused/mes.nix {

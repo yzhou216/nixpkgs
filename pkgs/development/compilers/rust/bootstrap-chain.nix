@@ -12,6 +12,7 @@
   pkgsHostTarget,
   llvmPackages_21,
   mrustc-bootstrap,
+  wrapRustc,
 }:
 
 let
@@ -65,11 +66,10 @@ let
     { version, sha256 }:
     callPackage ./rustc.nix {
       inherit version sha256;
+      inherit (bootstrap) rustc cargo;
       forBootstrap = true;
       enableRustcDev = false;
       fastCross = false;
-      rustc = bootstrap;
-      cargo = bootstrap;
       rustfmt = null;
       llvmShared = llvmSharedFor pkgsHostTarget;
       llvmSharedForBuild = llvmSharedFor pkgsBuildBuild;
@@ -78,15 +78,31 @@ let
       llvmPackages = llvmPackages_21;
     };
 
-  # Each toolchain is built with the one before it
-  toolchains = lib.foldl' (built: release: built ++ [ (buildWith (lib.last built) release) ]) [
-    mrustc-bootstrap
-  ] releases;
+  # Builds each release with the toolchain of the one before it, wrapped as
+  # ./bootstrap.nix wraps upstream's binaries.  Unwrapped, its setup hook would
+  # set CARGO_HOME to the build directory, and generate-copyright would then
+  # take the crates of the source tree for third-party ones.
+  chain =
+    bootstrap: releases:
+    if releases == [ ] then
+      [ ]
+    else
+      let
+        toolchain = buildWith bootstrap (lib.head releases);
+      in
+      [ toolchain ]
+      ++ chain {
+        rustc = wrapRustc toolchain;
+        cargo = toolchain;
+      } (lib.tail releases);
+
+  toolchains = chain {
+    rustc = mrustc-bootstrap;
+    cargo = mrustc-bootstrap;
+  } releases;
 
   # For example rust_1_91 for rustc 1.91.1
   attrName =
     toolchain: "rust_" + lib.replaceStrings [ "." ] [ "_" ] (lib.versions.majorMinor toolchain.version);
 in
-lib.listToAttrs (
-  map (toolchain: lib.nameValuePair (attrName toolchain) toolchain) (lib.tail toolchains)
-)
+lib.listToAttrs (map (toolchain: lib.nameValuePair (attrName toolchain) toolchain) toolchains)

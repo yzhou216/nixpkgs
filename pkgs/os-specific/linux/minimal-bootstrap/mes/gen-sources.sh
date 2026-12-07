@@ -13,7 +13,7 @@
 set -eu
 
 # Supported platforms
-ARCHS="x86 x86_64"
+ARCHS="${ARCHS:-x86 x86_64}"
 KERNELS="linux"
 COMPILERS="mescc gcc"
 
@@ -34,6 +34,8 @@ gen_sources() {
   export mes_cpu=$1
   export mes_kernel=$2
   export compiler=$3
+  # Every file is compiled separately (newer Mes also offers a unity build)
+  export compilation_unit=single
 
   # Populate source file lists
   source $CONFIGURE_LIB_SH

@@ -558,9 +558,10 @@ lib.makeScope
           gcc-unwrapped = gcc-glibc-unwrapped;
           libc = glibc;
           targetPlatform = hostPlatform;
-          # As in bintools-wrapper
-          dynamicLinkerGlob =
-            if hostPlatform.isRiscV then "${glibc}/lib/ld-linux-riscv*.so.1" else "${glibc}/lib/ld-linux*.so.2";
+          # The dynamic linker of glibc has another name on RISC-V
+          dynamicLinkerGlob = "${glibc}/lib/${
+            if hostPlatform.isRiscV64 then "ld-linux-riscv64-lp64d.so.1" else "ld-linux*.so.2"
+          }";
           staticLibgcc = true;
         };
 

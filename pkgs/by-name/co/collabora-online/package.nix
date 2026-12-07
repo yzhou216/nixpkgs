@@ -5,6 +5,7 @@
   fetchFromGitHub,
   fetchpatch,
   fetchNpmDeps,
+  fontconfig,
   lib,
   libcap,
   libpng,
@@ -33,8 +34,11 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-wllEcYt4gN9knUuQP64Rnt3allZOnC7xdaQsJXS2OtU=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
+    fontconfig # fc-cache
     nodejs
     npmHooks.npmConfigHook
     pkg-config

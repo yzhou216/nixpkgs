@@ -4,6 +4,7 @@
   fetchurl,
   meson,
   ninja,
+  gettext,
   pkg-config,
   glib,
   gtk3,
@@ -30,6 +31,8 @@ stdenv.mkDerivation rec {
     sha256 = "LuiCdEORvrTG1koPaCX7dlUQtwbsK3BL+0LkKvquHeY=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     meson
     ninja
@@ -37,6 +40,8 @@ stdenv.mkDerivation rec {
     itstool
     libxml2
     wrapGAppsHook3
+    gettext
+    gst_all_1.gstreamer # gst-inspect-1.0
   ];
 
   buildInputs = [

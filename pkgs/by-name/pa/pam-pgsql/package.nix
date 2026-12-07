@@ -23,9 +23,12 @@ stdenv.mkDerivation {
     hash = "sha256-hBkDEYZ8RBHav3tqDOD2uQ9m3U95wi4U9ebyQPqd5bo=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     pkg-config
+    libgcrypt # AM_PATH_LIBGCRYPT and libgcrypt-config
     libpq.pg_config
   ];
 

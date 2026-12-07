@@ -2,6 +2,7 @@
   lib,
   fetchurl,
   stdenv,
+  bashNonInteractive,
   bzip2,
   gdbm,
   gnum4,
@@ -34,6 +35,8 @@ stdenv.mkDerivation (finalAttrs: {
     "doc"
   ];
 
+  strictDeps = true;
+
   # gzip used by Makefile to compress man pages
   nativeBuildInputs = [
     gnum4
@@ -51,7 +54,9 @@ stdenv.mkDerivation (finalAttrs: {
     zlib
   ]
   # ndbm compat library
-  ++ lib.optional stdenv.hostPlatform.isLinux gdbm;
+  ++ lib.optional stdenv.hostPlatform.isLinux gdbm
+  # Shebang of sdb
+  ++ lib.optional (lib.meta.availableOn stdenv.hostPlatform bashNonInteractive) bashNonInteractive;
   configureFlags = lib.optional (tcl != null) "--with-tcl=${tcl}/lib/tclConfig.sh";
 
   # INSTALL says "parallel make will fail"

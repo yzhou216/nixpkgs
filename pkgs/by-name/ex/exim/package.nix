@@ -1,4 +1,5 @@
 {
+  bashNonInteractive,
   coreutils,
   db,
   fetchurl,
@@ -48,8 +49,20 @@ stdenv.mkDerivation (finalAttrs: {
 
   enableParallelBuilding = true;
 
-  nativeBuildInputs = [ pkg-config ];
+  postPatch = ''
+    # Host pcre2-config, which is not on PATH with strictDeps
+    substituteInPlace scripts/Configure-Makefile \
+      --replace-fail "`pcre2-config" "`${lib.getExe' (lib.getDev pcre2) "pcre2-config"}"
+  '';
+
+  strictDeps = true;
+
+  nativeBuildInputs = [
+    perl # scripts/source_checks
+    pkg-config
+  ];
   buildInputs = [
+    bashNonInteractive # Shebangs of exicyclog, exim_checkaccess, exinext and exiwhat
     coreutils
     db
     openssl

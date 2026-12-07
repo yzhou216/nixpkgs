@@ -43,7 +43,7 @@ stdenv.mkDerivation {
     # Some plugins needs to load things dynamically and in that case we won't find python3 without this
     let
       binPath = [
-        python3Packages.python.interpreter
+        python3Packages.python
       ]
       # Allows automatic detection of windows to switch pages on KDE
       ++ lib.optional isKde kdotool;
@@ -84,6 +84,8 @@ stdenv.mkDerivation {
       categories = [ "Utility" ];
     })
   ];
+
+  strictDeps = true;
 
   nativeBuildInputs = [
     copyDesktopItems

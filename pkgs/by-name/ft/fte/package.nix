@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   unzip,
   perl,
   libx11,
@@ -25,14 +26,19 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-WEEVeLMZWHZfQtK/Kbeu3Z+RaVXCwZyWkJocA+Akavc=";
   };
 
-  src = [
+  srcs = [
     finalAttrs.ftesrc
     finalAttrs.ftecommon
   ];
 
-  nativeBuildInputs = [ unzip ];
+  strictDeps = true;
+
+  nativeBuildInputs = [
+    perl # mkdefcfg.pl
+    unzip
+  ];
   buildInputs = [
-    perl
+    bashNonInteractive # Shebang of fte
     libx11
     libxpm
     gpm

@@ -3,6 +3,7 @@
   stdenv,
   rustPlatform,
   fetchFromGitHub,
+  bashNonInteractive,
   cargo,
   rustc,
   stfl,
@@ -40,6 +41,8 @@ stdenv.mkDerivation (finalAttrs: {
     substituteInPlace config.sh --replace-fail "ncurses5.4" "ncurses"
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     asciidoctor
@@ -54,6 +57,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of the scripts in share/doc/newsboat
     stfl
     sqlite
     curl

@@ -26,6 +26,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-CCQBYLDyjcMpOqTWHOZeLWfNWXrPb6ykOfLkZiX355M=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
   ]
@@ -60,6 +62,11 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   pythonImportsCheck = [ "pyHepMC3" ];
+
+  # HepMC3-config runs on the build platform
+  postFixup = ''
+    patchShebangs --build $out/bin/HepMC3-config
+  '';
 
   meta = {
     description = "HepMC package is an object oriented, C++ event record for High Energy Physics Monte Carlo generators and simulation";

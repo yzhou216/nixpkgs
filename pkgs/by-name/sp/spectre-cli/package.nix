@@ -22,9 +22,10 @@ stdenv.mkDerivation (finalAttrs: {
     fetchSubmodules = true;
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
-    libxml2
     jq
   ];
 
@@ -32,6 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
     libsodium
     json_c
     ncurses
+    libxml2
   ];
 
   cmakeFlags = [

@@ -32,6 +32,8 @@ stdenv.mkDerivation (finalAttrs: {
     wrapQtApp $out/bin/ubpm
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     qt6.qmake
     qt6.qttools

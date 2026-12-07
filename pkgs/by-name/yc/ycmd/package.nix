@@ -1,6 +1,7 @@
 {
   stdenv,
   lib,
+  bashNonInteractive,
   fetchFromGitHub,
   cmake,
   ninja,
@@ -32,6 +33,8 @@ stdenv.mkDerivation {
     fetchSubmodules = true;
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     ninja
@@ -50,7 +53,9 @@ stdenv.mkDerivation {
     ++ [
       jedi
       jedi-language-server
-    ];
+    ]
+    # Shebangs of scripts under lib/ycmd/third_party
+    ++ lib.optional (lib.meta.availableOn stdenv.hostPlatform bashNonInteractive) bashNonInteractive;
 
   buildPhase = ''
     export EXTRA_CMAKE_ARGS="-DPATH_TO_LLVM_ROOT=${llvmPackages.libllvm} -DUSE_SYSTEM_ABSEIL=true"

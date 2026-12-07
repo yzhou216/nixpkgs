@@ -31,13 +31,16 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     hash = "sha256-5e6fC+5BwQm9TqZlnZ9GiPlVwCdEePTpUh4m4tt8qy4=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
+    nodejs
     pnpmConfigHook
     pnpm_10
   ];
 
   buildInputs = [
-    nodejs
+    nodejs # Shebangs of the language server scripts
   ];
 
   pnpmWorkspaces = [

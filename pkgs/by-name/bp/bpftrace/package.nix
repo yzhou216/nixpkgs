@@ -41,10 +41,12 @@ stdenv.mkDerivation rec {
     libbfd
     libopcodes
     cereal
-    asciidoctor
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
+    asciidoctor
     cmake
     pkg-config
     flex

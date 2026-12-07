@@ -27,10 +27,11 @@ stdenv.mkDerivation {
     })
   ];
 
-  nativeBuildInputs = [
-    autoreconfHook
-    openssl
-  ];
+  strictDeps = true;
+
+  nativeBuildInputs = [ autoreconfHook ];
+
+  buildInputs = [ openssl ];
 
   configureFlags = [ "--with-openssl=${openssl.dev}" ];
 

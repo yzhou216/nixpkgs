@@ -5,6 +5,7 @@
   pkg-config,
   fetchFromGitHub,
   alsa-lib,
+  bashNonInteractive,
   speex,
   libopus,
   curl,
@@ -48,6 +49,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   dontWrapQtApps = true;
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     doxygen
@@ -59,6 +62,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   buildInputs = [
     alsa-lib
+    bashNonInteractive # Shebangs of svxlink_gpio_up and svxlink_gpio_down
     curl
     gsm
     jsoncpp

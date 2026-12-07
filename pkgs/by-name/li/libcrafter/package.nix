@@ -25,11 +25,13 @@ stdenv.mkDerivation (finalAttrs: {
 
   configureFlags = [ "--with-libpcap=yes" ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoconf
     automake
+    libtool
   ];
-  buildInputs = [ libtool ];
 
   propagatedBuildInputs = [ libpcap ];
 

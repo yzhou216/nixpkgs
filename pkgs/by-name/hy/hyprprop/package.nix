@@ -25,16 +25,16 @@ stdenvNoCC.mkDerivation (finalAttrs: {
 
   sourceRoot = "${finalAttrs.src.name}/hyprprop";
 
-  buildInputs = [
-    bash
-    scdoc
-  ];
+  buildInputs = [ bash ];
 
   makeFlags = [ "PREFIX=$(out)" ];
+
+  strictDeps = true;
 
   nativeBuildInputs = [
     makeWrapper
     copyDesktopItems
+    scdoc
   ];
 
   postInstall = ''

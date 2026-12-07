@@ -28,9 +28,16 @@ if hostPlatform.isAarch64 then
         hash = "sha256-i6BRucfi3o892X0Aks/9F8r+wuLi9w8ewXpslJcsj4A=";
       })
     ];
-    # The scanner of gengtype is generated with flex, which this stage does
-    # not have.  gcc/gengtype-lex.l is the same in GCC 4.7.4.
-    prepare = "tar xzf ${release} --strip-components=1 gcc-4.7.4/gcc/gengtype-lex.c";
+    prepare = ''
+      # The scanner of gengtype is generated with flex, which this stage
+      # does not have.  gcc/gengtype-lex.l is the same in GCC 4.7.4.
+      tar xzf ${release} --strip-components=1 gcc-4.7.4/gcc/gengtype-lex.c
+
+      # GMP 4.3.2 and MPFR 2.4.2 predate AArch64, so their config.guess and
+      # config.sub reject it.  Use those of GCC, which know it.
+      cp config.guess config.sub gmp/
+      cp config.guess config.sub mpfr/
+    '';
   }
 else
   let

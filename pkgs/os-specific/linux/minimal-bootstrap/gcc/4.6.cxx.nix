@@ -157,14 +157,13 @@ bash.runCommand "${pname}-${version}"
 
     # Patch
     ${lib.concatMapStringsSep "\n" (f: "patch -Np1 -i ${f}") patches}
+    # doesn't recognise musl
+    sed -i 's|"os/gnu-linux"|"os/generic"|' libstdc++-v3/configure.host
     ${lib.optionalString hostPlatform.isRiscV64 ''
       # The backport predates GCC's move from struct ucontext, which musl
       # lacks, to ucontext_t in the signal frame unwinders
       sed -i 's/struct ucontext uc;/ucontext_t uc;/' gcc/config/riscv/linux-unwind.h
     ''}
-    # doesn't recognise musl
-    sed -i 's|"os/gnu-linux"|"os/generic"|' libstdc++-v3/configure.host
-
     # Configure
     export CC="gcc -Wl,-dynamic-linker -Wl,${musl}/lib/libc.so"
     export CFLAGS="-O1"

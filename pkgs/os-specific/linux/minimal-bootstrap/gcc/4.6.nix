@@ -144,7 +144,6 @@ bash.runCommand "${pname}-${version}"
       # lacks, to ucontext_t in the signal frame unwinders
       sed -i 's/struct ucontext uc;/ucontext_t uc;/' gcc/config/riscv/linux-unwind.h
     ''}
-
     # Configure
     export CC="tcc -B ${tinycc.libs}/lib"
     export CFLAGS="-O2"

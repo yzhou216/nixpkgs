@@ -23,17 +23,7 @@ let
     dir = "tinycc-${rev}";
   };
 
-  # The assembler for AArch64 of upstream lacks instructions and register
-  # names that the inline assembly of the Mes C library uses.  This branch by
-  # Aleksi Hannula has an assembler that covers them, a run-time library for
-  # AArch64 that does not need the C library, and both fixes patched in below.
-  aarch64 = rec {
-    version = "unstable-2026-02-05";
-    rev = "29ff4ffc77f99f7938e0388ea32b2c01ee083a1c";
-    url = "https://codeberg.org/aleksi/tinycc/archive/${rev}.tar.gz";
-    hash = "sha256-W+xvS8tumpNdICJI5A/T0z4NskAhpqvDt03RzUN2IXg=";
-    dir = "tinycc";
-  };
+  aarch64 = import ./aarch64.nix;
 
   source = if buildPlatform.isAarch64 then aarch64 else release;
   inherit (source) version;
@@ -49,18 +39,6 @@ let
     replace --file tccgen.c --output tccgen.c --match-on "vpush_type_size(pointed_type(&vtop[-1].type), &align);" --replace-with "vpush_type_size(pointed_type(&vtop[-1].type), &align); if (!(vtop[-1].type.t & VT_UNSIGNED)) gen_cast_s(VT_PTRDIFF_T);"
   '';
 
-  # The assembler pads code to an alignment with zeros, which do not decode
-  # to an instruction on AArch64, and musl falls through such padding.  Pad
-  # code with NOPs instead, as GNU as and the assembler of upstream do.  Not
-  # submitted to the branch yet.
-  aarch64Patches = ''
-    replace --file tccasm.c --output tccasm.c --match-on "int n, offset, v, size, tok1;" --replace-with "int n, offset, v, size, tok1 = 0;"
-    replace --file tccasm.c --output tccasm.c --match-on "memset(ptr, v, size);" --replace-with "memset(ptr, v, size);
-                if (tok1 == TOK_ASMDIR_align && v == 0 && (sec->sh_flags & SHF_EXECINSTR) && !(ind & 3))
-                    for (offset = 0; offset + 4 <= size; offset += 4)
-                        write32le(ptr + offset, 0xd503201f);"
-  '';
-
   src =
     (kaem.runCommand "tinycc-${version}-source" { } ''
       ungz --file ${tarball} --output tinycc.tar
@@ -72,7 +50,7 @@ let
       cd ${source.dir}
       # Static link by default
       replace --file libtcc.c --output libtcc.c --match-on "s->ms_extensions = 1;" --replace-with "s->ms_extensions = 1; s->static_link = 1;"
-      ${if buildPlatform.isAarch64 then aarch64Patches else releasePatches}'')
+      ${if buildPlatform.isAarch64 then aarch64.patches else releasePatches}'')
     + "/${source.dir}";
 
   meta = {

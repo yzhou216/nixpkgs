@@ -19,15 +19,7 @@ let
     dir = "tinycc-${rev}";
   };
 
-  # The same branch as in tinycc/mes.nix, whose assembler also covers the
-  # assembly of musl
-  aarch64 = rec {
-    version = "unstable-2026-02-05";
-    rev = "29ff4ffc77f99f7938e0388ea32b2c01ee083a1c";
-    url = "https://codeberg.org/aleksi/tinycc/archive/${rev}.tar.gz";
-    hash = "sha256-W+xvS8tumpNdICJI5A/T0z4NskAhpqvDt03RzUN2IXg=";
-    dir = "tinycc";
-  };
+  aarch64 = import ./aarch64.nix;
 
   source = if buildPlatform.isAarch64 then aarch64 else release;
   inherit (source) version;
@@ -41,15 +33,6 @@ let
 
     # If performing ptr + (-1) for example, the offset should be ptrdiff_t and not size_t
     replace --file tccgen.c --output tccgen.c --match-on "vpush_type_size(pointed_type(&vtop[-1].type), &align);" --replace-with "vpush_type_size(pointed_type(&vtop[-1].type), &align); if (!(vtop[-1].type.t & VT_UNSIGNED)) gen_cast_s(VT_PTRDIFF_T);"
-  '';
-
-  # Pad code to an alignment with NOPs, see tinycc/mes.nix
-  aarch64Patches = ''
-    replace --file tccasm.c --output tccasm.c --match-on "int n, offset, v, size, tok1;" --replace-with "int n, offset, v, size, tok1 = 0;"
-    replace --file tccasm.c --output tccasm.c --match-on "memset(ptr, v, size);" --replace-with "memset(ptr, v, size);
-                if (tok1 == TOK_ASMDIR_align && v == 0 && (sec->sh_flags & SHF_EXECINSTR) && !(ind & 3))
-                    for (offset = 0; offset + 4 <= size; offset += 4)
-                        write32le(ptr + offset, 0xd503201f);"
   '';
 
   # Run-time support for 128-bit long double on AArch64
@@ -98,7 +81,7 @@ let
 
         # Patch
         ${lib.concatMapStringsSep "\n" (f: "patch -Np0 -i ${f}") patches}
-        ${if buildPlatform.isAarch64 then aarch64Patches else releasePatches}
+        ${if buildPlatform.isAarch64 then aarch64.patches else releasePatches}
         # Configure
         touch config.h
 

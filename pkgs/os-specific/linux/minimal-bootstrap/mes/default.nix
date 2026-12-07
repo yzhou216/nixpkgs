@@ -19,31 +19,77 @@ in
 
 let
   pname = "mes";
+  version = "0.27.1";
 
-  # No release of GNU Mes has a MesCC backend for AArch64 yet.  Upstream
-  # carries the port by Aleksi Hannula on its wip-aarch64 branch, on top of
-  # unreleased MesCC fixes that the port depends on.  Until a release
-  # includes it, AArch64 uses the author's branch, which is based on 0.27.1.
-  release = {
-    version = "0.27.1";
-    src = fetchurl {
-      url = "mirror://gnu/mes/mes-${release.version}.tar.gz";
-      hash = "sha256-GDpA6kfqSfih470bnRLmdjdNZNY7x557wa59Zz398l0=";
-    };
-    srcDir = "mes-${release.version}";
+  src = fetchurl {
+    url = "mirror://gnu/mes/mes-${version}.tar.gz";
+    hash = "sha256-GDpA6kfqSfih470bnRLmdjdNZNY7x557wa59Zz398l0=";
   };
 
-  aarch64 = rec {
-    version = "0.27.1-unstable-2026-02-18";
-    rev = "63d88faf9b13872f30a0467c4289e95a8dad94e9";
-    src = fetchurl {
-      url = "https://codeberg.org/aleksi/mes/archive/${rev}.tar.gz";
-      hash = "sha256-SMhgv1ceXq/DUgtD1Lr11OKa2neVF16oXwQSBrqOhiE=";
-    };
-    srcDir = "mes";
-  };
+  srcDir = "mes-${version}";
 
-  inherit (if buildPlatform.isAarch64 then aarch64 else release) version src srcDir;
+  # No release of GNU Mes supports AArch64 yet.  Upstream carries the port by
+  # Aleksi Hannula on its wip-aarch64 branch, after many unrelated drafts.
+  # Take the files that the port adds from there, and make its small changes
+  # to existing files below.
+  aarch64Port = rec {
+    rev = "dc0fcdb4937e53561d18673692d41985224fcd8c";
+    src = fetchurl {
+      url = "https://codeberg.org/mes/mes/archive/${rev}.tar.gz";
+      hash = "sha256-exPny/evHXHNjww53YYM3fDNmpT9sarw+e/D7Hx1lTs=";
+    };
+    directories = [
+      "include/linux/aarch64"
+      "lib/aarch64-mes"
+      "lib/aarch64-mes-gcc"
+      "lib/aarch64-mes-mescc"
+      "lib/linux/aarch64-mes"
+      "lib/linux/aarch64-mes-gcc"
+      "lib/linux/aarch64-mes-m2"
+      "lib/linux/aarch64-mes-mescc"
+      "lib/m2/aarch64"
+      "module/mescc/aarch64"
+    ];
+    files = [
+      "include/linux/aarch64/kernel-stat.h"
+      "include/linux/aarch64/signal.h"
+      "include/linux/aarch64/syscall.h"
+      "kaem.aarch64"
+      "lib/aarch64-mes-gcc/setjmp.c"
+      "lib/aarch64-mes-mescc/setjmp.c"
+      "lib/aarch64-mes/aarch64.M1"
+      "lib/linux/aarch64-mes-gcc/_exit.c"
+      "lib/linux/aarch64-mes-gcc/_write.c"
+      "lib/linux/aarch64-mes-gcc/crt1.c"
+      "lib/linux/aarch64-mes-gcc/crti.c"
+      "lib/linux/aarch64-mes-gcc/crtn.c"
+      "lib/linux/aarch64-mes-gcc/exit-42.S"
+      "lib/linux/aarch64-mes-gcc/hello-mes.S"
+      "lib/linux/aarch64-mes-gcc/syscall-internal.c"
+      "lib/linux/aarch64-mes-gcc/syscall.c"
+      "lib/linux/aarch64-mes-m2/_exit.c"
+      "lib/linux/aarch64-mes-m2/_write.c"
+      "lib/linux/aarch64-mes-m2/crt1.M1"
+      "lib/linux/aarch64-mes-m2/crt1.c"
+      "lib/linux/aarch64-mes-m2/syscall.c"
+      "lib/linux/aarch64-mes-mescc/_exit.c"
+      "lib/linux/aarch64-mes-mescc/_write.c"
+      "lib/linux/aarch64-mes-mescc/crt1.c"
+      "lib/linux/aarch64-mes-mescc/syscall-internal.c"
+      "lib/linux/aarch64-mes-mescc/syscall.c"
+      "lib/linux/aarch64-mes/elf64-0exit-42.hex2"
+      "lib/linux/aarch64-mes/elf64-0header.hex2"
+      "lib/linux/aarch64-mes/elf64-body-exit-42.hex2"
+      "lib/linux/aarch64-mes/elf64-body-hello-mes.hex2"
+      "lib/linux/aarch64-mes/elf64-footer-single-main.hex2"
+      "lib/linux/aarch64-mes/elf64-header.hex2"
+      "lib/m2/aarch64/ELF-aarch64.hex2"
+      "lib/m2/aarch64/aarch64_defs.M1"
+      "module/mescc/aarch64/as.scm"
+      "module/mescc/aarch64/info.scm"
+
+    ];
+  };
 
   nyacc = callPackage ./nyacc.nix { inherit nyacc; };
 
@@ -108,8 +154,7 @@ let
     ];
   };
 
-  # Fixes for bugs in the release.  The AArch64 branch carries all of them
-  # except the removal of va_arg8 as commits.
+  # Fixes for bugs in the release
   releaseFixups = ''
     # rax is used to indicate the syscall; we need to inform the assembler that rax should not be used to
     # pass the exit code as it would be overwritten
@@ -193,12 +238,75 @@ let
     replace --file ''${vsnprintf_c} --output ''${vsnprintf_c} --match-on "va_arg8" --replace-with "va_arg"
   '';
 
+  # Add the AArch64 port.  These are the changes of commits 4327eb76 ("lib:
+  # Add support for AArch64."), 8f7ce851 ("mes: Set arch correctly on
+  # aarch64.") and 0c0a7431 ("mescc: Implement aarch64 support.") on
+  # upstream's wip-aarch64 branch to existing files.
   aarch64Fixups = ''
-    # Get rid of va_arg8
-    vfprintf_c=lib/stdio/vfprintf.c
-    vsnprintf_c=lib/stdio/vsnprintf.c
-    replace --file ''${vfprintf_c} --output ''${vfprintf_c} --match-on "va_arg8" --replace-with "va_arg"
-    replace --file ''${vsnprintf_c} --output ''${vsnprintf_c} --match-on "va_arg8" --replace-with "va_arg"
+    ungz --file ${aarch64Port.src} --output ''${NIX_BUILD_TOP}/aarch64-port.tar
+    mkdir ''${NIX_BUILD_TOP}/aarch64-port
+    cd ''${NIX_BUILD_TOP}/aarch64-port
+    untar --non-strict --file ''${NIX_BUILD_TOP}/aarch64-port.tar
+    cd ''${MES_PREFIX}
+    ${lib.concatMapStringsSep "\n" (d: "mkdir -p ${d}") aarch64Port.directories}
+    ${lib.concatMapStringsSep "\n" (
+      f: "cp \${NIX_BUILD_TOP}/aarch64-port/mes/${f} ${f}"
+    ) aarch64Port.files}
+
+    fcntl_h=include/fcntl.h
+    replace --file ''${fcntl_h} --output ''${fcntl_h} --match-on "#ifdef __arm__" --replace-with "#if __arm__ || __aarch64__"
+
+    setjmp_h=include/setjmp.h
+    replace --file ''${setjmp_h} --output ''${setjmp_h} --match-on "#elif __riscv && (__GNUC__ || __TINYC__)" --replace-with "#elif __aarch64__ && (__GNUC__ || __TINYC__)
+    typedef struct
+    {
+      long __gprs[10]; /* Note: Keep in sync with lib/aarch64-mes-gcc/setjmp.c */
+      long __fp;
+      long __lr;
+      long __sp;
+      long __fprs[8]; /* Note: Keep in sync with lib/aarch64-mes-gcc/setjmp.c */
+    } __jmp_buf;
+    #elif __riscv && (__GNUC__ || __TINYC__)"
+
+    stdint_h=include/stdint.h
+    replace --file ''${stdint_h} --output ''${stdint_h} --match-on "#elif __x86_64__ || __riscv_xlen == 64" --replace-with "#elif __x86_64__ || __riscv_xlen == 64 || __aarch64__"
+
+    # AArch64 has uname but not newuname
+    uname_c=lib/linux/uname.c
+    replace --file ''${uname_c} --output ''${uname_c} --match-on "  return _sys_call1 (SYS_newuname, long_uts);" --replace-with "#if defined (SYS_newuname)
+      return _sys_call1 (SYS_newuname, long_uts);
+    #else
+      return _sys_call1 (SYS_uname, long_uts);
+    #endif"
+
+    mes_c=src/mes.c
+    replace --file ''${mes_c} --output ''${mes_c} --match-on "  arch = \"riscv64\";" --replace-with "  arch = \"riscv64\";
+    #elif __aarch64__
+      arch = \"aarch64\";"
+
+    mescc_scm=module/mescc/mescc.scm
+    replace --file ''${mescc_scm} --output ''${mescc_scm} --match-on "  #:use-module (mescc armv4 info)" --replace-with "  #:use-module (mescc armv4 info)
+      #:use-module (mescc aarch64 info)"
+    replace --file ''${mescc_scm} --output ''${mescc_scm} --match-on "(cond ((string-prefix? \"arm-mes-\" old-suffix) \".arm-mes-\")" --replace-with "(cond ((string-prefix? \"arm-mes-\" old-suffix) \".arm-mes-\")
+                                   ((string-prefix? \"aarch64-mes-\" old-suffix) \".aarch64-mes-\")"
+    replace --file ''${mescc_scm} --output ''${mescc_scm} --match-on "((equal? arch \"arm\") (cond" --replace-with "((equal? arch \"aarch64\") (cond ((equal? machine \"64\") \"aarch64\")))
+                          ((equal? arch \"arm\") (cond"
+    replace --file ''${mescc_scm} --output ''${mescc_scm} --match-on "(cond ((equal? arch \"arm\") (armv4-info))" --replace-with "(cond ((equal? arch \"arm\") (armv4-info))
+              ((equal? arch \"aarch64\") (aarch64-info))"
+    replace --file ''${mescc_scm} --output ''${mescc_scm} --match-on "'(\"__arm__=1\"))" --replace-with "'(\"__arm__=1\"))
+                      ((equal? arch \"aarch64\")
+                       '(\"__aarch64__=1\"))"
+    replace --file ''${mescc_scm} --output ''${mescc_scm} --match-on "\"riscv64\" \"x86_64\")) \"64\")" --replace-with "\"riscv64\" \"x86_64\" \"aarch64\")) \"64\")"
+    replace --file ''${mescc_scm} --output ''${mescc_scm} --match-on "(cond ((equal? arch \"arm\") \"arm.M1\")" --replace-with "(cond ((equal? arch \"arm\") \"arm.M1\")
+              ((equal? arch \"aarch64\") \"aarch64.M1\")"
+    replace --file ''${mescc_scm} --output ''${mescc_scm} --match-on "(cond ((equal? arch \"arm\") \"armv7l\")" --replace-with "(cond ((equal? arch \"arm\") \"armv7l\")
+                    ((equal? arch \"aarch64\") \"aarch64\")"
+    replace --file ''${mescc_scm} --output ''${mescc_scm} --match-on "(string-suffix? \".arm-mes-E\" o)" --replace-with "(string-suffix? \".arm-mes-E\" o)
+                        (string-suffix? \".aarch64-mes-E\" o)"
+    replace --file ''${mescc_scm} --output ''${mescc_scm} --match-on "(string-suffix? \".arm-mes-S\" o)" --replace-with "(string-suffix? \".arm-mes-S\" o)
+                        (string-suffix? \".aarch64-mes-S\" o)"
+    replace --file ''${mescc_scm} --output ''${mescc_scm} --match-on "(string-suffix? \".arm-mes-o\" o)" --replace-with "(string-suffix? \".arm-mes-o\" o)
+                        (string-suffix? \".aarch64-mes-o\" o)"
   '';
 
   srcPost =
@@ -223,7 +331,7 @@ let
 
         cp ${config_h} include/mes/config.h
 
-        ${if buildPlatform.isAarch64 then aarch64Fixups else releaseFixups}
+        ${releaseFixups}${lib.optionalString buildPlatform.isAarch64 aarch64Fixups}
         mkdir include/arch
         cp include/linux/${arch}/kernel-stat.h include/arch/kernel-stat.h
         cp include/linux/${arch}/signal.h include/arch/signal.h

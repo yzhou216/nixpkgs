@@ -11,16 +11,40 @@
 }:
 let
   pname = "tinycc-musl";
-  version = "unstable-2025-12-03";
-  rev = "cb41cbfe717e4c00d7bb70035cda5ee5f0ff9341";
-
-  src = fetchurl {
-    url = "https://github.com/tinycc/tinycc/archive/${rev}.tar.gz";
+  # AArch64 needs the assembler for AArch64, which is newer than the revision
+  # used elsewhere.  That revision also includes both fixes patched in below.
+  release = {
+    version = "unstable-2025-12-03";
+    rev = "cb41cbfe717e4c00d7bb70035cda5ee5f0ff9341";
     hash = "sha256-c4H5RKqSVc1WDoGSxbAkEkbSyD7qVLjrMXECmS/h4rs=";
   };
 
+  aarch64 = {
+    version = "unstable-2026-11-27";
+    rev = "79ba990875c3c316f8cd06672896063e38f40887";
+    hash = "sha256-L3m9gsk7PF9kI8zI9YZco8n1BosbcsN4JFy/I2RNcxM=";
+  };
+
+  inherit (if buildPlatform.isAarch64 then aarch64 else release) version rev;
+
+  src = fetchurl {
+    url = "https://github.com/tinycc/tinycc/archive/${rev}.tar.gz";
+    inherit (if buildPlatform.isAarch64 then aarch64 else release) hash;
+  };
+
+  releasePatches = ''
+    replace --file i386-asm.c --output i386-asm.c --match-on "switch(size)" --replace-with "if (reg >= 8) { cstr_printf(add_str, \"%%r%d%c\", reg, (size == 1) ? 'b' : ((size == 2) ? 'w' : ((size == 4) ? 'd' : ' '))); return; } switch(size)"
+
+    # If performing ptr + (-1) for example, the offset should be ptrdiff_t and not size_t
+    replace --file tccgen.c --output tccgen.c --match-on "vpush_type_size(pointed_type(&vtop[-1].type), &align);" --replace-with "vpush_type_size(pointed_type(&vtop[-1].type), &align); if (!(vtop[-1].type.t & VT_UNSIGNED)) gen_cast_s(VT_PTRDIFF_T);"
+  '';
+
+  # Run-time support for 128-bit long double on AArch64
+  libtcc1Extra = lib.optionalString buildPlatform.isAarch64 " lib-arm64.o";
+
   tccTarget =
     {
+      aarch64-linux = "ARM64";
       i686-linux = "I386";
       x86_64-linux = "X86_64";
     }
@@ -36,6 +60,7 @@ let
     license = lib.licenses.lgpl21Only;
     teams = [ lib.teams.minimal-bootstrap ];
     platforms = [
+      "aarch64-linux"
       "i686-linux"
       "x86_64-linux"
     ];
@@ -60,11 +85,7 @@ let
 
         # Patch
         ${lib.concatMapStringsSep "\n" (f: "patch -Np0 -i ${f}") patches}
-        replace --file i386-asm.c --output i386-asm.c --match-on "switch(size)" --replace-with "if (reg >= 8) { cstr_printf(add_str, \"%%r%d%c\", reg, (size == 1) ? 'b' : ((size == 2) ? 'w' : ((size == 4) ? 'd' : ' '))); return; } switch(size)"
-
-        # If performing ptr + (-1) for example, the offset should be ptrdiff_t and not size_t
-        replace --file tccgen.c --output tccgen.c --match-on "vpush_type_size(pointed_type(&vtop[-1].type), &align);" --replace-with "vpush_type_size(pointed_type(&vtop[-1].type), &align); if (!(vtop[-1].type.t & VT_UNSIGNED)) gen_cast_s(VT_PTRDIFF_T);"
-
+        ${lib.optionalString (!buildPlatform.isAarch64) releasePatches}
         # Configure
         touch config.h
 
@@ -105,7 +126,7 @@ let
         # libtcc1.a
         rm -f libtcc1.a
         tcc -c -D HAVE_CONFIG_H=1 lib/libtcc1.c
-        tcc -ar cr libtcc1.a libtcc1.o
+        ${lib.optionalString buildPlatform.isAarch64 "tcc -c -D HAVE_CONFIG_H=1 lib/lib-arm64.c\n"}tcc -ar cr libtcc1.a libtcc1.o${libtcc1Extra}
 
         # Rebuild tcc-musl with itself
         ./tcc-musl \
@@ -135,7 +156,7 @@ let
         rm -f libtcc1.a
         ./tcc-musl -c -D HAVE_CONFIG_H=1 lib/libtcc1.c
         ./tcc-musl -c -D HAVE_CONFIG_H=1 lib/alloca.S
-        ./tcc-musl -ar cr libtcc1.a libtcc1.o alloca.o
+        ${lib.optionalString buildPlatform.isAarch64 "./tcc-musl -c -D HAVE_CONFIG_H=1 lib/lib-arm64.c\n"}./tcc-musl -ar cr libtcc1.a libtcc1.o alloca.o${libtcc1Extra}
 
         # Install
         install -D tcc-musl $out/bin/tcc

@@ -147,7 +147,12 @@ lib.makeScope
         gcc4-cxx = callPackage ./gcc/4.cxx.nix {
           gcc = gcc4;
           gnumake = gnumake-musl;
-          gnutar = gnutar-musl;
+          # The source of GCC for AArch64 is an archive from git, which
+          # splits paths of over 100 bytes into the prefix and name fields
+          # of ustar.  GNU tar 1.12 ignores the prefix, so files of
+          # libstdc++ land in the wrong directory.  The C compiler of gcc4
+          # needs none of them.
+          gnutar = if hostPlatform.isAarch64 then gnutar-latest else gnutar-musl;
         };
 
         gcc10-unwrapped = callPackage ./gcc/10.nix {

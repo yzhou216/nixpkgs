@@ -16,8 +16,15 @@
   lit,
   gdb,
   unzip,
+  gdmd,
 
-  ldcBootstrap ? callPackage ./bootstrap.nix { },
+  # LDC is written in D.  On x86_64-linux, it is built with an LDC that GDC
+  # built from source, elsewhere with an upstream binary release.
+  ldcBootstrap ?
+    if stdenv.hostPlatform.system == "x86_64-linux" then
+      callPackage ./package.nix { ldcBootstrap = gdmd; }
+    else
+      callPackage ./bootstrap.nix { },
 }:
 
 let
@@ -150,10 +157,12 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   preFixup = ''
-    find $out/bin -type f -exec ${removeReferencesTo}/bin/remove-references-to -t ${ldcBootstrap} '{}' +
+    find $out/bin -type f -exec ${removeReferencesTo}/bin/remove-references-to ${
+      lib.concatMapStringsSep " " (output: "-t ${output}") ldcBootstrap.all
+    } '{}' +
   '';
 
-  disallowedReferences = [ ldcBootstrap ];
+  disallowedReferences = ldcBootstrap.all;
 
   meta = {
     description = "LLVM-based D compiler";

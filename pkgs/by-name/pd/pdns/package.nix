@@ -36,6 +36,8 @@ stdenv.mkDerivation (finalAttrs: {
   # redact configure flags from version output to reduce closure size
   patches = [ ./version.patch ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [ pkg-config ];
   buildInputs = [
     boost
@@ -65,6 +67,10 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.enableFeature true "tools")
     (lib.enableFeature true "ixfrdist")
     (lib.enableFeature true "systemd")
+    (lib.withFeatureAs true "mysql-config" (
+      lib.getExe' (lib.getDev mariadb-connector-c) "mysql_config"
+    ))
+    (lib.withFeatureAs true "odbc-config" (lib.getExe' unixodbc "odbc_config"))
     (lib.withFeature true "libsodium")
     (lib.withFeature true "sqlite3")
     (lib.withFeatureAs true "libcrypto" (lib.getDev openssl))
@@ -86,6 +92,8 @@ stdenv.mkDerivation (finalAttrs: {
       ]
     ))
     "--with-boost=${boost.dev}"
+    "ac_cv_path__libcurl_config=${lib.getExe' (lib.getDev curl) "curl-config"}"
+    "ac_cv_path_SYSTEMCTL=${lib.getExe' systemd "systemctl"}"
     "sysconfdir=/etc/pdns"
   ];
 
@@ -96,6 +104,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   enableParallelBuilding = true;
   doCheck = true;
+  # Required by configure for the remotebackend unit tests
+  nativeCheckInputs = [ curl ];
 
   passthru.tests = {
     nixos = nixosTests.powerdns;

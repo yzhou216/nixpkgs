@@ -9,6 +9,7 @@
   qmake,
   pkg-config,
   libxcrypt,
+  qtbase,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -52,8 +53,7 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail '/usr/bin' "$dev/bin"
   '';
 
-  # QMake doesn't handle strictDeps well
-  strictDeps = false;
+  strictDeps = true;
 
   nativeBuildInputs = [
     bison
@@ -64,6 +64,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   buildInputs = [
     libxcrypt
+    qtbase
   ];
 
   dontWrapQtApps = true;

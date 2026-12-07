@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   makeDesktopItem,
   fetchFromGitHub,
   fetchpatch,
@@ -45,6 +46,8 @@ stdenv.mkDerivation (finalAttrs: {
     ./lua55-for-loop-variables.patch
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     copyDesktopItems
@@ -52,6 +55,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of ipecurl and iperender-par
     cairo
     freetype
     ghostscriptX

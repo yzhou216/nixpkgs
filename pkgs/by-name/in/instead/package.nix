@@ -53,6 +53,8 @@ stdenv.mkDerivation (finalAttrs: {
     "-lgcc_s"
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     unzip
@@ -69,7 +71,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   postPatch = ''
     substituteInPlace configure.sh \
-      --replace-fail "/tmp/sdl-test" $(mktemp)
+      --replace-fail "/tmp/sdl-test" $(mktemp) \
+      --replace-fail "sdl2-config" "${lib.getExe' (lib.getDev SDL2) "sdl2-config"}"
   '';
 
   configurePhase = ''

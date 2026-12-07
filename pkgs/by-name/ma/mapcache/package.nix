@@ -35,6 +35,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-Cc8I2TWS+YZh8gFwpaCKVkXyyNqg0MKlfxkSMv3WjgE=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
@@ -71,6 +73,7 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.cmakeBool "WITH_GEOTIFF" true)
     (lib.cmakeBool "WITH_PCRE2" true)
     (lib.cmakeFeature "APACHE_MODULE_DIR" "${placeholder "out"}/modules")
+    (lib.cmakeFeature "APR_CONFIG_BIN" (lib.getExe' (lib.getDev apr) "apr-1-config"))
   ];
 
   env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.hostPlatform.isDarwin "-std=c99";

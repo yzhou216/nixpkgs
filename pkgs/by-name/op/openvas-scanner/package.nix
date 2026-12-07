@@ -43,16 +43,19 @@ stdenv.mkDerivation (finalAttrs: {
 
   env.NIX_CFLAGS_COMPILE = "-Wno-error=discarded-qualifiers -Wno-error=sign-compare";
 
+  strictDeps = true;
+
   nativeBuildInputs = [
+    bison
     cmake
     git
     doxygen
+    net-snmp # net-snmp-config
     pandoc
     pkg-config
   ];
 
   buildInputs = [
-    bison
     curl
     file
     glib

@@ -5,6 +5,7 @@
   autoPatchelfHook,
   makeWrapper,
   unzip,
+  bashNonInteractive,
   libGL,
   libice,
   libsm,
@@ -25,6 +26,7 @@ stdenv.mkDerivation {
 
   sourceRoot = ".";
 
+  strictDeps = true;
   nativeBuildInputs = [
     autoPatchelfHook
     makeWrapper
@@ -32,6 +34,7 @@ stdenv.mkDerivation {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of RunRoR
     libGL
     libice
     libsm

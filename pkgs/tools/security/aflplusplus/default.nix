@@ -69,6 +69,8 @@ let
 
     enableParallelBuilding = true;
 
+    strictDeps = true;
+
     # Note: libcgroup isn't needed for building, just for the afl-cgroup
     # script.
     nativeBuildInputs = [
@@ -76,6 +78,7 @@ let
       which
       clang
       gcc
+      python3 # python3-config for Python custom mutator support
     ];
     buildInputs = [
       llvm
@@ -138,15 +141,19 @@ let
     makeFlags = [
       "PREFIX=${placeholder "out"}"
       "USE_BINDIR=0"
+      "LLVM_CONFIG=${lib.getExe' (lib.getDev llvm) "llvm-config"}"
+      "AFL_REAL_LD=${lib.getExe' llvmPackages.bintools "ld.lld"}"
     ];
 
     buildPhase = ''
       runHook preBuild
 
-      common="$makeFlags -j$NIX_BUILD_CORES"
-      make distrib $common
-      make -C qemu_mode/libcompcov $common
-      make -C qemu_mode/unsigaction $common
+      local common=()
+      concatTo common makeFlags
+      common+=("-j$NIX_BUILD_CORES")
+      make distrib "''${common[@]}"
+      make -C qemu_mode/libcompcov "''${common[@]}"
+      make -C qemu_mode/unsigaction "''${common[@]}"
 
       runHook postBuild
     '';
@@ -206,8 +213,9 @@ let
     nativeInstallCheckInputs = [
       perl
       file
-      cmocka
     ];
+
+    installCheckInputs = [ cmocka ];
 
     doInstallCheck = true;
     installCheckPhase = ''

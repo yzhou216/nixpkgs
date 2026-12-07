@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   openssl,
   zlib,
   asciidoc,
@@ -42,6 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   separateDebugInfo = true;
 
+  strictDeps = true;
   nativeBuildInputs = [
     pkg-config
     asciidoc
@@ -51,6 +53,7 @@ stdenv.mkDerivation (finalAttrs: {
     wrapPython
   ]);
   buildInputs = [
+    bashNonInteractive # Shebangs of filter scripts
     openssl
     zlib
     libxml2

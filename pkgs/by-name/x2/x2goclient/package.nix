@@ -35,6 +35,8 @@ stdenv.mkDerivation (finalAttrs: {
     openssh
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     libsForQt5.wrapQtAppsHook

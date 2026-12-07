@@ -42,6 +42,8 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-pbMkzwxgKc4vjFhBeOf513hFytYiTPST19L8Nq4CVTg=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoconf
     autoconf-archive

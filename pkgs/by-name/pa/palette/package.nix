@@ -2,6 +2,7 @@
   appstream,
   desktop-file-utils,
   fetchFromGitLab,
+  gettext,
   lib,
   libadwaita,
   meson,
@@ -25,9 +26,12 @@ stdenv.mkDerivation (finalAttrs: {
     fetchSubmodules = true;
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     appstream
     desktop-file-utils
+    gettext
     meson
     ninja
     pkg-config

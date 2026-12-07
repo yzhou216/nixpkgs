@@ -20,6 +20,7 @@
 
   acl,
   appstream,
+  bashNonInteractive,
   breezy,
   binutils-unwrapped,
   bzip2,
@@ -93,9 +94,18 @@ stdenv.mkDerivation (finalAttrs: {
     ./fix-test-prefix.patch
   ];
 
+  postPatch = ''
+    # Use the host debugedit, whose path gets embedded
+    substituteInPlace meson.build \
+      --replace-fail "find_program('debugedit'" "find_program('${lib.getExe' debugedit "debugedit"}'"
+  '';
+
+  strictDeps = true;
+
   nativeBuildInputs = [
     meson
     ninja
+    appstream # appstreamcli compose check
     docbook_xml_dtd_45
     docbook_xsl
     gettext
@@ -108,7 +118,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   buildInputs = [
     acl
-    appstream
+    bashNonInteractive # Shebangs of installed tests
     bzip2
     curl
     debugedit

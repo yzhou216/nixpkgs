@@ -41,6 +41,8 @@ stdenv.mkDerivation rec {
     fetchSubmodules = true;
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     python3
     python3.pkgs.pip
@@ -49,6 +51,10 @@ stdenv.mkDerivation rec {
     python3.pkgs.wrapPython
     pkg-config
     ensureNewerSourcesForZipFilesHook
+    nasm
+    autoconf
+    automake
+    libtool
   ];
 
   buildInputs = [
@@ -67,10 +73,6 @@ stdenv.mkDerivation rec {
     ncurses
     zlib
     zstd
-    nasm
-    autoconf
-    automake
-    libtool
   ];
 
   propagatedBuildInputs = [

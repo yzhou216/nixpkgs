@@ -34,13 +34,15 @@ stdenv.mkDerivation (finalAttrs: {
 
   outputs = [ "out" ] ++ lib.optional audaciousSupport "audacious";
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
-    gtk3
   ];
 
   buildInputs = [
+    gtk3
     mpg123
     ffmpeg
     libvorbis

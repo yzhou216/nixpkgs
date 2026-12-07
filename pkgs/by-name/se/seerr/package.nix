@@ -38,6 +38,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   buildInputs = [ sqlite ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     python3
     python3Packages.distutils

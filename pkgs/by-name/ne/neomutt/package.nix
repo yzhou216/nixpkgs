@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchFromGitHub,
   gettext,
   makeWrapper,
@@ -56,6 +57,7 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   buildInputs = [
+    bashNonInteractive # Shebang of credentials.sh
     cyrus_sasl
     gss
     gpgme
@@ -72,6 +74,8 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optional enableLua lua
   ++ lib.optional withNotmuch notmuch;
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     docbook_xsl
     docbook_xml_dtd_42
@@ -79,6 +83,7 @@ stdenv.mkDerivation (finalAttrs: {
     libxml2
     libxslt.bin
     makeWrapper
+    perl # gen-map-doc
     tcl
     which
     zlib
@@ -110,6 +115,7 @@ stdenv.mkDerivation (finalAttrs: {
     "--enable-autocrypt"
     "--gpgme"
     "--gss"
+    "--with-gss=${lib.getDev libkrb5}"
     "--lmdb"
     "--ssl"
     "--sasl"

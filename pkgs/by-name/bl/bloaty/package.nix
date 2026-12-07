@@ -53,9 +53,12 @@ stdenv.mkDerivation {
     rm -rf tests/wasm
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
+    protobuf # protoc
   ];
 
   buildInputs = [

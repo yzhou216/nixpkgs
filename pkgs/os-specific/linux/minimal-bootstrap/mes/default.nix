@@ -124,6 +124,18 @@ let
         replace --file ''${link_c} --output ''${link_c} --match-on "_sys_call4" --replace-with "_sys_call5"
         replace --file ''${link_c} --output ''${link_c} --match-on "AT_FDCWD, (long) new_name" --replace-with "AT_FDCWD, (long) new_name, 0"
 
+        # M2-Planet's int is 64 bits wide on 64-bit platforms, and the kernel
+        # sets only the low 32 bits of the status.  So mes-m2 reads garbage
+        # in the upper half, and on riscv64 mescc then takes the M1 and hex2
+        # it runs for failures.  Backported from GNU Mes 0.27.2, commit
+        # ecbc87b85779891649cd3186a568c3bdffdf93c4.
+        wait4_c=lib/linux/wait4.c
+        replace --file ''${wait4_c} --output ''${wait4_c} --match-on "return _sys_call4 (SYS_wait4," --replace-with "
+        #if __M2__
+          *long_status_ptr = 0;
+        #endif
+          return _sys_call4 (SYS_wait4,"
+
         # wrong syscall number used for nanosleep.
         amd64_syscall_h=include/linux/x86_64/syscall.h
         replace --file ''${amd64_syscall_h} --output ''${amd64_syscall_h} --match-on "SYS_nanosleep 0x33" --replace-with "SYS_nanosleep 0x23"

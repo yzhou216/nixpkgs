@@ -23,6 +23,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-JiSBnS3/EFupUuobXPEutvSSbUlRd0pBkHaZ4vVnaGw=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoconf
     automake
@@ -54,9 +56,15 @@ stdenv.mkDerivation (finalAttrs: {
   configureFlags = [
     "--with-thepeg=${thepeg}"
     "--with-boost=${lib.getDev boost}"
+    "--with-fastjet=${fastjet}"
   ];
 
   enableParallelBuilding = true;
+
+  # herwig-config runs on the build platform
+  postFixup = ''
+    patchShebangs --build $out/bin/herwig-config
+  '';
 
   meta = {
     description = "Multi-purpose particle physics event generator";

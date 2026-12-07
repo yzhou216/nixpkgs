@@ -74,6 +74,8 @@ stdenv.mkDerivation (finalAttrs: {
     patchShebangs documentation/make_*
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
@@ -201,6 +203,8 @@ stdenv.mkDerivation (finalAttrs: {
   postFixup = ''
     substituteInPlace $out/bin/fltk-config \
       --replace-fail "/$out/" "/"
+    # fltk-config runs on the build platform
+    patchShebangs --build $out/bin/fltk-config
   '';
 
   passthru.updateScript = nix-update-script {

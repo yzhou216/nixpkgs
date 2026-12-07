@@ -10,9 +10,19 @@
   callPackage,
   kaem,
   tinycc-bootstrappable,
+  buildPlatform,
 }:
 let
   inherit (callPackage ./common.nix { }) buildTinyccMes;
+
+  # Runtime support in libtcc1.a, a subset of what TinyCC's lib/Makefile puts
+  # there.  RISC-V takes the software long double routines of lib-arm64.c in
+  # place of libtcc1.c.
+  libtccNames = (if buildPlatform.isRiscV64 then [ "lib-arm64.c" ] else [ "libtcc1.c" ]) ++ [
+    "alloca.S"
+  ];
+  libtccSources = map (name: "${src}/lib/${name}") libtccNames;
+  libtccObjects = map (name: "${lib.head (lib.splitString "." name)}.o") libtccNames;
 
   version = "unstable-2025-12-03";
   rev = "cb41cbfe717e4c00d7bb70035cda5ee5f0ff9341";
@@ -47,6 +57,7 @@ let
     platforms = [
       "i686-linux"
       "x86_64-linux"
+      "riscv64-linux"
     ];
   };
 
@@ -77,14 +88,7 @@ let
       "-I ${tccdefs}"
       "-D CONFIG_TCC_SEMLOCK=0"
     ];
-    libtccSources = [
-      "${src}/lib/libtcc1.c"
-      "${src}/lib/alloca.S"
-    ];
-    libtccObjects = [
-      "libtcc1.o"
-      "alloca.o"
-    ];
+    inherit libtccSources libtccObjects;
     libtccBuildOptions = [
       "-D HAVE_FLOAT=1"
       "-D HAVE_LONG_LONG=1"
@@ -108,14 +112,7 @@ buildTinyccMes {
     "-I ${tccdefs}"
     "-D CONFIG_TCC_SEMLOCK=0"
   ];
-  libtccSources = [
-    "${src}/lib/libtcc1.c"
-    "${src}/lib/alloca.S"
-  ];
-  libtccObjects = [
-    "libtcc1.o"
-    "alloca.o"
-  ];
+  inherit libtccSources libtccObjects;
   libtccBuildOptions = [
     "-D HAVE_FLOAT=1"
     "-D HAVE_LONG_LONG=1"

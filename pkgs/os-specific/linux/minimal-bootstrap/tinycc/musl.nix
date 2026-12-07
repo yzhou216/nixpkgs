@@ -23,8 +23,13 @@ let
     {
       i686-linux = "I386";
       x86_64-linux = "X86_64";
+      riscv64-linux = "RISCV64";
     }
     .${buildPlatform.system};
+
+  # RISC-V takes the software long double routines of lib-arm64.c in place of
+  # libtcc1.c, as in TinyCC's lib/Makefile
+  libtcc1Name = if buildPlatform.isRiscV64 then "lib-arm64" else "libtcc1";
 
   patches = [
     ./static-link.patch
@@ -38,6 +43,7 @@ let
     platforms = [
       "i686-linux"
       "x86_64-linux"
+      "riscv64-linux"
     ];
   };
 
@@ -104,8 +110,8 @@ let
           tcc.c
         # libtcc1.a
         rm -f libtcc1.a
-        tcc -c -D HAVE_CONFIG_H=1 lib/libtcc1.c
-        tcc -ar cr libtcc1.a libtcc1.o
+        tcc -c -D HAVE_CONFIG_H=1 lib/${libtcc1Name}.c
+        tcc -ar cr libtcc1.a ${libtcc1Name}.o
 
         # Rebuild tcc-musl with itself
         ./tcc-musl \
@@ -133,9 +139,9 @@ let
           tcc.c
         # libtcc1.a
         rm -f libtcc1.a
-        ./tcc-musl -c -D HAVE_CONFIG_H=1 lib/libtcc1.c
+        ./tcc-musl -c -D HAVE_CONFIG_H=1 lib/${libtcc1Name}.c
         ./tcc-musl -c -D HAVE_CONFIG_H=1 lib/alloca.S
-        ./tcc-musl -ar cr libtcc1.a libtcc1.o alloca.o
+        ./tcc-musl -ar cr libtcc1.a ${libtcc1Name}.o alloca.o
 
         # Install
         install -D tcc-musl $out/bin/tcc

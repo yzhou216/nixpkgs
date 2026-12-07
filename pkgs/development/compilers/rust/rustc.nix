@@ -30,6 +30,9 @@
   libffi,
   withBundledLLVM ? false,
   enableRustcDev ? true,
+  # Build only a toolchain for bootstrapping rustc: rustc, rustdoc and cargo
+  # for the host platform, without documentation.
+  forBootstrap ? false,
   version,
   sha256,
   patches ? [ ],
@@ -54,7 +57,7 @@ let
   useLLVM = stdenv.targetPlatform.useLLVM or false;
 in
 stdenv.mkDerivation (finalAttrs: {
-  pname = "${targetPackages.stdenv.cc.targetPrefix}rustc";
+  pname = "${targetPackages.stdenv.cc.targetPrefix}rustc${optionalString forBootstrap "-bootstrap"}";
   inherit version;
 
   src = fetchurl {
@@ -148,8 +151,17 @@ stdenv.mkDerivation (finalAttrs: {
       # attempts to download the missing source tarball
       "--set=build.rustfmt=${rustfmt}/bin/rustfmt"
     ]
+    ++ (
+      if forBootstrap then
+        [
+          "--enable-extended"
+          "--tools=rustdoc,cargo"
+          "--disable-docs"
+        ]
+      else
+        [ "--tools=rustc,rustdoc,rust-analyzer-proc-macro-srv" ]
+    )
     ++ [
-      "--tools=rustc,rustdoc,rust-analyzer-proc-macro-srv"
       "--enable-rpath"
       "--enable-vendor"
       # For Nixpkgs it makes more sense to use stdenv's linker than
@@ -161,7 +173,7 @@ stdenv.mkDerivation (finalAttrs: {
       "--target=${
         concatStringsSep "," (
           # Other targets that don't need any extra dependencies to build.
-          optionals (!fastCross) [
+          optionals (!fastCross && !forBootstrap) [
             "wasm32-unknown-unknown"
             "wasm32v1-none"
             "bpfel-unknown-none"

@@ -318,6 +318,17 @@ let
     lstat_c=lib/linux/lstat.c
     replace --file ''${lstat_c} --output ''${lstat_c} --match-on "(long) statbuf, 0);" --replace-with "(long) statbuf, AT_SYMLINK_NOFOLLOW);"
 
+    # The C library defines wchar_t as int, which conflicts with the
+    # stddef.h of a compiler whose wchar_t is another type, such as the
+    # unsigned int of GCC and TinyCC on AArch64.  Use the type of the
+    # compiler when it gives one.  Not submitted upstream yet.
+    types_h=include/sys/types.h
+    replace --file ''${types_h} --output ''${types_h} --match-on "typedef int wchar_t;" --replace-with "#ifdef __WCHAR_TYPE__
+    typedef __WCHAR_TYPE__ wchar_t;
+    #else
+    typedef int wchar_t;
+    #endif"
+
     # MesCC never releases the register that holds the value of a switch
     # expression, so it stays allocated after the switch, also into the next
     # function.  AArch64 has few registers, so the leak quickly spills

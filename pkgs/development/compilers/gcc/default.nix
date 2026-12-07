@@ -9,6 +9,7 @@
   langCC ? true,
   langFortran ? false,
   langAda ? false,
+  langD ? false,
   langObjC ? stdenv.targetPlatform.isDarwin,
   langObjCpp ? stdenv.targetPlatform.isDarwin,
   langGo ? false,
@@ -155,6 +156,7 @@ let
       isl
       is13
       langAda
+      langD
       langC
       langCC
       langFortran
@@ -400,6 +402,7 @@ pipe
           langObjC
           langObjCpp
           langAda
+          langD
           langFortran
           langGo
           version
@@ -413,6 +416,14 @@ pipe
           ++ optionals langFortran [
             "fortify"
             "format"
+          ]
+          # These add options of the C family, which GDC does not take
+          ++ optionals langD [
+            "fortify"
+            "format"
+            "glibcxxassertions"
+            "libcxxhardeningextensive"
+            "libcxxhardeningfast"
           ];
       };
 

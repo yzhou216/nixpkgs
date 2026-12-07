@@ -15,25 +15,31 @@
 let
   inherit (callPackage ./common.nix { }) buildTinyccMes;
 
-  # AArch64 needs the assembler for AArch64, which is newer than the revision
-  # used elsewhere.  That revision also includes both fixes patched in below.
-  release = {
+  release = rec {
     version = "unstable-2025-12-03";
     rev = "cb41cbfe717e4c00d7bb70035cda5ee5f0ff9341";
+    url = "https://github.com/tinycc/tinycc/archive/${rev}.tar.gz";
     hash = "sha256-c4H5RKqSVc1WDoGSxbAkEkbSyD7qVLjrMXECmS/h4rs=";
+    dir = "tinycc-${rev}";
   };
 
-  aarch64 = {
-    version = "unstable-2026-11-27";
-    rev = "79ba990875c3c316f8cd06672896063e38f40887";
-    hash = "sha256-L3m9gsk7PF9kI8zI9YZco8n1BosbcsN4JFy/I2RNcxM=";
+  # The assembler for AArch64 of upstream lacks instructions and register
+  # names that the inline assembly of the Mes C library uses.  This branch by
+  # Aleksi Hannula has an assembler that covers them, a run-time library for
+  # AArch64 that does not need the C library, and both fixes patched in below.
+  aarch64 = rec {
+    version = "unstable-2026-02-05";
+    rev = "29ff4ffc77f99f7938e0388ea32b2c01ee083a1c";
+    url = "https://codeberg.org/aleksi/tinycc/archive/${rev}.tar.gz";
+    hash = "sha256-W+xvS8tumpNdICJI5A/T0z4NskAhpqvDt03RzUN2IXg=";
+    dir = "tinycc";
   };
 
-  inherit (if buildPlatform.isAarch64 then aarch64 else release) version rev;
+  source = if buildPlatform.isAarch64 then aarch64 else release;
+  inherit (source) version;
 
   tarball = fetchurl {
-    url = "https://github.com/tinycc/tinycc/archive/${rev}.tar.gz";
-    inherit (if buildPlatform.isAarch64 then aarch64 else release) hash;
+    inherit (source) url hash;
   };
 
   releasePatches = ''
@@ -42,6 +48,19 @@ let
     # If performing ptr + (-1) for example, the offset should be ptrdiff_t and not size_t
     replace --file tccgen.c --output tccgen.c --match-on "vpush_type_size(pointed_type(&vtop[-1].type), &align);" --replace-with "vpush_type_size(pointed_type(&vtop[-1].type), &align); if (!(vtop[-1].type.t & VT_UNSIGNED)) gen_cast_s(VT_PTRDIFF_T);"
   '';
+
+  # The assembler pads code to an alignment with zeros, which do not decode
+  # to an instruction on AArch64, and musl falls through such padding.  Pad
+  # code with NOPs instead, as GNU as and the assembler of upstream do.  Not
+  # submitted to the branch yet.
+  aarch64Patches = ''
+    replace --file tccasm.c --output tccasm.c --match-on "int n, offset, v, size, tok1;" --replace-with "int n, offset, v, size, tok1 = 0;"
+    replace --file tccasm.c --output tccasm.c --match-on "memset(ptr, v, size);" --replace-with "memset(ptr, v, size);
+                if (tok1 == TOK_ASMDIR_align && v == 0 && (sec->sh_flags & SHF_EXECINSTR) && !(ind & 3))
+                    for (offset = 0; offset + 4 <= size; offset += 4)
+                        write32le(ptr + offset, 0xd503201f);"
+  '';
+
   src =
     (kaem.runCommand "tinycc-${version}-source" { } ''
       ungz --file ${tarball} --output tinycc.tar
@@ -50,11 +69,11 @@ let
       untar --file ''${NIX_BUILD_TOP}/tinycc.tar
 
       # Patch
-      cd tinycc-${rev}
+      cd ${source.dir}
       # Static link by default
       replace --file libtcc.c --output libtcc.c --match-on "s->ms_extensions = 1;" --replace-with "s->ms_extensions = 1; s->static_link = 1;"
-      ${lib.optionalString (!buildPlatform.isAarch64) releasePatches}'')
-    + "/tinycc-${rev}";
+      ${if buildPlatform.isAarch64 then aarch64Patches else releasePatches}'')
+    + "/${source.dir}";
 
   meta = {
     description = "Small, fast, and embeddable C compiler and interpreter";

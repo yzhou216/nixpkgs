@@ -1,0 +1,32 @@
+The path of the running executable on FreeBSD, where get_executable_path()
+returned NULL.  mhs then fell back to argv[0] and, started through the bin/mhs
+symlink of an installation, looked for its libraries next to the symlink
+instead of next to the program.
+
+--- a/src/runtime/unix/extra.c
++++ b/src/runtime/unix/extra.c
+@@ -279,6 +279,9 @@
+ #elif defined(__APPLE__) && defined(__MACH__)
+ #include <mach-o/dyld.h>
+ #include <limits.h>
++#elif defined(__FreeBSD__)
++#include <sys/auxv.h>
++#include <limits.h>
+ #endif
+ 
+ /* Return path to executable as a null-terminated UTF-8 string. */
+@@ -303,6 +306,14 @@
+     free(buf);
+     return NULL;
+ 
++#elif defined(__FreeBSD__)
++    /* The path the program was started by, which the kernel passes in the
++       auxiliary vector, as it does for the run-time linker's $ORIGIN */
++    char buf[PATH_MAX];
++    if (elf_aux_info(AT_EXECPATH, buf, sizeof buf) != 0)
++      return NULL;
++    return realpath(buf, NULL);
++
+ #else  /* Unsupported */
+     return NULL;
+ #endif

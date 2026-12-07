@@ -30,6 +30,7 @@ let
     patches = [
       ./patches/hugs.patch
       ./patches/hugs-viewpatterns.patch
+      ./patches/freebsd-executable-path.patch
     ];
 
     # The source contains pre-compiled files

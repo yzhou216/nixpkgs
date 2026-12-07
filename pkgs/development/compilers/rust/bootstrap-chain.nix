@@ -1,7 +1,8 @@
 # Toolchains for bootstrapping rustc from source instead of upstream's
 # binaries.  mrustc builds rustc 1.90 (mrustc-bootstrap), and each release
 # below builds with the one before it, as upstream builds each release with
-# the previous one.  Every release here supports LLVM 21.
+# the previous one.  LLVM 21 is the only version that all of them support:
+# 1.96 and later need at least LLVM 21, and 1.91 to 1.94 support at most 21.
 {
   lib,
   callPackage,

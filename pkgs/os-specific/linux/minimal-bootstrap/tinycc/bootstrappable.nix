@@ -19,8 +19,8 @@
 let
   inherit (callPackage ./common.nix { }) buildTinyccMes recompileLibc;
 
-  version = "unstable-2024-07-07";
-  rev = "ea3900f6d5e71776c5cfabcabee317652e3a19ee";
+  version = "unstable-2026-11-04";
+  rev = "7ae10d0a5e85e424f79324ab0be26921b5532d4a";
 
   arch =
     {
@@ -40,7 +40,7 @@ let
 
   tarball = fetchurl {
     url = "https://gitlab.com/janneke/tinycc/-/archive/${rev}/tinycc-${rev}.tar.gz";
-    sha256 = "sha256-16JBGJATAWP+lPylOi3+lojpdv0SR5pqyxOV2PiVx0A=";
+    sha256 = "sha256-oUlCP8yzeRbZk2dI8XfSpU5+5cNCpWxV1mif17CVNO4=";
   };
   src =
     (kaem.runCommand "tinycc-bootstrappable-${version}-source" { } ''
@@ -56,34 +56,6 @@ let
 
       # Static link by default
       replace --file libtcc.c --output libtcc.c --match-on "s->ms_extensions = 1;" --replace-with "s->ms_extensions = 1; s->static_link = 1;"
-
-      # TODO: may not need following patches for mes 0.28.
-      # Or maybe we don't need tinycc-bootstrappable for mes 0.28?
-
-      # mes-libc depends on max_align_t in stddef.h, which is not provided by tinycc-boot
-      replace --file include/stddef.h --output include/stddef.h --match-on "void *alloca" --replace-with "
-        typedef union { long double ld; long long ll; } max_align_t;
-        void *alloca
-      "
-      # VLA is broken in mescc 0.27.1. alloca is not available either. Let's just use malloc and leak on x86_64.
-      replace --file x86_64-gen.c --output x86_64-gen.c --match-on "char _onstack[nb_args], *onstack = _onstack;" --replace-with "char *onstack = tcc_malloc(nb_args);"
-
-      # Abort is not provided by mescc
-      replace --file x86_64-gen.c --output x86_64-gen.c --match-on "abort();" --replace-with "/* abort(); */"
-
-      # Work around bug in mescc.
-      replace --file x86_64-gen.c --output x86_64-gen.c --match-on "g(vtop->c.i & (ll ? 63 : 31));" --replace-with "if (ll) g(vtop->c.i & 63); else g(vtop->c.i & 31);"
-
-      # Normally tinycc only performs relocations on the PLT when creating a dynamically-linked executable.
-      # This is fine for most targets because a PLT is not generated. But on x86_64 we do generate a PLT and hence
-      # we must assure plt->got references are appropriately relocated.
-      # This patch is applied even if we aren't targeting x86_64. Because there's no PLT outside x86_64, it's basically a no-op.
-      replace --file tccelf.c --output tccelf.c --match-on "fill_got(s1);" --replace-with "
-      {
-        fill_got(s1);
-        relocate_plt(s1);
-      }
-      "
     '')
     + "/tinycc-${rev}";
 

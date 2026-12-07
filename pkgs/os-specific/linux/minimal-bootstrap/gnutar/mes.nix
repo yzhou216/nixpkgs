@@ -47,10 +47,20 @@ bash.runCommand "${pname}-${version}"
     rm tar.tar
     cd tar-${version}
 
-    # untar drops mtimes and +x on autotools helpers, restore them so
-    # parallel builds don't trip into automake regeneration.
-    touch Makefile.in Makefile aclocal.m4 config.h.in configure 2>/dev/null || true
-    for f in */Makefile.in; do touch "$f" 2>/dev/null || true; done
+    # untar drops mtimes, so each file has the time it was written at, and on
+    # a slow machine a source such as lib/getdate.y can be newer than the file
+    # generated from it.  Give every file the same time, so that make takes
+    # the generated files as up to date.  untar also drops +x on autotools
+    # helpers, restore it.
+    touchTree() {
+      local f
+      for f in "$1"/*; do
+        [ -e "$f" ] || continue
+        if [ -d "$f" ]; then touchTree "$f"; fi
+        touch -r configure "$f"
+      done
+    }
+    touchTree .
     chmod +x configure config.guess config.sub install-sh missing compile \
       depcomp mkinstalldirs help2man 2>/dev/null || true
     [ -d build-aux ] && chmod +x build-aux/* 2>/dev/null || true

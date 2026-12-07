@@ -3,6 +3,7 @@
   stdenv,
   fetchurl,
   fetchpatch,
+  bashNonInteractive,
   libtool,
   autoconf,
   automake,
@@ -33,6 +34,8 @@ stdenv.mkDerivation rec {
     hash = "sha256-oBpbzajFtz5Z3aNJT9E+X+xdtqodrXgsPMO7V/FjNDU=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     libtool
     autoconf
@@ -43,6 +46,9 @@ stdenv.mkDerivation rec {
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     fixDarwinDylibNames
   ];
+
+  # Shebang of ecl-config
+  buildInputs = [ bashNonInteractive ];
 
   propagatedBuildInputs = [
     libffi

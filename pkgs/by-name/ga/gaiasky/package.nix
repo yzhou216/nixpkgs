@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromCodeberg,
+  bashNonInteractive,
   gradle_9,
   makeBinaryWrapper,
   jdk25,
@@ -37,6 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-ElVtKGa4qc+Xa1zNb63CP6N0Vf64DczIL9dPB9fHL3s=";
   };
 
+  strictDeps = true;
   nativeBuildInputs = [
     gradle_9
     makeBinaryWrapper
@@ -45,6 +47,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of AppRun
     jre
     libGL
   ];

@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   caddy,
   asciidoctor,
   file,
@@ -27,7 +28,11 @@ stdenv.mkDerivation (finalAttrs: {
   server = "${caddy}/bin/caddy";
   linkcheck = "${linkchecker}/bin/linkchecker";
 
+  strictDeps = true;
   nativeBuildInputs = [ asciidoctor ];
+
+  # Shebangs of share/styx-src/scripts/run-tests and update-doc
+  buildInputs = [ bashNonInteractive ];
 
   outputs = [
     "out"

@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitLab,
+  bashNonInteractive,
   eigen,
   makeWrapper,
   python3,
@@ -39,6 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   env.PYTHON = "python3";
 
+  strictDeps = true;
   nativeBuildInputs = [
     python3
     python3.pkgs.cython
@@ -48,6 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
     makeWrapper
   ];
   buildInputs = [
+    bashNonInteractive # Shebang of prof2-config
     python3
     eigen
   ];

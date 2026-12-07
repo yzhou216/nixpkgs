@@ -5,6 +5,7 @@
   fetchpatch,
   makeWrapper,
 
+  bashNonInteractive,
   cmake,
   curl,
   freetype,
@@ -45,12 +46,14 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail 'OSSIM_GIT_REVISION_NUMBER "UNKNOWN"' 'OSSIM_GIT_REVISION_NUMBER "${finalAttrs.version}"'
   '';
 
+  strictDeps = true;
   nativeBuildInputs = [
     cmake
     makeWrapper
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of ossim-config
     curl
     freetype
     geos

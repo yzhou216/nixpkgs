@@ -136,6 +136,9 @@ stdenv.mkDerivation rec {
     runHook postInstall
   '';
 
+  # The platforms that rustc can target, as with upstream's binaries
+  passthru = import ../rust/target-platforms.nix { inherit lib; };
+
   meta = {
     inherit (src.meta) homepage;
     description = "Minimal build of Rust";

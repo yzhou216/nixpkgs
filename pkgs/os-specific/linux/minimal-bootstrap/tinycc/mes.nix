@@ -68,6 +68,17 @@ let
               case TOK_ASM_sraw: token = TOK_ASM_sraiw; break;
               }
           }"
+
+      # Like GNU as, take fscsr and fsrm without a destination register, as in
+      # "fscsr t1" of musl's src/fenv/riscv64/fenv.S.  Not upstream yet.
+      replace --file riscv64-asm.c --output riscv64-asm.c --match-on "parse_operands(s1, &ops[0], 2);" --replace-with "parse_operand(s1, &ops[0]);
+          if (tok == ',' || (token != TOK_ASM_fscsr && token != TOK_ASM_fsrm)) {
+              skip(',');
+              parse_operand(s1, &ops[1]);
+          } else {
+              ops[1] = ops[0];
+              ops[0] = zero;
+          }"
     '')
     + "/tinycc-${rev}";
 

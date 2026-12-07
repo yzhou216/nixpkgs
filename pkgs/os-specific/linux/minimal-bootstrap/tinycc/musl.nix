@@ -109,6 +109,11 @@ let
                 ops[0] = zero;
             }"
 
+        # Like GNU as, link the return address in the call pseudo-instruction,
+        # which TinyCC assembled as a jump that loses it, as in "call setjmp" of
+        # musl's src/signal/riscv64/sigsetjmp.s.  Not upstream yet.
+        replace --file riscv64-asm.c --output riscv64-asm.c --match-on "asm_emit_opcode(0x67 | (0 << 12) | ENCODE_RS1(1));" --replace-with "asm_emit_opcode(0x67 | (0 << 12) | ENCODE_RD(1) | ENCODE_RS1(1));"
+
         # Configure
         touch config.h
 

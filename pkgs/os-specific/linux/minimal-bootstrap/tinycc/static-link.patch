@@ -1,10 +1,19 @@
 --- libtcc.c
 +++ libtcc.c
-@@ -793,6 +793,7 @@ LIBTCCAPI TCCState *tcc_new(void)
- 
+@@ -871,6 +871,7 @@
+ #undef gnu_ext
      s->gnu_ext = 1;
      s->tcc_ext = 1;
 +    s->static_link = 1;
      s->nocommon = 1;
      s->dollars_in_identifiers = 1; /*on by default like in gcc/clang*/
      s->cversion = 199901; /* default unless -std=c11 is supplied */
+@@ -2007,6 +2008,8 @@
+             break;
+         case TCC_OPTION_shared:
+             x = TCC_OUTPUT_DLL;
++            /* A shared object cannot be linked statically */
++            s->static_link = 0;
+             goto set_output_type;
+         case TCC_OPTION_soname:
+             tcc_set_str(&s->soname, optarg);

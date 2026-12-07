@@ -237,8 +237,9 @@ lib.makeScope
           gnused = gnused-mes;
           # gnutar-mes cannot restore mtimes, as utime is a stub in mes-libc,
           # so doc/sed.1 can come out older than its sources and make wants
-          # help2man to regenerate it
-          gnutar = gnutar-musl;
+          # help2man to regenerate it.  Only on riscv64, since it would change
+          # the stdenv of i686-linux and x86_64-linux.
+          gnutar = if hostPlatform.isRiscV64 then gnutar-musl else gnutar;
         };
 
         gnused-mes = callPackage ./gnused/mes.nix {

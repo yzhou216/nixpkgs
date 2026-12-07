@@ -4,9 +4,7 @@
   hostPlatform,
   fetchurl,
   bash,
-  coreutils,
-  gcc,
-  musl,
+  tinycc,
   binutils,
   gnumake,
   gnupatch,
@@ -19,18 +17,9 @@
   gzip,
 }:
 let
-  pname = "gcc-cxx";
-  version = "4.6.4";
-
-  src = fetchurl {
-    url = "mirror://gnu/gcc/gcc-${version}/gcc-core-${version}.tar.gz";
-    sha256 = "173kdb188qg79pcz073cj9967rs2vzanyjdjyxy9v0xb0p5sad75";
-  };
-
-  ccSrc = fetchurl {
-    url = "mirror://gnu/gcc/gcc-${version}/gcc-g++-${version}.tar.gz";
-    sha256 = "1fqqk5zkmdg4vmqzdmip9i42q6b82i3f6yc0n86n9021cr7ms2k9";
-  };
+  pname = "gcc";
+  source = import ./4-source.nix { inherit lib fetchurl hostPlatform; };
+  inherit (source) version;
 
   gmpVersion = "4.3.2";
   gmp = fetchurl {
@@ -50,11 +39,6 @@ let
     sha256 = "1hzci2zrrd7v3g1jk35qindq05hbl0bhjcyyisq9z209xb3fqzb1";
   };
 
-  patches = [
-    # Remove hardcoded NATIVE_SYSTEM_HEADER_DIR
-    ./no-system-headers.patch
-  ];
-
   # config.sub was generated with outdated autotools, which get confused by
   # 4-component target tuples
   fakeBuildPlatform = lib.strings.removeSuffix "-musl" buildPlatform.config;
@@ -65,7 +49,7 @@ bash.runCommand "${pname}-${version}"
     inherit pname version;
 
     nativeBuildInputs = [
-      gcc
+      tinycc.compiler
       binutils
       gnumake
       gnupatch
@@ -78,28 +62,12 @@ bash.runCommand "${pname}-${version}"
       gzip
     ];
 
-    passthru.tests.hello-world =
+    passthru.tests.get-version =
       result:
-      bash.runCommand "${pname}-simple-program-${version}"
-        {
-          nativeBuildInputs = [
-            binutils
-            musl
-            result
-          ];
-        }
-        ''
-          cat <<EOF >> test.c
-          #include <stdio.h>
-          int main() {
-            printf("Hello World!\n");
-            return 0;
-          }
-          EOF
-          musl-gcc -o test test.c
-          ./test
-          mkdir $out
-        '';
+      bash.runCommand "${pname}-get-version-${version}" { } ''
+        ${result}/bin/gcc --version
+        mkdir $out
+      '';
 
     meta = {
       description = "GNU Compiler Collection, version ${version}";
@@ -112,52 +80,61 @@ bash.runCommand "${pname}-${version}"
   }
   ''
     # Unpack
-    tar xzf ${src}
-    tar xzf ${ccSrc}
+    ${lib.concatMapStringsSep "\n" (t: "tar xzf ${t}") source.tarballs}
     tar xzf ${gmp}
     tar xzf ${mpfr}
     tar xzf ${mpc}
-    cd gcc-${version}
+    cd ${source.dir}
 
     ln -s ../gmp-${gmpVersion} gmp
     ln -s ../mpfr-${mpfrVersion} mpfr
     ln -s ../mpc-${mpcVersion} mpc
 
     # Patch
-    ${lib.concatMapStringsSep "\n" (f: "patch -Np1 -i ${f}") patches}
-    # doesn't recognise musl
-    sed -i 's|"os/gnu-linux"|"os/generic"|' libstdc++-v3/configure.host
+    ${source.prepare}
 
     # Configure
-    export CC="gcc -Wl,-dynamic-linker -Wl,${musl}/lib/libc.so"
-    export CFLAGS="-O1"
-    export CXXFLAGS="-O1"
-    export CFLAGS_FOR_TARGET="-O0 -Wl,-dynamic-linker -Wl,${musl}/lib/libc.so"
-    export CXXFLAGS_FOR_TARGET="$CFLAGS_FOR_TARGET"
-    export C_INCLUDE_PATH="${musl}/include"
+    export CC="tcc -B ${tinycc.libs}/lib"
+    export CFLAGS="-O2"
+    export C_INCLUDE_PATH="${tinycc.libs}/include:$(pwd)/mpfr/src"
     export CPLUS_INCLUDE_PATH="$C_INCLUDE_PATH"
-    export LIBRARY_PATH="${musl}/lib"
+
+    # Avoid "Link tests are not allowed after GCC_NO_EXECUTABLES"
+    export lt_cv_shlibpath_overrides_runpath=yes
+    export ac_cv_func_memcpy=yes
+    export ac_cv_func_strerror=yes
 
     bash ./configure \
       --prefix=$out \
       --build=${fakeBuildPlatform} \
       --host=${fakeHostPlatform} \
-      --with-native-system-header-dir=${musl}/include \
-      --with-build-sysroot=${musl} \
-      --enable-languages=c,c++ \
+      --with-native-system-header-dir=${tinycc.libs}/include \
+      --with-build-sysroot=${tinycc.libs}/include \
       --enable-checking=release \
       --disable-bootstrap \
+      --disable-decimal-float \
       --disable-dependency-tracking \
+      --disable-libatomic \
+      --disable-libcilkrts \
       --disable-libgomp \
+      --disable-libitm \
       --disable-libmudflap \
       --disable-libquadmath \
+      --disable-libsanitizer \
       --disable-libssp \
-      --disable-libstdcxx-pch \
+      --disable-libvtv \
       --disable-lto \
+      --disable-lto-plugin \
       --disable-multilib \
       --disable-nls \
-      --disable-libsanitizer \
-      --disable-shared
+      --disable-plugin \
+      --disable-threads \
+      --enable-languages=c \
+      --enable-static \
+      --disable-shared \
+      --enable-threads=single \
+      --disable-libstdcxx-pch \
+      --disable-build-with-cxx
 
     # Build
     make -j $NIX_BUILD_CORES

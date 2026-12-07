@@ -1,0 +1,66 @@
+# Source of the first GCC, which TinyCC compiles.  Elsewhere this is GCC
+# 4.6.4, which has no AArch64 backend.  That backend was developed for GCC
+# 4.7, the last series that builds with a C compiler, on the branch
+# vendors/ARM/aarch64-4.7-branch of the GCC repository, so AArch64 uses the
+# final commit of that branch.
+{
+  lib,
+  fetchurl,
+  hostPlatform,
+}:
+if hostPlatform.isAarch64 then
+  let
+    rev = "9d2b63d100ae7c99ee8b128fb41086fd85c8f57d";
+
+    # Release of the same series, for the generated files that the
+    # repository lacks
+    release = fetchurl {
+      url = "mirror://gnu/gcc/gcc-4.7.4/gcc-4.7.4.tar.gz";
+      hash = "sha256-3bqlg8XU5PCSi/Fdn2tsKDNJ4W7txHveceG4E/bzeBk=";
+    };
+  in
+  {
+    version = "4.7.4-unstable-2013-05-07";
+    dir = "gcc-${rev}";
+    tarballs = [
+      (fetchurl {
+        url = "https://github.com/gcc-mirror/gcc/archive/${rev}.tar.gz";
+        hash = "sha256-i6BRucfi3o892X0Aks/9F8r+wuLi9w8ewXpslJcsj4A=";
+      })
+    ];
+    prepare = ''
+      # The scanner of gengtype is generated with flex, which this stage
+      # does not have.  gcc/gengtype-lex.l is the same in GCC 4.7.4.  The tar
+      # of this stage predates --strip-components.
+      tar xzf ${release} gcc-4.7.4/gcc/gengtype-lex.c
+      mv gcc-4.7.4/gcc/gengtype-lex.c gcc/
+      rm -r gcc-4.7.4
+
+      # GMP 4.3.2 and MPFR 2.4.2 predate AArch64, so their config.guess and
+      # config.sub reject it.  Use those of GCC, which know it.
+      cp config.guess config.sub gmp/
+      cp config.guess config.sub mpfr/
+    '';
+  }
+else
+  let
+    version = "4.6.4";
+  in
+  {
+    inherit version;
+    dir = "gcc-${version}";
+    tarballs = [
+      (fetchurl {
+        url = "mirror://gnu/gcc/gcc-${version}/gcc-core-${version}.tar.gz";
+        sha256 = "173kdb188qg79pcz073cj9967rs2vzanyjdjyxy9v0xb0p5sad75";
+      })
+      (fetchurl {
+        url = "mirror://gnu/gcc/gcc-${version}/gcc-g++-${version}.tar.gz";
+        sha256 = "1fqqk5zkmdg4vmqzdmip9i42q6b82i3f6yc0n86n9021cr7ms2k9";
+      })
+    ];
+    prepare = lib.concatMapStringsSep "\n" (f: "patch -Np1 -i ${f}") [
+      # Remove hardcoded NATIVE_SYSTEM_HEADER_DIR
+      ./no-system-headers.patch
+    ];
+  }

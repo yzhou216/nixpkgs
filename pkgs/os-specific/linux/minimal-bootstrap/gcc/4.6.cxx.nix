@@ -61,6 +61,12 @@ let
           url = "https://codeberg.org/guix/guix/raw/commit/5fc42861048f03df2dc61fd74f3dd231346eab1d/gnu/packages/patches/gcc-boot-4.6.4-riscv64-support.patch";
           hash = "sha256-XTc+f3iGenogMqJqhR5EiCUQxdOJAAUhNdl+a58wo2E=";
         })
+        # With STARTFILE_PREFIX_SPEC set, the driver searches /lib64/lp64d,
+        # /usr/lib64/lp64d, /lib and /usr/lib in place of its standard library
+        # directories, which include its own lib directory, so g++ did not find
+        # libstdc++.a.  Empty it, as the gcc package does for current GCC with
+        # patches/13/no-sys-dirs-riscv.patch.  The 4.6 branch is closed.
+        ./no-sys-dirs-riscv.patch
       ]
     else
       [

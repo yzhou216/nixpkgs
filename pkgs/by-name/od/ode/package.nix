@@ -2,7 +2,6 @@
   lib,
   stdenv,
   fetchurl,
-  bashNonInteractive,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -15,14 +14,17 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   strictDeps = true;
-
-  # Shebang of ode-config
-  buildInputs = [ bashNonInteractive ];
+  __structuredAttrs = true;
 
   env.CXXFLAGS = lib.optionalString stdenv.cc.isClang (toString [
     "-std=c++14"
     "-Wno-error=c++11-narrowing"
   ]);
+
+  # ode-config runs on the build platform
+  postFixup = ''
+    patchShebangs --build $out/bin/ode-config
+  '';
 
   meta = {
     description = "Open Dynamics Engine";

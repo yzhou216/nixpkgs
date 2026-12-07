@@ -2,7 +2,6 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  bashNonInteractive,
   meson,
   ninja,
   gdk-pixbuf,
@@ -35,11 +34,9 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   strictDeps = true;
+  __structuredAttrs = true;
 
-  buildInputs = [
-    bashNonInteractive # Shebang of libsixel-config
-  ]
-  ++ lib.optionals withGd [
+  buildInputs = lib.optionals withGd [
     gdk-pixbuf
     gd
   ];
@@ -65,6 +62,11 @@ stdenv.mkDerivation (finalAttrs: {
     "-Djpeg=disabled"
     "-Dpng=disabled"
   ];
+
+  # libsixel-config runs on the build platform
+  postFixup = ''
+    patchShebangs --build $out/bin/libsixel-config
+  '';
 
   meta = {
     description = "SIXEL library for console graphics, and converter programs";

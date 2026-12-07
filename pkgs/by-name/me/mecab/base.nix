@@ -1,8 +1,4 @@
-{
-  bashNonInteractive,
-  fetchFromGitHub,
-  libiconv,
-}:
+{ fetchFromGitHub, libiconv }:
 
 finalAttrs: {
   version = "0.996";
@@ -16,11 +12,9 @@ finalAttrs: {
   };
 
   strictDeps = true;
+  __structuredAttrs = true;
 
-  buildInputs = [
-    bashNonInteractive # Shebang of mecab-config
-    libiconv
-  ];
+  buildInputs = [ libiconv ];
 
   configureFlags = [
     "--with-charset=utf8"
@@ -31,4 +25,9 @@ finalAttrs: {
   makeFlags = [ "CXXFLAGS=-std=c++14" ];
 
   doCheck = true;
+
+  # mecab-config runs on the build platform
+  postFixup = ''
+    patchShebangs --build $out/bin/mecab-config
+  '';
 }

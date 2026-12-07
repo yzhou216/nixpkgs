@@ -2,7 +2,6 @@
   lib,
   stdenv,
   fetchurl,
-  bashNonInteractive,
   pkg-config,
   openssl,
   libxslt,
@@ -31,6 +30,7 @@ stdenv.mkDerivation rec {
   };
 
   strictDeps = true;
+  __structuredAttrs = true;
 
   nativeBuildInputs = [
     perl
@@ -39,7 +39,6 @@ stdenv.mkDerivation rec {
   ++ lib.optional withPostgresql libpq.pg_config;
 
   buildInputs = [
-    bashNonInteractive # Shebang of redland-config
     openssl
     libxslt
     curl
@@ -67,6 +66,11 @@ stdenv.mkDerivation rec {
   env.NIX_CFLAGS_LINK = "-lraptor2";
 
   doCheck = false; # fails 1 out of 17 tests with a segmentation fault
+
+  # redland-config runs on the build platform
+  postFixup = ''
+    patchShebangs --build $out/bin/redland-config
+  '';
 
   meta = {
     description = "C libraries that provide support for the Resource Description Framework (RDF)";

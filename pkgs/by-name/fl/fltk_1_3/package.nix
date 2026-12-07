@@ -2,7 +2,6 @@
   stdenv,
   lib,
   fetchFromGitHub,
-  bashNonInteractive,
   cmake,
   pkg-config,
   zlib,
@@ -68,6 +67,7 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   strictDeps = true;
+  __structuredAttrs = true;
 
   nativeBuildInputs = [
     cmake
@@ -88,9 +88,7 @@ stdenv.mkDerivation (finalAttrs: {
     ]
     ++ lib.optionals stdenv.hostPlatform.isLinux [
       fontconfig
-    ]
-    # Shebang of fltk-config
-    ++ [ bashNonInteractive ];
+    ];
 
   propagatedBuildInputs = [
     zlib
@@ -187,6 +185,8 @@ stdenv.mkDerivation (finalAttrs: {
   postFixup = ''
     substituteInPlace $out/bin/fltk-config \
       --replace-fail "/$out/" "/"
+    # fltk-config runs on the build platform
+    patchShebangs --build $out/bin/fltk-config
   '';
 
   passthru.updateScript = nix-update-script {

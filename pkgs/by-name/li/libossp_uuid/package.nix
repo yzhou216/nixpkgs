@@ -2,7 +2,6 @@
   lib,
   stdenv,
   fetchurl,
-  bashNonInteractive,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -15,9 +14,7 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   strictDeps = true;
-
-  # Shebang of uuid-config
-  buildInputs = lib.optional (lib.meta.availableOn stdenv.hostPlatform bashNonInteractive) bashNonInteractive;
+  __structuredAttrs = true;
 
   configureFlags = [
     "ac_cv_va_copy=C99"
@@ -25,6 +22,11 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optional stdenv.hostPlatform.isFreeBSD "--with-pic";
 
   patches = [ ./shtool.patch ];
+
+  # uuid-config runs on the build platform
+  postFixup = ''
+    patchShebangs --build $out/bin/uuid-config
+  '';
 
   meta = {
     homepage = "http://www.ossp.org/pkg/lib/uuid/";

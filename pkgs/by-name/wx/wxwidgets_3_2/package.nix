@@ -1,7 +1,6 @@
 {
   lib,
   stdenv,
-  bashNonInteractive,
   curl,
   expat,
   fetchFromGitHub,
@@ -58,11 +57,11 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   strictDeps = true;
+  __structuredAttrs = true;
 
   nativeBuildInputs = [ pkg-config ];
 
   buildInputs = [
-    bashNonInteractive # Shebang of wx-config
     gst_all_1.gst-plugins-base
     gst_all_1.gstreamer
     libpng
@@ -141,6 +140,11 @@ stdenv.mkDerivation (finalAttrs: {
   passthru = {
     inherit compat28 compat30 unicode;
   };
+
+  # wx-config runs on the build platform
+  postFixup = ''
+    patchShebangs --build $out/lib/wx/config
+  '';
 
   meta = {
     homepage = "https://www.wxwidgets.org/";

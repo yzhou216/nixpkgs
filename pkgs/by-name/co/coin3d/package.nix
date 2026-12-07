@@ -3,7 +3,6 @@
   stdenv,
   fetchFromGitHub,
   fetchpatch,
-  bashNonInteractive,
   boost,
   cmake,
   libGL,
@@ -44,11 +43,11 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   strictDeps = true;
+  __structuredAttrs = true;
 
   nativeBuildInputs = [ cmake ];
 
   buildInputs = [
-    bashNonInteractive # Shebang of coin-config
     boost
     libGL
     libGLU
@@ -74,6 +73,11 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.cmakeBool "ZLIB_RUNTIME_LINKING" false)
     (lib.cmakeBool "GLU_RUNTIME_LINKING" false)
   ];
+
+  # coin-config runs on the build platform
+  postFixup = ''
+    patchShebangs --build $out/bin/coin-config
+  '';
 
   meta = {
     homepage = "https://github.com/coin3d/coin";

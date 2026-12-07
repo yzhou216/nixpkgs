@@ -2,7 +2,6 @@
   lib,
   stdenv,
   fetchurl,
-  bashNonInteractive,
   openal,
   testers,
 }:
@@ -17,13 +16,18 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   strictDeps = true;
+  __structuredAttrs = true;
 
   buildInputs = [
-    bashNonInteractive # Shebang of freealut-config
     openal
   ];
 
   passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+
+  # freealut-config runs on the build platform
+  postFixup = ''
+    patchShebangs --build $out/bin/freealut-config
+  '';
 
   meta = {
     homepage = "https://openal.org/";

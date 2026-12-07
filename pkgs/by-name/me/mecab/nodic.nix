@@ -1,12 +1,11 @@
 {
   stdenv,
-  bashNonInteractive,
   fetchFromGitHub,
   libiconv,
 }:
 
 let
-  mecab-base = import ./base.nix { inherit bashNonInteractive fetchFromGitHub libiconv; };
+  mecab-base = import ./base.nix { inherit fetchFromGitHub libiconv; };
 in
 stdenv.mkDerivation (
   finalAttrs:

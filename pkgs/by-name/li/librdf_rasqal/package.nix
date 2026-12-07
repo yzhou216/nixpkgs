@@ -2,7 +2,6 @@
   lib,
   stdenv,
   fetchurl,
-  bashNonInteractive,
   librdf_raptor2,
   gmp,
   pkg-config,
@@ -21,11 +20,11 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   strictDeps = true;
+  __structuredAttrs = true;
 
   nativeBuildInputs = [ pkg-config ];
 
   buildInputs = [
-    bashNonInteractive # Shebang of rasqal-config
     gmp
     libxml2
   ];
@@ -43,6 +42,11 @@ stdenv.mkDerivation (finalAttrs: {
     # That check is broken, checking the pkg-config ourselves is a good replacement.
     pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
   };
+
+  # rasqal-config runs on the build platform
+  postFixup = ''
+    patchShebangs --build $out/bin/rasqal-config
+  '';
 
   meta = {
     description = "Library that handles Resource Description Framework (RDF)";

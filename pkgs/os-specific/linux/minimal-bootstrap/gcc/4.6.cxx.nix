@@ -50,10 +50,23 @@ let
     sha256 = "1hzci2zrrd7v3g1jk35qindq05hbl0bhjcyyisq9z209xb3fqzb1";
   };
 
-  patches = [
-    # Remove hardcoded NATIVE_SYSTEM_HEADER_DIR
-    ./no-system-headers.patch
-  ];
+  patches =
+    if hostPlatform.isRiscV64 then
+      [
+        # GCC 4.6 predates RISC-V.  This is Ekaitz Zarraga's backport of the
+        # port, made for the full-source bootstrap of GNU Guix, as one diff
+        # against the release that also carries no-system-headers.patch.
+        # The 4.6 branch is closed, so it cannot go upstream.
+        (fetchurl {
+          url = "https://codeberg.org/guix/guix/raw/commit/5fc42861048f03df2dc61fd74f3dd231346eab1d/gnu/packages/patches/gcc-boot-4.6.4-riscv64-support.patch";
+          hash = "sha256-XTc+f3iGenogMqJqhR5EiCUQxdOJAAUhNdl+a58wo2E=";
+        })
+      ]
+    else
+      [
+        # Remove hardcoded NATIVE_SYSTEM_HEADER_DIR
+        ./no-system-headers.patch
+      ];
 
   # config.sub was generated with outdated autotools, which get confused by
   # 4-component target tuples
@@ -125,6 +138,11 @@ bash.runCommand "${pname}-${version}"
 
     # Patch
     ${lib.concatMapStringsSep "\n" (f: "patch -Np1 -i ${f}") patches}
+    ${lib.optionalString hostPlatform.isRiscV64 ''
+      # The backport predates GCC's move from struct ucontext, which musl
+      # lacks, to ucontext_t in the signal frame unwinders
+      sed -i 's/struct ucontext uc;/ucontext_t uc;/' gcc/config/riscv/linux-unwind.h
+    ''}
     # doesn't recognise musl
     sed -i 's|"os/gnu-linux"|"os/generic"|' libstdc++-v3/configure.host
 

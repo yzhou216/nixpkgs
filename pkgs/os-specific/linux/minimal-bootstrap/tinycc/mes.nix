@@ -6,6 +6,7 @@
 
 {
   lib,
+  buildPlatform,
   fetchurl,
   callPackage,
   kaem,
@@ -14,13 +15,30 @@
 let
   inherit (callPackage ./common.nix { }) buildTinyccMes;
 
-  version = "unstable-2025-12-03";
-  rev = "cb41cbfe717e4c00d7bb70035cda5ee5f0ff9341";
-
-  tarball = fetchurl {
+  release = rec {
+    version = "unstable-2025-12-03";
+    rev = "cb41cbfe717e4c00d7bb70035cda5ee5f0ff9341";
     url = "https://github.com/tinycc/tinycc/archive/${rev}.tar.gz";
     hash = "sha256-c4H5RKqSVc1WDoGSxbAkEkbSyD7qVLjrMXECmS/h4rs=";
+    dir = "tinycc-${rev}";
   };
+
+  aarch64 = import ./aarch64.nix;
+
+  source = if buildPlatform.isAarch64 then aarch64 else release;
+  inherit (source) version;
+
+  tarball = fetchurl {
+    inherit (source) url hash;
+  };
+
+  releasePatches = ''
+    replace --file i386-asm.c --output i386-asm.c --match-on "switch(size)" --replace-with "if (reg >= 8) { cstr_printf(add_str, \"%%r%d%c\", reg, (size == 1) ? 'b' : ((size == 2) ? 'w' : ((size == 4) ? 'd' : ' '))); return; } switch(size)"
+
+    # If performing ptr + (-1) for example, the offset should be ptrdiff_t and not size_t
+    replace --file tccgen.c --output tccgen.c --match-on "vpush_type_size(pointed_type(&vtop[-1].type), &align);" --replace-with "vpush_type_size(pointed_type(&vtop[-1].type), &align); if (!(vtop[-1].type.t & VT_UNSIGNED)) gen_cast_s(VT_PTRDIFF_T);"
+  '';
+
   src =
     (kaem.runCommand "tinycc-${version}-source" { } ''
       ungz --file ${tarball} --output tinycc.tar
@@ -29,15 +47,11 @@ let
       untar --file ''${NIX_BUILD_TOP}/tinycc.tar
 
       # Patch
-      cd tinycc-${rev}
+      cd ${source.dir}
       # Static link by default
       replace --file libtcc.c --output libtcc.c --match-on "s->ms_extensions = 1;" --replace-with "s->ms_extensions = 1; s->static_link = 1;"
-      replace --file i386-asm.c --output i386-asm.c --match-on "switch(size)" --replace-with "if (reg >= 8) { cstr_printf(add_str, \"%%r%d%c\", reg, (size == 1) ? 'b' : ((size == 2) ? 'w' : ((size == 4) ? 'd' : ' '))); return; } switch(size)"
-
-      # If performing ptr + (-1) for example, the offset should be ptrdiff_t and not size_t
-      replace --file tccgen.c --output tccgen.c --match-on "vpush_type_size(pointed_type(&vtop[-1].type), &align);" --replace-with "vpush_type_size(pointed_type(&vtop[-1].type), &align); if (!(vtop[-1].type.t & VT_UNSIGNED)) gen_cast_s(VT_PTRDIFF_T);"
-    '')
-    + "/tinycc-${rev}";
+      ${if buildPlatform.isAarch64 then aarch64.patches else releasePatches}'')
+    + "/${source.dir}";
 
   meta = {
     description = "Small, fast, and embeddable C compiler and interpreter";
@@ -45,6 +59,7 @@ let
     license = lib.licenses.lgpl21Only;
     teams = [ lib.teams.minimal-bootstrap ];
     platforms = [
+      "aarch64-linux"
       "i686-linux"
       "x86_64-linux"
     ];
@@ -80,11 +95,13 @@ let
     libtccSources = [
       "${src}/lib/libtcc1.c"
       "${src}/lib/alloca.S"
-    ];
+    ]
+    ++ lib.optional buildPlatform.isAarch64 "${src}/lib/lib-arm64.c";
     libtccObjects = [
       "libtcc1.o"
       "alloca.o"
-    ];
+    ]
+    ++ lib.optional buildPlatform.isAarch64 "lib-arm64.o";
     libtccBuildOptions = [
       "-D HAVE_FLOAT=1"
       "-D HAVE_LONG_LONG=1"
@@ -111,11 +128,13 @@ buildTinyccMes {
   libtccSources = [
     "${src}/lib/libtcc1.c"
     "${src}/lib/alloca.S"
-  ];
+  ]
+  ++ lib.optional buildPlatform.isAarch64 "${src}/lib/lib-arm64.c";
   libtccObjects = [
     "libtcc1.o"
     "alloca.o"
-  ];
+  ]
+  ++ lib.optional buildPlatform.isAarch64 "lib-arm64.o";
   libtccBuildOptions = [
     "-D HAVE_FLOAT=1"
     "-D HAVE_LONG_LONG=1"

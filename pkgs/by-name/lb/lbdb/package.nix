@@ -35,6 +35,8 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-IS/i5A317T5Ulrxegh5LBoOmyVI7iIXn6HtjS8+SOog=";
   };
 
+  strictDeps = true;
+
   buildInputs = [
     perl'
   ]
@@ -45,13 +47,15 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optional withKhard khard
   ++ lib.optional withMu mu;
 
-  configureFlags =
-    [ ]
-    ++ lib.optional withAbook "--with-abook"
-    ++ lib.optional withGnupg "--with-gpg"
-    ++ lib.optional withGoobook "--with-goobook"
-    ++ lib.optional withKhard "--with-khard"
-    ++ lib.optional withMu "--with-mu";
+  configureFlags = [
+    "PERL=${lib.getExe perl'}"
+  ]
+  ++ lib.optional (!stdenv.hostPlatform.isDarwin) "--with-finger=${lib.getExe' bsd-finger "finger"}"
+  ++ lib.optional withAbook "--with-abook=${lib.getExe abook}"
+  ++ lib.optional withGnupg "--with-gpg=${lib.getExe' gnupg "gpg"}"
+  ++ lib.optional withGoobook "--with-goobook=${lib.getExe goobook}"
+  ++ lib.optional withKhard "--with-khard=${lib.getExe khard}"
+  ++ lib.optional withMu "--with-mu=${lib.getExe mu}";
 
   patches = [
     ./add-methods-to-rc.patch

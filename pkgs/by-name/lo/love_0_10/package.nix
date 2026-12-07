@@ -35,10 +35,14 @@ stdenv.mkDerivation rec {
     sha256 = "19yfmlcx6w8yi4ndm5lni8lrsvnn77bxw5py0dc293nzzlaqa9ym";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     autoconf
     automake
+    libtool
+    which
   ];
   buildInputs = [
     SDL2
@@ -54,8 +58,6 @@ stdenv.mkDerivation rec {
     libvorbis
     libogg
     libtheora
-    which
-    libtool
   ];
 
   preConfigure = "$shell ./platform/unix/automagic";

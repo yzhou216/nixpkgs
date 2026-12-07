@@ -33,6 +33,8 @@ stdenv.mkDerivation {
     #include <stdint.h>'
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
@@ -55,6 +57,9 @@ stdenv.mkDerivation {
   cmakeFlags = [
     (lib.cmakeBool "USE_NETWORKING" withNetworking)
     (lib.cmakeFeature "CMAKE_C_STANDARD" "17")
+    (lib.cmakeFeature "wxWidgets_CONFIG_EXECUTABLE" (
+      lib.getExe' (lib.getDev wxwidgets_3_2) "wx-config"
+    ))
   ]
   ++ lib.optional stdenv.hostPlatform.isx86_64 (lib.cmakeFeature "PCEM_MARCH" "x86-64");
 

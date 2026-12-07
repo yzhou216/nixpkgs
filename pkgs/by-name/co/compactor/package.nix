@@ -53,10 +53,13 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     asciidoctor
     autoreconfHook
     pkg-config
+    protobuf
   ];
   buildInputs = [
     boost186

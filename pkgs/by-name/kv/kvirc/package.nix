@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   pkg-config,
   cmake,
   gettext,
@@ -20,11 +21,14 @@ stdenv.mkDerivation {
   };
 
   buildInputs = [
+    bashNonInteractive # Shebang of kvirc-config
     libsForQt5.qtbase
     libsForQt5.qtmultimedia
     libsForQt5.qtsvg
     libsForQt5.qtx11extras
   ];
+
+  strictDeps = true;
 
   nativeBuildInputs = [
     pkg-config

@@ -34,6 +34,8 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     gettext
@@ -58,7 +60,7 @@ stdenv.mkDerivation (finalAttrs: {
   # We don't use configureFlags here so that the shell can correctly carry
   # out the interpolation.
   preConfigure = ''
-    export SDL_CFLAGS=$(sdl2-config --cflags)
+    export SDL_CFLAGS=$(${lib.getExe' (lib.getDev SDL2) "sdl2-config"} --cflags)
   '';
 
   postInstall = ''

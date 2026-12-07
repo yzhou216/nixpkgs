@@ -26,6 +26,7 @@
   curl,
   webkitgtk_4_1,
   gtk3,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -52,6 +53,8 @@ stdenv.mkDerivation (finalAttrs: {
   cmakeFlags = [
     "-DCMAKE_INSTALL_BINDIR=bin"
   ];
+
+  strictDeps = true;
 
   nativeBuildInputs = [
     cmake
@@ -83,7 +86,9 @@ stdenv.mkDerivation (finalAttrs: {
   ]
   ++ lib.optionals (stdenv.hostPlatform.isLinux || stdenv.hostPlatform.isFreeBSD) [
     fontconfig
-  ];
+  ]
+  # Shebang of fltk-config
+  ++ lib.optional (lib.meta.availableOn stdenv.hostPlatform bashNonInteractive) bashNonInteractive;
 
   meta = {
     description = "Free, minimal, hardcore audio tool for DJs, live performers and electronic musicians";

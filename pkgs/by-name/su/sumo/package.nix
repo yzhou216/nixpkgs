@@ -1,5 +1,6 @@
 {
   lib,
+  bashNonInteractive,
   bzip2,
   cmake,
   eigen,
@@ -47,13 +48,18 @@ stdenv.mkDerivation (finalAttrs: {
     fetchSubmodules = true;
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     git
+    jdk
+    python3
     swig
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of scripts in share/sumo/tools
     bzip2
     eigen
     ffmpeg

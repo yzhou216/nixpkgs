@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitLab,
+  bashNonInteractive,
   cmake,
   ninja,
   pkg-config,
@@ -62,6 +63,8 @@ stdenv.mkDerivation (finalAttrs: {
     ./darwin-no-gdk-wayland-display.patch
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     ninja
@@ -71,6 +74,7 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optionals stdenv.hostPlatform.isDarwin [ desktopToDarwinBundle ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of remmina-file-wrapper and the external tools
     curl
     gsettings-desktop-schemas
     glib

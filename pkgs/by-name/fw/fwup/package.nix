@@ -4,6 +4,7 @@
   fetchFromGitHub,
   autoreconfHook,
   pkg-config,
+  bashNonInteractive,
   bzip2,
   libarchive,
   libconfuse,
@@ -30,12 +31,15 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-ezNLeDsHW9fCuRJlw7h2W/SSHsY3xmy5ppy2dBQ/cjQ=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     pkg-config
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of img2fwup
     bzip2
     libarchive
     libconfuse
@@ -55,6 +59,10 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   nativeCheckInputs = [
+    dosfstools
+    mtools
+    unzip
+    zip
     which
     xdelta
   ];

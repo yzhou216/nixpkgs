@@ -31,6 +31,8 @@ stdenv.mkDerivation rec {
     hash = "sha256-4fFXPwfPErve5CkVBtjPd1In8eEDby/RhuyW952YW7Y=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoconf
     bison
@@ -38,6 +40,7 @@ stdenv.mkDerivation rec {
     installShellFiles
     libtool
     pkg-config
+    protobuf # protoc
     which
   ];
   buildInputs = [

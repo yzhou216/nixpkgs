@@ -36,10 +36,18 @@ stdenv.mkDerivation (finalAttrs: {
     rtaudio
     qt6.qtbase
     qt6.qtwayland
+    qt6.qt5compat
+    qt6.qtnetworkauth
+    qt6.qtwebsockets
+    qt6.qtwebengine
+    qt6.qtdeclarative
+    qt6.qtsvg
     libjack2
     libsamplerate
     dbus
   ];
+
+  strictDeps = true;
 
   nativeBuildInputs = [
     python3
@@ -48,12 +56,6 @@ stdenv.mkDerivation (finalAttrs: {
     ninja
     help2man
     meson
-    qt6.qt5compat
-    qt6.qtnetworkauth
-    qt6.qtwebsockets
-    qt6.qtwebengine
-    qt6.qtdeclarative
-    qt6.qtsvg
     qt6.wrapQtAppsHook
     pkg-config
   ];

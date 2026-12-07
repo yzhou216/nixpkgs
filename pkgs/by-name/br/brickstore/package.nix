@@ -23,12 +23,18 @@ stdenv.mkDerivation (finalAttrs: {
     fetchSubmodules = true;
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
-    libglvnd
     ninja
     pkg-config
     qt6.qtdoc
+    qt6.wrapQtAppsHook
+  ];
+
+  buildInputs = [
+    libglvnd
     qt6.qtdeclarative
     qt6.qtimageformats
     qt6.qtmultimedia
@@ -37,7 +43,6 @@ stdenv.mkDerivation (finalAttrs: {
     qt6.qtshadertools
     qt6.qttools
     qt6.qtwayland
-    qt6.wrapQtAppsHook
     qt6Packages.qcoro
     onetbb
   ];

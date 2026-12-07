@@ -33,6 +33,14 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-Y87u/QU5LgIESIHvHs1yQpNVPaVzW378CCstE/6F3QQ=";
   };
 
+  postPatch = ''
+    # gi-docgen is a build tool, so look it up for the build machine
+    substituteInPlace docs/reference/meson.build \
+      --replace-fail "dependency('gi-docgen'," "dependency('gi-docgen', native: true,"
+  '';
+
+  strictDeps = true;
+
   nativeBuildInputs = [
     meson
     ninja

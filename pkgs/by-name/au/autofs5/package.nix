@@ -63,6 +63,7 @@ stdenv.mkDerivation (finalAttrs: {
     export E2FSCK=${e2fsprogs}/bin/fsck.ext2
     export E3FSCK=${e2fsprogs}/bin/fsck.ext3
     export E4FSCK=${e2fsprogs}/bin/fsck.ext4
+    export KRB5_CONFIG=${lib.getExe' (lib.getDev libkrb5) "krb5-config"}
 
     unset STRIP # Makefile.rules defines a usable STRIP only without the env var.
   '';
@@ -85,6 +86,8 @@ stdenv.mkDerivation (finalAttrs: {
     rpcsvc-proto
     libnsl
   ];
+
+  strictDeps = true;
 
   nativeBuildInputs = [
     flex

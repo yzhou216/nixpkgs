@@ -1,6 +1,7 @@
 {
   stdenv,
   lib,
+  bashNonInteractive,
   buildPackages,
   fetchurl,
   gtk3,
@@ -20,7 +21,10 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-r0oDA5wMS2bkKCgM7C+WxUahGvJm7NUA/iUNu2uZJPE=";
   };
 
+  strictDeps = true;
+
   buildInputs = [
+    bashNonInteractive # Shebang of xmedcon-config
     gtk3
     glib
     libpng

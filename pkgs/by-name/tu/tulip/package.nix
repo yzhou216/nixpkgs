@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchurl,
   libxml2,
   freetype,
@@ -27,13 +28,17 @@ stdenv.mkDerivation rec {
     hash = "sha256-7z21WkPi1v2AGishDmXZPAedMjgXPRnpUiHTzEnc5LY=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
+    python3
     qt5.wrapQtAppsHook
   ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [ autoPatchelfHook ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of tulip-config
     libxml2
     freetype
     glew

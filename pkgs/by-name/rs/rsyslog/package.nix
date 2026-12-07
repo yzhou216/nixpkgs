@@ -72,6 +72,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-e9+V6B6mwO5dWGNC1X0qbjlbCJ+zxnMYoNxVWBbeQEs=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     autoreconfHook
@@ -185,7 +187,8 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.enableFeature withHiredis "omhiredis")
     (lib.enableFeature withCurl "omhttp")
     (lib.enableFeature true "generate-man-pages")
-  ];
+  ]
+  ++ lib.optional withGcrypt "ac_cv_path_LIBGCRYPT_CONFIG=${lib.getExe' (lib.getDev libgcrypt) "libgcrypt-config"}";
 
   env.NIX_CFLAGS_LINK = "-lz";
 

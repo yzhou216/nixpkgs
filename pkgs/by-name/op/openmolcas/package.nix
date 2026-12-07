@@ -18,6 +18,7 @@
   boost188,
   libwignernj,
   autoPatchelfHook,
+  bashNonInteractive,
   enableQcmaquis ? true,
   # Note that the CASPT2 module is broken with MPI
   # See https://gitlab.com/Molcas/OpenMolcas/-/issues/169
@@ -94,6 +95,8 @@ stdenv.mkDerivation (finalAttrs: {
       --subst-var-by "nevpt2_src_url" "file://${nevpt2Src}"
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     perl
     gfortran
@@ -101,9 +104,14 @@ stdenv.mkDerivation (finalAttrs: {
     texliveMinimal
     makeWrapper
     autoPatchelfHook
+    python # Configures and installs pymolcas
+  ]
+  ++ lib.optionals enableMpi [
+    mpi # mpicc and mpifort for FindMPI
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of the version script
     hdf5-cpp
     python
     armadillo

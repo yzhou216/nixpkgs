@@ -1,4 +1,5 @@
 {
+  bashNonInteractive,
   cmake,
   coin3d,
   doxygen,
@@ -63,6 +64,8 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     doxygen
@@ -71,6 +74,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of visp-config
     eigen
     lapack
     libdc1394

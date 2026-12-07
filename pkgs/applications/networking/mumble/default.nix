@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   pkg-config,
   qt5,
   cmake,
@@ -21,6 +22,7 @@
   flac,
   libogg,
   libvorbis,
+  libGL,
   stdenv_32bit,
   alsaSupport ? stdenv.hostPlatform.isLinux,
   iceSupport ? true,
@@ -49,6 +51,7 @@ let
         pname = overrides.type;
         version = source.version;
 
+        strictDeps = true;
         nativeBuildInputs = [
           cmake
           ninja
@@ -61,6 +64,7 @@ let
         ++ (overrides.nativeBuildInputs or [ ]);
 
         buildInputs = [
+          bashNonInteractive # Shebangs of mumble-overlay and mumble-server-user-wrapper
           boost
           poco
           protobuf
@@ -202,6 +206,9 @@ let
         "-D Ice_SLICE_DIR=${lib.getDev zeroc-ice}/share/ice/slice"
       ];
 
+      # Code generator slice2cpp
+      nativeBuildInputs = lib.optional iceSupport zeroc-ice;
+
       buildInputs = [ libcap ] ++ lib.optional iceSupport zeroc-ice;
     } source;
 
@@ -210,6 +217,8 @@ let
     generic {
       stdenv = stdenv_32bit;
       type = "mumble-overlay";
+
+      buildInputs = [ libGL ];
 
       cmakeFlags = [
         "-D server=OFF"

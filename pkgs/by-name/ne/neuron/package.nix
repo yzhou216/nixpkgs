@@ -31,11 +31,17 @@ stdenv.mkDerivation (finalAttrs: {
   # pyproject is for pythonModule conversion
   pyproject = false;
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     bison
     flex
     git
+    python3
+  ]
+  ++ optionals useMpi [
+    mpi
   ]
   ++ optionals useCore [
     perl

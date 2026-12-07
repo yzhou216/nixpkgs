@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   autoreconfHook,
   givaro,
   pkg-config,
@@ -24,12 +25,15 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-WUSQI9svxbrDTtWBjCF2XMhRFdKwCht8XBmJIJ3DR1E=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     pkg-config
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of linbox-config
     givaro
     blas
     gmpxx

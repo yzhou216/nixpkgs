@@ -6,6 +6,7 @@
   autoreconfHook,
   perl,
   mpi,
+  bashNonInteractive,
   mpiCheckPhaseHook,
   bc,
   gitUpdater,
@@ -22,13 +23,19 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-IIUM2NloEgy/Lf6KQqKxsibEEbAJEVpWdofXOxgFfds=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     perl
     autoreconfHook
     gfortran
+    mpi # mpicc, mpicxx, mpif77 and mpif90 wrappers
   ];
 
-  buildInputs = [ mpi ];
+  buildInputs = [
+    mpi
+    bashNonInteractive # Shebang of pnetcdf-config
+  ];
 
   postPatch = ''
     patchShebangs src/binding/f77/buildiface test examples benchmarks

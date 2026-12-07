@@ -129,6 +129,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-K3lRGaCkNkzdkSJrrjJkPf1qfwItiz6RpcyP6eoeZW8=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     bison
@@ -182,6 +184,7 @@ stdenv.mkDerivation (finalAttrs: {
     "--with-gmp"
     "--with-nettle"
     "--with-mysql=${libmysqlclient}"
+    "ac_cv_path_MARIADB_CONFIG=${lib.getExe' (lib.getDev libmysqlclient) "mariadb_config"}"
     "--with-postgres"
     "--with-gtk"
     "--with-sdl"

@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitLab,
+  gobject-introspection,
   perlPackages,
   wrapGAppsHook3,
 }:
@@ -17,7 +18,13 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-cVDOu1BH3WEHhaHa5d8usTrc5M8ZKaKCLNzsSIC+HsU=";
   };
 
-  nativeBuildInputs = [ wrapGAppsHook3 ];
+  strictDeps = true;
+
+  nativeBuildInputs = [
+    perlPackages.perl # Runs the install script
+    wrapGAppsHook3
+    gobject-introspection # Setup hook populating GI_TYPELIB_PATH of the wrapper
+  ];
 
   buildInputs = with perlPackages; [
     perl

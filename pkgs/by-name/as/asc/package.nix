@@ -42,7 +42,13 @@ stdenv.mkDerivation {
     hash = "sha256-atamYCN2mOqxV6auToTeWdpKuFfC+GLfLdRsfT0ouwQ=";
   };
 
-  nativeBuildInputs = [ pkg-config ];
+  strictDeps = true;
+
+  nativeBuildInputs = [
+    perl
+    pkg-config
+    zip
+  ];
 
   buildInputs = [
     SDL
@@ -56,9 +62,7 @@ stdenv.mkDerivation {
     libjpeg
     wxwidgets_3_2
     lua
-    perl
     zlib
-    zip
     bzip2
     libpng
     libtiff
@@ -68,6 +72,12 @@ stdenv.mkDerivation {
     libvorbis
     libogg
     libsigcxx_2_0
+  ];
+
+  configureFlags = [
+    "--with-wx-config=${lib.getExe' (lib.getDev wxwidgets_3_2) "wx-config"}"
+    "SDL_CONFIG=${lib.getExe' (lib.getDev SDL) "sdl-config"}"
+    "ac_cv_path_freetype_config=${lib.getExe' (lib.getDev freetype) "freetype-config"}"
   ];
 
   meta = {

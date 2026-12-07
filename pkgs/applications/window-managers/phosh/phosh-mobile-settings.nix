@@ -80,10 +80,10 @@ stdenv.mkDerivation rec {
     forceFetchGit = true;
   };
 
+  strictDeps = true;
   nativeBuildInputs = [
     meson
     ninja
-    phosh
     pkg-config
     wayland-scanner
     wrapGAppsHook4
@@ -99,6 +99,7 @@ stdenv.mkDerivation rec {
     libadwaita
     lm_sensors
     phoc
+    phosh
     wayland-protocols
     json-glib
     gsound

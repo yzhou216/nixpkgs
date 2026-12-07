@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   foomatic-filters,
   bc,
   ghostscript,
@@ -20,6 +21,8 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "14x3wizvncdy0xgvmcx541qanwb7bg76abygqy17bxycn1zh5r1x";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     bc
     foomatic-filters
@@ -29,6 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of wrapper scripts
     systemd
   ];
 

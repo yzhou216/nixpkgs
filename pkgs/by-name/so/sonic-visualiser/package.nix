@@ -39,7 +39,10 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-LzOK8CMekwU5xeXgTax8M4QleGbMKf2hEiFfjEEImMk=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
+    capnproto # capnp
     meson
     ninja
     pkg-config

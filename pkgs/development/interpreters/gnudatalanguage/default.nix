@@ -111,6 +111,7 @@ let
           enableXWin
           ;
       };
+  python-with-numpy = python3.withPackages (ps: with ps; [ numpy ]);
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "gnudatalanguage";
@@ -140,7 +141,13 @@ stdenv.mkDerivation (finalAttrs: {
     echo -e 'set(VERSION "${finalAttrs.version}")\n\nconfigure_file(''${SRC} ''${DST})' > CMakeModules/GenerateVersionHeader.cmake
   '';
 
-  nativeBuildInputs = [ cmake ] ++ lib.optional enableWX wrapGAppsHook3;
+  strictDeps = true;
+
+  nativeBuildInputs = [
+    cmake
+  ]
+  ++ lib.optional enableWX wrapGAppsHook3
+  ++ lib.optional enableMPI mpi; # mpicc and mpicxx for FindMPI
 
   buildInputs = [
     qhull
@@ -178,7 +185,7 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optional enableSzip libaec;
 
   propagatedBuildInputs = [
-    (python3.withPackages (ps: with ps; [ numpy ]))
+    python-with-numpy
   ];
 
   cmakeFlags =
@@ -189,6 +196,7 @@ stdenv.mkDerivation (finalAttrs: {
     ++ lib.optional (!enableGRIB) "-DGRIB=OFF"
     ++ lib.optional (!enableGLPK) "-DGLPK=OFF"
     ++ lib.optional (!enableWX) "-DWXWIDGETS=OFF"
+    ++ lib.optional enableWX "-DwxWidgets_CONFIG_EXECUTABLE=${lib.getExe' (lib.getDev wxwidgets_3_2) "wx-config"}"
     ++ lib.optional enableSzip "-DSZIPDIR=${libaec}"
     ++ lib.optionals enableXWin [
       "-DX11=ON"
@@ -197,7 +205,8 @@ stdenv.mkDerivation (finalAttrs: {
     ++ lib.optionals enableMPI [
       "-DMPI=ON"
       "-DMPIDIR=${mpi}"
-    ];
+    ]
+    ++ [ "-DPython_EXECUTABLE=${python-with-numpy.interpreter}" ];
 
   # Tests are failing on Hydra:
   # ./src/common/dpycmn.cpp(137): assert ""IsOk()"" failed in GetClientArea(): invalid wxDisplay object

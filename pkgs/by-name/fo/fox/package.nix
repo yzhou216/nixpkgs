@@ -13,6 +13,7 @@
   libxrandr,
   libxft,
   cups,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -23,6 +24,8 @@ stdenv.mkDerivation (finalAttrs: {
     url = "http://fox-toolkit.org/ftp/fox-${finalAttrs.version}.tar.gz";
     sha256 = "sha256-bu+IEqNkv9OAf96dPYre3CP759pjalVIbYyc3QSQW2w=";
   };
+
+  strictDeps = true;
 
   buildInputs = [
     libpng
@@ -38,7 +41,9 @@ stdenv.mkDerivation (finalAttrs: {
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     cups
-  ];
+  ]
+  # Shebang of fox-config
+  ++ lib.optional (lib.meta.availableOn stdenv.hostPlatform bashNonInteractive) bashNonInteractive;
 
   doCheck = true;
 

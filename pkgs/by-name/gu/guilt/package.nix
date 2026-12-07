@@ -1,5 +1,6 @@
 {
   asciidoc,
+  bashNonInteractive,
   docbook_xml_dtd_45,
   docbook_xsl,
   fetchFromGitHub,
@@ -31,6 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
     ./guilt-help-mandir.patch
     ./darwin-fix.patch
   ];
+  strictDeps = true;
   nativeBuildInputs = [
     asciidoc
     docbook_xml_dtd_45
@@ -40,11 +42,13 @@ stdenv.mkDerivation (finalAttrs: {
     xmlto
   ];
   buildInputs = [
+    bashNonInteractive # Shebangs of the scripts in lib/guilt
     gawk
     git
     gnused
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [ openssl ];
+  nativeCheckInputs = [ git ];
   makeFlags = [
     "PREFIX=$(out)"
   ];

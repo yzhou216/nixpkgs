@@ -50,6 +50,8 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-WAJATP7pmOfChizSZNVbiX7vW/mfWg/mf2KWlFu85PY=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     ninja

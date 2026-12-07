@@ -30,16 +30,18 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-H0nG+0DPBQmXVQDVLTEhxhoFeU9ryU5N6qz64+PxV+g=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     git
+    perl
     pkg-config
   ];
 
   buildInputs = [
     glib
     gnutls
-    perl
     heimdal
     popt
     libunistring

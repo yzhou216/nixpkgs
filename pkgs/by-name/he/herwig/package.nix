@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   boost,
   fastjet,
   gfortran,
@@ -23,6 +24,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-JiSBnS3/EFupUuobXPEutvSSbUlRd0pBkHaZ4vVnaGw=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoconf
     automake
@@ -31,6 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of herwig-config
     boost
     fastjet
     gsl
@@ -54,6 +58,7 @@ stdenv.mkDerivation (finalAttrs: {
   configureFlags = [
     "--with-thepeg=${thepeg}"
     "--with-boost=${lib.getDev boost}"
+    "--with-fastjet=${fastjet}"
   ];
 
   enableParallelBuilding = true;

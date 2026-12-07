@@ -53,6 +53,8 @@ stdenv.mkDerivation rec {
     hash = "sha256:1r33jj8yipxjgiarddcxr1yc5kmn98rwrjl9qxfx0fzn1bsg04q5";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     # Tools for the bootstrap process
     jq
@@ -61,6 +63,14 @@ stdenv.mkDerivation rec {
     unzip
     wget
     coreutils
+  ];
+
+  buildInputs = [
+    grpc
+    libgit2
+    openssl
+    protobuf
+    python3
 
     # Dependencies of just
     cli11
@@ -71,14 +81,6 @@ stdenv.mkDerivation rec {
     # Dependencies of the compiled just-mr
     curl
     libarchive
-  ];
-
-  buildInputs = [
-    grpc
-    libgit2
-    openssl
-    protobuf
-    python3
   ];
 
   postPatch = ''

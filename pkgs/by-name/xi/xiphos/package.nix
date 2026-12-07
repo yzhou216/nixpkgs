@@ -36,6 +36,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-yZEdyjFcWchUOXqU94BC6KAcZRbVUkOEqe2umCnuq2E=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     appstream
     cmake
@@ -44,6 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
     docbook_xml_dtd_412
     intltool
     itstool
+    libuuid # for uuidgen when building help epubs
     libxslt
     pkg-config
     wrapGAppsHook3

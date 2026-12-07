@@ -24,7 +24,12 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-uWQcfKAs8Ho8Zh+67exRVJOyM9i+sgu/7t8vuVWGyIU=";
   };
 
-  nativeBuildInputs = [ pkg-config ];
+  strictDeps = true;
+
+  nativeBuildInputs = [
+    pkg-config
+    protobuf_21 # protoc
+  ];
   buildInputs = [
     openssl
     protobuf_21

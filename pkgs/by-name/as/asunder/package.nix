@@ -4,6 +4,7 @@
   autoreconfHook,
   fetchFromGitHub,
   makeWrapper,
+  glib,
   gtk3,
   libcddb,
   intltool,
@@ -47,8 +48,11 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-bJVrSbjOUkmrF76e6euM5VPwbvvRrA5ZLPzZGjEep98=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
+    glib # AM_GLIB_GNU_GETTEXT
     intltool
     makeWrapper
     pkg-config

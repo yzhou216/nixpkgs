@@ -310,11 +310,14 @@ stdenv.mkDerivation (finalAttrs: {
       --subst-var-by MIMEROOTDIR ${shared-mime-info}/share
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     pkg-config
     bison
     flex
+    perl
     wrapGAppsHook3
   ];
   propagatedBuildInputs = pythonPkgs;

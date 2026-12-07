@@ -310,29 +310,17 @@ let
 
     # MesCC never releases the register that holds the value of a switch
     # expression, so it stays allocated after the switch, also into the next
-    # function, and each clause compares whichever register comes first after
-    # the statements before it.  AArch64 has few registers, so the leak
-    # quickly spills registers to the stack and breaks the TinyCC that MesCC
-    # compiles.  The fix applies to every architecture, but it would change
-    # the stdenv of i686-linux and x86_64-linux.  Not submitted upstream yet.
+    # function.  AArch64 has few registers, so the leak quickly spills
+    # registers to the stack, and TinyCC on the branch below returns early
+    # from its switch statements to avoid that.  Restore the registers of
+    # before the switch after it.  The fix applies to every architecture,
+    # but it would change the stdenv of i686-linux and x86_64-linux.  Not
+    # submitted upstream yet.
     compile_scm=module/mescc/compile.scm
     replace --file ''${compile_scm} --output ''${compile_scm} --match-on "(statements (flatten-cases statements))" --replace-with "(statements (flatten-cases statements))
                   (allocated (.allocated info))
                   (pushed (.pushed info))
                   (registers (.registers info))"
-    replace --file ''${compile_scm} --output ''${compile_scm} --match-on "(default? (find (cut eq? <> 'default) (map clause? statements)))" --replace-with "(default? (find (cut eq? <> 'default) (map clause? statements)))
-                  (expr-info info)"
-    replace --file ''${compile_scm} --output ''${compile_scm} --match-on "(info (fold (cut switch->info #t label (1- count) <> <> <>) info statements" --replace-with "(info (fold (lambda (statement i info)
-                                ;; Each clause compares the value of EXPR, so it
-                                ;; must not see the registers of the statements
-                                ;; before it.
-                                (let ((info (if (not (clause? statement)) info
-                                                (clone info
-                                                       #:allocated (.allocated expr-info)
-                                                       #:pushed (.pushed expr-info)
-                                                       #:registers (.registers expr-info)))))
-                                  (switch->info #t label (1- count) statement i info)))
-                              info statements"
     replace --file ''${compile_scm} --output ''${compile_scm} --match-on "#:break (cdr (.break info)))))" --replace-with "#:break (cdr (.break info))
                     ;; Release the register of EXPR.
                     #:allocated allocated

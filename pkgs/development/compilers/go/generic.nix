@@ -30,7 +30,17 @@ lib.extendMkDerivation {
       ...
     }:
     let
-      goBootstrap = buildPackages.callPackage ./bootstrap124.nix { };
+      # Bootstrap from source through gccgo where that is tested, and from
+      # the binary release elsewhere
+      goBootstrap =
+        if
+          stdenv.buildPlatform.isLinux
+          && stdenv.buildPlatform.isGnu
+          && (stdenv.buildPlatform.isx86_64 || stdenv.buildPlatform.isAarch64)
+        then
+          buildPackages.callPackage ./bootstrap-gccgo.nix { }
+        else
+          buildPackages.callPackage ./bootstrap124.nix { };
 
       isCross = !(lib.systems.equals stdenv.buildPlatform stdenv.hostPlatform);
     in

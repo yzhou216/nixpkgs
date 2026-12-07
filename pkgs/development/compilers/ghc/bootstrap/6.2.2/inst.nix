@@ -25,7 +25,8 @@
 }:
 
 let
-  platform = "${stdenv.hostPlatform.parsed.cpu.name}-unknown-linux";
+  inherit (stdenv.hostPlatform.parsed) cpu kernel;
+  platform = "${cpu.name}-unknown-${kernel.name}";
 in
 stdenv.mkDerivation {
   pname = "ghc";
@@ -44,7 +45,9 @@ stdenv.mkDerivation {
   ++ lib.optionals (stdenv.hostPlatform.isAarch64 || stdenv.hostPlatform.isRiscV64) [
     ./configure-aarch64-riscv64.patch
     ./rts-heap-base-aarch64-riscv64.patch
-  ];
+  ]
+  # and knows FreeBSD only on Alpha and i386
+  ++ lib.optional stdenv.hostPlatform.isFreeBSD ./configure-x86_64-freebsd.patch;
 
   # The chain's runtime patches come first
   prePatch = ''
@@ -68,10 +71,11 @@ stdenv.mkDerivation {
 
   env = boot.nonPie;
 
-  # The installed compiler runs gcc by the path given here
+  # The installed compiler runs the C compiler by the path given here.  On
+  # FreeBSD, lib.getExe stdenv.cc names a program the wrapper does not have.
   configureFlags = [
     "--with-ghc=${lib.getExe boot}"
-    "--with-gcc=${lib.getExe stdenv.cc}"
+    "--with-gcc=${stdenv.cc}/bin/cc"
     "--host=${platform}"
     "--build=${platform}"
     "--target=${platform}"

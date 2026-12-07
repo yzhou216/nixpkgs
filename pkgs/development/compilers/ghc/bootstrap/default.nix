@@ -35,6 +35,7 @@ lib.makeScope newScope (self: {
       "x86_64-linux"
       "aarch64-linux"
       "riscv64-linux"
+      "x86_64-freebsd"
     ];
     # Hugs does not build with musl
     badPlatforms = lib.systems.inspect.patterns.isMusl;

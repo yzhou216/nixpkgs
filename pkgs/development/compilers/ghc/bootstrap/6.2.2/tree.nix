@@ -19,7 +19,8 @@
 }:
 
 let
-  platform = "${stdenv.hostPlatform.parsed.cpu.name}-unknown-linux";
+  inherit (stdenv.hostPlatform.parsed) cpu kernel;
+  platform = "${cpu.name}-unknown-${kernel.name}";
 
   src = fetchurl {
     url = "https://downloads.haskell.org/~ghc/6.2.2/ghc-6.2.2-src.tar.bz2";
@@ -90,10 +91,13 @@ let
     version = "6.2.2";
     inherit src;
 
-    # 6.2.2's configure predates AArch64 and RISC-V
-    patches = lib.optional (
-      stdenv.hostPlatform.isAarch64 || stdenv.hostPlatform.isRiscV64
-    ) ./configure-aarch64-riscv64.patch;
+    # 6.2.2's configure predates AArch64 and RISC-V, and knows FreeBSD only on
+    # Alpha and i386
+    patches =
+      lib.optional (
+        stdenv.hostPlatform.isAarch64 || stdenv.hostPlatform.isRiscV64
+      ) ./configure-aarch64-riscv64.patch
+      ++ lib.optional stdenv.hostPlatform.isFreeBSD ./configure-x86_64-freebsd.patch;
 
     prePatch = ''
       appendToVar patches ${chainFiles}/patches/*.patch

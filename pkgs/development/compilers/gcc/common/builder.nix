@@ -5,6 +5,7 @@
   targetConfig,
   hostIsTarget,
   dejagnu,
+  langD ? false,
 }:
 
 let
@@ -235,14 +236,18 @@ originalAttrs:
           sed -i -e 's/ arm)/ arm*)/' newlib/configure.host
       fi
 
-      # Bug - they packaged zlib
-      if test -d "zlib"; then
-          # This breaks the build without-headers, which should build only
-          # the target libgcc as target libraries.
-          # See 'configure:5370'
-          rm -Rf zlib
-      fi
-
+      ${
+        # libphobos, the D runtime library, links the bundled zlib into itself
+        lib.optionalString (!langD) ''
+          # Bug - they packaged zlib
+          if test -d "zlib"; then
+              # This breaks the build without-headers, which should build only
+              # the target libgcc as target libraries.
+              # See 'configure:5370'
+              rm -Rf zlib
+          fi
+        ''
+      }
       if test -n "$crossMingw" -a -n "$withoutTargetLibc"; then
           mkdir -p ../mingw
           # --with-build-sysroot expects that:

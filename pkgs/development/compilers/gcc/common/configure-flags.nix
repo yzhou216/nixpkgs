@@ -29,6 +29,7 @@
   langCC,
   langFortran,
   langAda ? false,
+  langD ? false,
   langGo,
   langObjC,
   langObjCpp,
@@ -202,6 +203,7 @@ let
           ++ lib.optional langCC "c++"
           ++ lib.optional langFortran "fortran"
           ++ lib.optional langAda "ada"
+          ++ lib.optional langD "d"
           ++ lib.optional langGo "go"
           ++ lib.optional langObjC "objc"
           ++ lib.optional langObjCpp "obj-c++"

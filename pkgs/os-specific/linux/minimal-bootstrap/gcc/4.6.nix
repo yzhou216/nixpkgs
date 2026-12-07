@@ -65,6 +65,11 @@ let
         # libstdc++.a.  Empty it, as the gcc package does for current GCC with
         # patches/13/no-sys-dirs-riscv.patch.  The 4.6 branch is closed.
         ./no-sys-dirs-riscv.patch
+        # crtstuff.c put the registration of the EH frames into .init, which
+        # nothing runs on RISC-V, so every exception that a program from
+        # gcc46-cxx threw ended in std::terminate.  Use .init_array, as GCC
+        # does from 4.7 on.  The 4.6 branch is closed.
+        ./riscv-init-array.patch
       ]
     else
       [

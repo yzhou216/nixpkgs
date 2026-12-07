@@ -1,0 +1,16 @@
+--- a/gcc/config/riscv/riscv.h
++++ b/gcc/config/riscv/riscv.h
+@@ -962,4 +962,13 @@
+ #define CLASS_MAX_NREGS(CLASS, MODE) riscv_class_max_nregs (CLASS, MODE)
+ #define LEGITIMATE_CONSTANT_P(X) (riscv_const_insns (X) > 0)
+ 
++/* RISC-V uses only .init_array and .fini_array, so crti.S and crtn.S are
++   empty and nothing runs the .init and .fini sections.  As initfini-array.h
++   does from GCC 4.7 on, put nothing into them, so that crtstuff.c registers
++   the EH frames from .init_array.  */
++#undef INIT_SECTION_ASM_OP
++#undef FINI_SECTION_ASM_OP
++#define INIT_ARRAY_SECTION_ASM_OP
++#define FINI_ARRAY_SECTION_ASM_OP
++
+ #endif /* ! GCC_RISCV_H */

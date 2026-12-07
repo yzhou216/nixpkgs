@@ -28,7 +28,6 @@ lib.mapAttrs (n: make) (
     armv5tel-unknown-linux-gnueabi = armv5tel-multiplatform;
     armv6l-unknown-linux-gnueabihf = raspberryPi;
     armv7l-unknown-linux-gnueabihf = armv7l-hf-multiplatform;
-    aarch64-unknown-linux-gnu = aarch64-multiplatform;
     mipsel-unknown-linux-gnu = mipsel-linux-gnu;
     mips64el-unknown-linux-gnuabin32 = mips64el-linux-gnuabin32;
     mips64el-unknown-linux-gnuabi64 = mips64el-linux-gnuabi64;
@@ -40,7 +39,6 @@ lib.mapAttrs (n: make) (
     loongarch64-unknown-linux-gnu = loongarch64-linux;
 
     # musl
-    aarch64-unknown-linux-musl = aarch64-multiplatform-musl;
     armv6l-unknown-linux-musleabihf = muslpi;
     riscv64-unknown-linux-musl = riscv64-musl;
   }

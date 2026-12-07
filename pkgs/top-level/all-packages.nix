@@ -3675,6 +3675,7 @@ with pkgs;
 
   mrustc = callPackage ../development/compilers/mrustc { };
   mrustc-bootstrap = callPackage ../development/compilers/mrustc/bootstrap.nix { };
+  rustBootstrapChain = callPackage ../development/compilers/rust/bootstrap-chain.nix { };
 
   rustPackages_1_99 = rust_1_99.packages.stable;
   rustPackages_1_100 = rust_1_100.packages.stable;

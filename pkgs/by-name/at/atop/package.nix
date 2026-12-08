@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   glib,
   zlib,
   ncurses,
@@ -23,6 +24,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-6hgvhMn1LKki5a9PF9/5f/QkQApPL5I5Mxemr2bmqHQ=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
   ]
@@ -31,6 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of atop-pm.sh
     glib
     zlib
     ncurses

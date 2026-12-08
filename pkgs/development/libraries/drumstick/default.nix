@@ -44,6 +44,8 @@ stdenv.mkDerivation rec {
     "man"
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     docbook_xml_dtd_45

@@ -45,10 +45,11 @@ stdenv.mkDerivation rec {
     hash = "sha256-EtAoUoZQqxb049oD7r/UgdpJdS/kenMn3t1SHv+YIkg=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
-    kdePackages.extra-cmake-modules
     gettext
     fcitx5-lua
   ];
@@ -59,6 +60,7 @@ stdenv.mkDerivation rec {
   '';
 
   buildInputs = [
+    kdePackages.extra-cmake-modules
     boost
     fcitx5
     fcitx5-qt

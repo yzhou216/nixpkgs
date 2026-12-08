@@ -53,15 +53,21 @@ stdenv.mkDerivation (finalAttrs: {
     fetchSubmodules = true;
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     copyDesktopItems
     python3
     makeWrapper
     pkg-config
+    wxwidgets_3_2 # wxrc
   ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [
     wrapGAppsHook3
+  ]
+  ++ lib.optionals withWayland [
+    wayland-scanner
   ];
 
   buildInputs = [
@@ -92,13 +98,13 @@ stdenv.mkDerivation (finalAttrs: {
   ]
   ++ lib.optionals withWayland [
     libxkbcommon
-    wayland-scanner
     waylandpp
   ];
 
   cmakeFlags = [
     (lib.cmakeBool "USE_INTERNAL_CPPTRACE" false)
     (lib.cmakeFeature "ODAMEX_INSTALL_BINDIR" "$ODAMEX_BINDIR") # set by wrapper
+    (lib.cmakeFeature "wxWidgets_CONFIG_EXECUTABLE" "${lib.getExe' (lib.getDev wxwidgets_3_2) "wx-config"}")
   ];
 
   installPhase = ''

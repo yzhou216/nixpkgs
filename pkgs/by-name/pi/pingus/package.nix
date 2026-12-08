@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   cmake,
   pkg-config,
   makeWrapper,
@@ -36,6 +37,8 @@ stdenv.mkDerivation {
     sha256 = "sha256-jQYZM7VLqbl9/+QXyswEXdGmwOq/nxRzWARvcDqNM9M=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
@@ -43,6 +46,7 @@ stdenv.mkDerivation {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of the pingus launcher
     libGL
     libGLU
     SDL2

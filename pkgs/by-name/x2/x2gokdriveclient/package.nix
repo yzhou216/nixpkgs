@@ -22,14 +22,16 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-hWPM0bye4I34T7y2ipZOULY2+ehVanmTj4V80+lc+iw=";
   };
 
+  strictDeps = true;
+
   buildInputs = [
     qt5.qtbase
     qt5.qtx11extras
-    qt5.qttools
     zlib
   ];
 
   nativeBuildInputs = [
+    qt5.qttools # lrelease
     qt5.wrapQtAppsHook
   ];
 

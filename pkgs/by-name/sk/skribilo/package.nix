@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   fig2dev,
   gettext,
   ghostscript,
@@ -32,12 +33,20 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-ZlwkHEKSC/Np8SMdS5xxzhi6Y63QuajyQYIf0Roo1ZI=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
+    gettext # msgfmt
+    ghostscript # ps2pdf, gs for convert in the documentation build
+    guile
     makeWrapper
     pkg-config
-  ];
+  ]
+  ++ optional enableLout lout
+  ++ optional enablePloticus ploticus;
 
   buildInputs = [
+    bashNonInteractive # Shebangs of skribilo and skribilo-config
     fig2dev
     gettext
     ghostscript
@@ -50,6 +59,12 @@ stdenv.mkDerivation (finalAttrs: {
   ++ optional enableLout lout
   ++ optional enablePloticus ploticus
   ++ optional enableTex texliveSmall;
+
+  # Programs embedded in skribilo/utils/images.scm
+  configureFlags = [
+    "CONVERT=${lib.getExe' imagemagick "convert"}"
+    "FIG2DEV=${lib.getExe' fig2dev "fig2dev"}"
+  ];
 
   postInstall = ''
     wrapProgram $out/bin/skribilo \

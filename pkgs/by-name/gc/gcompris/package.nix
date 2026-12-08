@@ -30,9 +30,10 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.cmakeBool "BUILD_TESTING" finalAttrs.finalPackage.doCheck)
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
-    kdePackages.extra-cmake-modules
     gettext
     ninja
     kdePackages.qttools
@@ -42,6 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs =
     with kdePackages;
     [
+      extra-cmake-modules
       qmlbox2d
       qtbase
       qtcharts

@@ -14,6 +14,8 @@ stdenvNoCC.mkDerivation rec {
     hash = "sha256-x0mHzC2nyIw2RMEGomTMVYwwJvL5rWMqNGWSWvs6E5U=";
   };
 
+  strictDeps = true;
+
   patches = [
     # NixOS runs the update script on every start as we might need to run some migrations.
     # Normally this clears all active sessions, for usability we do not do that.

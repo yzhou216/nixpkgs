@@ -32,8 +32,11 @@ stdenv.mkDerivation (finalAttrs: {
     patchShebangs examples/crfc2asn1.pl
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
+    perl # crfc2asn1.pl runs during the build
     versionCheckHook
   ];
 

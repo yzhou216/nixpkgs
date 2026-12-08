@@ -19,12 +19,14 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "12pk4z6ag8w7kj6vzplrlasq5lwddxrww1w1ya5ivxrfki15h5cp";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     autoreconfHook
     which
+    mono
   ];
-  buildInputs = [ mono ];
 
   dontStrip = true;
 

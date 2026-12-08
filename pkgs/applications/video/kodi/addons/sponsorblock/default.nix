@@ -17,6 +17,8 @@ buildKodiAddon rec {
     hash = "sha256-9+0gIY12C+bZNsCRzla1IFmtVZiiGnS4TL3srkOBWsQ=";
   };
 
+  strictDeps = true;
+
   propagatedBuildInputs = [
     six
     requests

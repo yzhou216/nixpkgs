@@ -3,6 +3,7 @@
   stdenv,
   fetchurl,
   autoreconfHook,
+  bashNonInteractive,
   bison,
   flex,
   expect,
@@ -27,11 +28,16 @@ stdenv.mkDerivation (finalAttrs: {
     patchShebangs src
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     bison
     flex
   ];
+
+  # Shebangs of sshguard and the sshg-fw-* backends
+  buildInputs = [ bashNonInteractive ];
 
   configureFlags = [ "--sysconfdir=/etc" ];
 

@@ -4,6 +4,7 @@
   fetchFromGitHub,
   makeDesktopItem,
   patsh,
+  bashNonInteractive,
   coreutils,
   xorg-server,
   xauth,
@@ -23,9 +24,12 @@ stdenvNoCC.mkDerivation (finalAttrs: {
 
   makeFlags = [ "PREFIX=$(out)" ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [ patsh ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of sx
     coreutils # needed for cross
     xauth
     xorg-server

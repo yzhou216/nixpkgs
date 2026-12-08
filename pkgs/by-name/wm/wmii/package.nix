@@ -51,8 +51,11 @@ stdenv.mkDerivation {
     ./001-disable-python2-build.patch
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
+    txt2tags
     unzip
   ];
   buildInputs = [
@@ -64,7 +67,6 @@ stdenv.mkDerivation {
     libxrandr
     libxrender
     libixp
-    txt2tags
     which
   ];
 

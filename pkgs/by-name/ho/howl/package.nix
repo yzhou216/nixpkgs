@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   makeWrapper,
   pkg-config,
   gtk3,
@@ -23,11 +24,14 @@ stdenv.mkDerivation (finalAttrs: {
   # The Makefile uses "/usr/local" if not explicitly overridden
   installFlags = [ "PREFIX=$(out)" ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     makeWrapper
     pkg-config
   ];
   buildInputs = [
+    bashNonInteractive # Shebangs of howl-spec and down_manual.sh
     gtk3
     librsvg
   ];
@@ -36,7 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
   # Required for the program to properly load its SVG assets
   postInstall = ''
     wrapProgram $out/bin/howl \
-      --set GDK_PIXBUF_MODULE_FILE "$GDK_PIXBUF_MODULE_FILE"
+      --set GDK_PIXBUF_MODULE_FILE "${librsvg}/lib/gdk-pixbuf-2.0/2.10.0/loaders.cache"
   '';
 
   meta = {

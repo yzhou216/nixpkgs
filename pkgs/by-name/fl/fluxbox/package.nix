@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   pkg-config,
   freetype,
   fribidi,
@@ -34,6 +35,8 @@ stdenv.mkDerivation rec {
     })
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [ pkg-config ];
 
   buildInputs = [
@@ -47,6 +50,7 @@ stdenv.mkDerivation rec {
     xorgproto
     libxinerama
     imlib2
+    bashNonInteractive # Shebangs of startfluxbox, fbsetbg and fluxbox-generate_menu
   ];
 
   enableParallelBuilding = true;

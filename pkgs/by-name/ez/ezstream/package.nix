@@ -7,6 +7,7 @@
   pkg-config,
 
   # buildInputs
+  bashNonInteractive,
   libiconv,
   libshout,
   libxml2,
@@ -34,9 +35,12 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail 'ck_assert_int_eq(mdata_run_program(md, SRCDIR "/test-meta03-huge.sh"), 0);' ""
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [ pkg-config ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of ezstream-file.sh and the examples
     check
     libiconv
     libshout

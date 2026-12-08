@@ -19,11 +19,14 @@ stdenv.mkDerivation rec {
     sha256 = "sha256-a/HmB2AkhcibCxzHfiNjnUiYmz5hrfZVs7aZZu5IBIw=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     bison
     flex
   ];
   buildInputs = [
+    flex # FlexLexer.h
     libpng
     ffmpeg
     icu

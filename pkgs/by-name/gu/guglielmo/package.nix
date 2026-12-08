@@ -30,6 +30,8 @@ stdenv.mkDerivation (finalAttrs: {
     mv $out/linux-bin $out/bin
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config

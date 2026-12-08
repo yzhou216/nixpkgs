@@ -3,6 +3,7 @@
   fetchFromGitHub,
   makeWrapper,
   lib,
+  bashNonInteractive,
   dnsutils,
   coreutils,
   openssl,
@@ -22,8 +23,10 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-WeKfr8puCnMgcF1uz6DwqKfvfeOguPPCoTcFnabnnUk=";
   };
 
+  strictDeps = true;
   nativeBuildInputs = [ makeWrapper ];
   buildInputs = [
+    bashNonInteractive # Shebang of testssl.sh
     coreutils # for printf
     dnsutils # for dig
     net-tools # for hostname

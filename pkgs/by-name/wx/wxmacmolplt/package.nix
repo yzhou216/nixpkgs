@@ -22,6 +22,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-gFGstyq9bMmBaIS4QE6N3EIC9GxRvyJYUr8DUvwRQBc=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     autoreconfHook
@@ -35,7 +37,10 @@ stdenv.mkDerivation (finalAttrs: {
     libx11.dev
   ];
 
-  configureFlags = [ "LDFLAGS=-lGL" ];
+  configureFlags = [
+    "LDFLAGS=-lGL"
+    "--with-wx-config=${lib.getExe' (lib.getDev wxwidgets_3_2) "wx-config"}"
+  ];
 
   enableParallelBuilding = true;
 

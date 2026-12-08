@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   makeWrapper,
   networkmanager,
   libnotify,
@@ -31,7 +32,11 @@ stdenv.mkDerivation {
     sha256 = "sha256-D8/Lh5a5rAUOhCXbjmL65PFzgmj3uu2mwCtxakHTefM=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
+  # Shebang of rofi-network-manager
+  buildInputs = [ bashNonInteractive ];
 
   dontBuild = true;
 

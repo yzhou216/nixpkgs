@@ -1,6 +1,7 @@
 {
   lib,
   fetchFromGitHub,
+  bashNonInteractive,
   stdenv,
   ffmpeg,
   frei0r,
@@ -25,6 +26,7 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   buildInputs = [
+    bashNonInteractive # Shebangs of flowbladephantom and the other scripts
     ffmpeg
     frei0r
     sox
@@ -41,6 +43,8 @@ stdenv.mkDerivation (finalAttrs: {
       ]
     ))
   ];
+
+  strictDeps = true;
 
   nativeBuildInputs = [
     gobject-introspection

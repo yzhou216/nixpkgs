@@ -2,6 +2,7 @@
   stdenv,
   lib,
   fetchFromGitHub,
+  bashNonInteractive,
   makeWrapper,
   coreutils,
   gawk,
@@ -57,7 +58,11 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-UNZMCLXhH4wDV0/fGWsB+KAi6aJVuPs6zpWXIQAqnjo=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
+  # Shebang of screenfetch
+  buildInputs = [ bashNonInteractive ];
 
   installPhase = ''
     runHook preInstall

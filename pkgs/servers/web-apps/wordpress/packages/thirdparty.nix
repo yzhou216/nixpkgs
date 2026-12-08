@@ -13,6 +13,7 @@
       url = "https://download.civicrm.org/${pname}-${version}-wordpress.zip";
       hash = "sha256-Bx1rixRbqJsiMrIIkzTGeqLIc5raiNoUVTsoxZ6q9uU=";
     };
+    strictDeps = true;
     installPhase = ''
       runHook preInstall
       cp -r ./ -T $out

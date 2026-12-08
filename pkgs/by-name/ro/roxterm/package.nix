@@ -40,8 +40,11 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-6izxSEGPu3svO3uRb2oPUm1Mcky9EogIrnadt6czyEk=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
+    docbook_xsl
     libxslt
     pkg-config
     wrapGAppsHook3
@@ -51,7 +54,6 @@ stdenv.mkDerivation (finalAttrs: {
     at-spi2-core
     dbus
     dbus-glib
-    docbook_xsl
     glib
     gtk3
     harfbuzz

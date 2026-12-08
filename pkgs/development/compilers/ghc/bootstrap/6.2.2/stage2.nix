@@ -91,7 +91,7 @@ let
     buildPhase = ''
       runHook preBuild
 
-      ulimit -s unlimited
+      ulimit -s hard
       # Dependency order, from the modules' imports of each other
       for file in *.hs; do
         module=''${file%.hs}
@@ -149,7 +149,7 @@ let
       buildPhase = ''
         runHook preBuild
 
-        ulimit -s unlimited
+        ulimit -s hard
         # The output directories, with the .hi-boot files beside the .hi files
         importDirs=
         for dir in $(cut -f2 ${order} | sed 's|/[^/]*$||' | sort -u); do
@@ -221,7 +221,7 @@ let
       buildPhase = ''
         runHook preBuild
 
-        ulimit -s unlimited
+        ulimit -s hard
         cflags="-std=gnu89 -O -w -fno-pie -DNO_REGS -DUSE_MINIINTERPRETER -D__GLASGOW_HASKELL__=602
                 -Ighc/includes -Ighc/compiler/parser -Ighc/compiler -Ilibraries/base/include"
         mkdir obj bin

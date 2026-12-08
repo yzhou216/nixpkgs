@@ -87,7 +87,7 @@ stdenv.mkDerivation {
   '';
 
   preBuild = ''
-    ulimit -s unlimited
+    ulimit -s hard
   '';
 
   doInstallCheck = true;

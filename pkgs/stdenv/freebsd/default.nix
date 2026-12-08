@@ -568,10 +568,6 @@ in
         ninja
         ;
       fetchurlReal = super.fetchurl;
-      # The final stdenv copies these scripts into source trees, and some
-      # packages install them.  Keep their #!/bin/sh, which the fixup phase of
-      # such packages patches, instead of a reference to the bootstrap shell.
-      gnu-config = super.gnu-config.overrideAttrs { dontPatchShebangs = true; };
       freebsd = super.freebsd.overrideScope (
         self': super': {
           locales = prevStage.freebsd.locales;

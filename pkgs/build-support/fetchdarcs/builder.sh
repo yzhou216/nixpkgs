@@ -17,8 +17,11 @@ fi
 # Repository list may contain ?. No glob expansion for that.
 set -o noglob
 
+repositoriesArray=()
+concatTo repositoriesArray repositories
+
 success=
-for repository in $repositories; do
+for repository in "${repositoriesArray[@]}"; do
     echo "Trying to clone $repository $tagtext into $out …"
     if darcs clone --lazy --no-cache $tagflags "$repository" "$out"; then
         # remove metadata, because it can change

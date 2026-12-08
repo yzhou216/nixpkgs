@@ -48,8 +48,12 @@ stdenv.mkDerivation {
     ./configure-aarch64-riscv64.patch
     ./rts-heap-base-aarch64-riscv64.patch
   ]
-  # and knows FreeBSD only on Alpha and i386
-  ++ lib.optional stdenv.hostPlatform.isFreeBSD ./configure-x86_64-freebsd.patch;
+  # and knows FreeBSD only on Alpha and i386, and FreeBSD's mmap moves the
+  # runtime's heap address
+  ++ lib.optionals stdenv.hostPlatform.isFreeBSD [
+    ./configure-x86_64-freebsd.patch
+    ./rts-mmap-exact-freebsd.patch
+  ];
 
   # The chain's runtime patches come first
   prePatch = ''

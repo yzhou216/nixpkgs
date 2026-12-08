@@ -55,10 +55,9 @@ stdenv.mkDerivation (finalAttrs: {
   preCheck = ''
     patchShebangs ../tests/test-yacas
   '';
-  nativeCheckInputs = [
-    gtest
-  ];
   doCheck = true;
+
+  strictDeps = true;
 
   nativeBuildInputs = [
     cmake
@@ -69,6 +68,8 @@ stdenv.mkDerivation (finalAttrs: {
     openjdk
   ];
   buildInputs = [
+    # Unit tests are configured even without doCheck
+    gtest
   ]
   ++ lib.optionals enableJupyter [
     boost

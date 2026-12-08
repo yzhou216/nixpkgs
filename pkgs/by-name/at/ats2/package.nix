@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   gmp,
   withEmacsSupport ? true,
   withContrib ? true,
@@ -53,7 +54,12 @@ stdenv.mkDerivation rec {
     ./fix-build-glibc-2.44.patch
   ];
 
-  buildInputs = [ gmp ];
+  strictDeps = true;
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of patscc, patsopt and myatscc
+    gmp
+  ];
 
   # Disable parallel build, errors:
   #  *** No rule to make target 'patscc.dats', needed by 'patscc_dats.c'.  Stop.

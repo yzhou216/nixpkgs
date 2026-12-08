@@ -20,13 +20,15 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-wxpSw5smOW4vm+Pz3zRUO4ULwkx1YrLQvoi5RiQ3GY8=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
+    which # Used in preConfigure
   ];
 
   buildInputs = [
     libapparmor
-    which
   ];
 
   configureFlags = [

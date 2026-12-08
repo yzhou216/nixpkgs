@@ -22,6 +22,8 @@ stdenv.mkDerivation rec {
       --replace "boost_program_options-mt" "boost_program_options"
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     libsForQt5.qmake
     libsForQt5.wrapQtAppsHook

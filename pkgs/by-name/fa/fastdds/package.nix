@@ -3,6 +3,7 @@
   stdenv,
   cmake,
   fetchFromGitHub,
+  bashNonInteractive,
   openssl,
   asio,
   tinyxml-2,
@@ -25,6 +26,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-EiIp2aQLmsp7rq0jtg64p/qhynl+OD8KCWQpQ5Nq4hg=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     openjdk11
@@ -32,6 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of fastdds and ros-discovery
     openssl
     asio
     tinyxml-2

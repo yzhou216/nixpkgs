@@ -26,6 +26,8 @@ stdenv.mkDerivation {
   pname = "qpaeq";
   inherit (pulseaudio) version src;
 
+  strictDeps = true;
+
   nativeBuildInputs = [ qt5.wrapQtAppsHook ];
 
   buildInputs = [

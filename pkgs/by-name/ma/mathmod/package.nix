@@ -39,6 +39,8 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail "@out@" "$out"
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = with libsForQt5; [
     qmake
     wrapQtAppsHook

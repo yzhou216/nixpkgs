@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   pkg-config,
+  bashNonInteractive,
   coreutils,
   portaudio,
   libbsd,
@@ -50,6 +51,8 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail "/bin/rm" "${coreutils}/bin/rm"
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     openscad
@@ -57,6 +60,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of snis_launcher and the helper scripts
     coreutils
     portaudio
     libbsd
@@ -75,7 +79,10 @@ stdenv.mkDerivation (finalAttrs: {
     curlMinimal
   ];
 
-  makeFlags = [ "PREFIX=$(out)" ];
+  makeFlags = [
+    "PREFIX=$(out)"
+    "SDL2_CONFIG=${lib.getExe' (lib.getDev sdl2-compat) "sdl2-config"}"
+  ];
   buildFlags = [
     "all"
     "models"

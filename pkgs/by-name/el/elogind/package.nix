@@ -56,6 +56,8 @@ stdenv.mkDerivation (finalAttrs: {
     "dev"
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     meson
     ninja
@@ -142,6 +144,7 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.mesonOption "halt-path" "${system}/bin/halt")
     (lib.mesonOption "poweroff-path" "${system}/bin/poweroff")
     (lib.mesonOption "reboot-path" "${system}/bin/reboot")
+    (lib.mesonOption "nologin-path" (lib.getExe' util-linux "nologin"))
     (lib.mesonBool "utmp" (!stdenv.hostPlatform.isMusl))
     (lib.mesonEnable "xenctrl" false)
   ];

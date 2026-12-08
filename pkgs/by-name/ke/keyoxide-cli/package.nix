@@ -29,6 +29,8 @@ stdenv.mkDerivation (finalAttrs: {
   yarnBuildScript = "prettier";
   yarnBuildFlags = "src/commands.js";
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     yarnConfigHook
     yarnBuildHook

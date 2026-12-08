@@ -22,9 +22,12 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     hash = "sha256-IbFnlUOSADYMNMfvRuRPndxcQbnV12BqMDb9bJRjnoU=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     gtk3
     jdupes
+    hicolor-icon-theme # Setup hook symlinks inherited parent icon themes
   ];
 
   propagatedBuildInputs = [

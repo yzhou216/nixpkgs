@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitLab,
+  bashNonInteractive,
   hdf5,
   gsl,
   makeWrapper,
@@ -43,6 +44,7 @@ stdenv.mkDerivation rec {
     rev = version;
     sha256 = "sha256-KYzR0TxhRvsqVPMccZywoCUZEn2ShRmNaT7u56vs/Pw=";
   };
+  strictDeps = true;
   nativeBuildInputs = [
     meson
     pkg-config
@@ -52,9 +54,11 @@ stdenv.mkDerivation rec {
     doxygen
     opencl-headers
     makeWrapper
+    pandoc
   ]
   ++ lib.optionals withGui [ wrapGAppsHook3 ];
   buildInputs = [
+    bashNonInteractive # Shebang of detector-shift
     hdf5
     gsl
     ncurses
@@ -67,7 +71,6 @@ stdenv.mkDerivation rec {
     mosflm
     pinkindexer
     xgandalf
-    pandoc
   ]
   ++ lib.optionals withGui [
     gtk3

@@ -47,17 +47,19 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail 'QApplication::applicationFilePath()' 'QProcessEnvironment::systemEnvironment().value("NIX_LAUNCHER_WRAPPER", "${placeholder "out"}/bin/prismlauncher")'
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
     ninja
-    kdePackages.extra-cmake-modules
     jdk17
     stripJavaArchivesHook
   ];
 
   buildInputs = [
     cmark
+    kdePackages.extra-cmake-modules
     kdePackages.qtbase
     kdePackages.qtnetworkauth
     libarchive

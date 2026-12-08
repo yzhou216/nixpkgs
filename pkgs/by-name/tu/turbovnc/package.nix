@@ -5,6 +5,7 @@
   nixosTests,
 
   # Dependencies
+  bashNonInteractive,
   bzip2,
   cmake,
   dri-pkgconfig-stub,
@@ -71,6 +72,7 @@ stdenv.mkDerivation (finalAttrs: {
   #   so that the server can be built without openjdk dependency.
   # * Perhaps allow to build the client on non-Linux platforms.
 
+  strictDeps = true;
   nativeBuildInputs = [
     cmake
     makeWrapper
@@ -80,6 +82,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of tvncserver, vncviewer and xstartup.turbovnc
     bzip2
     dri-pkgconfig-stub
     freetype

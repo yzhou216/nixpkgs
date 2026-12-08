@@ -46,10 +46,14 @@ stdenv.mkDerivation (finalAttrs: {
     "QMAKE_PKGCONFIG_PREFIX=${placeholder "out"}"
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     doxygen
     libsForQt5.qmake
   ];
+
+  buildInputs = [ libsForQt5.qtbase ];
 
   dontWrapQtApps = true;
 

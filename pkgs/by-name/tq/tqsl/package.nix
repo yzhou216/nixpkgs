@@ -22,6 +22,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-GC5fKsNaPbi0CbRdllBea9JlrkZo7QZHVCCcS4573zc=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     wrapGAppsHook3
@@ -34,6 +36,10 @@ stdenv.mkDerivation (finalAttrs: {
     curl
     sqlite
     wxwidgets_3_2
+  ];
+
+  cmakeFlags = [
+    (lib.cmakeFeature "wxWidgets_CONFIG_EXECUTABLE" "${lib.getExe' (lib.getDev wxwidgets_3_2) "wx-config"}")
   ];
 
   meta = {

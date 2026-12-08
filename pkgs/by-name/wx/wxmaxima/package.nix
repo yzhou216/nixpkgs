@@ -32,6 +32,8 @@ stdenv.mkDerivation (finalAttrs: {
     glib
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     wrapGAppsHook3
     cmake
@@ -40,6 +42,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   cmakeFlags = [
     "-DwxWidgets_LIBRARIES=${wxwidgets_3_3}/lib"
+    "-DwxWidgets_CONFIG_EXECUTABLE=${lib.getExe' (lib.getDev wxwidgets_3_3) "wx-config"}"
   ];
 
   preConfigure = ''

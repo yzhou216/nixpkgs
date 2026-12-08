@@ -4,6 +4,7 @@
   fetchFromGitHub,
   fetchzip,
   autoreconfHook,
+  bashNonInteractive,
   withData ? false,
 }:
 
@@ -36,7 +37,11 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-L7t/z5mBrV7RxRrkYDRyKhjQRS1p5EOE01f2eEOUxfI=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ autoreconfHook ];
+
+  buildInputs = [ bashNonInteractive ];
 
   configureFlags = [
     "--disable-data-download"

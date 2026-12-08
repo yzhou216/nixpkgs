@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   fuse3,
   bison,
   flex,
@@ -52,6 +53,7 @@ let
   #       can help with finding new Python scripts.
 
   buildInputs = [
+    bashNonInteractive # Shebangs of installed shell scripts and hooks
     fuse3
     openssl
     ncurses
@@ -159,6 +161,7 @@ stdenv.mkDerivation (finalAttrs: {
     "--localstatedir=/var"
   ];
 
+  strictDeps = true;
   nativeBuildInputs = [
     autoconf
     automake

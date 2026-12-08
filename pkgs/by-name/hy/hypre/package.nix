@@ -53,11 +53,14 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail ''\'''${MPIEXEC_EXECUTABLE} ''${MPIEXEC_NUMPROC_FLAG} 1' ""
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
     gfortran
-  ];
+  ]
+  ++ lib.optional mpiSupport mpi;
 
   propagatedBuildInputs = [
     (blas.override { inherit isILP64; })

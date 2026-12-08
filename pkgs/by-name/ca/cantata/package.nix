@@ -2,6 +2,7 @@
   stdenv,
   lib,
   fetchFromGitHub,
+  bashNonInteractive,
   cmake,
   pkg-config,
   qt6,
@@ -184,6 +185,7 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   buildInputs = [
+    bashNonInteractive # Shebang of cantata-remote
     qt6.qtbase
     qt6.qtsvg
     qt6.qtwayland
@@ -192,6 +194,8 @@ stdenv.mkDerivation (finalAttrs: {
     (perl.withPackages (ppkgs: with ppkgs; [ URI ]))
   ]
   ++ lib.flatten (builtins.catAttrs "pkgs" (builtins.filter (e: e.enable) options));
+
+  strictDeps = true;
 
   nativeBuildInputs = [
     cmake

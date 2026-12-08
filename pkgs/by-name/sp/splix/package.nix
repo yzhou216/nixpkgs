@@ -41,6 +41,8 @@ stdenv.mkDerivation (finalAttrs: {
     substituteInPlace src/pstoqpdl.cpp \
       --replace "RASTERDIR \"/\" RASTERTOQPDL" "\"$out/lib/cups/filter/rastertoqpdl\"" \
       --replace "RASTERDIR" "\"${cups-filters}/lib/cups/filter\""
+    substituteInPlace module.mk \
+      --replace-fail "cups-config" "${lib.getExe' (lib.getDev cups) "cups-config"}"
   '';
 
   makeFlags = [
@@ -48,6 +50,8 @@ stdenv.mkDerivation (finalAttrs: {
     "CUPSPPD=$(out)/share/cups/model"
     "CUPSPROFILE=${color-profiles}/share/cups/profiles"
   ];
+
+  strictDeps = true;
 
   buildInputs = [
     cups

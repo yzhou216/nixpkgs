@@ -1,6 +1,7 @@
 {
   stdenv,
   lib,
+  bashNonInteractive,
   fetchFromGitHub,
   gobject-introspection,
   meson,
@@ -31,6 +32,8 @@ stdenv.mkDerivation (finalAttrs: {
     sed -i -e "s|/usr/share|$out/share|" usr/lib/sticky/*.py
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     gobject-introspection
     meson
@@ -40,6 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of bin/sticky
     xapp
     glib
     gspell

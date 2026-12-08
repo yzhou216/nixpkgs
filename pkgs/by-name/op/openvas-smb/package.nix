@@ -12,6 +12,7 @@
   heimdal,
   popt,
   libunistring,
+  libxcrypt,
 }:
 let
   heimdalConfigHeader = fetchurl {
@@ -30,19 +31,22 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-H0nG+0DPBQmXVQDVLTEhxhoFeU9ryU5N6qz64+PxV+g=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     git
+    perl
     pkg-config
   ];
 
   buildInputs = [
     glib
     gnutls
-    perl
     heimdal
     popt
     libunistring
+    libxcrypt # crypt.h
   ];
 
   # The pkg expects the heimdal headers to be in a "heimdal" folder, which is the case on

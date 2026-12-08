@@ -40,6 +40,8 @@ stdenv.mkDerivation (finalAttrs: {
     substituteInPlace ui-gtk/UgtkBanner.h --replace "} banner;" "};"
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     intltool
@@ -60,6 +62,8 @@ stdenv.mkDerivation (finalAttrs: {
     gst-plugins-good
   ])
   ++ (lib.optional aria2Support aria2);
+
+  configureFlags = [ "CURL_CONFIG=${lib.getDev curl}/bin/curl-config" ];
 
   enableParallelBuilding = true;
 

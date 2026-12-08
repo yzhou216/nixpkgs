@@ -35,9 +35,12 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail "cmake_minimum_required (VERSION 3.0.2)" "cmake_minimum_required(VERSION 3.10)"
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
+    python3
   ];
 
   buildInputs = [
@@ -46,7 +49,6 @@ stdenv.mkDerivation (finalAttrs: {
     lhapdf
     libarchive
     yaml-cpp
-    python3
     python3.pkgs.numpy
     sqlite
     swig
@@ -55,6 +57,8 @@ stdenv.mkDerivation (finalAttrs: {
   cmakeFlags = [
     "-DCOMPILE_filter=ON"
     "-DCOMPILE_evolvefit=ON"
+    "-DLHAPDF_CONFIG=${lib.getExe' lhapdf "lhapdf-config"}"
+    "-DAPFEL_CONFIG=${lib.getExe' apfel "apfel-config"}"
   ];
 
   meta = {

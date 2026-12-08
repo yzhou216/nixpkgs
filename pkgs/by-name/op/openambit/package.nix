@@ -45,6 +45,8 @@ stdenv.mkDerivation rec {
       --replace-fail 'cmake_minimum_required(VERSION 2.8.5)' 'cmake_minimum_required(VERSION 3.10)'
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     libsForQt5.qttools

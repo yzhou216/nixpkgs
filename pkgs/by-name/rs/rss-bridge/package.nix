@@ -17,6 +17,8 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-QHIfCe6bP/m+UTC5bZUh94fxM3gAtEvWDkf3MyaGb7I=";
   };
 
+  strictDeps = true;
+
   installPhase = ''
     mkdir $out/
     cp -R ./* $out

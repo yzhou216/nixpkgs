@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   mpi,
   mpich,
   tmux,
@@ -27,7 +28,12 @@ stdenv.mkDerivation {
     tmux
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
+
+  # Shebang of tmpi
+  buildInputs = [ bashNonInteractive ];
 
   installPhase = ''
     runHook preInstall

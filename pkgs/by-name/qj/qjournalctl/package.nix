@@ -22,6 +22,8 @@ stdenv.mkDerivation (finalAttrs: {
     substituteInPlace qjournalctl.pro --replace /usr/ $out/
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     libsForQt5.qmake
     pkg-config

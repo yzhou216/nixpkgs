@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   python3,
   installShellFiles,
 }:
@@ -17,7 +18,12 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-4BkdGvG/RyF3JBnd/X5r5nboEHG4aqahcYHDunMv2zU=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ installShellFiles ];
+
+  # Shebang of fpp
+  buildInputs = [ bashNonInteractive ];
 
   postPatch = ''
     substituteInPlace fpp --replace 'PYTHONCMD="python3"' 'PYTHONCMD="${python3.interpreter}"'

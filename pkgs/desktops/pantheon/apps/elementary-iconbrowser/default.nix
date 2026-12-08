@@ -10,6 +10,7 @@
   wrapGAppsHook4,
   elementary-gtk-theme,
   elementary-icon-theme,
+  hicolor-icon-theme,
   glib,
   granite7,
   gtk4,
@@ -27,7 +28,10 @@ stdenv.mkDerivation rec {
     hash = "sha256-o73RtSkhH1s4dtIvPPuy+CSLChIPAkkXy5bQ8LloitQ=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
+    hicolor-icon-theme # XDG_ICON_DIRS for the wrapper
     meson
     ninja
     pkg-config

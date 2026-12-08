@@ -1,4 +1,5 @@
 {
+  bashNonInteractive,
   fetchFromGitHub,
   git,
   lib,
@@ -47,7 +48,10 @@ stdenv.mkDerivation {
     hash = "sha256-x+hpH6D5HTl39zD0vYj6wRFw881M4AcfM+ePcgXMst8=";
   };
 
+  strictDeps = true;
+
   buildInputs = [
+    bashNonInteractive # Shebangs of bfrshlog and bfup
     python3
   ];
 

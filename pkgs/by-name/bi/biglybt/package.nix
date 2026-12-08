@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   swt,
   fetchurl,
   jre,
@@ -17,12 +18,15 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-P9CscKANZUZd49tPelT8fZVVaf5P5CKnq5eAbE7H6eU=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     swt
     wrapGAppsHook3
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of biglybt and the helper scripts
     swt
   ];
 

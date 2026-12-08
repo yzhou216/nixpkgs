@@ -26,6 +26,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-J02MoKPEYtehQMSaOR1Ytfme1ffgHbQcNnEENeTaxaA=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     fixup-yarn-lock
     nodejs

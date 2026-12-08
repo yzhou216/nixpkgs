@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   pkg-config,
   libtool,
   perl,
@@ -18,11 +19,17 @@ stdenv.mkDerivation (finalAttrs: {
 
   enableParallelBuilding = true;
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     libtool
+    perl
   ];
-  buildInputs = [ perl ];
+  buildInputs = [
+    bashNonInteractive # Shebang of add_rel_link.sh
+    perl
+  ];
 
   env.NIX_CFLAGS_COMPILE = toString [
     "-Wno-error=format-security"

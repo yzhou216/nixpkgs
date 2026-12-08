@@ -1,6 +1,7 @@
 {
   alsa-lib,
   atk,
+  bashNonInteractive,
   cairo,
   ffmpeg,
   fetchurl,
@@ -44,6 +45,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   sourceRoot = "NetLogo ${finalAttrs.version}";
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     makeBinaryWrapper
     copyDesktopItems
@@ -51,6 +54,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of the scripts in opt/netlogo
     glib
     gtk3
     gsettings-desktop-schemas

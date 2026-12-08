@@ -14,6 +14,10 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "197lw2nwmzsmfsbvgvi8z7kj69n374kgfzzp8pkmk7mp2vkk991k";
   };
 
+  strictDeps = true;
+
+  nativeBuildInputs = [ mpi ];
+
   buildInputs = [ mpi ];
 
   makeFlags = [ "arch=Linux_MPI" ];

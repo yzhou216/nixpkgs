@@ -15,7 +15,9 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-WG8+k50v/XgvbwBrgaPfLcR3xtoD8h7biGDFxPcZjz4=";
   };
 
-  nativeBuildInputs = [ e2fsprogs ];
+  strictDeps = true;
+
+  buildInputs = [ e2fsprogs ];
 
   patches = [
     (fetchpatch {

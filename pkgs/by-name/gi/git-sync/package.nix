@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   coreutils,
   fswatch,
   gitMinimal,
@@ -23,7 +24,12 @@ stdenv.mkDerivation {
     hash = "sha256-Iarc5n88FpGck0BuA2SnyQZcbsIBIruzs3gFlwqMY4g=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeBinaryWrapper ];
+
+  # Shebangs of git-sync, git-sync-on-fswatch and git-sync-on-inotify
+  buildInputs = [ bashNonInteractive ];
 
   dontBuild = true;
 

@@ -26,6 +26,8 @@ stdenv.mkDerivation rec {
     hash = "sha256-sPaqWQjTNtf0H5V2skGKx9J++8WSgqqMkXHYjOp0BJ4=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     file
@@ -52,6 +54,7 @@ stdenv.mkDerivation rec {
 
   configureFlags = [
     "--enable-pch=no"
+    "--with-wx-config=${lib.getExe' (lib.getDev wxwidgets_3_2) "wx-config"}"
   ]
   ++ lib.optionals contribPlugins [
     (

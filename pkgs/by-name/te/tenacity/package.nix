@@ -122,6 +122,8 @@ stdenv.mkDerivation (finalAttrs: {
     ];
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     ninja
@@ -130,6 +132,7 @@ stdenv.mkDerivation (finalAttrs: {
     python3
   ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [
+    glib # Setup hook fills GSETTINGS_SCHEMAS_PATH for the wrapper
     makeWrapper
     linuxHeaders
   ];
@@ -181,6 +184,7 @@ stdenv.mkDerivation (finalAttrs: {
     # Disabled by default on Linux but enabled on Darwin, so we disable it explicitly for all platforms,
     # as we provide dependencies from nixpkgs regardless of the target platform.
     "-DVCPKG=OFF"
+    "-DwxWidgets_CONFIG_EXECUTABLE=${lib.getExe' (lib.getDev wxwidgets_3_2) "wx-config"}"
   ];
 
   meta = {

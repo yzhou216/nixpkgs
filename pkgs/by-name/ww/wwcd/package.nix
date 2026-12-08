@@ -18,10 +18,15 @@ stdenv.mkDerivation {
     hash = "sha256-laf1DEtdEs7q+rtp5Y5rb+7AGsKUv5T413CFWJiURWw=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     pkg-config
-    check
+  ];
+
+  buildInputs = [
+    check # Always required by configure
   ];
 
   autoreconfFlags = [ "-if" ];

@@ -5,6 +5,7 @@
   libpcap,
   bison,
   flex,
+  bashNonInteractive,
   cyrus_sasl,
   tcp_wrappers,
   pkg-config,
@@ -33,14 +34,20 @@ stdenv.mkDerivation (finalAttrs: {
 
   configureFlags = [ "--with-perl=${perl}/bin/perl" ];
 
-  nativeBuildInputs = [ pkg-config ];
+  strictDeps = true;
+
+  nativeBuildInputs = [
+    bison
+    flex
+    pkg-config
+  ];
   buildInputs = [
     libpcap
-    bison
     cyrus_sasl
     tcp_wrappers
-    flex
+    flex # libfl, checked by AC_PROG_LEX
     libnsl
+    bashNonInteractive # Shebang of argusclientbug
   ];
 
   meta = {

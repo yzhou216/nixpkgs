@@ -27,16 +27,18 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-82rk3yOvQCBfq833xiD82QParDJi8voszMGp47UR0qk=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
+    bison
+    flex
     pkg-config
   ];
 
   buildInputs = [
     glib
     json_c
-    flex
-    bison
     dtc
     pciutils
     dmidecode

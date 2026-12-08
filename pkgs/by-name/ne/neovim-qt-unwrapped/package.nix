@@ -27,9 +27,12 @@ stdenv.mkDerivation (finalAttrs: {
     "-DWITH_QT=Qt6"
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     doxygen
+    neovim.unwrapped # only used to generate help tags at build time
     qt6.wrapQtAppsHook
     (python3.withPackages (ps: [
       ps.jinja2
@@ -38,7 +41,6 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
-    neovim.unwrapped # only used to generate help tags at build time
     qt6.qtbase
     qt6.qtsvg
     msgpack-c

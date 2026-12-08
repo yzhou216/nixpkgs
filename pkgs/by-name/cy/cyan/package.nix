@@ -31,13 +31,18 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
     qt5.wrapQtAppsHook
   ];
 
-  buildInputs = [ imagemagick ];
+  buildInputs = [
+    imagemagick
+    qt5.qtbase
+  ];
 
   passthru.updateScript = nix-update-script { };
 

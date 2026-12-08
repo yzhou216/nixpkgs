@@ -18,6 +18,8 @@ stdenv.mkDerivation rec {
     hash = "sha256-N+JODjMfWa7Z4mjvL8zAoXWwDAbqtNpHTWUV1o0hl2I=";
   };
 
+  strictDeps = true;
+
   phpConfig = writeText "config.php" ''
     <?php
       return require(getenv('LIMESURVEY_CONFIG'));

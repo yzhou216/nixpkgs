@@ -41,6 +41,8 @@ stdenv.mkDerivation (finalAttrs: {
     sed -i Makefile.darwin -e '/-mmacosx-version-min/d'
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     copyDesktopItems
     pkg-config
@@ -75,9 +77,10 @@ stdenv.mkDerivation (finalAttrs: {
     "VORBISLIB=vorbis"
   ]
   ++ lib.optionals useSDL2 [
-    "SDL_CONFIG=sdl2-config"
+    "SDL_CONFIG=${lib.getExe' (lib.getDev SDL2) "sdl2-config"}"
     "USE_SDL2=1"
-  ];
+  ]
+  ++ lib.optional (!useSDL2) "SDL_CONFIG=${lib.getExe' (lib.getDev SDL) "sdl-config"}";
 
   makefile = if (stdenv.hostPlatform.isDarwin) then "Makefile.darwin" else "Makefile";
 

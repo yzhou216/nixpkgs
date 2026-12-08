@@ -13,6 +13,7 @@
   gtksourceview4,
   pango,
   gettext,
+  glib,
   dconf,
   makeWrapper,
   gsettings-desktop-schemas,
@@ -32,11 +33,17 @@ stdenv.mkDerivation rec {
     sha256 = "sha256-teVQk3vfpmoebKcpGVJy6OXmaz4EaGstg/suZtTvFMM=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     texinfo
     python3
     makeWrapper
+    perl
+    gettext # msgfmt and xgettext
+    glib # glib-genmarshal and glib-compile-resources
+    hicolor-icon-theme # Populates XDG_ICON_DIRS for the wrapper
   ];
   buildInputs = [
     libxml2

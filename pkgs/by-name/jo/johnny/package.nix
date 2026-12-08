@@ -25,6 +25,7 @@ stdenv.mkDerivation (finalAttrs: {
     john
     qt5.qtbase
   ];
+  strictDeps = true;
   nativeBuildInputs = [
     makeWrapper
     copyDesktopItems

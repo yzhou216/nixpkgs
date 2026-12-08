@@ -27,6 +27,13 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-5Gr/O+YIKuHoJlZuabUYzNp01AKS8KEAWrXOv9C1X30=";
   };
 
+  strictDeps = true;
+
+  depsBuildBuild = [
+    # To find native wayland-scanner
+    pkg-config
+  ];
+
   nativeBuildInputs = [
     pkg-config
     wayland-scanner

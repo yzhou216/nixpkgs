@@ -20,11 +20,13 @@ stdenv.mkDerivation (finalAttrs: {
     url = "https://www.antigrain.com/agg-${finalAttrs.version}.tar.gz";
     sha256 = "07wii4i824vy9qsvjsgqxppgqmfdxq0xa87i5yk53fijriadq7mb";
   };
+  strictDeps = true;
   nativeBuildInputs = [
     pkg-config
     autoconf
     automake
     libtool
+    SDL # For sdl.m4
   ];
   buildInputs = [
     freetype

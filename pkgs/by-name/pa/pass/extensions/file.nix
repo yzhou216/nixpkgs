@@ -15,6 +15,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-18KvmcfLwelyk9RV/IMaj6O/nkQEQz84eUEB/mRaKE4=";
   };
 
+  strictDeps = true;
+
   installFlags = [ "PREFIX=$(out)" ];
 
   meta = {

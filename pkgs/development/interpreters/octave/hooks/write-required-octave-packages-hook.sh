@@ -6,8 +6,11 @@ echo "Sourcing write-required-octave-packages-hook.sh"
 writeRequiredOctavePackagesPhase() {
     echo "Executing writeRequiredOctavePackagesPhase"
 
+    local -a packages=()
+    concatTo packages requiredOctavePackages
+
     mkdir -p $out/nix-support
-    echo ${requiredOctavePackages} > $out/nix-support/required-octave-packages
+    echo "${packages[@]}" > $out/nix-support/required-octave-packages
 }
 
 # Yes its a bit long...

@@ -71,6 +71,15 @@ let
       url = "${liveBootstrap}/patches/uniq-fopen.patch";
       sha256 = "0qs6shyxl9j4h34v5j5sgpxrr4gjfljd2hxzw416ghwc3xzv63fp";
     })
+  ]
+  # Only on riscv64, since it would change the stdenv of i686-linux and
+  # x86_64-linux
+  ++ lib.optionals buildPlatform.isRiscV64 [
+    # utime is a stub in mes-libc, so touch did nothing, and the touches that
+    # keep make from regenerating files of later packages had no effect.  Set
+    # the times with utimensat, which mes-libc has.  GNU Mes still has the
+    # stub, so this is not for upstream coreutils.
+    ./touch-utimensat.patch
   ];
 in
 kaem.runCommand "${pname}-${version}"

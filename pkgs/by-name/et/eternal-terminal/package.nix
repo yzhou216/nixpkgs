@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   cmake,
   gflags,
   libsodium,
@@ -38,11 +39,14 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail 'set(CMAKE_OSX_SYSROOT "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk")' ""
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of et1
     gflags
     libsodium
     openssl

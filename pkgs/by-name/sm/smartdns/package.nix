@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   openssl,
   testers,
   smartdns,
@@ -18,7 +19,12 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-q9xHDccu2WUwQl9nCbxdtNFLpq5ei7V8XIoRa7w5BpE=";
   };
 
-  buildInputs = [ openssl ];
+  strictDeps = true;
+
+  buildInputs = [
+    bashNonInteractive # Shebang of the init script
+    openssl
+  ];
 
   makeFlags = [
     "PREFIX=${placeholder "out"}"

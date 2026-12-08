@@ -35,6 +35,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-fvsR27jmL61NjvJWm7SQhiU1DMeB6OYyWQn1u+5HujM=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     blueprint-compiler
     cargo

@@ -26,13 +26,15 @@ stdenv.mkDerivation (finalAttrs: {
 
   buildInputs = [
     udev
-    bison
     sysfsutils
     kmod
-    flex
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
+    bison
+    flex
     udevCheckHook
   ];
 

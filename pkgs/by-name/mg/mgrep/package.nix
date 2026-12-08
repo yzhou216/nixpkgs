@@ -3,6 +3,7 @@
   pnpm_10,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   nodejs,
   fetchPnpmDeps,
   pnpmConfigHook,
@@ -36,12 +37,17 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-T1mbRDBLU4SjZSgqyKgusZe5UV9hI+/bAmBYoAWcWtQ=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     nodejs
     pnpmConfigHook
     pnpm
     npmHooks.npmInstallHook
   ];
+
+  # Shebangs of the node_modules/.bin shims
+  buildInputs = [ bashNonInteractive ];
 
   buildPhase = ''
     runHook preBuild

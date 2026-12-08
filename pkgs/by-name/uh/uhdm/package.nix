@@ -21,14 +21,16 @@ stdenv.mkDerivation (finalAttrs: {
     fetchSubmodules = false; # we use all dependencies from nix
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     (python3.withPackages (p: with p; [ orderedmultidict ]))
-    gtest
   ];
 
   buildInputs = [
     capnproto
+    gtest
   ];
 
   cmakeFlags = [

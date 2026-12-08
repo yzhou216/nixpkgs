@@ -3,6 +3,7 @@
   stdenv,
   fetchurl,
   fetchpatch,
+  bashNonInteractive,
   ncurses,
   db,
   libiconv,
@@ -26,7 +27,10 @@ stdenv.mkDerivation (finalAttrs: {
       # https://github.com/macports/macports-ports/tree/master/editors/nvi/files
       (map fetchpatch (import ./macports-patches.nix));
 
+  strictDeps = true;
+
   buildInputs = [
+    bashNonInteractive # Shebang of recover
     ncurses
     db
   ]

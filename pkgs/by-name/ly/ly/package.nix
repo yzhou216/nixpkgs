@@ -1,4 +1,5 @@
 {
+  bashNonInteractive,
   fetchFromCodeberg,
   lib,
   libxcb,
@@ -25,12 +26,15 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-inrfs8c9ga1IJM1xm6KVxWpp2iubHSGpEM5s5hyJdcE=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     makeBinaryWrapper
     zig
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of etc/setup.sh
     linux-pam
   ]
   ++ lib.optionals x11Support [ libxcb ];

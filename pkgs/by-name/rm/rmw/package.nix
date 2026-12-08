@@ -27,7 +27,10 @@ stdenv.mkDerivation (finalAttrs: {
     fetchSubmodules = true;
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
+    gettext # msgfmt
     pkg-config
     meson
     ninja

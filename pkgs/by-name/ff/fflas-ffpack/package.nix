@@ -44,6 +44,8 @@ stdenv.mkDerivation rec {
 
   enableParallelBuilding = true;
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     pkg-config
@@ -62,6 +64,11 @@ stdenv.mkDerivation rec {
     "--without-archnative"
   ];
   doCheck = true;
+
+  # fflas-ffpack-config runs on the build platform
+  postFixup = ''
+    patchShebangs --build $out/bin/fflas-ffpack-config
+  '';
 
   meta = {
     description = "Finite Field Linear Algebra Subroutines";

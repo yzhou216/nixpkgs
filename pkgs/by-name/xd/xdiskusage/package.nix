@@ -14,7 +14,13 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-e1NtxvG9xtm+x8KblDXCPZ0yv/ig6+4muZZrJz3J9n4=";
   };
 
-  nativeBuildInputs = [ fltk ];
+  strictDeps = true;
+
+  nativeBuildInputs = [
+    fltk # fluid and fltk-config
+  ];
+
+  buildInputs = [ fltk ];
 
   meta = {
     description = "Program to show you what is using up all your disk space";

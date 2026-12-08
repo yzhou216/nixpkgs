@@ -3,6 +3,7 @@
   stdenv,
   fetchurl,
   fetchpatch,
+  bashNonInteractive,
   autoreconfHook,
   pam,
   libkrb5,
@@ -24,8 +25,11 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-GXPHcy8fnwpMDM8sHORix8JQYLJWQ+qQ+bmPU6gT+uw=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ autoreconfHook ];
   buildInputs = [
+    bashNonInteractive # Shebang of socksify
     pam
     libkrb5
     cyrus_sasl

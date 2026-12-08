@@ -6,6 +6,7 @@
   hadoop,
   jre,
   bash,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -18,7 +19,12 @@ stdenv.mkDerivation (finalAttrs: {
 
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
+
+  # Shebang of the wrapped bin/pig
+  buildInputs = [ bashNonInteractive ];
 
   installPhase = ''
     mkdir -p $out

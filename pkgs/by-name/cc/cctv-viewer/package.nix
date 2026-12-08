@@ -26,15 +26,17 @@ stdenv.mkDerivation {
     "-DBUILD_TESTS=OFF"
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
     qt5.wrapQtAppsHook
     qt5.qttools
-    gtest
   ];
 
   buildInputs = [
+    gtest # Tests are always built and run
     qt5.qtbase
     qt5.qtquickcontrols2
     qt5.qtsvg

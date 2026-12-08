@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchFromCodeberg,
   fetchpatch,
   autoreconfHook,
@@ -48,11 +49,14 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     pkg-config
   ];
   buildInputs = [
+    bashNonInteractive # Shebangs of keygen.sh, seckeygen.sh and metagen.sh
     boost
     fcgi
     openssl

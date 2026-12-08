@@ -38,12 +38,15 @@ stdenv.mkDerivation {
 
   configureFlags = lib.optional (!speechSupport) "--disable-speech";
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     wrapGAppsHook3
     pkg-config
     # doc generation
     gnome-doc-utils
+    itstool
     which
     libxslt
     libxml2
@@ -53,7 +56,6 @@ stdenv.mkDerivation {
     glib
     gtk3
     expat
-    itstool
     # at-spi2 needs dbus to be recognized by pkg-config
     at-spi2-core
     dbus

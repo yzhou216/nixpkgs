@@ -37,9 +37,10 @@ let
   # Only on riscv64, since they would change the stdenv of i686-linux and
   # x86_64-linux
   ++ lib.optionals buildPlatform.isRiscV64 [
-    # A shared object cannot be linked statically.  TinyCC for RISC-V then
-    # fails in fill_local_got_entries, as when gawk builds its extensions.
-    # Not upstream yet.
+    # static-link.patch makes every link static, also that of a shared
+    # object, which TinyCC for RISC-V then fails in fill_local_got_entries,
+    # as when gawk builds its extensions.  Not for upstream, which links
+    # dynamically by default.
     ./shared-dynamic.patch
     # On RISC-V, libtcc1.a does long double arithmetic in software and calls
     # memcpy and memmove, which a static link then lacks: a program that only

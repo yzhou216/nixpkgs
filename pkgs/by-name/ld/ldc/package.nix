@@ -98,7 +98,9 @@ stdenv.mkDerivation (finalAttrs: {
   outputInclude = "include";
 
   cmakeFlags = [
-    "-DD_FLAGS=-d-version=TZDatabaseDir;-d-version=LibcurlPath;-J${pathConfig}"
+    # D_FLAGS would replace the default flags of the runtime libraries, such
+    # as -preview=dip1000, which their unit tests require
+    "-DD_EXTRA_FLAGS=-d-version=TZDatabaseDir;-d-version=LibcurlPath;-J${pathConfig}"
     "-DINCLUDE_INSTALL_DIR=${placeholder "include"}/include/d"
   ];
 

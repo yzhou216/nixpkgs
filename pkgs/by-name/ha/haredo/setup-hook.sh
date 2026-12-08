@@ -1,8 +1,9 @@
 haredoBuildPhase() {
     runHook preBuild
 
-    local buildTargets jobs
-    read -ra buildTargets <<<"${haredoBuildTargets-}"
+    local -a buildTargets=()
+    local jobs
+    concatTo buildTargets haredoBuildTargets
     echoCmd "haredo build targets" "${buildTargets[@]}"
     if [[ ! -v enableParallelBuilding || -n "${enableParallelBuilding-}" ]]; then
         jobs="${NIX_BUILD_CORES}"
@@ -15,10 +16,11 @@ haredoBuildPhase() {
 haredoCheckPhase() {
     runHook preCheck
 
-    local checkTargets jobs
+    local -a checkTargets=()
+    local jobs
 
     if [[ -n "${haredoCheckTargets:-}" ]]; then
-        read -ra checkTargets <<<"${haredoCheckTargets}"
+        concatTo checkTargets haredoCheckTargets
     else
         for dofile in "check.do" "test.do"; do
             [[ -r "${dofile}" ]] && {
@@ -45,8 +47,9 @@ haredoCheckPhase() {
 haredoInstallPhase() {
     runHook preInstall
 
-    local installTargets jobs
-    read -ra installTargets <<<"${haredoInstallTargets:-"install"}"
+    local -a installTargets=()
+    local jobs
+    concatTo installTargets haredoInstallTargets=install
     echoCmd "haredo install targets" "${installTargets[@]}"
     if [[ ! -v enableParallelInstalling || -n "${enableParallelInstalling-}" ]]; then
         jobs="${NIX_BUILD_CORES}"

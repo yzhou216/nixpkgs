@@ -127,6 +127,11 @@ minimal.overrideAttrs (
         libraries support applications from web servers and databases to
         GUIs and charts.
       '';
+      # Compiled test files of the quickscript package
+      sourceProvenance = with lib.sourceTypes; [
+        fromSource
+        binaryBytecode
+      ];
       badPlatforms = [ ];
     };
   }

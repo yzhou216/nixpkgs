@@ -12,6 +12,7 @@
 
   disableDocs ? false,
 
+  buildPackages,
   callPackage,
   writers,
 }:
@@ -40,6 +41,13 @@ stdenv.mkDerivation (finalAttrs: {
     sqlite.out
   ];
 
+  # Build the Chez Scheme boot files from source with Racket BC (see
+  # --enable-racket below) instead of using the pre-built portable bytecode
+  # boot files in src/ChezScheme/boot/pb.
+  postPatch = ''
+    rm -r src/ChezScheme/boot
+  '';
+
   preConfigure =
     /*
       The configure script forces using `libtool -o` as AR on Darwin. But, the
@@ -62,6 +70,8 @@ stdenv.mkDerivation (finalAttrs: {
     "--enable-csonly"
     "--enable-liblz4"
     "--enable-libz"
+    # Racket used only to build the Chez Scheme boot files
+    "--enable-racket=${lib.getExe buildPackages.racket-bc}"
   ]
   ++ lib.optional disableDocs "--disable-docs"
   ++ lib.optionals (!(finalAttrs.dontDisableStatic or false)) [
@@ -153,10 +163,7 @@ stdenv.mkDerivation (finalAttrs: {
       asl20
       mit
     ];
-    sourceProvenance = with lib.sourceTypes; [
-      fromSource
-      binaryBytecode
-    ];
+    sourceProvenance = with lib.sourceTypes; [ fromSource ];
     maintainers = with lib.maintainers; [ rc-zb ];
     mainProgram = "racket";
     platforms = lib.platforms.all;

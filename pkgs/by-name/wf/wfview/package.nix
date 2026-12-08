@@ -52,6 +52,8 @@ stdenv.mkDerivation (finalAttrs: {
     libpulseaudio
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = with qt6; [
     wrapQtAppsHook
     qmake

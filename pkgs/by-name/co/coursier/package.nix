@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   makeWrapper,
   jre,
   writeShellApplication,
@@ -30,7 +31,12 @@ stdenv.mkDerivation rec {
 
   dontUnpack = true;
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
+
+  # Shebang of cs
+  buildInputs = [ bashNonInteractive ];
 
   installPhase = ''
     runHook preInstall

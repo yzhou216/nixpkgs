@@ -24,8 +24,11 @@ stdenv.mkDerivation {
     hash = "sha256-LpBgZWpbOiEf+yA/fDNwsSPxkgMVLnOsrE65Q3lvhwg";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
+    gettext # msgfmt and msgmerge
     git
     pkg-config
   ];

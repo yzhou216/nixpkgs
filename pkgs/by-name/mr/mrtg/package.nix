@@ -26,7 +26,12 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-x/EcteIXpQDYfuO10mxYqGUu28DTKRaIu3krAQ+uQ6w=";
   };
 
-  nativeBuildInputs = [ makeWrapper ];
+  strictDeps = true;
+
+  nativeBuildInputs = [
+    makeWrapper
+    perlWithPkgs # PERL in configure, which the build writes into the shebangs
+  ];
 
   buildInputs = [
     # add support for ipv6 snmp:

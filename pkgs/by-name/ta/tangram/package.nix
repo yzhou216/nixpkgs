@@ -37,10 +37,13 @@ stdenv.mkDerivation (finalAttrs: {
     fetchSubmodules = true;
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     appstream-glib
     desktop-file-utils
     gettext
+    gjs # Runs gjspack
     gobject-introspection
     hicolor-icon-theme
     meson

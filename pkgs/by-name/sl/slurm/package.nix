@@ -83,6 +83,8 @@ stdenv.mkDerivation (finalAttrs: {
   # this doesn't fix tests completely at least makes slurmd to launch
   hardeningDisable = [ "bindnow" ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     libtool
@@ -135,6 +137,8 @@ stdenv.mkDerivation (finalAttrs: {
     "--sysconfdir=/etc/slurm"
     "--with-pmix=${lib.getDev pmix}"
     "--with-bpf=${libbpf}"
+    "--with-mysql_config=${lib.getDev libmysqlclient}/bin"
+    "ac_cv_path_SUCMD=${lib.getExe' shadow.su "su"}"
     "--enable-slurmrestd"
     "--with-s2n=${
       symlinkJoin {
@@ -149,7 +153,10 @@ stdenv.mkDerivation (finalAttrs: {
   ]
   ++ (lib.optional (!enableX11) "--disable-x11")
   ++ (lib.optional enableNVML "--with-nvml")
-  ++ (lib.optional enablePAM "--enable-pam --with-pam_dir=${placeholder "out"}/lib/security");
+  ++ (lib.optionals enablePAM [
+    "--enable-pam"
+    "--with-pam_dir=${placeholder "out"}/lib/security"
+  ]);
 
   preConfigure = ''
     patchShebangs ./doc/html/shtml2html.py

@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   cmake,
   kwindowsystem,
   layer-shell-qt,
@@ -29,6 +30,8 @@ stdenv.mkDerivation rec {
     hash = "sha256-Gkrw6OuSJbI6wrZSHbPiRoYIsl+ndUdBvrfSR2xny+k=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     lxqt-build-tools
@@ -37,6 +40,7 @@ stdenv.mkDerivation rec {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of startlxqtwayland and lxqt-qdbus
     kwindowsystem
     layer-shell-qt # for applications that need layer-shell-qt (ex: lxqt-panel)
     liblxqt
@@ -45,6 +49,10 @@ stdenv.mkDerivation rec {
     qtsvg
     qtxdg-tools # allow to use xdg-utils under LXQt, similar to https://github.com/lxqt/lxqt-session/blob/2.0.0/CHANGELOG#L27
     xdg-user-dirs # startlxqtwayland sets XDG_CURRENT_DESKTOP
+  ];
+
+  cmakeFlags = [
+    "-DXdgUserDirsUpdate_EXECUTABLE=${lib.getExe' xdg-user-dirs "xdg-user-dirs-update"}"
   ];
 
   postPatch = ''

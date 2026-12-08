@@ -17,10 +17,11 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-N2kD4XeBV09tzdBlHW/Y5ZK3xdr3aiszFtR6bvfTRvU=";
   };
 
-  buildInputs = [
-    perl
-    libx11
-  ];
+  strictDeps = true;
+
+  nativeBuildInputs = [ perl ];
+
+  buildInputs = [ libx11 ];
 
   makeFlags = [ "X11PREFIX=${placeholder "out"}" ];
 

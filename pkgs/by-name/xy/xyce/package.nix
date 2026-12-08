@@ -79,11 +79,16 @@ stdenv.mkDerivation rec {
 
   enableParallelBuilding = true;
 
+  strictDeps = true;
+
   nativeBuildInputs = [
+    bison
     cmake
+    flex
     gfortran
     libtool_2
   ]
+  ++ lib.optionals withMPI [ mpi ]
   ++ lib.optionals enableDocs [
     (texliveMedium.withPackages (
       ps: with ps; [
@@ -99,9 +104,8 @@ stdenv.mkDerivation rec {
   ];
 
   buildInputs = [
-    bison
     blas
-    flex
+    flex # FlexLexer.h
     fftw
     lapack
     suitesparse

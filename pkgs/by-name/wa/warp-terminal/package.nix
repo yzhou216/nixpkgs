@@ -2,6 +2,7 @@
   lib,
   stdenvNoCC,
   stdenv,
+  bashNonInteractive,
   fetchurl,
   autoPatchelfHook,
   _7zz,
@@ -46,6 +47,8 @@ let
         --replace-fail /opt/ $out/opt/
     '';
 
+    strictDeps = true;
+
     nativeBuildInputs = [
       autoPatchelfHook
       zstd
@@ -53,6 +56,7 @@ let
     ];
 
     buildInputs = [
+      bashNonInteractive # Shebang of bin/warp-terminal
       alsa-lib # libasound.so.2
       curl
       fontconfig
@@ -106,6 +110,8 @@ let
     };
 
     sourceRoot = ".";
+
+    strictDeps = true;
 
     # Warp.dmg is APFS formatted, which is unsupported by undmg
     nativeBuildInputs = [ _7zz ];

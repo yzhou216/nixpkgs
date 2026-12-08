@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   getent,
 }:
 
@@ -16,7 +17,10 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-pkzYhE4dNqyl5TvXQqs915QzwZwsXtdAQ+4B29oe9LA=";
   };
 
+  strictDeps = true;
+
   buildInputs = [
+    bashNonInteractive # Shebang of papirus-folders
     getent
   ];
 

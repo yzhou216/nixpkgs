@@ -73,6 +73,9 @@ let
             SDL_image
             SDL_mixer
           ];
+          env = lib.optionalAttrs (!dedicatedServer) {
+            SDL_CONFIG = lib.getExe' (lib.getDev SDL) "sdl-config";
+          };
         };
 
       # https://gitlab.com/armagetronad/armagetronad/-/commits/trunk/?ref_type=heads
@@ -99,6 +102,9 @@ let
             SDL2_image
             SDL2_mixer
           ];
+          env = lib.optionalAttrs (!dedicatedServer) {
+            SDL2_CONFIG = lib.getExe' (lib.getDev SDL2) "sdl2-config";
+          };
           extraNativeBuildInputs = [
             bison
             protobuf.dev
@@ -124,6 +130,9 @@ let
             SDL_image
             SDL_mixer
           ];
+          env = lib.optionalAttrs (!dedicatedServer) {
+            SDL_CONFIG = lib.getExe' (lib.getDev SDL) "sdl-config";
+          };
         };
     };
 
@@ -186,11 +195,15 @@ let
       ++ lib.optional dedicatedServer "--enable-dedicated"
       ++ lib.optional (!dedicatedServer) "--enable-music";
 
+      env = resolvedParams.env or { };
+
       buildInputs = [
         (libxml2.override { enableHttp = true; })
         curl
       ]
       ++ (resolvedParams.extraBuildInputs or [ ]);
+
+      strictDeps = true;
 
       nativeBuildInputs = [
         autoconf

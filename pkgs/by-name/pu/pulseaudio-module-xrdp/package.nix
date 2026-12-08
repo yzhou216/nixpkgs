@@ -2,6 +2,7 @@
   stdenv,
   fetchFromGitHub,
   lib,
+  bashNonInteractive,
   pulseaudio,
   autoreconfHook,
   pkg-config,
@@ -41,9 +42,15 @@ stdenv.mkDerivation rec {
     runHook postInstall
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     pkg-config
+  ];
+
+  buildInputs = [
+    bashNonInteractive # Shebang of pulseaudio_xrdp_init
     pulseaudio.dev
   ];
 

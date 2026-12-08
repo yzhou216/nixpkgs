@@ -21,9 +21,12 @@ stdenvNoCC.mkDerivation {
     hash = "sha256-SsYW4H1qam7kQJ3E4/vHJJOv2E4Pdk3itGncWa6YTqw=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     jdupes
     gtk3
+    hicolor-icon-theme # Setup hook symlinks inherited parent icon themes
   ];
 
   # ubuntu-mono is also required but missing in ubuntu-themes (please add it if it is packaged at some point)

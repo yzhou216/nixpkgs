@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   jdk11_headless,
   jdk17_headless,
   makeWrapper,
@@ -25,8 +26,13 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha512-uqHCHdpNVyOPynUeT6K78dr/mihhKxJeSX3M1cGI7mRJ4veZR+R0wt1NGZknidTTayexui/rgMKwxF598OIqqA==";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
-  buildInputs = [ jre ];
+  buildInputs = [
+    bashNonInteractive # Shebangs of zkServer.sh, zkCli.sh and the other scripts
+    jre
+  ];
 
   installPhase = ''
     runHook preInstall

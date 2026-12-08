@@ -24,9 +24,15 @@ stdenv.mkDerivation (finalAttrs: {
     "--program-prefix=sphinxsearch-"
     "--enable-id64"
   ]
+  ++ lib.optionals enableMysql [
+    # Prefix with bin/mysql_config
+    "--with-mysql=${lib.getDev libmysqlclient}"
+  ]
   ++ lib.optionals (!enableMysql) [
     "--without-mysql"
   ];
+
+  strictDeps = true;
 
   nativeBuildInputs = [
     pkg-config

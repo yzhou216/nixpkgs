@@ -29,13 +29,14 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail "test_lstsq.cpp" ""
   '';
 
+  strictDeps = true;
   nativeBuildInputs = [ cmake ];
   buildInputs = [
     openblas
     xtensor
     xtl
   ];
-  nativeCheckInputs = [ doctest ];
+  checkInputs = [ doctest ];
 
   cmakeFlags = [
     (lib.cmakeBool "BUILD_TESTS" finalAttrs.finalPackage.doCheck)

@@ -60,10 +60,10 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail '/usr/share/zoneinfo' '${tzdata}/share/zoneinfo'
   '';
 
-  # QMake doesn't handle this well
-  strictDeps = false;
+  strictDeps = true;
 
   nativeBuildInputs = [
+    libiodata # iodata type compiler and its qmake feature
     pkg-config
     qmake
     wrapQtAppsHook
@@ -71,6 +71,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   buildInputs = [
     libiodata
+    qtbase
     sailfish-access-control
   ];
 

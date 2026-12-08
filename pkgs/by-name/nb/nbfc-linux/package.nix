@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   autoreconfHook,
   pkg-config,
   lua5_4,
@@ -23,12 +24,15 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-h+fdZ7U0jAfN4c41KVm7+519yzBzO6p/B5xQgOWJwwM=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     pkg-config
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of make_archive.sh
     lua5_4
     curl
     libxml2

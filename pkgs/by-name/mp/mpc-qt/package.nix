@@ -22,8 +22,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-1tm/Sw/6szY4k2ObFnOsXfffIJ31eokjqkOt90DquWE=";
   };
 
+  strictDeps = true;
   nativeBuildInputs = [
-    boost
     ninja
     cmake
     pkg-config
@@ -32,7 +32,10 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    boost
     mpv
+    qt6Packages.qtbase
+    qt6Packages.qtsvg
   ];
 
   cmakeFlags = [

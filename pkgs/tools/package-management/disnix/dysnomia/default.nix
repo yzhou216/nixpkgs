@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   netcat,
 
   # Optional packages
@@ -77,10 +78,41 @@ stdenv.mkDerivation rec {
     (if enableS6RCService then "--with-s6-rc" else "--without-s6-rc")
     (if stdenv.hostPlatform.isDarwin then "--with-launchd" else "--without-launchd")
     "--with-job-template=${jobTemplate}"
+    # Runtime tools that configure otherwise looks up in PATH
+    "ac_cv_path_getopt=${lib.getExe getopt}"
+    "ac_cv_path_nc=${lib.getExe' netcat "nc"}"
   ]
+  ++ lib.optional stdenv.hostPlatform.isLinux "ac_cv_path_systemctl=${lib.getExe' systemd "systemctl"}"
+  ++ lib.optional enableEjabberdDump "ac_cv_path_ejabberdctl=${lib.getExe' ejabberd "ejabberdctl"}"
+  ++ lib.optionals enableMySQLDatabase [
+    "ac_cv_path_mysql=${lib.getExe' mariadb "mysql"}"
+    "ac_cv_path_mysqldump=${lib.getExe' mariadb "mysqldump"}"
+  ]
+  ++ lib.optional enableSubversionRepository "ac_cv_path_svnadmin=${lib.getExe' subversion "svnadmin"}"
+  ++ lib.optionals enableMongoDatabase [
+    "ac_cv_path_mongo=${lib.getExe' mongodb "mongo"}"
+    "ac_cv_path_mongodump=${lib.getExe' mongodb-tools "mongodump"}"
+    "ac_cv_path_mongorestore=${lib.getExe' mongodb-tools "mongorestore"}"
+  ]
+  ++ lib.optionals enableInfluxDatabase [
+    "ac_cv_path_influx=${lib.getExe' influxdb "influx"}"
+    "ac_cv_path_influxd=${lib.getExe' influxdb "influxd"}"
+  ]
+  ++ lib.optional enableSupervisordProgram "ac_cv_path_supervisorctl=${lib.getExe' supervisor "supervisorctl"}"
+  ++ lib.optional enableDockerContainer "ac_cv_path_docker=${lib.getExe' docker "docker"}"
+  ++ lib.optionals enableS6RCService [
+    "ac_cv_path_s6_rc=${lib.getExe' s6-rc "s6-rc"}"
+    "ac_cv_path_s6_rc_init=${lib.getExe' s6-rc "s6-rc-init"}"
+    "ac_cv_path_s6_rc_update=${lib.getExe' s6-rc "s6-rc-update"}"
+    "ac_cv_path_s6_rc_compile=${lib.getExe' s6-rc "s6-rc-compile"}"
+  ]
+  ++ lib.optional enableXinetdService "ac_cv_path_xinetd=${lib.getExe' xinetd "xinetd"}"
   ++ lib.optional enableLegacy "--enable-legacy";
 
+  strictDeps = true;
+
   buildInputs = [
+    bashNonInteractive # Shebangs of the installed scripts
     getopt
     netcat
   ]

@@ -24,6 +24,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-/LdRCyktdBVP44V/Rk4FTFyd9jLmeqzVMYQW0Nb4hkM=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     wrapGAppsHook3
     gsettings-desktop-schemas

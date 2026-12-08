@@ -26,6 +26,8 @@ stdenv.mkDerivation (finalAttrs: {
     sed -i src/cairo/SVGCanvasCairo.cpp -e '1i #include <cstdint>'
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
   ];
@@ -38,6 +40,8 @@ stdenv.mkDerivation (finalAttrs: {
     pango
     wxwidgets_3_2
   ];
+
+  configureFlags = [ "--with-wx-config=${lib.getExe' (lib.getDev wxwidgets_3_2) "wx-config"}" ];
 
   enableParallelBuilding = true;
 

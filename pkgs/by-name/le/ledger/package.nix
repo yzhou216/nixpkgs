@@ -2,6 +2,7 @@
   stdenv,
   lib,
   fetchFromGitHub,
+  bashNonInteractive,
   cmake,
   boost,
   gmp,
@@ -62,7 +63,11 @@ stdenv.mkDerivation (finalAttrs: {
       ]
     else
       [ boost ]
-  );
+  )
+  # Shebangs of the scripts in share/contrib
+  ++ lib.optional (lib.meta.availableOn stdenv.hostPlatform bashNonInteractive) bashNonInteractive;
+
+  strictDeps = true;
 
   nativeBuildInputs = [
     cmake

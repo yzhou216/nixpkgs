@@ -36,6 +36,8 @@ stdenv.mkDerivation (finalAttrs: {
     sed -i '/fixup_bundle/d' cmake/macros.cmake
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
   ]
@@ -50,6 +52,12 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     boost
     wxwidgets_3_2
+  ];
+
+  cmakeFlags = [
+    (lib.cmakeFeature "wxWidgets_CONFIG_EXECUTABLE" (
+      lib.getExe' (lib.getDev wxwidgets_3_2) "wx-config"
+    ))
   ];
 
   postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''

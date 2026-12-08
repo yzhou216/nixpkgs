@@ -24,6 +24,8 @@ buildKodiAddon rec {
     hash = "sha256-TWDhCOe4EO2HJ/Px+en2++YWniiw4Y+vU3sQtxOvT8U=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ python ];
 
   # ZIP does not support timestamps before 1980 - https://bugs.python.org/issue34097

@@ -32,8 +32,13 @@ pkgsi686Linux.stdenv.mkDerivation {
     ./fortify3.patch
   ];
 
-  buildInputs = [
+  strictDeps = true;
+
+  nativeBuildInputs = [
     pkgsi686Linux.nasm
+  ];
+
+  buildInputs = [
     pkgsi686Linux.SDL
     pkgsi686Linux.zlib
     pkgsi686Linux.libpng
@@ -61,7 +66,10 @@ pkgsi686Linux.stdenv.mkDerivation {
     sed -i "/\$STRIP/d" configure
   '';
 
-  configureFlags = [ "--enable-release" ];
+  configureFlags = [
+    "--enable-release"
+    "SDL_CONFIG=${lib.getExe' pkgsi686Linux.SDL "sdl-config"}"
+  ];
 
   enableParallelBuilding = true;
 

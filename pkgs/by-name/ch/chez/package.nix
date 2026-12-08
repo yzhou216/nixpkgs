@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   zuo,
+  racket-bc,
   zlib,
   lz4,
   libffi,
@@ -47,13 +48,15 @@ stdenv.mkDerivation (finalAttrs: {
   depsBuildBuild = [
     zuo # Used as the build driver
   ];
-  nativeBuildInputs =
-    lib.optionals stdenv.hostPlatform.isDarwin [
-      cctools
-    ]
-    ++ lib.optionals stdenv.hostPlatform.isDarwin [
-      darwin.autoSignDarwinBinariesHook
-    ];
+  nativeBuildInputs = [
+    racket-bc # Builds the boot files
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+    cctools
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+    darwin.autoSignDarwinBinariesHook
+  ];
 
   buildInputs = [
     ncurses
@@ -65,6 +68,23 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optionals stdenv.hostPlatform.isUnix [
     libx11
   ];
+
+  # Build the boot files from source instead of using the pre-built portable
+  # bytecode boot files in boot/pb.  Racket BC runs the Racket package
+  # cs-bootstrap from the Racket source tree, which simulates enough of Chez
+  # Scheme to compile the Chez Scheme compiler.  cs-bootstrap relies on
+  # details of the Chez Scheme sources, so a new Chez Scheme release may need
+  # a newer Racket.
+  postPatch = ''
+    rm -r boot
+    tar -xzf ${racket-bc.src} --strip-components=2 racket-${racket-bc.version}/src/rktboot
+  '';
+
+  preConfigure = ''
+    racket rktboot/main.rkt ${
+      lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) "--machine ${arch}"
+    }
+  '';
 
   /*
     ** Set to use Nixpkgs dependencies when possible

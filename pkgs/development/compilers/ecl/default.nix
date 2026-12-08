@@ -33,6 +33,12 @@ stdenv.mkDerivation rec {
     hash = "sha256-oBpbzajFtz5Z3aNJT9E+X+xdtqodrXgsPMO7V/FjNDU=";
   };
 
+  # The compiler inlines (expt 2 n) for n up to 29 as a fixnum, but fixnums
+  # have only 30 bits on 32-bit platforms, so (expt 2 29) becomes negative
+  # there.  This breaks bootstrapping SBCL on i686-linux.  Platforms with
+  # wider fixnums are not affected.
+  patches = lib.optionals stdenv.hostPlatform.is32bit [ ./expt-2-fixnum-range.patch ];
+
   nativeBuildInputs = [
     libtool
     autoconf

@@ -2,7 +2,9 @@
 # * wrap any installed executables with a wrapper that configures TCLLIBPATH
 # * write a setup hook that extends the TCLLIBPATH of any anti-dependencies
 
-tclWrapperArgs=( ${tclWrapperArgs-} )
+declare -a _tclWrapperArgs=()
+concatTo _tclWrapperArgs tclWrapperArgs
+tclWrapperArgs=("${_tclWrapperArgs[@]}")
 
 # Add a directory to TCLLIBPATH, provided that it exists
 _addToTclLibPath() {

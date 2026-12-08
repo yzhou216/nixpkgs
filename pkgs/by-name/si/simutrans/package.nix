@@ -140,6 +140,8 @@ let
 
     sourceRoot = ".";
 
+    strictDeps = true;
+
     nativeBuildInputs = [
       pkg-config
       unzip
@@ -150,6 +152,10 @@ let
       bzip2
       SDL
       SDL_mixer
+    ];
+
+    makeFlags = [
+      "SDL_CONFIG=${lib.getExe' (lib.getDev SDL) "sdl-config"}"
     ];
 
     configurePhase =

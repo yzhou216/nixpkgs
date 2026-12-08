@@ -91,6 +91,8 @@ stdenv.mkDerivation rec {
 
   checkInputs = [ doctest ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     mono
@@ -137,6 +139,9 @@ stdenv.mkDerivation rec {
     # LTO brings up overall build time, but results in much smaller
     # binaries for all users and the cache.
     "-DUSE_LTO=ON"
+
+    # Findjemalloc.cmake needs jemalloc-config for the shared library and version
+    "-Djemalloc_ROOT=${jemalloc}"
   ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [
     # Gold helps alleviate the link time, especially when LTO is enabled. But

@@ -112,6 +112,8 @@ stdenv.mkDerivation {
     })
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
@@ -146,6 +148,8 @@ stdenv.mkDerivation {
     "-DBUILD_MEGAGLEST_MAP_EDITOR=On"
     "-DBUILD_MEGAGLEST_MODEL_IMPORT_EXPORT_TOOLS=On"
     "-DBUILD_MEGAGLEST_MODEL_VIEWER=On"
+    "-DCMAKE_CURL_CONFIG=${lib.getExe' (lib.getDev curl) "curl-config"}"
+    "-DwxWidgets_CONFIG_EXECUTABLE=${lib.getExe' (lib.getDev wxwidgets_3_2) "wx-config"}"
   ];
 
   postPatch = ''

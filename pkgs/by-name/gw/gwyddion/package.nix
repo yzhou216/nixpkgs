@@ -47,6 +47,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-1EWh9LcLO3xe5OnNHT0VPhWhNZIzk3YC/b9HGFx0xYg=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     gettext

@@ -35,6 +35,13 @@ stdenv.mkDerivation (finalAttrs: {
     };
   };
 
+  # npm sources $stdenv/setup to patch shebangs of git dependencies
+  prePatch = ''
+    export stdenv
+  '';
+
+  strictDeps = true;
+
   nativeBuildInputs = [
     libarchive
     nodejs

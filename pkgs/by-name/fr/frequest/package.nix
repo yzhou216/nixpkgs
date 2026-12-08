@@ -48,6 +48,8 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
+  strictDeps = true;
+
   buildInputs = [
     qt5.qtbase
   ];

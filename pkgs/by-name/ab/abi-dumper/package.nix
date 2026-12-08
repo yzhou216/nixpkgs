@@ -26,6 +26,10 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail '"ctags"' '"${ctags}/bin/ctags"'
   '';
 
+  strictDeps = true;
+
+  nativeBuildInputs = [ perl ];
+
   buildInputs = [
     elfutils
     ctags

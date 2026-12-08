@@ -21,6 +21,8 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-mvoCoYdRTgXW5t8yd9Y9TOl7D3RDVwcjUv2YDUWrtRI=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     libsForQt5.wrapQtAppsHook
@@ -32,6 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
     libtiff
     boost
     libsForQt5.qtbase
+    libsForQt5.qtsvg
   ];
 
   meta = {

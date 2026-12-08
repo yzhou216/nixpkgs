@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   coreutils,
   makeWrapper,
   rsync,
@@ -19,8 +20,13 @@ stdenv.mkDerivation {
     hash = "sha256-9sn2ziIjes2squSGbjjXVch2zDFjQruWB4282p4jWcY=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
-  buildInputs = [ python3 ];
+  buildInputs = [
+    bashNonInteractive # Shebang of mergerfs.mktrash
+    python3
+  ];
 
   makeFlags = [
     "INSTALL=${coreutils}/bin/install"

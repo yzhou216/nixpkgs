@@ -51,6 +51,8 @@ stdenv.mkDerivation (finalAttrs: {
       --replace "typically /usr/share/theimagingsource/tiscamera/uvc-extension/" ""
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config

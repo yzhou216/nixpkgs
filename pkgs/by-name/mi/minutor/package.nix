@@ -22,6 +22,8 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail /usr "$out"
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     qt5.qmake
     qt5.wrapQtAppsHook

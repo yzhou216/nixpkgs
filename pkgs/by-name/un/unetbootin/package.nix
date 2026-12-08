@@ -26,13 +26,17 @@ stdenv.mkDerivation (finalAttrs: {
     sourceRoot=$(echo */src/unetbootin)
   '';
 
+  strictDeps = true;
+
   buildInputs = [
     qt5.qtbase
-    qt5.qttools
-    qt5.qmake
   ];
 
-  nativeBuildInputs = [ qt5.wrapQtAppsHook ];
+  nativeBuildInputs = [
+    qt5.qmake
+    qt5.qttools # lupdate, lrelease
+    qt5.wrapQtAppsHook
+  ];
 
   # Lots of nice hard-coded paths...
   postPatch = ''

@@ -5,6 +5,7 @@
   qt6,
   kdePackages,
   cmake,
+  perl,
   shared-mime-info,
   gitUpdater,
 }:
@@ -48,10 +49,13 @@ stdenv.mkDerivation (finalAttrs: {
     kdePackages.sonnet
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     qt6.wrapQtAppsHook
     cmake
     kdePackages.extra-cmake-modules
+    perl
     shared-mime-info
   ];
 

@@ -1,5 +1,6 @@
 {
   antlr2,
+  bashNonInteractive,
   coreutils,
   curl,
   fetchFromGitHub,
@@ -25,6 +26,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-5yavmrv3j+a1SuuQ16jJ/Z5E0enOr8+jEFi30vEO/LI=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     antlr2
     flex
@@ -32,6 +35,8 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    antlr2
+    bashNonInteractive # Shebangs of ncclimo, ncremap and other scripts
     coreutils
     curl
     gsl
@@ -47,6 +52,8 @@ stdenv.mkDerivation (finalAttrs: {
     substituteInPlace src/nco/nco_fl_utl.c \
       --replace "/bin/mv" "${coreutils}/bin/mv"
   '';
+
+  configureFlags = [ "NETCDF_ROOT=${netcdf}" ];
 
   # fixes libm.so.6: error adding symbols: DSO missing from command line
   env.NIX_LDFLAGS = "-lm";

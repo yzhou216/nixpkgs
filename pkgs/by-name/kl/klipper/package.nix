@@ -2,6 +2,7 @@
   stdenv,
   lib,
   fetchFromGitHub,
+  bashNonInteractive,
   python3,
   python3Packages,
   extraPythonPackages ? ps: [ ],
@@ -25,6 +26,8 @@ stdenv.mkDerivation rec {
 
   sourceRoot = "${src.name}/klippy";
 
+  strictDeps = true;
+
   # NB: This is needed for the postBuild step
   nativeBuildInputs = [
     python3Packages.cffi
@@ -32,6 +35,7 @@ stdenv.mkDerivation rec {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of lib/scripts
     (python3.withPackages (
       p:
       with p;

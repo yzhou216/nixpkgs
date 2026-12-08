@@ -25,7 +25,10 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-xG7yZKbbNao/pzFhdTMof/lw9K12NKZi47YRaEd65ok=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
+    desktop-file-utils
     meson
     ninja
     pkg-config
@@ -34,7 +37,6 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
-    desktop-file-utils
     gtk3 # We're only using it for the gtk-update-icon-cache utility.
     json-glib
     libadwaita

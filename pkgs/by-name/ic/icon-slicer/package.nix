@@ -23,11 +23,13 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
-  nativeBuildInputs = [
+  strictDeps = true;
+
+  nativeBuildInputs = [ pkg-config ];
+  buildInputs = [
+    gdk-pixbuf
     popt
-    pkg-config
   ];
-  buildInputs = [ gdk-pixbuf ];
 
   meta = {
     description = "Utility for generating icon themes and libxcursor cursor themes";

@@ -38,8 +38,11 @@ stdenv.mkDerivation (finalAttrs: {
     substituteInPlace Misc/Bank.cpp --replace /usr $out
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
+    fltk # fluid
     pkg-config
   ];
 

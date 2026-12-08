@@ -161,6 +161,8 @@ stdenvNoCC.mkDerivation {
     hash = "sha256-+OAq1cOpv/w2pF2SwP6ByvH8NNaPqOKK/rxclROuHS0=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
 
   installPhase = ''

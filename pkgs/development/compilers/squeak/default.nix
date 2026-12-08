@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchFromGitHub,
   fetchurl,
   fetchzip,
@@ -102,6 +103,8 @@ stdenv.mkDerivation {
 
   vmBuild = "linux64x64";
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoconf
     automake
@@ -112,6 +115,7 @@ stdenv.mkDerivation {
     pkg-config
   ];
   buildInputs = [
+    bashNonInteractive # Shebangs of squeak and inisqueak
     alsa-lib
     coreutils
     freetype

@@ -25,6 +25,7 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-arMXVzS2niKN3Wa2GTHuOHP3VoQ4ng/smBqkDsJ0R6I=";
     fetchSubmodules = true;
   };
+  strictDeps = true;
   nativeBuildInputs = [
     pkg-config
     cmake

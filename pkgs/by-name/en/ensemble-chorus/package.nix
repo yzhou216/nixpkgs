@@ -32,6 +32,8 @@ stdenv.mkDerivation {
     ./add-missing-cstdint-includes.patch
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
@@ -47,6 +49,11 @@ stdenv.mkDerivation {
     lv2
     libjack2
   ];
+
+  # FindFLTK requires fluid and looks next to it for the headers, the
+  # libraries and fltk-config.  Without it, the standalone application is not
+  # built.
+  cmakeFlags = [ (lib.cmakeFeature "FLTK_FLUID_EXECUTABLE" "${fltk}/bin/fluid") ];
 
   postPatch = ''
     substituteInPlace CMakeLists.txt --replace-fail \

@@ -4,8 +4,11 @@
   fetchFromGitHub,
   autoconf-archive,
   autoreconfHook,
+  bashNonInteractive,
   pkg-config,
   gettext,
+  glib,
+  gobject-introspection,
   perl,
   itstool,
   isocodes,
@@ -34,11 +37,14 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-+3zY3A7JRc7utYMNiQBnsy0lZr1PuDSOtdP+iigNRDQ=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoconf-archive
     autoreconfHook
     gettext
-    isocodes
+    glib # glib-mkenums
+    gobject-introspection
     itstool
     gtk-doc
     mate-common # mate-common.m4 macros
@@ -50,8 +56,10 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of externaltools scripts and pluma-bugreport.sh
     enchant
     gtksourceview4
+    isocodes
     libpeas
     libxml2
     mate-desktop

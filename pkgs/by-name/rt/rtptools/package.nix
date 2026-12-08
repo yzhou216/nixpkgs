@@ -2,6 +2,7 @@
   stdenv,
   lib,
   fetchurl,
+  bashNonInteractive,
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "rtptools";
@@ -10,6 +11,9 @@ stdenv.mkDerivation (finalAttrs: {
     url = "http://www.cs.columbia.edu/irt/software/rtptools/download/rtptools-${finalAttrs.version}.tar.gz";
     sha256 = "0a4c0vmhxibfc58rrxpbav2bsk546chkg50ir4h3i57v4fjb4xic";
   };
+  strictDeps = true;
+  # Shebangs of bin/multidump and bin/multiplay
+  buildInputs = [ bashNonInteractive ];
   meta = {
     description = "Number of small applications that can be used for processing RTP data";
     homepage = "https://www.cs.columbia.edu/irt/software/rtptools/";

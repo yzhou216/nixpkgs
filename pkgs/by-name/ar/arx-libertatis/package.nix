@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   cmake,
   zlib,
   boost,
@@ -42,6 +43,8 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "GBJcsibolZP3oVOTSaiVqG2nMmvXonKTp5i/0NNODKY=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     inkscape
@@ -59,6 +62,7 @@ stdenv.mkDerivation (finalAttrs: {
     libGLU
     SDL2
     libepoxy
+    bashNonInteractive # Shebang of arx-install-data
   ]
   ++ optionals withCrashReporter [
     qt5.qtbase

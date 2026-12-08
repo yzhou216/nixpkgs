@@ -2,6 +2,7 @@
   lib,
   stdenvNoCC,
   fetchurl,
+  bashNonInteractive,
 }:
 
 stdenvNoCC.mkDerivation (finalAttrs: {
@@ -12,6 +13,11 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     url = "mirror://apache/activemq/${finalAttrs.version}/apache-activemq-${finalAttrs.version}-bin.tar.gz";
     hash = "sha256-/jvyO8cDQ666i8J53SXPS5WyBmN5GZwK6TVaDxXxJhM=";
   };
+
+  strictDeps = true;
+
+  # Shebangs of the bin/activemq scripts
+  buildInputs = [ bashNonInteractive ];
 
   installPhase = ''
     runHook preInstall

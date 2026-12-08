@@ -26,6 +26,8 @@ stdenv.mkDerivation (finalAttrs: {
     libsForQt5.qtgraphicaleffects
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config

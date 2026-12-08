@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchFromGitHub,
   nix-update-script,
   nixosTests,
@@ -43,6 +44,8 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail 'spawn("tar"' 'spawn("${lib.getExe gnutar}"'
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     python3
     nodejs
@@ -52,6 +55,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of helper scripts
     gnutar
   ];
 

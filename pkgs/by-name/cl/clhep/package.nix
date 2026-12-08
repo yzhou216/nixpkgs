@@ -23,9 +23,16 @@ stdenv.mkDerivation (finalAttrs: {
       --replace "clhep_ensure_out_of_source_build()" ""
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
   ];
+
+  # clhep-config and the other *-config scripts run on the build platform
+  postFixup = ''
+    patchShebangs --build $out/bin/*-config
+  '';
 
   meta = {
     description = "Set of HEP-specific foundation and utility classes such as random generators, physics vectors, geometry and linear algebra";

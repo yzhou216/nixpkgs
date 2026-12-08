@@ -15,6 +15,8 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "0j7437rh4xxbfzmkjr22ry34xm266gijzj6mvrq193fcsfzipzdz";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     perl
     gfortran
@@ -24,6 +26,11 @@ stdenv.mkDerivation (finalAttrs: {
 
   preConfigure = ''
     patchShebangs .
+  '';
+
+  # hoppet-config runs on the build platform
+  postFixup = ''
+    patchShebangs --build $out/bin/hoppet-config
   '';
 
   meta = {

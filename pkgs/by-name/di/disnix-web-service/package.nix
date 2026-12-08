@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   fetchpatch,
+  bashNonInteractive,
   ant,
   jdk8,
   xmlstarlet,
@@ -32,11 +33,16 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     ant
     jdk
     xmlstarlet
   ];
+
+  # Shebang of disnix-soap-client
+  buildInputs = [ bashNonInteractive ];
 
   env = {
     PREFIX = placeholder "out";

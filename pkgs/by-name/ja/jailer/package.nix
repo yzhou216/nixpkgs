@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   ant,
+  bashNonInteractive,
   copyDesktopItems,
   jdk,
   jre,
@@ -23,6 +24,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-/9VXlvoUU0fMQAOucL3GtaPDSpw5cUSZ97MS3owFj6Y=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     ant
     jdk
@@ -30,6 +33,10 @@ stdenv.mkDerivation (finalAttrs: {
     makeWrapper
     wrapGAppsHook4
     copyDesktopItems
+  ];
+
+  buildInputs = [
+    bashNonInteractive # Shebang of the jailer launcher script
   ];
 
   buildPhase = ''

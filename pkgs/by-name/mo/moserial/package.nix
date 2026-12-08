@@ -27,6 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-wfdI51ECqVNcUrIVjYBijf/yqpiwSQeMiKaVJSSma3k=";
   };
 
+  strictDeps = true;
   nativeBuildInputs = [
     autoreconfHook
     intltool
@@ -34,12 +35,12 @@ stdenv.mkDerivation (finalAttrs: {
     pkg-config
     vala
     wrapGAppsHook3
+    yelp-tools
   ];
 
   buildInputs = [
     glib
     graphviz
-    yelp-tools
     gtk3
   ];
 

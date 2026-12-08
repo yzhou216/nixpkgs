@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   fetchpatch,
+  bashNonInteractive,
   autoreconfHook,
   pkg-config,
   libtasn1,
@@ -37,6 +38,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-ebVfzKloJGmiaguxtcPC/MUuOQYzxIZDdi/0oEGXJ64=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     unixtools.netstat
@@ -69,7 +72,9 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optionals stdenv.hostPlatform.isLinux [
     fuse3
     libseccomp
-  ];
+  ]
+  # Shebangs of swtpm-localca, swtpm-create-tpmca and other scripts
+  ++ lib.optional (lib.meta.availableOn stdenv.hostPlatform bashNonInteractive) bashNonInteractive;
 
   configureFlags = [
     "--localstatedir=/var"

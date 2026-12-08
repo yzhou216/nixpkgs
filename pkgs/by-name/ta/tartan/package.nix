@@ -1,6 +1,7 @@
 {
   stdenv,
   lib,
+  bashNonInteractive,
   fetchFromGitLab,
   meson,
   ninja,
@@ -23,13 +24,18 @@ stdenv.mkDerivation {
     hash = "sha256-4w9cAs6kA+RAmi2CC+5CHB1UWC+7zkBqvZlHAdgENu4=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     meson
     ninja
     pkg-config
+    llvmPackages_20.libclang # Clang that tests/meson.build looks for
+    llvmPackages_20.libllvm # llvm-config
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of tartan and tartan-build
     gobject-introspection
     glib
     # https://gitlab.freedesktop.org/tartan/tartan/-/merge_requests/29

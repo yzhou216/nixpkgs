@@ -22,13 +22,17 @@ stdenv.mkDerivation rec {
     qtsvg
     qttools
   ];
+  strictDeps = true;
   nativeBuildInputs = [ qmake ];
 
   postPatch = ''
     sed -e "s|QWT_INSTALL_PREFIX.*=.*|QWT_INSTALL_PREFIX = $out|g" -i qwtconfig.pri
   '';
 
-  qmakeFlags = [ "-after doc.path=$out/share/doc/qwt-${version}" ];
+  qmakeFlags = [
+    "-after"
+    "doc.path=$out/share/doc/qwt-${version}"
+  ];
 
   dontWrapQtApps = true;
 

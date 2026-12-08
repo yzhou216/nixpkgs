@@ -121,7 +121,9 @@ stdenv.mkDerivation (finalAttrs: {
   # to get rid of ${glibc} dependency.
   purgeNixReferences = false;
   coreCompression = true;
-  markRegionGC = finalAttrs.threadSupport;
+  # SBCL supports the mark-region GC only on x86-64 and arm64
+  markRegionGC =
+    finalAttrs.threadSupport && (stdenv.hostPlatform.isx86_64 || stdenv.hostPlatform.isAarch64);
   disableImmobileSpace = false;
   linkableRuntime = stdenv.hostPlatform.isx86;
 

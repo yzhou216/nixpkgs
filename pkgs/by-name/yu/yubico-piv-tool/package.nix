@@ -36,6 +36,8 @@ stdenv.mkDerivation (finalAttrs: {
     substituteInPlace CMakeLists.txt --replace-fail "-Werror" ""
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     gengetopt
@@ -44,6 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    check # Tests are configured even without doCheck
     openssl
     zlib
   ]
@@ -59,8 +62,6 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   doCheck = true;
-
-  nativeCheckInputs = [ check ];
 
   passthru = {
     updateScript = nix-update-script {

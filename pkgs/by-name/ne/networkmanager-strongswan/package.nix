@@ -2,6 +2,7 @@
   stdenv,
   lib,
   fetchurl,
+  glib,
   intltool,
   pkg-config,
   networkmanager,
@@ -22,7 +23,11 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-OpHK38x8dGFkcLKw+A203BfxAzYrOG7XY0edhQBQG2c=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
+    glib # glib-compile-resources
+    gtk4 # gtk4-builder-tool
     intltool
     pkg-config
   ];

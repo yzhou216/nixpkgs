@@ -20,6 +20,8 @@ stdenv.mkDerivation rec {
     hash = "sha256-c6EC5uuMna07xVHDRFq0UDwuSeopZTmZGZ9ZD5zaq8Y=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
@@ -35,6 +37,9 @@ stdenv.mkDerivation rec {
   buildInputs = [
     libnitrokey
     cppcodec
+    libsForQt5.qtbase
+    libsForQt5.qtsvg
+    libsForQt5.qttools # Qt5LinguistTools
   ];
 
   # CMake 3.1 is deprecated and is no longer supported by CMake > 4

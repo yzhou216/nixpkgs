@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   installShellFiles,
   pkg-config,
   cmake,
@@ -49,6 +50,8 @@ stdenv.mkDerivation rec {
     "-DBUILD_PUGIXML=OFF"
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     installShellFiles
     pkg-config
@@ -58,6 +61,7 @@ stdenv.mkDerivation rec {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of generate_windows_icons.sh
     libsForQt5.qtbase
     libsForQt5.qtsvg
     pugixml

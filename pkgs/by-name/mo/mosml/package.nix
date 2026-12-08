@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchFromGitHub,
   gmp,
   perl,
@@ -10,9 +11,13 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "mosml";
   version = "2.10.1";
 
+  strictDeps = true;
+
+  nativeBuildInputs = [ perl ];
+
   buildInputs = [
+    bashNonInteractive # Shebangs of mosml, mosmlc and mosmllex
     gmp
-    perl
   ];
 
   makeFlags = [

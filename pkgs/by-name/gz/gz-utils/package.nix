@@ -5,11 +5,11 @@
 
   # nativeBuildInputs
   cmake,
-  gz-cmake, # currently, gz-utils is dependent on gz-cmake
   doxygen,
   graphviz,
 
   # buildInputs
+  gz-cmake, # currently, gz-utils is dependent on gz-cmake
   cli11,
   spdlog,
 
@@ -43,14 +43,16 @@ stdenv.mkDerivation (finalAttrs: {
       "add_subdirectory(gtest_vendor)" "# add_subdirectory(gtest_vendor)"
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
-    gz-cmake
     doxygen
     graphviz
   ];
 
   buildInputs = [
+    gz-cmake
     cli11
     spdlog
   ];

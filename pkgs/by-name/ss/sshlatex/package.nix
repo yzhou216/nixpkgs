@@ -7,6 +7,7 @@
   perl,
   gnutar,
   bash,
+  bashNonInteractive,
   makeWrapper,
 }:
 
@@ -21,7 +22,12 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "0kaah8is74zba9373xccmsxmnnn6kh0isr4qpg21x3qhdzhlxl7q";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
+
+  # Shebang of sshlatex
+  buildInputs = [ bashNonInteractive ];
 
   installPhase =
     let

@@ -175,9 +175,18 @@ let
     xencpu.buildInputs = [ xen ];
   };
 
-  configureFlags = lib.optionals (enabledPlugins != null) (
-    [ "--disable-all-plugins" ] ++ (map (plugin: "--enable-${plugin}") enabledPlugins)
-  );
+  configureFlags =
+    lib.optionals (enabledPlugins != null) (
+      [ "--disable-all-plugins" ] ++ (map (plugin: "--enable-${plugin}") enabledPlugins)
+    )
+    # Config scripts that configure would otherwise look up in PATH
+    ++ lib.optional (lib.elem curl buildInputs) "--with-libcurl=${lib.getExe' (lib.getDev curl) "curl-config"}"
+    ++ lib.optional (lib.elem libgcrypt buildInputs) "--with-libgcrypt=${lib.getExe' (lib.getDev libgcrypt) "libgcrypt-config"}"
+    ++ lib.optional (lib.elem libmysqlclient buildInputs) "--with-libmysql=${lib.getExe' (lib.getDev libmysqlclient) "mysql_config"}"
+    ++ lib.optional (lib.elem python3 buildInputs) "PYTHON_CONFIG=${lib.getExe' python3 "python3-config"}";
+
+  # protoc-c
+  nativeBuildInputs = lib.optional (lib.elem protobufc buildInputs) protobufc;
 
   pluginBuildInputs =
     plugin:
@@ -192,5 +201,5 @@ let
       builtins.concatMap pluginBuildInputs enabledPlugins;
 in
 {
-  inherit configureFlags buildInputs;
+  inherit configureFlags nativeBuildInputs buildInputs;
 }

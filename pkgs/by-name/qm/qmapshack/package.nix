@@ -30,6 +30,8 @@ stdenv.mkDerivation (finalAttrs: {
     ./desktop-filename.patch
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     qt6.qttools

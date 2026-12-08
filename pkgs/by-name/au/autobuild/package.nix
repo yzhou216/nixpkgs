@@ -2,6 +2,7 @@
   fetchurl,
   lib,
   stdenv,
+  bashNonInteractive,
   makeWrapper,
   perl,
   openssh,
@@ -17,8 +18,14 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "0gv7g61ja9q9zg1m30k4snqwwy1kq7b4df6sb7d2qra7kbdq8af1";
   };
 
-  nativeBuildInputs = [ makeWrapper ];
+  strictDeps = true;
+
+  nativeBuildInputs = [
+    makeWrapper
+    perl
+  ];
   buildInputs = [
+    bashNonInteractive # Shebang of bin/htmlize
     perl
     openssh
     rsync

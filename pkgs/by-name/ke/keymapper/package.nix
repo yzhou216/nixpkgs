@@ -26,13 +26,17 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-h0ckQHtqKnuKGTrucYSpLzUxkVJ6cI+WE+4RP8qYxRk=";
   };
 
-  # all the following must be in nativeBuildInputs
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
+    wayland-scanner
+  ];
+
+  buildInputs = [
     dbus
     wayland
-    wayland-scanner
     libx11
     udev
     libusb1

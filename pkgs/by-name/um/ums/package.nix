@@ -3,6 +3,7 @@
   stdenv,
   fetchurl,
   makeWrapper,
+  bashNonInteractive,
   libzen,
   libmediainfo,
   jdk17,
@@ -30,7 +31,12 @@ stdenv.mkDerivation (finalAttrs: {
       };
     };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
+
+  # Shebang of UMS.sh, which bin/ums wraps
+  buildInputs = [ bashNonInteractive ];
 
   installPhase = ''
     runHook preInstall

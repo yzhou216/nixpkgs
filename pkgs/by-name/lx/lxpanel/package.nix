@@ -5,6 +5,7 @@
   autoreconfHook,
   pkg-config,
   gettext,
+  glib,
   m4,
   intltool,
   libxmlxx,
@@ -37,18 +38,26 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-jpe5AfRkyTVKQ9biOJiWKv0OVqP8gRCzfhSLDjnrEPc=";
   };
 
+  postPatch = ''
+    substituteInPlace configure.ac \
+      --replace-fail "curl-config" "${lib.getExe' (lib.getDev curl) "curl-config"}"
+  '';
+
   enableParallelBuilding = true;
+
+  strictDeps = true;
 
   nativeBuildInputs = [
     autoreconfHook
     pkg-config
     gettext
+    glib # AM_GLIB_GNU_GETTEXT
     m4
     intltool
-    libxmlxx
   ];
 
   buildInputs = [
+    libxmlxx
     libfm
     keybinder3
     gtk3

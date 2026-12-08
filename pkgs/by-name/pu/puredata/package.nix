@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   autoreconfHook,
   gettext,
   makeWrapper,
@@ -27,6 +28,8 @@ stdenv.mkDerivation (finalAttrs: {
     ./expose-error.patch
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     gettext
@@ -34,6 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of pd-gui and pd-gui.tcl
     fftw
     libjack2
   ]

@@ -25,6 +25,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-63T+wLdnGtVBxKkkkj7gJx0ebApam922Z+cmk2R7Ys0=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     gettext
     meson
@@ -37,6 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     glib
     json-glib
+    vala
   ];
 
   doCheck = true;

@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   fetchYarnDeps,
+  bashNonInteractive,
   yarnConfigHook,
   yarnInstallHook,
   nodejs,
@@ -24,12 +25,17 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-UAqMpb7zM/oVxE6gNkjk6IUoufATc0q2TM10P/A1Rqs=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     yarnConfigHook
     yarnInstallHook
     nodejs
     installShellFiles
   ];
+
+  # Shebang of the xdg-open bundled with opn, which opens articles in the browser
+  buildInputs = [ bashNonInteractive ];
 
   postInstall = ''
     installManPage ${finalAttrs.src}/data/wikit.1

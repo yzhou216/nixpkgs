@@ -9,6 +9,7 @@
   autoconf,
   automake,
   libtool,
+  bashNonInteractive,
   openssl,
   systemd,
   pam,
@@ -93,6 +94,8 @@ let
       };
     };
 
+    strictDeps = true;
+
     nativeBuildInputs = [
       pkg-config
       autoconf
@@ -100,10 +103,12 @@ let
       which
       libtool
       nasm
+      openssl # Generates key.pem and cert.pem at install time
       perl
     ];
 
     buildInputs = [
+      bashNonInteractive # Shebangs of startwm.sh, reconnectwm.sh and xrdp-chkpriv
       fuse3
       lame
       libjpeg

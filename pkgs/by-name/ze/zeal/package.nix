@@ -23,14 +23,16 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-y7ZyF4t6JnYdvUkgBgVdIwx5YXN/KbEPygYX7oRVreg=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
-    kdePackages.extra-cmake-modules
     pkg-config
     qt6.wrapQtAppsHook
   ];
 
   buildInputs = [
+    kdePackages.extra-cmake-modules
     httplib
     libxdmcp
     libarchive

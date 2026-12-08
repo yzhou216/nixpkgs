@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   git,
   makeWrapper,
 }:
@@ -20,7 +21,12 @@ stdenv.mkDerivation (finalAttrs: {
   dontConfigure = true;
   sourceRoot = "${finalAttrs.src.name}/ProjectGenerator";
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
+
+  # Shebang of ihp-new
+  buildInputs = [ bashNonInteractive ];
 
   installPhase = ''
     install -Dm755 bin/ihp-new -t $out/bin

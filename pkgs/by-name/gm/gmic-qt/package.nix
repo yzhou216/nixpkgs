@@ -59,8 +59,11 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-1fav1O75HBC7ySBgybn4goLFkX6HFbwRHARncfbkaoM=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
+    libsForQt5.qttools # lrelease
     libsForQt5.wrapQtAppsHook
     ninja
     pkg-config

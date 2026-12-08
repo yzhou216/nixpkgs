@@ -2,6 +2,7 @@
   stdenvNoCC,
   lib,
   fetchFromGitHub,
+  bashNonInteractive,
   hyprland,
   jq,
   grim,
@@ -24,7 +25,12 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     hash = "sha256-9taTmV357cWglMGuN3NLq3bfNneFthwV6y+Ml4qEeHA=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
+
+  # Shebang of hyprshot
+  buildInputs = [ bashNonInteractive ];
 
   installPhase = ''
     runHook preInstall

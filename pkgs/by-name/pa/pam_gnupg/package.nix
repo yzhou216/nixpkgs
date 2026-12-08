@@ -20,12 +20,15 @@ stdenv.mkDerivation (finalAttrs: {
 
   configureFlags = [
     "--with-moduledir=${placeholder "out"}/lib/security"
+    "GPGCONF=${lib.getExe' gnupg "gpgconf"}"
   ];
 
   buildInputs = [
     pam
     gnupg
   ];
+
+  strictDeps = true;
 
   nativeBuildInputs = [ autoreconfHook ];
 

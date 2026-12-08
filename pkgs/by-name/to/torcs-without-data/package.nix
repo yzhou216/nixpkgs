@@ -3,6 +3,7 @@
   fetchurl,
   lib,
   stdenv,
+  bashNonInteractive,
   libGLU,
   libglut,
   libx11,
@@ -46,7 +47,9 @@ stdenv.mkDerivation (finalAttrs: {
     sed -i -e s,/bin/bash,`type -P bash`, src/linux/torcs.in
   '';
 
+  strictDeps = true;
   buildInputs = [
+    bashNonInteractive # Shebangs of accc, trackgen and the other scripts
     libGLU
     libglut
     libx11

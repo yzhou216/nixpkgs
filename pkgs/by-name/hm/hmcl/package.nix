@@ -131,6 +131,8 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     gobject-introspection
     makeWrapper

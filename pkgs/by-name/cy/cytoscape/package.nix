@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   openjdk17,
   makeWrapper,
   replaceVars,
@@ -25,8 +26,12 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
+  strictDeps = true;
   nativeBuildInputs = [ makeWrapper ];
-  buildInputs = [ openjdk17 ];
+  buildInputs = [
+    bashNonInteractive # Shebangs of cytoscape.sh, gen_vmoptions.sh and the Karaf scripts
+    openjdk17
+  ];
 
   installPhase = ''
     mkdir -pv $out/{share,bin}

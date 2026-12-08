@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   tcl,
   tk,
 }:
@@ -15,8 +16,14 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-EDtRauiNoJDps/UHVw4tkfQ8vO5xvZehwtVzf75Hxww=";
   };
 
+  strictDeps = true;
+
+  nativeBuildInputs = [
+    tcl # Runs doinstall.tcl
+  ];
+
   buildInputs = [
-    tcl
+    bashNonInteractive # Shebangs of bin/tkrev and bin/tkdiff
     tk
   ];
 

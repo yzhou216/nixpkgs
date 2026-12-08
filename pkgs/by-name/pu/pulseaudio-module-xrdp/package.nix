@@ -2,8 +2,10 @@
   stdenv,
   fetchFromGitHub,
   lib,
+  bashNonInteractive,
   pulseaudio,
   autoreconfHook,
+  libtool,
   pkg-config,
   nixosTests,
   gitUpdater,
@@ -41,9 +43,16 @@ stdenv.mkDerivation rec {
     runHook postInstall
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     pkg-config
+  ];
+
+  buildInputs = [
+    bashNonInteractive # Shebang of pulseaudio_xrdp_init
+    libtool # ltdl.h, included by pulsecore/module.h
     pulseaudio.dev
   ];
 

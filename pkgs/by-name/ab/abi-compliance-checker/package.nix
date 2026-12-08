@@ -19,6 +19,9 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "1f1f9j2nf9j83sfl2ljadch99v6ha8rq8xm7ax5akc05hjpyckij";
   };
 
+  strictDeps = true;
+
+  nativeBuildInputs = [ perl ];
   buildInputs = [
     binutils
     ctags

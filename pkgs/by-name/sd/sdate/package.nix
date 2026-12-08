@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   autoreconfHook,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -16,7 +17,12 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-jkwe+bSBa0p1Xzfetsdpw0RYw/gSRxnY2jBOzC5HtJ8=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ autoreconfHook ];
+
+  # Shebang of sdate
+  buildInputs = [ bashNonInteractive ];
 
   meta = {
     homepage = "https://www.df7cb.de/projects/sdate";

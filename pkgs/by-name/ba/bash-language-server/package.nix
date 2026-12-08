@@ -2,6 +2,7 @@
   lib,
   stdenvNoCC,
   fetchFromGitHub,
+  bashNonInteractive,
   pnpm_12,
   fetchPnpmDeps,
   pnpmConfigHook,
@@ -34,12 +35,17 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     hash = "sha256-F5QfvN21SU4mJPZdc+Squ15yqdhvf6bvNueA4aZe06A=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     nodejs-slim
     pnpmConfigHook
     pnpm_12
     makeBinaryWrapper
     versionCheckHook
+  ];
+  buildInputs = [
+    bashNonInteractive # Shebangs of get-options.sh and the node_modules/.bin shims
   ];
   buildPhase = ''
     runHook preBuild

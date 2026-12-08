@@ -4,6 +4,7 @@
   fetchurl,
   autoreconfHook,
   pkg-config,
+  bashNonInteractive,
   libx11,
   guile,
 }:
@@ -19,11 +20,15 @@ stdenv.mkDerivation (finalAttrs: {
   # FIXME: remove when gettext is fixed
   patches = [ ./gettext-0.25.patch ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     pkg-config
+    guile # GUILE_FLAGS
   ];
   buildInputs = [
+    bashNonInteractive # Shebang of bin/xbindkeys_show
     libx11
     guile
   ];

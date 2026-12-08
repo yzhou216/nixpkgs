@@ -2,6 +2,7 @@
   lib,
   stdenvNoCC,
   fetchFromGitHub,
+  bashNonInteractive,
   rclone,
   makeWrapper,
 }:
@@ -17,7 +18,12 @@ stdenvNoCC.mkDerivation rec {
     sha256 = "sha256-B6x67XXE4BHd3x7a8pQlqPPmpy0c62ziDAldB4QpqQ4=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
+
+  # Shebang of git-annex-remote-rclone
+  buildInputs = [ bashNonInteractive ];
 
   installPhase = ''
     install -Dm755 -t $out/bin git-annex-remote-rclone

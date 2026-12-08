@@ -3,6 +3,7 @@
   stdenv,
   fetchurl,
   makeWrapper,
+  bashNonInteractive,
   coreutils,
   jdk,
   rlwrap,
@@ -26,7 +27,11 @@ stdenv.mkDerivation (finalAttrs: {
 
   dontUnpack = true;
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
+  # Shebang of lein
+  buildInputs = [ bashNonInteractive ];
   propagatedBuildInputs = [ jdk ];
 
   # the jar is not in share/java, because it's a standalone jar and should

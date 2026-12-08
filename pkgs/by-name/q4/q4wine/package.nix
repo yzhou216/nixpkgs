@@ -30,9 +30,17 @@ stdenv.mkDerivation (finalAttrs: {
     qt6.qttools
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     qt6.wrapQtAppsHook
+  ];
+
+  # Configure check only; the wrapper puts icoutils on PATH
+  cmakeFlags = [
+    (lib.cmakeFeature "WRESTOOL" (lib.getExe' icoutils "wrestool"))
+    (lib.cmakeFeature "ICOTOOL" (lib.getExe' icoutils "icotool"))
   ];
 
   # Add runtime deps.

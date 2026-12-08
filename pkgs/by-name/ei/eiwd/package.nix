@@ -37,6 +37,8 @@ stdenv.mkDerivation (finalAttrs: {
     patchShebangs .
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     pkg-config
@@ -47,6 +49,9 @@ stdenv.mkDerivation (finalAttrs: {
 
   checkInputs = [
     python3Packages.python
+  ];
+
+  nativeCheckInputs = [
     (lib.getBin openssl)
   ];
 

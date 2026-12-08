@@ -1,6 +1,7 @@
 {
   stdenv,
   lib,
+  bashNonInteractive,
   fetchFromGitHub,
   autoconf,
   automake,
@@ -34,7 +35,10 @@ stdenv.mkDerivation (finalAttrs: {
 
   preConfigure = "./autogen.sh";
 
+  strictDeps = true;
+
   buildInputs = [
+    bashNonInteractive # Shebangs of xdg-autostart, dmenu_launch and other scripts
     libx11
     libxrandr
     glib # can be optional

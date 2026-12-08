@@ -119,11 +119,15 @@ stdenv.mkDerivation (finalAttrs: {
     --set TEXINPUTS ".:$tex/tex/latex:"
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     makeWrapper
     wrapGAppsHook3
     gobject-introspection
+    hicolor-icon-theme # XDG_ICON_DIRS for the wrapper
+    libxslt # xsltproc
   ];
 
   buildInputs = [
@@ -137,7 +141,6 @@ stdenv.mkDerivation (finalAttrs: {
     hicolor-icon-theme
     libnotify
     librsvg
-    libxslt
     netpbm
     opencv
     pango

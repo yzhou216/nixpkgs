@@ -34,7 +34,10 @@ stdenv.mkDerivation (finalAttrs: {
   configureFlags = [
     "--with-alsa=${lib.getLib alsa-lib}/lib/libasound.so"
     "--with-pulse=${lib.getLib libpulseaudio}/lib/libpulse.so"
+    "--with-sdl2=${lib.getExe' (lib.getDev SDL2) "sdl2-config"}"
   ];
+
+  strictDeps = true;
 
   nativeBuildInputs = [ pkg-config ];
 

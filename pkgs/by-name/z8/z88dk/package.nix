@@ -160,6 +160,8 @@ stdenv.mkDerivation (finalAttrs: {
     "git_count=0"
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     which
     unzip

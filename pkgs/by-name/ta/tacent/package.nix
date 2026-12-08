@@ -19,9 +19,14 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-zePiqdjS5y9OPpZfMiXjlV3vKjO/YN1xs7fQuNGjQMc=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     ninja
+  ];
+
+  buildInputs = [
     libx11
     libxcb
   ];

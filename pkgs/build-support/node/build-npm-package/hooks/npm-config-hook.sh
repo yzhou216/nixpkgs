@@ -122,7 +122,10 @@ npmConfigHook() {
 
     echo "Installing dependencies"
 
-    if ! npm ci --ignore-scripts $npmInstallFlags "${npmInstallFlagsArray[@]}" $npmFlags "${npmFlagsArray[@]}"; then
+    local -a flagsArray=()
+    concatTo flagsArray npmInstallFlags npmInstallFlagsArray npmFlags npmFlagsArray
+
+    if ! npm ci --ignore-scripts "${flagsArray[@]}"; then
         echo
         echo "ERROR: npm failed to install dependencies"
         echo
@@ -138,7 +141,10 @@ npmConfigHook() {
 
     patchShebangs node_modules
 
-    npm rebuild $npmRebuildFlags "${npmRebuildFlagsArray[@]}" $npmFlags "${npmFlagsArray[@]}"
+    flagsArray=()
+    concatTo flagsArray npmRebuildFlags npmRebuildFlagsArray npmFlags npmFlagsArray
+
+    npm rebuild "${flagsArray[@]}"
 
     patchShebangs node_modules
 

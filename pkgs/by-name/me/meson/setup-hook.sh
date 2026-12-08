@@ -75,7 +75,10 @@ mesonCheckPhase() {
         buildCores="$NIX_BUILD_CORES"
     fi
 
-    TERM=dumb ninja -j"$buildCores" $ninjaFlags "${ninjaFlagsArray[@]}" meson-test-prereq
+    local _ninjaFlagsArray=()
+    concatTo _ninjaFlagsArray ninjaFlags ninjaFlagsArray
+
+    TERM=dumb ninja -j"$buildCores" "${_ninjaFlagsArray[@]}" meson-test-prereq
 
     # Parallel checking is enabled by default.
     local testCores=1

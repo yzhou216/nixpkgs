@@ -37,13 +37,12 @@ let
   # bootstrapping. Ideally these are to be avoided.  If ECL (or any other
   # non-binary-distributed Lisp) can run on any of these systems, that entry
   # should be removed from this list.
-  bootstrapBinaries = rec {
-    armv7l-linux = {
+  bootstrapBinaries = {
+    armv6l-linux = {
       version = "1.2.14";
       system = "armhf-linux";
       sha256 = "0sp5445rbvms6qvzhld0kwwvydw51vq5iaf4kdqsf2d9jvaz3yx5";
     };
-    armv6l-linux = armv7l-linux;
     x86_64-freebsd = {
       version = "1.2.7";
       system = "x86-64-freebsd";
@@ -318,6 +317,7 @@ stdenv.mkDerivation (finalAttrs: {
     platforms = lib.attrNames bootstrapBinaries ++ [
       # These aren’t bootstrapped using the binary distribution but compiled
       # using a separate (lisp) host
+      "armv7l-linux"
       "i686-linux"
       "x86_64-linux"
       "aarch64-darwin"

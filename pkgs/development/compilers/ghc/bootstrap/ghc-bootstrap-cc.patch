@@ -1,7 +1,8 @@
-Run the C compiler as cc, the name POSIX gives it, rather than gcc, which the
-FreeBSD stdenv does not have.  Stage 1 to 5 compilers run it as their C
-preprocessor (cGCC in main/Config.hs), and base-order.py runs it to find the
-imports of libraries/base.
+Run the C compiler as cc, its traditional name, which every stdenv has,
+rather than gcc, which the FreeBSD stdenv does not have.  Stage 1 to 5
+compilers run it as their C compiler and preprocessor (cGCC in
+main/Config.hs), and base-order.py runs it to find the imports of
+libraries/base.
 
 --- a/ghc622/gen/config-hs.mk
 +++ b/ghc622/gen/config-hs.mk

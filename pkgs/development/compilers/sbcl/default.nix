@@ -38,11 +38,6 @@ let
   # non-binary-distributed Lisp) can run on any of these systems, that entry
   # should be removed from this list.
   bootstrapBinaries = rec {
-    i686-linux = {
-      version = "1.2.7";
-      system = "x86-linux";
-      sha256 = "07f3bz4br280qvn85i088vpzj9wcz8wmwrf665ypqx181pz2ai3j";
-    };
     armv7l-linux = {
       version = "1.2.14";
       system = "armhf-linux";
@@ -323,6 +318,7 @@ stdenv.mkDerivation (finalAttrs: {
     platforms = lib.attrNames bootstrapBinaries ++ [
       # These aren’t bootstrapped using the binary distribution but compiled
       # using a separate (lisp) host
+      "i686-linux"
       "x86_64-linux"
       "aarch64-darwin"
       "aarch64-linux"

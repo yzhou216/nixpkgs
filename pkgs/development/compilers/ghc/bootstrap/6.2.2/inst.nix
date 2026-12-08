@@ -39,8 +39,10 @@ stdenv.mkDerivation {
     ./execvpe-glibc.patch
     (replaceVars ./rts-package-conf.patch { gmp = lib.getLib gmp; })
     ./fptools-make-errors.patch
-    # Haskell source that clang preprocesses as GNU cpp does
+    # Haskell source that clang preprocesses as GNU cpp does, and C that it
+    # compiles
     ./clang-cpp.patch
+    ./lndir-varargs.patch
   ]
   # 6.2.2 predates AArch64 and RISC-V: its configure entries and the runtime's
   # heap address

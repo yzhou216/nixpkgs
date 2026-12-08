@@ -53,8 +53,13 @@ wrapLuaProgramsIn() {
 
     # Add any additional arguments provided by makeWrapperArgs
     # argument to buildLuaPackage.
-    # makeWrapperArgs
-    local -a user_args="($makeWrapperArgs)"
+    # We need to support both the case when makeWrapperArgs
+    # is an array and a IFS-separated string.
+    if [[ "${makeWrapperArgs+defined}" == "defined" && "$(declare -p makeWrapperArgs)" =~ ^'declare -a makeWrapperArgs=' ]]; then
+        local -a user_args=("${makeWrapperArgs[@]}")
+    else
+        local -a user_args="(${makeWrapperArgs:-})"
+    fi
     local -a wrapProgramArgs=("${wrap_args[@]}" "${user_args[@]}")
 
     # see setup-hooks/make-wrapper.sh

@@ -18,6 +18,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-h7Vl6JqaaE/k6+7duDmdziWZ+ckEmFTKjA373qDiGRI=";
   };
 
+  patches = [ ./gmp-t-sqrlo-scratch.patch ];
+
   __structuredAttrs = true;
   strictDeps = true;
 

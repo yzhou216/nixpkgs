@@ -10,16 +10,22 @@
 {
   lib,
   newScope,
+  applyPatches,
   fetchFromGitHub,
   microhs,
 }:
 
 lib.makeScope newScope (self: {
-  ghc-bootstrap-src = fetchFromGitHub {
-    owner = "andreabedini";
-    repo = "ghc-bootstrap";
-    rev = "436cc10129a2119a9de1389bcdbdae02fb7ed7fb";
-    hash = "sha256-F0y262lyEPmBN8Nt+6evb1SYO2ZQ+eIEndGrB2WwrRM=";
+  ghc-bootstrap-src = applyPatches {
+    name = "ghc-bootstrap-src";
+    src = fetchFromGitHub {
+      owner = "andreabedini";
+      repo = "ghc-bootstrap";
+      rev = "436cc10129a2119a9de1389bcdbdae02fb7ed7fb";
+      hash = "sha256-F0y262lyEPmBN8Nt+6evb1SYO2ZQ+eIEndGrB2WwrRM=";
+    };
+    # The C compiler by the name every stdenv has
+    patches = [ ./ghc-bootstrap-cc.patch ];
   };
 
   mhs = microhs;

@@ -22,6 +22,8 @@ stdenv.mkDerivation {
       --replace 'target.path = $$[QT_INSTALL_LIBS]' "target.path = $out/lib"
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [ qmake ];
 
   # Tell qmake to embed an absolute library path on macOS.

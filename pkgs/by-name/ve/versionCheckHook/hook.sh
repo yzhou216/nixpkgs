@@ -35,7 +35,8 @@ versionCheckHook(){
     echo Executing versionCheckPhase
 
     # Don't keep any environment variables by default
-    : "${versionCheckKeepEnvironment:=}"
+    local -a keepEnvironment=()
+    concatTo keepEnvironment versionCheckKeepEnvironment
 
     local cmdProgram cmdArg echoPrefix
     if [[ ! -z "${versionCheckProgram-}" ]]; then
@@ -62,14 +63,14 @@ versionCheckHook(){
     fi
     if [[ -z "${versionCheckProgramArg}" ]]; then
         for cmdArg in "--version" "--help"; do
-            echoPrefix="$(_handleCmdOutput "$cmdProgram" "$cmdArg" "$versionCheckKeepEnvironment")"
+            echoPrefix="$(_handleCmdOutput "$cmdProgram" "$cmdArg" "${keepEnvironment[*]}")"
             if [[ "$echoPrefix" == "Successfully managed to" ]]; then
                 break
             fi
         done
     else
         cmdArg="$versionCheckProgramArg"
-        echoPrefix="$(_handleCmdOutput "$cmdProgram" "$cmdArg" "$versionCheckKeepEnvironment")"
+        echoPrefix="$(_handleCmdOutput "$cmdProgram" "$cmdArg" "${keepEnvironment[*]}")"
     fi
     if [[ "$echoPrefix" == "Did not" ]]; then
         exit 2

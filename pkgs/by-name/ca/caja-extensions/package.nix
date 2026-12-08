@@ -10,6 +10,7 @@
   gtk3,
   gupnp_1_6,
   imagemagick,
+  libxml2,
   mate-desktop,
   wrapGAppsHook3,
   gitUpdater,
@@ -24,9 +25,12 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "0phsXgdAg1/icc+9WCPu6vAyka8XYyA/RwCruBCeMXU=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     gettext
+    libxml2 # xmllint
     wrapGAppsHook3
   ];
 

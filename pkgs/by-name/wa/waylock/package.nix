@@ -32,6 +32,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   deps = callPackage ./build.zig.zon.nix { };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     scdoc
@@ -42,6 +44,7 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     wayland
     wayland-protocols
+    wayland-scanner # wayland.xml
     libxkbcommon
     pam
   ];

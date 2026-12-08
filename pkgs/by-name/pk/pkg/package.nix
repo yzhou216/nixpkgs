@@ -5,6 +5,7 @@
   m4,
   pkg-config,
   tcl,
+  bashNonInteractive,
   bzip2,
   elfutils,
   libarchive,
@@ -28,12 +29,14 @@ stdenv.mkDerivation (finalAttrs: {
   setOutputFlags = false;
   separateDebugInfo = true;
 
+  strictDeps = true;
   nativeBuildInputs = [
     m4
     pkg-config
     tcl
   ];
   buildInputs = [
+    bashNonInteractive # Shebangs of the etc/periodic scripts
     bzip2
     elfutils
     libarchive

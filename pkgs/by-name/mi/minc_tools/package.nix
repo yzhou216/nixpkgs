@@ -4,6 +4,7 @@
   fetchFromGitHub,
   cmake,
   makeWrapper,
+  bashNonInteractive,
   flex,
   bison,
   perlPackages,
@@ -45,6 +46,8 @@ stdenv.mkDerivation {
     sed -i 's/\*fopen(), //g' conversion/minctoecat/ecat_write.c
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     flex
@@ -53,6 +56,7 @@ stdenv.mkDerivation {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of mincdiff, mincedit, mincheader and mincview
     libminc
     libjpeg
     nifticlib

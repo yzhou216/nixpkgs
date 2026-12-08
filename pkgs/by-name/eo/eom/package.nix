@@ -4,6 +4,7 @@
   fetchFromGitHub,
   autoconf-archive,
   autoreconfHook,
+  gobject-introspection,
   gtk-doc,
   mate-common,
   pkg-config,
@@ -41,9 +42,12 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-2MO8z30Styv5vAnNVFpETAZtZ+LMbgBSDq1mUQZ9X1c=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoconf-archive
     autoreconfHook
+    gobject-introspection # GOBJECT_INTROSPECTION_CHECK macro
     gtk-doc
     mate-common # mate-common.m4 macros
     pkg-config

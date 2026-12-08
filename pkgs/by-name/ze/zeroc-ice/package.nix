@@ -42,6 +42,8 @@ stdenv.mkDerivation rec {
     hash = "sha256-mpPmrmzCNHccBcPCZtrYYURTIBLC9ppGp4pMc1RFrWo=";
   };
 
+  strictDeps = true;
+
   buildInputs = [
     mcpp'
     bzip2

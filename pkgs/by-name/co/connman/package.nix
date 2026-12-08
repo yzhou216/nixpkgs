@@ -99,6 +99,8 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     file
@@ -181,6 +183,10 @@ stdenv.mkDerivation (finalAttrs: {
     (withFeatureAs enableOpenvpn "openvpn" "${openvpn}/sbin/openvpn")
     (withFeatureAs enableVpnc "vpnc" "${vpnc}/sbin/vpnc")
     (withFeatureAs enablePptp "pptp" "${pptp}/sbin/pptp")
+  ]
+  ++ optionals enablePptp [
+    # Path of pppd for the pptp plugin, configure has no --with-pppd option
+    "ac_cv_path_PPPD=${ppp}/bin/pppd"
   ];
 
   doCheck = true;

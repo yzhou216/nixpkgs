@@ -18,11 +18,16 @@ stdenv.mkDerivation (finalAttrs: {
 
   configureFlags = [ "--localstatedir=/" ];
 
+  strictDeps = true;
+
   buildInputs = [
     guile
     guile-fibers
   ];
-  nativeBuildInputs = [ pkg-config ];
+  nativeBuildInputs = [
+    guile
+    pkg-config
+  ];
 
   meta = {
     homepage = "https://www.gnu.org/software/shepherd/";

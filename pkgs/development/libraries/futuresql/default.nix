@@ -14,11 +14,15 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-5E7Y1alhizynuimD7ZxfdXLm4KWxmflIaINLccy+vUM=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
-    kdePackages.extra-cmake-modules
   ];
-  buildInputs = [ qtbase ];
+  buildInputs = [
+    kdePackages.extra-cmake-modules
+    qtbase
+  ];
   cmakeFlags = [ "-DQT_MAJOR_VERSION=6" ];
 
   # a library, nothing to wrap

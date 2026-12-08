@@ -3,6 +3,7 @@
   stdenv,
   fetchurl,
   fetchpatch,
+  bashNonInteractive,
   fping,
   rrdtool,
   perlPackages,
@@ -47,7 +48,16 @@ stdenv.mkDerivation (finalAttrs: {
     perlldap
   ]);
 
-  nativeBuildInputs = [ autoreconfHook ];
+  strictDeps = true;
+
+  nativeBuildInputs = [
+    autoreconfHook
+    perlPackages.perl
+  ];
+
+  buildInputs = [
+    bashNonInteractive # Shebang of smokeping.fcgi
+  ];
 
   postInstall = ''
     mv $out/htdocs/smokeping.fcgi.dist $out/htdocs/smokeping.fcgi

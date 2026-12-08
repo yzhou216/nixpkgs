@@ -12,6 +12,7 @@
   jre8,
   net-tools,
   bc,
+  bashNonInteractive,
   nixosTests,
 }:
 
@@ -26,11 +27,16 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-44092VWR2NLqmStC7sPd9OhMLuhmr2w+oeICnhZXQRc=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     makeWrapper
+    net-tools # hostname
+    perlPackages.perl
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of plugins
     which
     coreutils
     rrdtool

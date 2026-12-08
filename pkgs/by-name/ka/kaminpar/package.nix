@@ -23,7 +23,12 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-YjETyYnVcWzZqEv3z4xaBcdlWhSmsKC4PyFvUOZFBYA=";
   };
 
-  nativeBuildInputs = [ cmake ];
+  strictDeps = true;
+
+  nativeBuildInputs = [
+    cmake
+    mpi # mpicc and mpicxx for FindMPI
+  ];
 
   buildInputs = lib.optional stdenv.hostPlatform.isLinux numactl;
 
@@ -45,10 +50,9 @@ stdenv.mkDerivation (finalAttrs: {
 
   __darwinAllowLocalNetworking = true;
 
-  nativeCheckInputs = [
-    gtest
-    mpiCheckPhaseHook
-  ];
+  checkInputs = [ gtest ];
+
+  nativeCheckInputs = [ mpiCheckPhaseHook ];
 
   meta = {
     description = "Parallel heuristic solver for the balanced k-way graph partitioning problem";

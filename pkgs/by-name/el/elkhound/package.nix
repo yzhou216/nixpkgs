@@ -28,11 +28,17 @@ stdenv.mkDerivation (finalAttrs: {
 
   sourceRoot = "${finalAttrs.src.name}/src";
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     bison
     cmake
     flex
     perl
+  ];
+
+  buildInputs = [
+    flex # FlexLexer.h
   ];
 
   cmakeFlags = [ "-Wno-dev" ]; # it vomits warnings that only upstream cares about

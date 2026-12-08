@@ -4,6 +4,7 @@
   fetchFromGitHub,
   accountsservice,
   budgie-desktop,
+  glib,
   gtk3,
   gtk-layer-shell,
   intltool,
@@ -28,11 +29,15 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-ZvT114F0g+3zpskyb4Bn6grAXHWtMqRqb9MzfF0WLQ8=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
+    glib # glib-compile-schemas
     intltool
     meson
     ninja
     pkg-config
+    sassc
     vala
   ];
 
@@ -43,7 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
     gtk-layer-shell
     libgee
     libpeas2
-    sassc
+    vala # vapigen.pc
   ];
 
   postPatch = ''

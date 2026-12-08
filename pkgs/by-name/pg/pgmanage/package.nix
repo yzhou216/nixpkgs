@@ -33,8 +33,11 @@ stdenv.mkDerivation {
     openssl
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     libpq.pg_config
+    openssl # Checked for by configure
   ];
 
   passthru.tests.sign-in = nixosTests.pgmanage;

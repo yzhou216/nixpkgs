@@ -25,13 +25,16 @@ stdenv.mkDerivation {
 
   dontUnpack = true;
 
+  strictDeps = true;
+
   nativeBuildInputs = [ wrapPython ];
 
   propagatedBuildInputs = [ dnf4-unwrapped ] ++ plugins;
 
-  makeWrapperArgs = lib.optional (
-    plugins != [ ]
-  ) ''--add-flags "--setopt=pluginpath=${lib.concatStringsSep "," pluginPaths}"'';
+  makeWrapperArgs = lib.optionals (plugins != [ ]) [
+    "--add-flags"
+    "--setopt=pluginpath=${lib.concatStringsSep "," pluginPaths}"
+  ];
 
   installPhase = ''
     runHook preInstall

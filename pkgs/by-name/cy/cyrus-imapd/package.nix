@@ -12,6 +12,7 @@
   fetchFromGitHub,
 
   # build inputs
+  bashNonInteractive,
   bison,
   brotli,
   coreutils,
@@ -75,15 +76,20 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-pFwi3el50bJ/P2RzroM07E05taYqr1gN0SPSx3d4+ew=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     makeWrapper
     pkg-config
     autoreconfHook
+    unixtools.xxd
+    flex
+    perl
+    bison
   ];
   buildInputs = [
-    unixtools.xxd
+    bashNonInteractive # Shebangs of cyr_cd.sh, installsieve and cyradm
     pcre2
-    flex
     valgrind
     fig2dev
     perl
@@ -94,7 +100,6 @@ stdenv.mkDerivation (finalAttrs: {
     libuuid
     openssl
     zlib
-    bison
     libsrs2
   ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [ libcap ]
@@ -175,6 +180,10 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.withFeature withMySQL "mysql")
     (lib.withFeature withPgSQL "pgsql")
     (lib.withFeature withSQLite "sqlite")
+  ]
+  ++ lib.optionals enableXapian [
+    "RSYNC_BIN=${lib.getExe rsync}"
+    "XAPIAN_CONFIG=${lib.getExe' xapian "xapian-config"}"
   ];
 
   checkInputs = [ cunit ];

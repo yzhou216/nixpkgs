@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   coreutils,
   gdk-pixbuf,
   gdk-pixbuf-xlib,
@@ -47,6 +48,8 @@ stdenv.mkDerivation (finalAttrs: {
     "man"
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     intltool
     makeWrapper
@@ -54,6 +57,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of xshadertoy hacks such as starnest
     gdk-pixbuf
     gdk-pixbuf-xlib
     gettext

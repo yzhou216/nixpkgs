@@ -37,7 +37,10 @@ gradle() {
 gradleBuildPhase() {
     runHook preBuild
 
-    gradle ${enableParallelBuilding:+--parallel} ${gradleBuildTask:-assemble}
+    local -a tasks=()
+    concatTo tasks gradleBuildTask=assemble
+
+    gradle ${enableParallelBuilding:+--parallel} "${tasks[@]}"
 
     runHook postBuild
 }
@@ -45,7 +48,10 @@ gradleBuildPhase() {
 gradleCheckPhase() {
     runHook preCheck
 
-    gradle ${enableParallelChecking:+--parallel} ${gradleCheckTask:-test}
+    local -a tasks=()
+    concatTo tasks gradleCheckTask=test
+
+    gradle ${enableParallelChecking:+--parallel} "${tasks[@]}"
 
     runHook postCheck
 }
@@ -54,7 +60,10 @@ gradleUpdateScript() {
     runHook preBuild
     runHook preGradleUpdate
 
-    gradle ${enableParallelUpdating:+--parallel} ${gradleUpdateTask:-nixDownloadDeps}
+    local -a tasks=()
+    concatTo tasks gradleUpdateTask=nixDownloadDeps
+
+    gradle ${enableParallelUpdating:+--parallel} "${tasks[@]}"
 
     runHook postGradleUpdate
 }

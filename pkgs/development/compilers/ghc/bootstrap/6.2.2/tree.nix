@@ -91,13 +91,16 @@ let
     version = "6.2.2";
     inherit src;
 
-    # 6.2.2's configure predates AArch64 and RISC-V, and knows FreeBSD only on
-    # Alpha and i386
-    patches =
-      lib.optional (
-        stdenv.hostPlatform.isAarch64 || stdenv.hostPlatform.isRiscV64
-      ) ./configure-aarch64-riscv64.patch
-      ++ lib.optional stdenv.hostPlatform.isFreeBSD ./configure-x86_64-freebsd.patch;
+    # Haskell source that clang preprocesses as GNU cpp does.  6.2.2's
+    # configure predates AArch64 and RISC-V, and knows FreeBSD only on Alpha
+    # and i386.
+    patches = [
+      ./clang-cpp.patch
+    ]
+    ++ lib.optional (
+      stdenv.hostPlatform.isAarch64 || stdenv.hostPlatform.isRiscV64
+    ) ./configure-aarch64-riscv64.patch
+    ++ lib.optional stdenv.hostPlatform.isFreeBSD ./configure-x86_64-freebsd.patch;
 
     prePatch = ''
       appendToVar patches ${chainFiles}/patches/*.patch

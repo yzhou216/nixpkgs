@@ -1,0 +1,37 @@
+--- src/touch.c
++++ src/touch.c
+@@ -22,6 +22,7 @@
+ #include <stdio.h>
+ #include <getopt.h>
+ #include <sys/types.h>
++#include <fcntl.h>
+ 
+ #include "system.h"
+ #include "argmatch.h"
+@@ -188,11 +189,12 @@
+     {
+       /* Pass NULL to utime so it will not fail if we just have
+ 	 write access to the file, but don't own it.  */
+-      status = utime (file, NULL);
++      status = utimensat (AT_FDCWD, file, NULL, no_dereference ? AT_SYMLINK_NOFOLLOW : 0);
+     }
+   else
+     {
+       struct utimbuf utb;
++      struct timespec ts[2];
+ 
+       /* There's currently no interface to set file timestamps with
+ 	 better than 1-second resolution, so discard any fractional
+@@ -212,7 +214,11 @@
+       if (!(change_times & CH_MTIME))
+ 	utb.modtime = sbuf.st_mtime;
+ 
+-      status = utime (file, &utb);
++      ts[0].tv_sec = utb.actime;
++      ts[0].tv_nsec = 0;
++      ts[1].tv_sec = utb.modtime;
++      ts[1].tv_nsec = 0;
++      status = utimensat (AT_FDCWD, file, ts, no_dereference ? AT_SYMLINK_NOFOLLOW : 0);
+     }
+ 
+   if (status)

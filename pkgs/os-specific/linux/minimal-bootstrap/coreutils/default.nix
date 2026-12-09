@@ -1,5 +1,6 @@
 {
   lib,
+  buildPlatform,
   fetchurl,
   kaem,
   tinycc,
@@ -98,7 +99,19 @@ kaem.runCommand "${pname}-${version}"
     cp lib/ftw_.h lib/ftw.h
     cp lib/search_.h lib/search.h
     rm src/dircolors.h
-
+    ${
+      # Only on riscv64, since it would change the stdenv of i686-linux and
+      # x86_64-linux
+      lib.optionalString buildPlatform.isRiscV64 ''
+        # untar drops mtimes, so each file has the time it was written at, and on
+        # a slow machine src/false.c, which the tarball ships, can come out older
+        # than src/true.c.  make then regenerates it with sed, which this stage
+        # lacks.  Write src/false.c again, so that it is the newer one.
+        cp src/false.c false.c
+        rm src/false.c
+        cp false.c src/false.c
+      ''
+    }
     # Build
     make -f ${makefile} \
       CC="tcc -B ${tinycc.libs}/lib" \

@@ -13,7 +13,7 @@
 set -eu
 
 # Supported platforms
-ARCHS="aarch64 x86 x86_64"
+ARCHS="aarch64 x86 x86_64 riscv64"
 KERNELS="linux"
 COMPILERS="mescc gcc"
 

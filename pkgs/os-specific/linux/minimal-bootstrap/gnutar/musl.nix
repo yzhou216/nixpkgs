@@ -55,7 +55,26 @@ bash.runCommand "${pname}-${version}"
     chmod +x configure config.guess config.sub install-sh missing compile \
       depcomp mkinstalldirs help2man 2>/dev/null || true
     [ -d build-aux ] && chmod +x build-aux/* 2>/dev/null || true
+    ${
+      # Only on riscv64, since it would change the stdenv of i686-linux and
+      # x86_64-linux
+      lib.optionalString buildPlatform.isRiscV64 ''
 
+        # The other files keep the time at which untar wrote them, and on a
+        # slow machine a source such as lib/getdate.y can come out newer than
+        # the file generated from it.  Give every file the time of configure,
+        # so that make takes the generated files as up to date.
+        touchTree() {
+          local f
+          for f in "$1"/*; do
+            [ -e "$f" ] || continue
+            if [ -d "$f" ]; then touchTree "$f"; fi
+            touch -r configure "$f"
+          done
+        }
+        touchTree .
+      ''
+    }
     # Configure
     export CC="tcc -B ${tinycc.libs}/lib"
     export LD=tcc

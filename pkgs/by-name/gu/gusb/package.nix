@@ -84,7 +84,7 @@ stdenv.mkDerivation rec {
     (lib.mesonOption "usb_ids" "${hwdata}/share/hwdata/usb.ids")
   ];
 
-  checkInputs = [
+  nativeCheckInputs = [
     umockdev
   ];
 

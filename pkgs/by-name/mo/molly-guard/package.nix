@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   dpkg,
   busybox,
   systemd,
@@ -16,7 +17,11 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "1k6b1hn8lc4rj9n036imsl7s9lqj6ny3acdhnbnamsdkkndmxrw7";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ dpkg ];
+  # Shebangs of molly-guard and its run.d scripts
+  buildInputs = [ bashNonInteractive ];
 
   installPhase = ''
     sed -i "s|/lib/molly-guard|${systemd}/sbin|g" lib/molly-guard/molly-guard

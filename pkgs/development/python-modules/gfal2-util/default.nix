@@ -1,5 +1,6 @@
 {
   lib,
+  bashNonInteractive,
   buildPythonPackage,
   callPackage,
   fetchFromGitHub,
@@ -28,6 +29,9 @@
       patch "$script" ${./gfal-util-script.patch}
     done
   '';
+
+  # Shebangs of the bin/gfal-*.orig backup files installed by setup.py
+  buildInputs = [ bashNonInteractive ];
 
   propagatedBuildInputs = [ gfal2-python ];
 

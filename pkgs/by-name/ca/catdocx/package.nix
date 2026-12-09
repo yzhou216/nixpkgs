@@ -2,6 +2,7 @@
   stdenv,
   lib,
   fetchFromGitHub,
+  bashNonInteractive,
   makeWrapper,
   unzip,
   catdoc,
@@ -18,7 +19,12 @@ stdenv.mkDerivation {
     sha256 = "1sxiqhkvdqn300ygfgxdry2dj2cqzjhkzw13c6349gg5vxfypcjh";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
+
+  # Shebang of catdocx.sh
+  buildInputs = [ bashNonInteractive ];
 
   installPhase = ''
     mkdir -p $out/libexec $out/bin

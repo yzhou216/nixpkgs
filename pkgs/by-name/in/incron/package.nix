@@ -2,7 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  bash,
+  bashNonInteractive,
   nixosTests,
 }:
 
@@ -16,10 +16,12 @@ stdenv.mkDerivation rec {
     sha256 = "11d5f98cjafiv9h9zzzrw2s06s2fvdg8gp64km7mdprd2xmy6dih";
   };
 
+  strictDeps = true;
+
   patches = [ ./default_path.patch ];
 
   prePatch = ''
-    sed -i "s|/bin/bash|${bash}/bin/bash|g" usertable.cpp
+    sed -i "s|/bin/bash|${bashNonInteractive}/bin/bash|g" usertable.cpp
   '';
 
   installFlags = [ "PREFIX=$(out)" ];

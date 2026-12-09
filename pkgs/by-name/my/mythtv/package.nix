@@ -86,7 +86,11 @@ stdenv.mkDerivation rec {
     libzip
     libhdhomerun
   ];
+
+  strictDeps = true;
+
   nativeBuildInputs = [
+    perl # pod2man
     pkg-config
     which
     yasm
@@ -94,6 +98,9 @@ stdenv.mkDerivation rec {
     autoconf
     automake
     file
+    # qmakePathHook only reads native inputs, so the script module's mkspecs
+    # (qt_lib_script.pri) must be here for "QT += script" in the .pro files
+    libsForQt5.qtscript
     libsForQt5.wrapQtAppsHook
   ];
 

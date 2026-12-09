@@ -67,6 +67,9 @@ stdenv.mkDerivation (finalAttrs: {
     p11-kit
     qrencode
     qt5.qtbase
+    # Wayland QPA plugin; wrapQtAppsHook only propagates it as a native input,
+    # which strictDeps keeps out of the wrapper environment
+    qt5.qtwayland
   ];
 
   cmakeFlags = [

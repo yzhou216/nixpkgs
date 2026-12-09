@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   sharutils,
   makeWrapper,
 }:
@@ -15,7 +16,13 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-RI/h5YYSwYSVFkXd2Sb8W9tk/E8vgox2bIKqESfpo+I=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
+
+  buildInputs = [
+    bashNonInteractive # Shebang of bz2aespipe
+  ];
 
   configureFlags = [
     "--enable-padlock"

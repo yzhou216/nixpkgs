@@ -43,12 +43,15 @@ stdenv.mkDerivation (finalAttrs: {
                      "class OVITO_STDMOD_EXPORT LinesColorCodingModifierDelegate :"
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     qt6Packages.wrapQtAppsHook
     wrapGAppsHook3
     imagemagick
     copyDesktopItems
+    python3 # FindPython for the scripting module
   ];
 
   buildInputs = [

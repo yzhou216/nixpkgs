@@ -1,5 +1,6 @@
 {
   lib,
+  bashNonInteractive,
   fetchFromGitHub,
   makeBinaryWrapper,
   nix-update-script,
@@ -34,12 +35,17 @@ stdenv.mkDerivation (finalAttrs: {
     pnpm = pnpm_12;
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     makeBinaryWrapper
     nodejs
     pnpmConfigHook
     pnpm_12
   ];
+
+  # Shebangs of the node_modules/.bin shims
+  buildInputs = [ bashNonInteractive ];
 
   buildPhase = ''
     runHook preBuild

@@ -1,6 +1,7 @@
 {
   lib,
   php,
+  bashNonInteractive,
   fetchFromGitHub,
   cacert,
 }:
@@ -20,6 +21,10 @@ php.buildComposerProject2 (finalAttrs: {
 
   vendorHash = "sha256-/EQPRGwGOscELXTaelfgo7WjdUuiQ+k4VNqwBb/orzQ=";
 
+  buildInputs = [
+    bashNonInteractive # Shebangs of bin/regen.sh and bin/setup.sh
+  ];
+
   installPhase = ''
     runHook preInstall
     mkdir -p $out/
@@ -30,6 +35,11 @@ php.buildComposerProject2 (finalAttrs: {
 
   # CA_Config_Curl reads cacert.pem only on Windows, but the output still ships it.
   postInstall = ''
+    # patchShebangs cannot resolve "#!/usr/bin/env /bin/bash", because env is
+    # given an absolute path there.
+    substituteInPlace $out/bin/regen.sh \
+      --replace-fail '#!/usr/bin/env /bin/bash' '#!${bashNonInteractive}/bin/bash'
+
     for f in \
       $out/vendor/totten/ca-config/src/CA/Config/cacert.pem \
       $out/share/php/civicrm-core/vendor/totten/ca-config/src/CA/Config/cacert.pem; do

@@ -26,7 +26,10 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   strictDeps = true;
-  buildInputs = [ bashInteractive ];
+  buildInputs = [
+    bashInteractive
+    gawk # Shebang of lib/ocolumns.awk
+  ];
   nativeBuildInputs = [
     bashInteractive
     makeWrapper

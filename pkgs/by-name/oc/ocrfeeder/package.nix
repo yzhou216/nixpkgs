@@ -17,6 +17,19 @@
   extraOcrEngines ? [ ], # other supported engines are: ocrad gocr cuneiform
 }:
 
+let
+  pythonEnv = python3.withPackages (
+    ps: with ps; [
+      pyenchant
+      sane
+      pillow
+      reportlab
+      odfpy
+      pygobject3
+      standard-imghdr
+    ]
+  );
+in
 stdenv.mkDerivation (finalAttrs: {
   pname = "ocrfeeder";
   version = "0.8.5";
@@ -26,6 +39,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-sD0qWUndguJzTw0uy0FIqupFf4OX6dTFvcd+Mz+8Su0=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     wrapGAppsHook3
@@ -33,6 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
     itstool
     libxml2
     gobject-introspection
+    pythonEnv # AM_PATH_PYTHON and AX_PYTHON_MODULE checks
   ];
 
   postPatch = ''
@@ -47,17 +63,7 @@ stdenv.mkDerivation (finalAttrs: {
     goocanvas_2
     gtkspell3
     isocodes
-    (python3.withPackages (
-      ps: with ps; [
-        pyenchant
-        sane
-        pillow
-        reportlab
-        odfpy
-        pygobject3
-        standard-imghdr
-      ]
-    ))
+    pythonEnv
   ];
   patches = [
     # Compiles, but doesn't launch without this, see:

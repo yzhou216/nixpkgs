@@ -28,7 +28,10 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-8QemUemf4IKjj3UdVZRpuvngXJgSxv9LVX9ZYqJ1ShI=";
   };
 
-  nativeBuildInputs = [ writableTmpDirAsHomeHook ];
+  nativeBuildInputs = [
+    writableTmpDirAsHomeHook
+    libmysqlclient # mysql_config in buildPhase
+  ];
 
   buildInputs = [
     libpng
@@ -40,6 +43,8 @@ stdenv.mkDerivation (finalAttrs: {
     curl
     libmysqlclient
   ];
+
+  strictDeps = true;
 
   postPatch = ''
     substituteInPlace ./src/checkUmask.sh \

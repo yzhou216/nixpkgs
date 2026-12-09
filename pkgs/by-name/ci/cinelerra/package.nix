@@ -74,6 +74,8 @@ stdenv.mkDerivation {
     pkg-config
     file
     intltool
+    nasm # configure errors out without it
+    perl # /usr/bin/perl is rewritten to this
   ];
 
   buildInputs = [
@@ -107,10 +109,10 @@ stdenv.mkDerivation {
     libpng
     libdv
     libuuid
-    nasm
-    perl
     fontconfig
   ];
+
+  strictDeps = true;
 
   meta = {
     description = "Professional video editing and compositing environment (community version)";

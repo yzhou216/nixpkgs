@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   sqlite,
   libpq,
   zlib,
@@ -33,7 +34,10 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail "10.*)" "*)"
   '';
 
+  strictDeps = true;
+
   buildInputs = [
+    bashNonInteractive # Shebangs of the scripts in bin and etc
     libpq
     sqlite
     zlib

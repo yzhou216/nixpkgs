@@ -3,6 +3,7 @@
   stdenv,
   fetchzip,
   dos2unix,
+  bashNonInteractive,
   soundPack ? stdenv.mkDerivation {
     name = "soundsense-soundpack";
     src = fetchzip {
@@ -25,6 +26,12 @@ stdenv.mkDerivation rec {
     hash = "sha256-c+LOUxmJaZ3VqVOBYSQypiZxWyNAXOlRQVD3QZPReb4=";
   };
   nativeBuildInputs = [ dos2unix ];
+  buildInputs = [
+    bashNonInteractive # Shebang of soundSense.sh
+  ];
+
+  strictDeps = true;
+
   buildPhase = ''
     dos2unix soundSense.sh
     chmod +x soundSense.sh

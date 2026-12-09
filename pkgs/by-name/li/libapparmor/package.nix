@@ -98,8 +98,6 @@ stdenv.mkDerivation (finalAttrs: {
 
   doCheck = withPerl && withPython;
 
-  checkInputs = [ dejagnu ];
-
   pythonImportsCheck = [
     "LibAppArmor"
   ];

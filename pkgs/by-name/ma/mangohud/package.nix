@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchFromGitHub,
   fetchurl,
   replaceVars,
@@ -17,6 +18,7 @@
   addDriverRunpath,
   appstream,
   glslang,
+  python3,
   python3Packages,
   meson,
   ninja,
@@ -200,7 +202,10 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    # for the shebangs of bin/mangohud and bin/mangoplot
+    bashNonInteractive
     dbus
+    python3
     spdlog
   ]
   ++ lib.optional waylandSupport wayland

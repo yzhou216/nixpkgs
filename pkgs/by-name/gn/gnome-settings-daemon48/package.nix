@@ -1,5 +1,6 @@
 {
   stdenv,
+  bashNonInteractive,
   lib,
   replaceVars,
   buildPackages,
@@ -64,6 +65,8 @@ stdenv.mkDerivation (finalAttrs: {
     pkg-config
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     meson
     ninja
@@ -80,6 +83,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of etc/xdg/Xwayland-session.d/00-xrdb
     gtk3
     glib
     gsettings-desktop-schemas

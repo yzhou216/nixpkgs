@@ -1,5 +1,6 @@
 {
   bash,
+  bashNonInteractive,
   coreutils,
   curl,
   fetchFromGitHub,
@@ -51,6 +52,8 @@ stdenv.mkDerivation (finalAttrs: {
     substituteInPlace data/goverlay.sh.in --replace-fail 'mangohud' "${lib.getExe mangohud}"
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     fpc
     lazarus-qt6
@@ -60,6 +63,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of goverlay and the asset scripts
     qt6Packages.libqtpas
     qt6Packages.qtbase
     SDL2

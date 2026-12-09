@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchFromGitHub,
   gcc,
 }:
@@ -20,6 +21,11 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   preInstall = "mkdir -p $out/bin";
+
+  buildInputs = [
+    # for the shebang of bin/pnut-sh.sh
+    bashNonInteractive
+  ];
 
   installFlags = [
     "PREFIX=${placeholder "out"}"

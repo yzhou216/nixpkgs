@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchurl,
   fetchpatch,
   ncurses,
@@ -61,7 +62,10 @@ stdenv.mkDerivation rec {
   ];
 
   buildInputs = [
+    # for the shebangs of bin/flea, bin/muttbug and bin/smime_keys
+    bashNonInteractive
     ncurses
+    perl
     zlib
   ]
   ++ lib.optional headerCache gdbm

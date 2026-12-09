@@ -41,6 +41,9 @@ stdenv.mkDerivation (finalAttrs: {
 
   buildInputs = [
     zlib
+    # Kept here as before: partio.i still uses the Python 2 C API
+    # (PyInt_*, PyString_*), so the bindings do not compile against Python 3
+    # and swig is never run
     swig
     libxi
     libxmu

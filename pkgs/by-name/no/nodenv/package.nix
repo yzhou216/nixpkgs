@@ -1,6 +1,7 @@
 {
   stdenv,
   lib,
+  bashNonInteractive,
   fetchFromGitHub,
 }:
 
@@ -17,6 +18,11 @@ stdenv.mkDerivation (finalAttrs: {
     tag = "v${finalAttrs.version}";
     hash = "sha256-PGeZKL7qsffMAZIsCLB244Fuu48GyWw5Rh67ePu6h38=";
   };
+
+  buildInputs = [
+    # for the shebangs of the libexec scripts
+    bashNonInteractive
+  ];
 
   buildPhase = ''
     runHook preBuild

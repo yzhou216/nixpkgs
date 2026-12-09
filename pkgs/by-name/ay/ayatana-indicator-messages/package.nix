@@ -85,6 +85,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   nativeCheckInputs = [
+    dbus-test-runner
     (python3.withPackages (
       ps: with ps; [
         pygobject3
@@ -94,7 +95,6 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   checkInputs = [
-    dbus-test-runner
     gtest
   ];
 

@@ -39,7 +39,10 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
-  nativeBuildInputs = [ cmake ];
+  nativeBuildInputs = [
+    cmake
+    protobuf # protoc
+  ];
 
   buildInputs = [
     openssl
@@ -48,6 +51,8 @@ stdenv.mkDerivation (finalAttrs: {
     boost'
     icu
   ];
+
+  strictDeps = true;
 
   postPatch = ''
     sed -i '/set(OPENSSL_USE_STATIC_LIBS TRUE)/d' CMakeLists.txt

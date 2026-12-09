@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchurl,
   fetchFromGitHub,
   pkg-config,
@@ -68,6 +69,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of bin/fcitx5-configtool, bin/fcitx5-diagnose and etc/xdg/Xwayland-session.d/20-fcitx-x11
     kdePackages.plasma-wayland-protocols
     kdePackages.extra-cmake-modules
     expat

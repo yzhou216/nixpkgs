@@ -3,6 +3,7 @@
   fetchFromGitHub,
   python3,
   openssh,
+  xonsh,
   nixosTests,
 }:
 
@@ -19,6 +20,10 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
   };
 
   build-system = with python3.pkgs; [ setuptools ];
+
+  buildInputs = [
+    xonsh # Shebang of bin/xxh.xsh, the optional xonsh integration
+  ];
 
   dependencies = [
     openssh

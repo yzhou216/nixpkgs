@@ -1,6 +1,7 @@
 {
   stdenv,
   lib,
+  bashNonInteractive,
   fetchFromGitHub,
   fetchpatch,
   gitUpdater,
@@ -63,6 +64,8 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    # for the shebangs of bin/miracle-wm-session and bin/miracle-wm-sensible-terminal
+    bashNonInteractive
     boost
     glib
     glm

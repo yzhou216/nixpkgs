@@ -47,6 +47,7 @@
   # needed to fix "Save as Root"
   asar,
   bash,
+  bashNonInteractive,
 }:
 
 {
@@ -285,6 +286,7 @@ stdenv.mkDerivation (
       libsecret
     ]
     ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
+      bashNonInteractive # Shebangs of bin/<name> and lib/vscode/bin/<name>
       alsa-lib
       at-spi2-atk
       libgbm

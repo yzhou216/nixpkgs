@@ -1,6 +1,7 @@
 {
   lib,
   fetchFromGitHub,
+  bashNonInteractive,
   php,
   nix-update-script,
   dataDir ? "/var/lib/agorakit",
@@ -30,6 +31,9 @@ php.buildComposerProject2 (finalAttrs: {
 
   vendorHash = "sha256-u9arZcSb66TfQP6/qtTXz/8baVH7SsK0MusmgB7ZrN8=";
   composerStrictValidation = false;
+
+  # Shebangs of bin/dev-connect.sh, bin/dev-init.sh, bin/translate.sh and bin/update.sh.
+  buildInputs = [ bashNonInteractive ];
 
   passthru = {
     tests = { inherit (nixosTests) agorakit; };

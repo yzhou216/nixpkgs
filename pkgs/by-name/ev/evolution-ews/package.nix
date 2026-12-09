@@ -40,9 +40,12 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     gettext
+    glib # glib-mkenums
     intltool
     pkg-config
   ];

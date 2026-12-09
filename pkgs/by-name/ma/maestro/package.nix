@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   unzip,
   makeWrapper,
   jre_headless,
@@ -18,10 +19,13 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   dontUnpack = true;
+  strictDeps = true;
   nativeBuildInputs = [
     unzip
     makeWrapper
   ];
+  # Shebang of maestro
+  buildInputs = [ bashNonInteractive ];
 
   installPhase = ''
     mkdir $out

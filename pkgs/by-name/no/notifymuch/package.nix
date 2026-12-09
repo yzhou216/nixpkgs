@@ -41,8 +41,6 @@ python3.pkgs.buildPythonApplication {
     makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
   '';
 
-  strictDeps = false;
-
   meta = {
     description = "Display desktop notifications for unread mail in a notmuch database";
     mainProgram = "notifymuch";

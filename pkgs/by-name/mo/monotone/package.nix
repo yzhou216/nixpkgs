@@ -1,6 +1,8 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
+  python3,
   fetchFromForgejo,
   botan3,
   boost,
@@ -77,6 +79,9 @@ stdenv.mkDerivation (finalAttrs: {
     texinfo
   ];
   buildInputs = [
+    # for the shebangs of bin/mtnopt and the scripts under share/monotone
+    bashNonInteractive
+    python3
     boost
     zlib
     botan3

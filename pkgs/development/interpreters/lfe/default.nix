@@ -1,5 +1,6 @@
 {
   bash,
+  bashNonInteractive,
   buildRebar3,
   config,
   coreutils,
@@ -54,6 +55,10 @@ else
       erlang
     ];
 
+    # The scripts in lib/lfe/bin keep bare shebangs if bash is not a host
+    # input, because patchShebangs cannot resolve /bin/sh with strictDeps.
+    buildInputs = [ bashNonInteractive ]; # Shebangs of lib/lfe/bin/lfe and lib/lfe/bin/lfescript
+
     # override buildRebar3's install to let the builder use make install
     installPhase = ''
       runHook preInstall
@@ -85,6 +90,13 @@ else
           }:$out/bin"
         substituteInPlace $f --replace "/usr/bin/env" "${coreutils}/bin/env"
       done
+
+      # lfec and lfedoc name this package's own programs in their shebangs,
+      # which patchShebangs cannot resolve; point them at the bin wrappers.
+      substituteInPlace $out/lib/lfe/bin/lfec \
+        --replace-fail '#! /usr/bin/env lfescript' '#!$out/bin/lfescript'
+      substituteInPlace $out/lib/lfe/bin/lfedoc \
+        --replace-fail '#!/usr/bin/env lfe' '#!$out/bin/lfe'
     '';
 
     meta = {

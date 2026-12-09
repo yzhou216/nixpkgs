@@ -22,9 +22,12 @@ stdenv.mkDerivation (finalAttrs: {
     tag = "Release-${finalAttrs.version}";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     pkg-config
+    qt5.qttools # lupdate, lrelease
     qt5.wrapQtAppsHook
   ];
 

@@ -4,11 +4,13 @@
   fetchFromGitHub,
   autoconf-archive,
   autoreconfHook,
+  bashNonInteractive,
   bison,
   flex,
   openssl,
   libcap,
   curl,
+  gawk,
   which,
   eventlog,
   pkg-config,
@@ -75,6 +77,9 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-89v0Ape6FZVYePb+wjy0RO+NOyzluQNJliexM04li3Y=";
     fetchSubmodules = true;
   };
+
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     autoconf-archive
@@ -86,9 +91,15 @@ stdenv.mkDerivation (finalAttrs: {
     perl
     gperf
     python3Packages.setuptools
-  ];
+  ]
+  ++ (lib.optionals withGrpc [
+    protobuf # protoc
+    grpc # grpc_cpp_plugin
+  ]);
 
   buildInputs = [
+    bashNonInteractive # Shebangs of installed scripts
+    gawk # Shebang of convert-syslogconf.awk
     libcap
     curl
     openssl
@@ -121,6 +132,9 @@ stdenv.mkDerivation (finalAttrs: {
     "--enable-dynamic-linking"
     "--enable-systemd"
     "--enable-smtp"
+    # Otherwise configure runs curl-config from PATH and disables the http module
+    "--with-libcurl=${lib.getDev curl}"
+    "--with-libnet=${lib.getDev libnet}/bin"
     "--with-python-packages=none"
     "--with-hiredis=system"
     "--with-ivykis=system"

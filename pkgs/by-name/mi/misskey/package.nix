@@ -13,6 +13,7 @@
   dart-sass,
   node-gyp,
   bash,
+  bashNonInteractive,
   jemalloc,
   ffmpeg-headless,
   writeShellScript,
@@ -50,6 +51,7 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail 'engineStrict: true' 'engineStrict: false'
   '';
 
+  strictDeps = true;
   nativeBuildInputs = [
     nodejs
     pnpmConfigHook
@@ -58,6 +60,10 @@ stdenv.mkDerivation (finalAttrs: {
     python3
     dart-sass
     node-gyp # for sharp and re2
+  ];
+
+  buildInputs = [
+    bashNonInteractive # Shebang of data/.devcontainer/init.sh
   ];
 
   pnpmDeps = fetchPnpmDeps {

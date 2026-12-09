@@ -17,6 +17,7 @@
   libxi,
   libxext,
   libx11,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -34,6 +35,11 @@ stdenv.mkDerivation (finalAttrs: {
     makeWrapper
     copyDesktopItems
   ];
+  buildInputs = [
+    bashNonInteractive # Shebangs of IPMIView20, JViewerX9, TrapReceiver and iKVM
+  ];
+
+  strictDeps = true;
   buildPhase =
     let
       stunnelBinary =

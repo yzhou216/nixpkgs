@@ -54,6 +54,10 @@ stdenv.mkDerivation (finalAttrs: {
   ]
   ++ lib.optional enableEditor "--enable-uforadiant";
 
+  nativeBuildInputs = [
+    gettext # msgfmt, run by make install (lang target)
+  ];
+
   buildInputs = [
     libtheora
     xvidcore
@@ -65,9 +69,10 @@ stdenv.mkDerivation (finalAttrs: {
     curl
     libjpeg
     libpng
-    gettext
     cunit
   ];
+
+  strictDeps = true;
 
   meta = {
     homepage = "http://ufoai.org";

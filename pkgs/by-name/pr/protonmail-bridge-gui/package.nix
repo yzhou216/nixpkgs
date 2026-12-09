@@ -34,18 +34,22 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     cmake
     ninja
-    qt6.qtbase
-    qt6.qtdeclarative
-    qt6.qtwayland
-    qt6.qtsvg
+    qt6.qtbase # qmake for FindQt.cmake
+    grpc # grpc_cpp_plugin
     qt6.wrapQtAppsHook
   ];
 
   buildInputs = [
+    qt6.qtbase
+    qt6.qtdeclarative
+    qt6.qtwayland
+    qt6.qtsvg
     libsecret
     grpc
     protobuf
@@ -74,13 +78,19 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   cmakeFlags = [
-    "-DBRIDGE_APP_FULL_NAME=Proton Mail Bridge"
-    "-DBRIDGE_VENDOR=Proton AG"
     "-DBRIDGE_REVISION=${finalAttrs.src.rev}"
     "-DBRIDGE_TAG=${finalAttrs.version}"
     "-DBRIDGE_BUILD_ENV=Nix"
     "-DBRIDGE_APP_VERSION=${finalAttrs.version}"
   ];
+
+  # Values with spaces, which cmakeFlags splits without structuredAttrs
+  preConfigure = ''
+    cmakeFlagsArray+=(
+      "-DBRIDGE_APP_FULL_NAME=Proton Mail Bridge"
+      "-DBRIDGE_VENDOR=Proton AG"
+    )
+  '';
 
   installPhase = ''
     runHook preInstall

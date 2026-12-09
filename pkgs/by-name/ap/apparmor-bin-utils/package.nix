@@ -40,7 +40,6 @@ stdenv.mkDerivation {
   ];
 
   doCheck = true;
-  checkInputs = [ perl ];
 
   installFlags = [
     "DESTDIR=$(out)"

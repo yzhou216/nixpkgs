@@ -3,6 +3,7 @@
   stdenv,
   fetchurl,
   fetchpatch,
+  bashNonInteractive,
   boehmgc,
   buildPackages,
   coverageAnalysis ? null,
@@ -38,6 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
     buildPackages.stdenv.cc
   ]
   ++ lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) pkgsBuildBuild.guile_2_2;
+  strictDeps = true;
   nativeBuildInputs = [
     makeWrapper
     pkg-config
@@ -47,7 +49,9 @@ stdenv.mkDerivation (finalAttrs: {
     libtool
     libunistring
     readline
-  ];
+  ]
+  # Shebangs of guild, guile-config and guile-snarf
+  ++ lib.optional (lib.meta.availableOn stdenv.hostPlatform bashNonInteractive) bashNonInteractive;
   propagatedBuildInputs = [
     boehmgc
     gmp

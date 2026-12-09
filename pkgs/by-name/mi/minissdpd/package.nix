@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   libnfnetlink,
 }:
 
@@ -19,7 +20,12 @@ stdenv.mkDerivation rec {
     ./makefile-install-dir.patch
   ];
 
-  buildInputs = [ libnfnetlink ];
+  strictDeps = true;
+
+  buildInputs = [
+    bashNonInteractive # Shebang of etc/init.d/minissdpd
+    libnfnetlink
+  ];
 
   installFlags = [
     "PREFIX=$(out)"

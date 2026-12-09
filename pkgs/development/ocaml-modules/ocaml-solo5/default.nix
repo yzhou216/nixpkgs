@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchFromGitHub,
   buildDunePackage,
   ocaml,
@@ -46,6 +47,9 @@ stdenv.mkDerivation (finalAttrs: {
     opam
     solo5
   ];
+
+  # The bin/x86_64-solo5-ocaml-* tool wrappers start with #!/bin/sh.
+  buildInputs = [ bashNonInteractive ];
 
   propagatedBuildInputs = [ solo5 ];
 

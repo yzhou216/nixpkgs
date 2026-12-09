@@ -48,6 +48,7 @@
   opencv4WithoutCuda,
   pipewire,
   fetchgit,
+  bashNonInteractive,
 }:
 let
   wemeet-wayland-screenshare = stdenv.mkDerivation {
@@ -267,7 +268,10 @@ stdenv.mkDerivation {
     libpsl
     libkrb5
     xkeyboard_config
+    bashNonInteractive # Shebang of wemeetapp.sh
   ];
+
+  strictDeps = true;
 
   installPhase = ''
     runHook preInstall

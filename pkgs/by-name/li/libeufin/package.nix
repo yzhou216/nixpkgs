@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchgit,
+  bashNonInteractive,
   python3,
   jdk17_headless,
   gradle_8,
@@ -66,11 +67,17 @@ stdenv.mkDerivation (finalAttrs: {
     "libeufin-ebisync:installShadowDist"
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     customPython
     jdk17_headless
     gradle
     makeWrapper
+  ];
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of the scripts in bin
   ];
 
   installPhase = ''

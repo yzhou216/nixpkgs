@@ -52,6 +52,9 @@ stdenv.mkDerivation (finalAttrs: {
     qt5.qtmultimedia
     qt5.qtserialport
     qt5.qtwebsockets
+    # Wayland QPA plugin; wrapQtAppsHook only propagates it as a native input,
+    # which strictDeps keeps out of the wrapper environment
+    qt5.qtwayland
     boost
   ];
 

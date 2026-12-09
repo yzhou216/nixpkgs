@@ -35,6 +35,9 @@ buildPythonPackage rec {
   # Module has no tests
   doCheck = false;
 
+  # Shebang of bin/check-kernel.bash
+  buildInputs = [ bash ];
+
   postInstall = ''
     mkdir -p $out/bin
     cp check-kernel.bash $out/bin/

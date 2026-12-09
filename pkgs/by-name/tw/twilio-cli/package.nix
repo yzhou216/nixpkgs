@@ -1,6 +1,7 @@
 {
   lib,
   stdenvNoCC,
+  bashNonInteractive,
   nodejs-slim,
   fetchzip,
   testers,
@@ -15,7 +16,12 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     hash = "sha256-ty5KBMXOo8MHF++xTFDC5IK+zAhXKEJ4XRAF/HHjkX0=";
   };
 
-  buildInputs = [ nodejs-slim ];
+  strictDeps = true;
+
+  buildInputs = [
+    bashNonInteractive # Shebang of bin/twilio
+    nodejs-slim
+  ];
 
   installPhase = ''
     runHook preInstall

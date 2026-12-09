@@ -121,7 +121,6 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   checkInputs = [
-    dbus-test-runner
     gtest
   ];
 

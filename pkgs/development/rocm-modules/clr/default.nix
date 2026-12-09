@@ -1,5 +1,6 @@
 {
   lib,
+  bashNonInteractive,
   stdenv,
   callPackage,
   fetchFromGitHub,
@@ -103,6 +104,8 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of bin/roc-obj
+    perl # Shebangs of bin/roc-obj-extract and bin/roc-obj-ls
     llvm.llvm
     numactl
     libGL

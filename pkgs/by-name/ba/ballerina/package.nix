@@ -7,6 +7,7 @@
   makeWrapper,
   fetchzip,
   stdenv,
+  bashNonInteractive,
   openjdk21_headless,
 }:
 let
@@ -23,7 +24,13 @@ stdenv.mkDerivation {
     hash = "sha256-te7ZW9CISAg0ahkFBBWW2Q6pkB9jXGNBDHw6slX2V/E=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of bal and language-server-launcher.sh
+  ];
 
   installPhase = ''
     runHook preInstall

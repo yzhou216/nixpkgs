@@ -13,11 +13,15 @@ stdenv.mkDerivation (finalAttrs: {
     url = "https://downloads.sourceforge.net/project/wxedid/wxedid-${finalAttrs.version}.tar.gz";
     hash = "sha256-ShO2e5rQCVBdgyg4iiFzFEywl2m9A+jILMGI+MT8qgo=";
   };
+  strictDeps = true;
   nativeBuildInputs = [
     wrapGAppsHook3
   ];
   buildInputs = [
     wxwidgets_3_3
+  ];
+  configureFlags = [
+    "WX_CONFIG_NAME=${lib.getExe' (lib.getDev wxwidgets_3_3) "wx-config"}"
   ];
   prePatch = ''
     patchShebangs src/rcode/rcd_autogen

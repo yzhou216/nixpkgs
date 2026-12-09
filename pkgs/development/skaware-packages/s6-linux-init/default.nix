@@ -2,6 +2,7 @@
   lib,
   stdenv,
   skawarePackages,
+  bashNonInteractive,
   skalibs,
   execline,
   s6,
@@ -22,7 +23,11 @@ skawarePackages.buildPackage {
     "doc"
     "out"
   ];
+
+  strictDeps = true;
+
   buildInputs = [
+    bashNonInteractive # Shebangs of the scripts in etc/s6-linux-init/skel
     skalibs
     execline
     s6

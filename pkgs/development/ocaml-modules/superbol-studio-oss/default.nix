@@ -139,10 +139,12 @@ buildDunePackage (finalAttrs: {
 
   # It's broken currently
   doCheck = false;
+  nativeCheckInputs = [
+    autofonce
+  ];
   checkInputs = [
     ansiterminal
     alcotest
-    autofonce
   ];
 
   doInstallCheck = true;

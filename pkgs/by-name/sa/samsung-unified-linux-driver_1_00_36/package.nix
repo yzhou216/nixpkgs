@@ -22,12 +22,17 @@ stdenv.mkDerivation (finalAttrs: {
     url = "https://www.bchemnet.com/suldr/driver/UnifiedLinuxDriver-${finalAttrs.version}.tar.gz";
   };
 
+  nativeBuildInputs = [
+    perl # perl -pi in installPhase
+  ];
   buildInputs = [
     cups
     libusb-compat-0_1
     libxml2
-    perl
+    perl # Keeps the perl reference of the source scripts
   ];
+
+  strictDeps = true;
 
   installPhase = ''
     runHook preInstall

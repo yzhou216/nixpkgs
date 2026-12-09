@@ -3,8 +3,9 @@
 swiftpm_addCVars() {
     swiftLibDir='.*/lib/swift\(_static\)?/\(host\|@swiftPlatform@\)\(/plugins\|/plugins/testing\|/testing\)?$'
     while IFS= read -d "" d; do
-        # Avoid adding paths that have already been added
-        if [[ "${swiftpmFlags-}" =~ \ $d\  ]]; then
+        # Avoid adding paths that have already been added (swiftpmFlags is a
+        # string without structuredAttrs and an array with them)
+        if [[ " ${swiftpmFlags[*]-} " =~ \ $d\  ]]; then
             continue
         fi
         # Only add the folder if it actually contains Swift modules.

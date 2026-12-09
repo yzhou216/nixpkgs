@@ -22,6 +22,8 @@ stdenv.mkDerivation rec {
 
   pythonEnv = python3.withPackages (ps: with ps; [ pygobject3 ]);
 
+  strictDeps = true;
+
   nativeBuildInputs = [ gobject-introspection ];
   buildInputs = [
     pythonEnv

@@ -18,6 +18,8 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "0x8s7vpb7rw5x37yjzy1f98m4f2csdg89libb74fm36gn8ly0hli";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     unzip
@@ -48,6 +50,8 @@ stdenv.mkDerivation (finalAttrs: {
   postPatch = ''
     # Disable -Wall flag because it's noisy
     sed -i "s/-Wall//g" src/Makefile
+    substituteInPlace src/Makefile \
+      --replace-fail "wx-config" "${lib.getExe' (lib.getDev wxwidgets_3_2) "wx-config"}"
 
     # Fixup paths (file names from above espeak-configurable* patches)
     for file in src/compiledata.cpp src/readclause.cpp src/speech.h; do

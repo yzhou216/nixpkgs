@@ -48,6 +48,7 @@ buildDotnetModule rec {
 
   projectFile = "src/git-credential-manager/git-credential-manager.csproj";
   nugetDeps = ./deps.json;
+  strictDeps = true;
   dotnet-sdk = dotnetCorePackages.sdk_10_0;
   dotnet-runtime = dotnetCorePackages.runtime_10_0;
   dotnetInstallFlags = [
@@ -74,7 +75,9 @@ buildDotnetModule rec {
     "--inherit-argv0"
   ]
   ++ lib.optionals (!withMsalBrokerSupport) [
-    "--set-default GCM_MSAUTH_USEBROKER false"
+    "--set-default"
+    "GCM_MSAUTH_USEBROKER"
+    "false"
   ];
 
   # msal runtime and msal wrapper libs are proprietary and non-redistributable

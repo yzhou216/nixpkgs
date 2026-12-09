@@ -22,14 +22,16 @@ stdenv.mkDerivation rec {
     hash = "sha256-lZRmjtByg8SrO70EdssGtSQhod9byWi1e5a7WjgIdiI=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
-    kdePackages.extra-cmake-modules
     gettext # msgfmt
   ];
 
   buildInputs = [
+    kdePackages.extra-cmake-modules
     qtbase
     fcitx5
     fcitx5-qt

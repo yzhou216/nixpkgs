@@ -45,6 +45,8 @@ stdenv.mkDerivation rec {
     ibus
   ];
 
+  strictDeps = true;
+
   makeFlags = [
     "PREFIX=${placeholder "out"}"
     "SYSCONFDIR=${placeholder "out"}/etc"

@@ -21,6 +21,8 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "abe59b35ebb4322f3c48e6aca57dbf27074282d4928d66c0caa40d7a97391698";
   };
 
+  strictDeps = true;
+
   buildInputs = [
     libGLU
     libGL
@@ -28,6 +30,10 @@ stdenv.mkDerivation (finalAttrs: {
     SDL_mixer
     plib
     libjpeg
+  ];
+
+  configureFlags = [
+    "SDL_CONFIG=${lib.getExe' (lib.getDev SDL) "sdl-config"}"
   ];
 
   patches = [

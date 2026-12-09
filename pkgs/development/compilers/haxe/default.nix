@@ -9,6 +9,7 @@
   pcre2,
   neko,
   mbedtls,
+  bashNonInteractive,
 }:
 let
   ocamlDependencies =
@@ -33,7 +34,20 @@ let
       pname = "haxe";
       inherit version;
 
+      strictDeps = true;
+
+      nativeBuildInputs = [
+        dune
+        neko # nekotools
+      ]
+      ++ (with ocaml-ng.ocamlPackages; [
+        ocaml
+        findlib
+        camlp5 # camlp5o
+      ]);
+
       buildInputs = [
+        bashNonInteractive # Shebang of the haxe and haxelib wrappers
         zlib
         neko
         dune

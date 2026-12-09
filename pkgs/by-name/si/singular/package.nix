@@ -91,6 +91,8 @@ stdenv.mkDerivation rec {
     })
   ];
 
+  strictDeps = true;
+
   # For reference (last checked on commit 75f460d):
   # https://github.com/Singular/Singular/blob/spielwiese/doc/Building-Singular-from-source.md
   # https://github.com/Singular/Singular/blob/spielwiese/doc/external-packages-dynamic-modules.md
@@ -151,6 +153,11 @@ stdenv.mkDerivation rec {
   + ''
     # Make sure patchelf picks up the right libraries
     rm -rf libpolys factory resources omalloc Singular
+  '';
+
+  postFixup = ''
+    # Run on the build platform
+    patchShebangs --build $out/bin/libpolys-config $out/bin/libsingular-config
   '';
 
   # singular tests are a bit complicated, see

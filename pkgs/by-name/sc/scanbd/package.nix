@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchurl,
   pkg-config,
   dbus,
@@ -19,8 +20,11 @@ stdenv.mkDerivation (finalAttrs: {
     url = "mirror://sourceforge/scanbd/scanbd-${finalAttrs.version}.tgz";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ pkg-config ];
   buildInputs = [
+    bashNonInteractive # Shebangs of the scripts in etc/scanbd
     dbus
     libconfuse
     libjpeg

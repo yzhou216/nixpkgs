@@ -12,7 +12,7 @@ let
     overrides: pkg: old:
     lib.attrsets.mergeAttrsList (map (o: o pkg old) overrides);
   addToBuildInputs = extras: pkg: old: {
-    propagatedBuildInputs = old.propagatedBuildInputs ++ extras;
+    depsHostHostPropagated = (old.depsHostHostPropagated or [ ]) ++ extras;
   };
   broken = lib.addMetaAttrs { broken = true; };
   skipTests = pkg: old: { doCheck = false; };

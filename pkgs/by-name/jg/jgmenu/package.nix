@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   pkg-config,
   python3Packages,
   pango,
@@ -29,6 +30,7 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-2OqQ20W8wJ848NqXVxnkdQw0ZLc4Iawutv9MA46tgm8=";
   };
 
+  strictDeps = true;
   nativeBuildInputs = [
     pkg-config
     makeWrapper
@@ -36,6 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of jgmenu_run and lib/jgmenu/*.sh
     pango
     librsvg
     libxml2

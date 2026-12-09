@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   gtk3,
   intltool,
   pkg-config,
@@ -17,6 +18,8 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-M8wOJdqmLlunCRyuo8g6jcdNxddyHEUB00nyEMSzxtM=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     intltool
     pkg-config
@@ -24,6 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of grsync-batch
     gtk3
   ];
 

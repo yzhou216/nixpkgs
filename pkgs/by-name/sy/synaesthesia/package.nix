@@ -15,6 +15,8 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "0nzsdxbah0shm2vlziaaw3ilzlizd3d35rridkpg40nfxmq84qnx";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
   ];
@@ -22,6 +24,11 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     SDL
     libsm
+  ];
+
+  configureFlags = [
+    # AM_PATH_SDL looks for sdl-config in PATH
+    "--with-sdl-prefix=${lib.getDev SDL}"
   ];
 
   meta = {

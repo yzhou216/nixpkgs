@@ -13,6 +13,8 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "1lslaxr2qcj6hf4naq5n5mparfhmswsgq4wa7zm2icqvvgdcq6pj";
   };
 
+  strictDeps = true;
+
   env.NIX_CFLAGS_COMPILE = "-std=gnu90";
 
   meta = {

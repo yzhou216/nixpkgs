@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchFromGitHub,
   substitute,
   makeBinaryWrapper,
@@ -45,14 +46,18 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-OywEJNs1DwUnPPjW2CzEYKhfHz03EcSEJ1PUWx8DGUI=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     makeBinaryWrapper
+    nodejs # npm for packing git dependencies, node for the build scripts
     (python3.withPackages (ps: with ps; [ setuptools ])) # required to build sqlite3 bindings
     yarn-berry_4
     yarn-berry_4.yarnBerryConfigHook
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of build leftovers in node_modules
     nodejs # for shebangs
   ];
 

@@ -39,6 +39,7 @@ stdenv.mkDerivation rec {
     pkg-config
     wrapGAppsHook3
     gobject-introspection
+    python # configure probes for it
   ];
   buildInputs = [
     python
@@ -46,6 +47,8 @@ stdenv.mkDerivation rec {
     gtk3
     m17n_lib
   ];
+
+  strictDeps = true;
 
   preFixup = ''
     gappsWrapperArgs+=(--prefix LD_LIBRARY_PATH : "${m17n_lib}/lib")

@@ -29,6 +29,8 @@ stdenv.mkDerivation (finalAttrs: {
   # updating this derivation.
   env.NIX_CFLAGS_COMPILE = toString [ "-Wno-error" ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     bison

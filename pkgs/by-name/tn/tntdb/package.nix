@@ -22,6 +22,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-ciqHv077sXnvCx+TJjdY1uPrlCP7/s972koXjGLgWhU=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     libpq.pg_config
@@ -34,6 +36,10 @@ stdenv.mkDerivation (finalAttrs: {
     sqlite
     zlib
     openssl
+  ];
+
+  configureFlags = [
+    "MYSQL_CONFIG=${lib.getExe' (lib.getDev libmysqlclient) "mysql_config"}"
   ];
 
   enableParallelBuilding = true;

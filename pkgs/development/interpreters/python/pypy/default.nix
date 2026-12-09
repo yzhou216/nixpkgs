@@ -87,6 +87,8 @@ stdenv.mkDerivation rec {
     inherit hash;
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     lndir

@@ -23,12 +23,16 @@ stdenv.mkDerivation (finalAttrs: {
 
   env.KSRC = "${kernel.dev}/lib/modules/${kernel.modDirVersion}/build";
 
+  strictDeps = true;
+
   nativeBuildInputs = kernel.moduleBuildDependencies;
 
   preBuild = "cd linux/igb_uio";
 
   installPhase = ''
-    make -C ${finalAttrs.env.KSRC} M=$(pwd) modules_install $makeFlags
+    local -a flagsArray=()
+    concatTo flagsArray makeFlags
+    make -C ${finalAttrs.env.KSRC} M=$(pwd) modules_install "''${flagsArray[@]}"
   '';
 
   enableParallelBuilding = true;

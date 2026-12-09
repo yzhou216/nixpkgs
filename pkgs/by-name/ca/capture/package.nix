@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   slop,
   ffmpeg,
   fetchFromGitHub,
@@ -18,7 +19,13 @@ stdenv.mkDerivation {
     sha256 = "0zyyg4mvrny7cc2xgvfip97b6yc75ka5ni39rwls93971jbk83d6";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
+
+  buildInputs = [
+    bashNonInteractive # Shebang of capture
+  ];
 
   installPhase = ''
     install -Dm755 src/capture.sh $out/bin/capture

@@ -32,6 +32,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-0Pgk5N+Cr75RwOp2dbYB8OOEzmXDVUHzoqFbaUF/Z0k=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     gettext
     pkg-config
@@ -48,6 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
     polkit
     upower
     wayland-protocols
+    wayland-scanner # Checked with pkg-config by configure
     wlr-protocols
     xfconf
     xfce4-panel

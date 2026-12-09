@@ -34,6 +34,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-I5JwyXNQJSxz6Q9dumev53TM6nv/clYtjOjW8fHA+dk=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoconf
     automake
@@ -41,12 +43,13 @@ stdenv.mkDerivation (finalAttrs: {
     wrapGAppsHook3
     libxslt
     xmlto
-    boost
     libtool
     pkg-config
+    gettext # msgfmt
   ];
 
   buildInputs = [
+    boost
     lucenepp
     nlohmann_json
     wxwidgets_3_2
@@ -68,6 +71,7 @@ stdenv.mkDerivation (finalAttrs: {
     "--without-cld2"
     "--without-cpprest"
     "--with-boost-libdir=${boost.out}/lib"
+    "--with-wx-config=${lib.getExe' (lib.getDev wxwidgets_3_2) "wx-config"}"
     "CPPFLAGS=-I${nlohmann_json}/include/nlohmann/"
     "LDFLAGS=-llucene++"
   ];

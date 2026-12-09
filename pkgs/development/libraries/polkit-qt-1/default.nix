@@ -6,6 +6,7 @@
   pkg-config,
   polkit,
   glib,
+  qtbase,
 }:
 
 mkDerivation rec {
@@ -17,6 +18,8 @@ mkDerivation rec {
     hash = "sha256-LrDyJEWIgpX/or+8DDaThHoPlzu2sMPkzOAhi+fjkH4=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
@@ -25,6 +28,7 @@ mkDerivation rec {
   buildInputs = [
     glib
     polkit
+    qtbase
   ];
 
   meta = {

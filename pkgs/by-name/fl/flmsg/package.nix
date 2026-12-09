@@ -21,6 +21,8 @@ stdenv.mkDerivation (finalAttrs: {
     ./add-missing-pthread-include.patch
   ];
 
+  strictDeps = true;
+
   buildInputs = [
     fltk_1_3
     libjpeg
@@ -29,6 +31,8 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [
     pkg-config
   ];
+
+  configureFlags = [ "FLTK_CONFIG=${lib.getExe' (lib.getDev fltk_1_3) "fltk-config"}" ];
 
   nativeInstallCheckInputs = [ versionCheckHook ];
   doInstallCheck = true;

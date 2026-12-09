@@ -51,6 +51,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-aEjfhjkMlHSdISfG9baRfaUiTUbj8TPZi2edAFiqKlg=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     yarnBuildHook
     yarnConfigHook

@@ -17,6 +17,8 @@ stdenv.mkDerivation rec {
     hash = "sha256-cY9rRJ6flo6BqDhBZk6adK33GDfX0gP5agHLrJT+TJg=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = kernel.moduleBuildDependencies;
 
   sourceRoot = "${src.name}/hid-t150";
@@ -27,7 +29,9 @@ stdenv.mkDerivation rec {
   ];
 
   installPhase = ''
-    make -C ${kernel.dev}/lib/modules/${kernel.modDirVersion}/build M=$(pwd) modules_install $makeFlags
+    local -a flagsArray=()
+    concatTo flagsArray makeFlags
+    make -C ${kernel.dev}/lib/modules/${kernel.modDirVersion}/build M=$(pwd) modules_install "''${flagsArray[@]}"
   '';
 
   meta = {

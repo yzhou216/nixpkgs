@@ -18,6 +18,8 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-84kMuFTWYo6Cjd6qpkZsLZoECIP9IzSrc9dX1uKMp0M=";
   };
 
+  strictDeps = true;
+
   preload = writeText "preload.php" ''
     <?php
 

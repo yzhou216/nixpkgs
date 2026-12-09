@@ -19,7 +19,9 @@ stdenv.mkDerivation (finalAttrs: {
     "CC=${stdenv.cc.targetPrefix}cc"
   ];
 
-  buildInputs = [ perl ];
+  strictDeps = true;
+
+  nativeBuildInputs = [ perl ];
 
   meta = {
     description = "Turns other processes into daemons";

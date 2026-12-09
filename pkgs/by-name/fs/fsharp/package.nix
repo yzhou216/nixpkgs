@@ -9,6 +9,7 @@
   dotnetbuildhelpers,
   autoconf,
   automake,
+  bashNonInteractive,
   which,
 }:
 
@@ -23,15 +24,19 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-dgTEM2aL8lVjVMuW0+HLc+TUA39IiuBv/RfHYNURh5s=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     autoconf
     automake
-  ];
-  buildInputs = [
     mono
     dotnetbuildhelpers
     which
+  ];
+  buildInputs = [
+    bashNonInteractive # Shebangs of fsharpc, fsharpi and fsharpiAnyCpu
+    mono
   ];
 
   configurePhase = ''

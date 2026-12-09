@@ -30,16 +30,18 @@ stdenv.mkDerivation {
 
   buildInputs = [
     nlohmann_json
-    ronn
     opencl-headers
     ocl-icd
     doctest
     lyra
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     ninja
+    ronn
   ];
 
   cmakeFlags = [

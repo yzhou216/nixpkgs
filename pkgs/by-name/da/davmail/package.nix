@@ -1,6 +1,7 @@
 {
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   lib,
   nix-update-script,
   makeWrapper,
@@ -38,12 +39,15 @@ stdenv.mkDerivation (finalAttrs: {
     runHook postBuild
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     makeWrapper
     ant
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of share/davmail/davmail
     jre'
   ];
 

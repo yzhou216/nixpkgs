@@ -7,6 +7,7 @@
   dpkg,
   electron,
   _7zz,
+  bashNonInteractive,
 }:
 let
   mainProgram = "proton-mail";
@@ -34,6 +35,8 @@ stdenv.mkDerivation {
   dontConfigure = true;
   dontBuild = true;
 
+  strictDeps = true;
+
   nativeBuildInputs =
     lib.optionals stdenv.hostPlatform.isLinux [
       dpkg
@@ -43,6 +46,10 @@ stdenv.mkDerivation {
     ++ lib.optionals stdenv.hostPlatform.isDarwin [
       _7zz
     ];
+
+  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
+    bashNonInteractive # Shebang of the Proton Mail Uninstaller app
+  ];
 
   # Rebuild the ASAR archive, hardcoding the resourcesPath
   preInstall = lib.optionalString stdenv.hostPlatform.isLinux ''

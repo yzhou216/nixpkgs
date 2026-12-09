@@ -137,14 +137,22 @@ stdenv.mkDerivation rec {
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     (lib.cmakeFeature "ICONV_LIBRARY" "${libiconv}/lib/libiconv.dylib")
   ]
-  ++ map (p: lib.cmakeBool p.cmakeFlag p.enabled) plugins;
+  ++ map (p: lib.cmakeBool p.cmakeFlag p.enabled) plugins
+  # Interpreters and php-config that the plugin checks look up in PATH
+  ++ lib.optionals perlSupport [ (lib.cmakeFeature "PERL_EXECUTABLE" (lib.getExe perl)) ]
+  ++ lib.optionals rubySupport [ (lib.cmakeFeature "Ruby_EXECUTABLE" (lib.getExe ruby)) ]
+  ++ lib.optionals pythonSupport [ (lib.cmakeFeature "Python_EXECUTABLE" python.interpreter) ]
+  ++ lib.optionals phpSupport [
+    (lib.cmakeFeature "PHP_CONFIG_EXECUTABLE" "${php-embed.unwrapped.dev}/bin/php-config")
+  ];
 
+  strictDeps = true;
   nativeBuildInputs = [
     cmake
     pkg-config
     asciidoctor
-  ]
-  ++ lib.optionals enableTests [ cpputest ];
+    gettext
+  ];
 
   buildInputs = [
     ncurses
@@ -160,6 +168,7 @@ stdenv.mkDerivation rec {
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     libresolv
   ]
+  ++ lib.optionals enableTests [ cpputest ]
   ++ lib.concatMap (p: p.buildInputs) enabledPlugins
   ++ extraBuildInputs;
 

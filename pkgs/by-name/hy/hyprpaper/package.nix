@@ -42,6 +42,8 @@ gcc16Stdenv.mkDerivation (finalAttrs: {
       --replace-fail GIT_COMMIT_HASH '"${finalAttrs.src.tag}"'
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     hyprwayland-scanner
@@ -56,6 +58,7 @@ gcc16Stdenv.mkDerivation (finalAttrs: {
     fribidi
     hyprlang
     hyprtoolkit
+    hyprwire
     libdatrie
     libjpeg
     libjxl
@@ -66,6 +69,7 @@ gcc16Stdenv.mkDerivation (finalAttrs: {
     libxdmcp
     pcre2
     wayland-protocols
+    wayland-scanner # wayland.xml
     util-linux
   ];
 

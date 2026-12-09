@@ -70,9 +70,12 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.cmakeFeature "VERSION_EXTRA" "NixOS")
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     doxygen
+    gettext # msgfmt
     graphviz
     ninja
   ];

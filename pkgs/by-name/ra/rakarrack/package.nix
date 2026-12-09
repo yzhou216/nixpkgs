@@ -32,6 +32,14 @@ stdenv.mkDerivation (finalAttrs: {
     ./looper-preset.patch
   ];
 
+  configureFlags = [
+    "FLTKCONFIG=${lib.getExe' (lib.getDev fltk_1_3) "fltk-config"}"
+    # Only checked for by configure, called by name at run time
+    "ACONNECT=${lib.getExe' alsa-utils "aconnect"}"
+  ];
+
+  strictDeps = true;
+
   buildInputs = [
     alsa-lib-with-plugins
     alsa-utils

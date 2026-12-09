@@ -2,6 +2,7 @@
   lib,
   stdenvNoCC,
   fetchzip,
+  bashNonInteractive,
   jdk,
   gawk,
   makeBinaryWrapper,
@@ -16,7 +17,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     hash = "sha256-jMF1v2WV8ataFkz2VuVXOE6/QV+Kb0KBVRfj8yKdkUQ=";
   };
 
+  strictDeps = true;
+
   buildInputs = [
+    bashNonInteractive # Shebangs of cmak and the log-config scripts
     gawk
     jdk
   ];

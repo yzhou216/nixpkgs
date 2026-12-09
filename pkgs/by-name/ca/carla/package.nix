@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   alsa-lib,
+  bashNonInteractive,
   file,
   fluidsynth,
   jack2,
@@ -33,12 +34,15 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-21QaFCIjGjRTcJtf2nwC5RcVJF8JgcFPIbS8apvf9tw=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     python3Packages.wrapPython
     pkg-config
     which
     libsForQt5.wrapQtAppsHook
-  ];
+  ]
+  ++ lib.optional withFrontend python3Packages.pyqt5; # pyrcc5 and pyuic5
 
   pythonPath =
     with python3Packages;
@@ -49,6 +53,7 @@ stdenv.mkDerivation (finalAttrs: {
     ++ lib.optional withFrontend pyqt5;
 
   buildInputs = [
+    bashNonInteractive # Shebangs of the carla launcher scripts
     file
     liblo
     alsa-lib

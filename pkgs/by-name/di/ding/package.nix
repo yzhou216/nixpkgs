@@ -1,6 +1,7 @@
 {
   aspell,
   aspellDicts,
+  bashNonInteractive,
   buildEnv,
   fetchurl,
   fortune,
@@ -30,9 +31,11 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-aabIH894WihsBTo1LzIBzIZxxyhRYVxLcHpDQwmwmOU=";
   };
 
+  strictDeps = true;
   nativeBuildInputs = [ makeWrapper ];
   buildInputs = [
     aspellEnv
+    bashNonInteractive # Shebang of ding
     fortune
     gnugrep
     tk

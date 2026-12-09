@@ -26,8 +26,17 @@ stdenv.mkDerivation (
     inherit version src;
 
     pname = "akku-${pname}";
-    propagatedBuildInputs = buildInputs;
-    buildInputs = [ ];
+    # The setup hook registers addToAkkuEnv for the target offset, so under
+    # strictDeps the library directories are only added for target-target
+    # dependencies.  Keep the scheme libraries as host-host dependencies, and
+    # propagate them so that dependents get their load paths as well.
+    depsHostHostPropagated = buildInputs;
+    buildInputs = [
+      # patchShebangs bakes the scheme-script interpreter into the installed
+      # scripts and looks it up in HOST_PATH under strictDeps; chez is also in
+      # nativeBuildInputs to run the tests.
+      chez
+    ];
     nativeBuildInputs = [
       makeWrapper
       akku
@@ -35,6 +44,9 @@ stdenv.mkDerivation (
       chibi
     ]
     ++ nativeBuildInputs;
+
+    strictDeps = true;
+
     buildPhase = ''
       runHook preBuild
 

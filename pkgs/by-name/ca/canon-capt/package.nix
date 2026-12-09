@@ -21,9 +21,12 @@ stdenv.mkDerivation {
     hash = "sha256-FslofWZNmF7G9+lmw1JehRBYZIAXcg6Dmv9xJ/c4Evo=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoconf
     automake
+    cups # ppdc
   ];
 
   buildInputs = [ cups ];
@@ -38,7 +41,7 @@ stdenv.mkDerivation {
     aclocal
     autoconf
     automake --add-missing
-    ./configure --prefix=$out/usr
+    ./configure --prefix=$out/usr CUPS_CONFIG=${lib.getExe' (lib.getDev cups) "cups-config"}
     runHook postConfigure
   '';
 

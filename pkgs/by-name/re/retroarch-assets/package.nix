@@ -16,6 +16,8 @@ stdenvNoCC.mkDerivation {
     hash = "sha256-QvhaUhBb8kjhd4AqzhQqFEOAksl13IkiPeOlkdKR630=";
   };
 
+  strictDeps = true;
+
   makeFlags = [
     "PREFIX=$(out)"
     # By default install in $(PREFIX)/share/libretro/assets

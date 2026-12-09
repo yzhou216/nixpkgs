@@ -40,10 +40,15 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-KbEPWiIhY8MRZhUpqiHdh32lJcyeFHvkQdBuYq0OFSQ=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     gettext
     pkg-config
+    python3
+    sphinx
+    swig
   ];
 
   buildInputs = [
@@ -56,8 +61,6 @@ stdenv.mkDerivation (finalAttrs: {
     libmodulemd
     zchunk
     python3
-    swig
-    sphinx
     pcre2.dev
   ];
 

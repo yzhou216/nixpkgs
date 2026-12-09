@@ -30,6 +30,8 @@ mkRocqDerivation {
   mlPlugin = true;
   useDune = true;
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     rocq-core.ocamlPackages.ppx_optcomp
   ];

@@ -28,14 +28,17 @@ stdenv.mkDerivation (finalAttrs: {
     pkg-config
     swig
   ]
-  ++ lib.optional withPython python.pkgs.pythonImportsCheckHook;
+  ++ lib.optional withPython python.pkgs.pythonImportsCheckHook
+  # swig and the build drive the python bindings with the interpreter itself
+  ++ lib.optional withPython python;
 
   buildInputs = [
     bzip2
     libxml2
     zlib
-  ]
-  ++ lib.optional withPython python;
+  ];
+
+  strictDeps = true;
 
   # libSBML doesn't always make use of pkg-config
   cmakeFlags = [

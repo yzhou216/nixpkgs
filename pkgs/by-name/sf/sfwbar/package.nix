@@ -39,8 +39,9 @@ stdenv.mkDerivation (finalAttrs: {
     libxkbcommon
     pipewire
     alsa-lib
-    docutils # for rst2man
   ];
+
+  strictDeps = true;
 
   nativeBuildInputs = [
     meson
@@ -49,6 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
     makeWrapper
     wayland-scanner
     wrapGAppsHook3
+    docutils # for rst2man
   ];
 
   meta = {

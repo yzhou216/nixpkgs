@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation {
@@ -14,6 +15,11 @@ stdenv.mkDerivation {
     rev = "35a5353ab147b930c39e1ccd369791cc4c27f0df";
     sha256 = "sha256-hQ21DXnkBJVCgGXQKDR+DjaDC3RXS2pNmSLDoHvHA4E=";
   };
+
+  strictDeps = true;
+
+  # Shebang of bin/grb
+  buildInputs = [ bashNonInteractive ];
 
   makeFlags = [
     "PREFIX=${placeholder "out"}"

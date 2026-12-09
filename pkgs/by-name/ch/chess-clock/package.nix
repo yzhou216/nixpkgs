@@ -15,6 +15,13 @@
   wrapGAppsHook4,
 }:
 
+let
+  pythonEnv = python3.withPackages (
+    ps: with ps; [
+      pygobject3
+    ]
+  );
+in
 stdenv.mkDerivation (finalAttrs: {
   pname = "chess-clock";
   version = "0.6.2";
@@ -27,12 +34,15 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-jqWZI37ewkPmY+37dwJUJnBZcsBO1sn04r2qp8PIWTs=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     desktop-file-utils
     gobject-introspection
     meson
     ninja
     pkg-config
+    pythonEnv # Shebang of chess-clock from python.find_installation
     wrapGAppsHook4
   ];
 
@@ -40,11 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
     gsound
     gtk4
     libadwaita
-    (python3.withPackages (
-      ps: with ps; [
-        pygobject3
-      ]
-    ))
+    pythonEnv
   ];
 
   passthru = {

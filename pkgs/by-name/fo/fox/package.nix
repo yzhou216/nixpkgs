@@ -24,6 +24,8 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-bu+IEqNkv9OAf96dPYre3CP759pjalVIbYyc3QSQW2w=";
   };
 
+  strictDeps = true;
+
   buildInputs = [
     libpng
     libjpeg
@@ -45,6 +47,11 @@ stdenv.mkDerivation (finalAttrs: {
   enableParallelBuilding = true;
 
   hardeningDisable = [ "format" ];
+
+  # fox-config runs on the build platform
+  postFixup = ''
+    patchShebangs --build $out/bin/fox-config
+  '';
 
   meta = {
     description = "C++ based class library for building Graphical User Interfaces";

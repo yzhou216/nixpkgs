@@ -27,7 +27,10 @@ let
       nativeBuildInputs = [
         autoreconfHook
         makeWrapper
+        perlPackages.perl # configure probes for perl to write the plugin shebang
       ];
+
+      strictDeps = true;
 
       postPatch = ''
         substituteInPlace plugins-scripts/Makefile.am \

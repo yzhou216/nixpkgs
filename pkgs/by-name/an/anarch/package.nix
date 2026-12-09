@@ -22,6 +22,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-KmuJruzQRFunhwUGz3bHhXgtD2m4+5Vk0n7xhzVBMWs=";
   };
 
+  strictDeps = true;
+
   buildInputs = [
     SDL2
     libxcursor
@@ -36,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
   buildPhase = ''
     runHook preBuild
 
-    $CC -O3 -o anarch main_sdl.c $(sdl2-config --cflags --libs)
+    $CC -O3 -o anarch main_sdl.c $(${lib.getExe' (lib.getDev SDL2) "sdl2-config"} --cflags --libs)
 
     runHook postBuild
   '';

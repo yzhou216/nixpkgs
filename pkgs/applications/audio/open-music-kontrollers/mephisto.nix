@@ -39,6 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   buildInputs = [
     faust
+    fontconfig # linked by the d2tk subproject
     libvterm-neovim
     lv2
     sord
@@ -47,6 +48,8 @@ stdenv.mkDerivation (finalAttrs: {
     glew
     lv2lint
   ];
+
+  strictDeps = true;
 
   meta = {
     description = "Just-in-time FAUST embedded in an LV2 plugin";

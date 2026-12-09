@@ -6,6 +6,7 @@
   jdk,
   ant,
   stripJavaArchivesHook,
+  glib,
   gtk3,
   gsettings-desktop-schemas,
   p7zip,
@@ -64,7 +65,12 @@ stdenv.mkDerivation {
     find . -name '*.so' | xargs strings | { grep '/nix/store' || :; } >> ./.jar-paths
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
+    ant
+    jdk
+    glib # Sets GSETTINGS_SCHEMAS_PATH for the wrapper
     makeBinaryWrapper
     autoPatchelfHook
     stripJavaArchivesHook
@@ -72,7 +78,6 @@ stdenv.mkDerivation {
     libicns
   ];
   buildInputs = [
-    ant
     jdk
     p7zip
     gtk3

@@ -30,10 +30,14 @@ stdenv.mkDerivation (finalAttrs: {
 
   dontConfigure = true;
 
+  strictDeps = true;
+
   buildInputs = [
     SDL2
     zlib
   ];
+
+  makeFlags = [ "SDL2CONFIG=${lib.getExe' (lib.getDev SDL2) "sdl2-config"}" ];
 
   installPhase = ''
     runHook preInstall

@@ -26,6 +26,8 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "0hng5krwgc1h9bz1xlkp2hwnvas965nd7sb3z9mb2m6x9ghxlacz";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     desktop-file-utils
     pkg-config
@@ -42,6 +44,11 @@ stdenv.mkDerivation (finalAttrs: {
     ./string.patch
     ./cstdint.patch
   ];
+
+  postPatch = ''
+    substituteInPlace makefile \
+      --replace-fail "sdl-config" "${lib.getExe' SDL "sdl-config"}"
+  '';
 
   makeFlags = [
     "APP_PATH=${placeholder "out"}/share/caprice32"

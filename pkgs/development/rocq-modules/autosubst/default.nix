@@ -28,6 +28,8 @@ mkCoqDerivation {
       (case (range "8.10" "8.13") "1.7")
     ] null;
 
+  strictDeps = true;
+
   propagatedBuildInputs = [
     mathcomp-boot
     stdlib

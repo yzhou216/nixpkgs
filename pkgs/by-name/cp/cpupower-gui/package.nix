@@ -83,7 +83,6 @@ python3Packages.buildPythonApplication rec {
     patchShebangs build-aux/meson/postinstall.py
   '';
 
-  strictDeps = false;
   dontWrapGApps = true;
 
   preFixup = ''

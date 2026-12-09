@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   fontconfig,
   harfbuzz,
   libx11,
@@ -23,8 +24,14 @@ stdenv.mkDerivation {
     hash = "sha256-wohkmDsm26kqFGQKuY6NuBQsifT7nZNgrLqLFsU+Vog=";
   };
 
-  nativeBuildInputs = [ pkg-config ];
+  strictDeps = true;
+
+  nativeBuildInputs = [
+    ncurses # tic
+    pkg-config
+  ];
   buildInputs = [
+    bashNonInteractive # Shebangs of st-copyout and st-urlhandler
     fontconfig
     harfbuzz
     libx11

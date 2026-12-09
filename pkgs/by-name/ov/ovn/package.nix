@@ -5,6 +5,7 @@
   fetchFromGitHub,
   fetchpatch,
   autoreconfHook,
+  bashNonInteractive,
   libbpf,
   libcap_ng,
   nix-update-script,
@@ -59,6 +60,8 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     pkg-config
@@ -70,6 +73,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of ovndb-servers.ocf, ovn-ctl and the bugtool scripts
     libcap_ng
     numactl
     openssl

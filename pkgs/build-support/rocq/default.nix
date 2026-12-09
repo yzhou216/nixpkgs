@@ -196,7 +196,11 @@ stdenv.mkDerivation (
 
       nativeBuildInputs =
         args.overrideNativeBuildInputs or (
-          [ which ]
+          [
+            which
+            # Compiler on PATH and its setup hook for ROCQPATH (COQPATH for coq)
+            rocq-core
+          ]
           ++ optional useDune dune
           ++ optionals (useDune || mlPlugin) [
             rocq-core.ocamlPackages.ocaml

@@ -24,9 +24,10 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-vCihM84yDfDbz77qigIFQH/LIarH6IHKS3QdFPLZ8Lc=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
-    kdePackages.extra-cmake-modules
     qt6.qttools
     qt6.wrapQtAppsHook
   ];
@@ -34,6 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     exiv2
     graphicsmagick
+    kdePackages.extra-cmake-modules
     libarchive
     libraw
     pugixml

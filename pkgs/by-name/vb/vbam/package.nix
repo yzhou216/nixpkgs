@@ -30,10 +30,14 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-/yvwr3Of4aox4pOBwiC4gUzGsrPDwaFYPgJVivuOAvo=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
+    gettext
     pkg-config
     wrapGAppsHook3
+    zip
   ];
 
   buildInputs = [
@@ -45,7 +49,6 @@ stdenv.mkDerivation (finalAttrs: {
     openal
     SDL2
     sfml_2
-    zip
     zlib
     wxwidgets_3_2
     gtk3
@@ -57,6 +60,7 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.cmakeBool "ENABLE_LINK" true)
     (lib.cmakeFeature "SYSCONFDIR" "etc")
     (lib.cmakeBool "ENABLE_SDL" true)
+    (lib.cmakeFeature "wxWidgets_CONFIG_EXECUTABLE" "${lib.getExe' (lib.getDev wxwidgets_3_2) "wx-config"}")
   ];
 
   meta = {

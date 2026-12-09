@@ -10,6 +10,7 @@
   linkFarm,
   makeWrapper,
   apple-sdk,
+  bashNonInteractive,
   cmake,
   coreutils,
   davix,
@@ -121,17 +122,21 @@ stdenv.mkDerivation (finalAttrs: {
   # ROOT requires a patched version of clang
   clang = (callPackage ./clang-root.nix { });
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     makeWrapper
     cmake
     pkg-config
     git
+    python3
   ];
   propagatedBuildInputs = [
     nlohmann_json # link interface of target "ROOT::ROOTEve"
   ];
   buildInputs = [
     finalAttrs.clang
+    bashNonInteractive # Shebangs of root-config, roots and other scripts
     blas
     cfitsio
     (civetweb.override {

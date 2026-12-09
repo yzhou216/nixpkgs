@@ -54,13 +54,17 @@
   opam-name = "coq-quickchick";
 
   mlPlugin = true;
+  strictDeps = true;
   nativeBuildInputs = [ coq.ocamlPackages.ocamlbuild ];
   propagatedBuildInputs = [
     mathcomp-boot
     ExtLib
     simple-io
   ];
-  extraInstallFlags = [ "-f Makefile.coq" ];
+  extraInstallFlags = [
+    "-f"
+    "Makefile.coq"
+  ];
 
   enableParallelBuilding = false;
 

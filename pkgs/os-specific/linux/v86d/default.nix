@@ -34,6 +34,10 @@ stdenv.mkDerivation {
 
   hardeningDisable = [ "stackprotector" ];
 
+  strictDeps = true;
+
+  nativeBuildInputs = [ klibc ];
+
   makeFlags = [
     "KDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/source"
     "DESTDIR=$(out)"
@@ -46,8 +50,6 @@ stdenv.mkDerivation {
 
     runHook postConfigure
   '';
-
-  buildInputs = [ klibc ];
 
   meta = {
     description = "Daemon to run x86 code in an emulated environment";

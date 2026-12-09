@@ -82,6 +82,7 @@ let
           "-DUSE_CVC4=OFF"
         ];
 
+        strictDeps = true;
         nativeBuildInputs = [ cmake ];
         buildInputs = [
           boost

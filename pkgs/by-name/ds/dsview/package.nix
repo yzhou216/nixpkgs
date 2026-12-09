@@ -7,6 +7,7 @@
   libzip,
   boost,
   fftw,
+  glib,
   libusb1,
   libsForQt5,
   python3,
@@ -34,6 +35,8 @@ stdenv.mkDerivation (finalAttrs: {
   # /build/source/libsigrok4DSL/strutil.c:343:19: error: implicit declaration of function 'strcasecmp'; did you mean 'g_strcasecmp'? []
   env.NIX_CFLAGS_COMPILE = "-Wno-error=implicit-function-declaration";
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
@@ -44,6 +47,7 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     boost
     fftw
+    glib
     libsForQt5.qtbase
     libsForQt5.qtsvg
     libusb1

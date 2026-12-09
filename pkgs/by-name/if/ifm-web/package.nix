@@ -27,6 +27,8 @@ stdenv.mkDerivation {
   pname = "ifm";
   inherit version src;
 
+  strictDeps = true;
+
   dontUnpack = true;
 
   installPhase = ''

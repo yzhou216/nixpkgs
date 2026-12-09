@@ -1,14 +1,19 @@
 appendToVar postPhases coverageReportPhase
 
 coverageReportPhase() {
+    # Support both a plain string and a list, with and without structuredAttrs.
+    # The default filter only applies when lcovFilter is empty.
+    local -a lcovFilters=()
+    concatTo lcovFilters 'lcovFilter=/nix/store/*'
+    local -a lcovTraceFiles=()
+    concatTo lcovTraceFiles lcovExtraTraceFiles
+
     lcov --directory . --capture --output-file app.info
-    set -o noglob
-    lcov --remove app.info ${lcovFilter:-"/nix/store/*"} > app2.info
-    set +o noglob
+    lcov --remove app.info "${lcovFilters[@]}" > app2.info
     mv app2.info app.info
 
     mkdir -p $out/coverage
-    genhtml app.info $lcovExtraTraceFiles -o $out/coverage > log
+    genhtml app.info "${lcovTraceFiles[@]}" -o $out/coverage > log
 
     # Grab the overall coverage percentage so that Hydra can plot it over time.
     mkdir -p $out/nix-support

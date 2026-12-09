@@ -17,6 +17,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-5UndFUhKtHPFPLfYP0EI/r+eoAptcQBheznALfxh27s=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ cmake ];
 
   cmakeFlags = [
@@ -28,7 +30,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   doCheck = true;
 
-  nativeCheckInputs = [ gtest ];
+  checkInputs = [ gtest ];
 
   meta = {
     description = "Karlsruhe assertion library for C++";

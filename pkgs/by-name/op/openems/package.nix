@@ -1,5 +1,6 @@
 {
   stdenv,
+  bashNonInteractive,
   lib,
   fetchFromGitHub,
   fetchpatch,
@@ -48,6 +49,8 @@ stdenv.mkDerivation (finalAttrs: {
     ./boost-1.89.patch
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
   ];
@@ -55,6 +58,7 @@ stdenv.mkDerivation (finalAttrs: {
   cmakeFlags = lib.optionals withMPI [ "-DWITH_MPI=ON" ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of openEMS.sh
     fparser
     tinyxml
     hdf5

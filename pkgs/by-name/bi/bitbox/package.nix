@@ -88,9 +88,12 @@ stdenv.mkDerivation rec {
 
   buildInputs = [ qt6.qtwebengine ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     clang
     go
+    qt6.qmake
     qt6.wrapQtAppsHook
     rcc
     udevCheckHook

@@ -44,6 +44,8 @@ stdenv.mkDerivation rec {
     sed -i -E '/(_OUTPUT_DIRECTORY|DESTINATION)/s|\bout/||g' CMakeLists.txt
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     libsForQt5.qttools

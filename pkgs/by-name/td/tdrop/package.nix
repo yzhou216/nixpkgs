@@ -3,6 +3,7 @@
   lib,
   fetchFromGitHub,
   makeWrapper,
+  bashNonInteractive,
   xwininfo,
   xdotool,
   xprop,
@@ -43,7 +44,12 @@ stdenv.mkDerivation (finalAttrs: {
       wrapProgram $out/bin/tdrop --prefix PATH : ${binPath}
     '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
+
+  # Shebang of the wrapped tdrop
+  buildInputs = [ bashNonInteractive ];
 
   meta = {
     description = "Glorified WM-Independent Dropdown Creator";

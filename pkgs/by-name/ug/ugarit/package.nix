@@ -1,6 +1,7 @@
 {
   lib,
   chickenPackages_4,
+  makeWrapper,
   z3,
 }:
 
@@ -18,6 +19,14 @@ chickenPackages_4.eggDerivation rec {
     name = pname;
     sha256 = "1l5zkr6b8l5dw9p5mimbva0ncqw1sbvp3d4cywm1hqx2m03a0f1n";
   };
+
+  strictDeps = true;
+
+  # Replaces the eggDerivation default, which has chicken only in buildInputs
+  nativeBuildInputs = [
+    chickenPackages_4.chicken # chicken-install
+    makeWrapper
+  ];
 
   buildInputs = with eggs; [
     aes

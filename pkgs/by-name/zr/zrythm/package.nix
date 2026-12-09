@@ -5,6 +5,7 @@
   fetchzip,
   alsa-lib,
   appstream,
+  bashNonInteractive,
   bash-completion,
   boost,
   carla,
@@ -48,6 +49,7 @@
   rubberband,
   sassc,
   serd,
+  shared-mime-info,
   sord,
   sox,
   soxr,
@@ -95,10 +97,12 @@ stdenv.mkDerivation (finalAttrs: {
     update-source-version zrythm "$version"
   '';
 
+  strictDeps = true;
   nativeBuildInputs = [
     chromaprint
     cmake
     flex
+    glib # glib-compile-schemas in meson-post-install.sh
     guile
     help2man
     jq
@@ -111,6 +115,7 @@ stdenv.mkDerivation (finalAttrs: {
     python3.pkgs.sphinx
     sassc
     serd
+    shared-mime-info # update-mime-database in meson-post-install.sh
     sord
     sratom
     texi2html
@@ -120,6 +125,7 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     alsa-lib
     appstream
+    bashNonInteractive # Shebangs of zrythm_launch, zrythm_gdb and zrythm_valgrind
     bash-completion
     boost
     carla-unstable
@@ -191,7 +197,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   postPatch = ''
     substituteInPlace meson.build \
-      --replace-fail "'/usr/lib', '/usr/local/lib', '/opt/homebrew/lib'" "'${fftw}/lib'"
+      --replace-fail "'/usr/lib', '/usr/local/lib', '/opt/homebrew/lib'" "'${fftw}/lib'" \
+      --replace-fail "find_program ('xdg-open').full_path ()" "'${lib.getExe' xdg-utils "xdg-open"}'"
 
     chmod +x scripts/meson-post-install.sh
     patchShebangs ext/sh-manpage-completions/run.sh scripts/generic_guile_wrap.sh \

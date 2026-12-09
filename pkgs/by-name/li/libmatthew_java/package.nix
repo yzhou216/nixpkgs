@@ -21,7 +21,9 @@ stdenv.mkDerivation (finalAttrs: {
     PREFIX = "\${out}";
   };
 
-  buildInputs = [ jdk ];
+  strictDeps = true;
+
+  nativeBuildInputs = [ jdk ];
 
   meta = {
     platforms = lib.platforms.linux;

@@ -114,6 +114,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     hash = "sha256-6NiA2gNBk3auIjYqv9TxsbUR/k7ygj6KejrWx+Gy0pg=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     makeBinaryWrapper
     nodejs

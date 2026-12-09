@@ -63,6 +63,7 @@ in
 
 runCommand "gclient2nix"
   {
+    strictDeps = true;
     nativeBuildInputs = [ makeWrapper ];
     buildInputs = [ python ];
 
@@ -79,7 +80,8 @@ runCommand "gclient2nix"
   }
   ''
     mkdir -p $out/bin
-    substituteAll ${./gclient2nix.py} $out/bin/gclient2nix
+    substitute ${./gclient2nix.py} $out/bin/gclient2nix \
+      --subst-var depot_tools_checkout
     chmod u+x $out/bin/gclient2nix
     patchShebangs $out/bin/gclient2nix
     wrapProgram $out/bin/gclient2nix --set PATH "${lib.makeBinPath [ nurl ]}"

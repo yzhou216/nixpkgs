@@ -24,6 +24,8 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-WUSQI9svxbrDTtWBjCF2XMhRFdKwCht8XBmJIJ3DR1E=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     pkg-config
@@ -58,6 +60,11 @@ stdenv.mkDerivation (finalAttrs: {
   doCheck = true;
 
   enableParallelBuilding = true;
+
+  # linbox-config runs on the build platform
+  postFixup = ''
+    patchShebangs --build $out/bin/linbox-config
+  '';
 
   meta = {
     description = "C++ library for exact, high-performance linear algebra";

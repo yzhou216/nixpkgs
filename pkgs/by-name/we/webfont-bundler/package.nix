@@ -31,6 +31,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-5TFsUSY6pJc/OwOklw5YocrleL9nzxKMVS1Bt6LPI/Q=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     appstream-glib
     blueprint-compiler

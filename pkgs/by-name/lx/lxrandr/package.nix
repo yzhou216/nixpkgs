@@ -7,6 +7,7 @@
   libx11,
   xrandr,
   gtk3,
+  glib,
   autoreconfHook,
   libxslt,
   docbook_xsl,
@@ -30,8 +31,11 @@ stdenv.mkDerivation (finalAttrs: {
     "--enable-gtk3"
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
+    glib # AM_GLIB_GNU_GETTEXT
     pkg-config
     intltool
     libxslt

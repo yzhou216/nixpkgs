@@ -1,6 +1,7 @@
 {
   stdenv,
   autoreconfHook,
+  bashNonInteractive,
   lib,
   fetchFromGitHub,
   util-linux,
@@ -28,12 +29,17 @@ stdenv.mkDerivation {
     sed -i '/^AC_DEFUN(\[TRY_REQUIRE_PROG\]/,/^])$/c\AC_DEFUN([TRY_REQUIRE_PROG], [])' configure.ac
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     makeWrapper
     autoreconfHook
     pandoc
     installShellFiles
   ];
+
+  # Shebang of the wrapped try
+  buildInputs = [ bashNonInteractive ];
 
   installPhase = ''
     runHook preInstall

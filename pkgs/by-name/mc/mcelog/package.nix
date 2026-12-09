@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   util-linuxMinimal,
 }:
 
@@ -15,6 +16,11 @@ stdenv.mkDerivation (finalAttrs: {
     tag = "v${finalAttrs.version}";
     hash = "sha256-T+14d/93AKZs0a5VQLrj2xdXzuzTnA5LxlFtbXTnuhY=";
   };
+
+  strictDeps = true;
+
+  # Shebangs of the two triggers that are not executable in the source
+  buildInputs = [ bashNonInteractive ];
 
   postPatch = ''
     patchShebangs .

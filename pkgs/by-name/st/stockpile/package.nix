@@ -30,6 +30,8 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail "run_command('git', 'rev-parse', '--short', 'HEAD').stdout().strip()" "'${finalAttrs.version}'"
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     meson
     ninja

@@ -27,6 +27,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-oKihVbsFXcduCWZo8EU89IWMyMsdJaxVCMXBbGvNT+U=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
   ];
@@ -51,6 +53,8 @@ stdenv.mkDerivation (finalAttrs: {
     "-DMySQL_INCLUDE_DIR=${mariadb-connector-c.dev}/include/mysql"
     "-DMySQL_LIBRARY_DEBUG=${mariadb-connector-c}/lib/mariadb/libmariadb.so"
     "-DMySQL_LIBRARY_RELEASE=${mariadb-connector-c}/lib/mariadb/libmariadb.so"
+    # Client program that the installed database scripts call
+    "-DMYSQL=${lib.getExe' mariadb.client "mariadb"}"
   ];
 
   postFixup = ''

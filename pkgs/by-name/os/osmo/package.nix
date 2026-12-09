@@ -35,6 +35,8 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     gettext
@@ -49,6 +51,10 @@ stdenv.mkDerivation (finalAttrs: {
     gspell
     webkitgtk_4_1
     libgringotts
+  ];
+
+  configureFlags = [
+    "XML2_CONFIG=${lib.getExe' (lib.getDev libxml2) "xml2-config"}"
   ];
 
   meta = {

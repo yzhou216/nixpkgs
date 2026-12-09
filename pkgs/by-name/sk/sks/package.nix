@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchFromGitHub,
   pkgsHostHost,
   ocaml-ng,
@@ -40,6 +41,8 @@ stdenv.mkDerivation (finalAttrs: {
     "webSamples"
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs =
     # use static -> static ocaml because dynamic -> static ocaml doesn't compile
     (
@@ -58,6 +61,7 @@ stdenv.mkDerivation (finalAttrs: {
       perl
     ];
   buildInputs = [
+    bashNonInteractive # Shebang of sks_build.sh
     zlib
     db
     cryptokit

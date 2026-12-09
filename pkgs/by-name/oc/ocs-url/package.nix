@@ -37,12 +37,17 @@ stdenv.mkDerivation {
     cp -r ${qtil_src.name}/* $sourceRoot/lib/qtil/
   '';
 
+  strictDeps = true;
+
+  nativeBuildInputs = [
+    qt5.qmake
+    qt5.wrapQtAppsHook
+  ];
+
   buildInputs = [
     qt5.qtbase
     qt5.qtsvg
     qt5.qtquickcontrols
-    qt5.qmake
-    qt5.wrapQtAppsHook
   ];
 
   meta = {

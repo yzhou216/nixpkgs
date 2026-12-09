@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   jq,
   curl,
   glow,
@@ -24,7 +25,13 @@ stdenv.mkDerivation {
     hash = "sha256-hYLrUya4UCsIB1J/n+jp1jFRCEqnGFJOr3ATxm0zwdY=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
+
+  buildInputs = [
+    bashNonInteractive # Shebang of chatgpt.sh
+  ];
 
   installPhase = ''
     runHook preInstall

@@ -38,11 +38,16 @@ let
   # Run-time support for 128-bit long double on AArch64
   libtcc1Extra = lib.optionalString buildPlatform.isAarch64 " lib-arm64.o";
 
+  # RISC-V takes the software long double routines of lib-arm64.c in place of
+  # libtcc1.c, as in TinyCC's lib/Makefile
+  libtcc1Name = if buildPlatform.isRiscV64 then "lib-arm64" else "libtcc1";
+
   tccTarget =
     {
       aarch64-linux = "ARM64";
       i686-linux = "I386";
       x86_64-linux = "X86_64";
+      riscv64-linux = "RISCV64";
     }
     .${buildPlatform.system};
 
@@ -59,6 +64,7 @@ let
       "aarch64-linux"
       "i686-linux"
       "x86_64-linux"
+      "riscv64-linux"
     ];
   };
 
@@ -121,8 +127,8 @@ let
           tcc.c
         # libtcc1.a
         rm -f libtcc1.a
-        tcc -c -D HAVE_CONFIG_H=1 lib/libtcc1.c
-        ${lib.optionalString buildPlatform.isAarch64 "tcc -c -D HAVE_CONFIG_H=1 lib/lib-arm64.c\n"}tcc -ar cr libtcc1.a libtcc1.o${libtcc1Extra}
+        tcc -c -D HAVE_CONFIG_H=1 lib/${libtcc1Name}.c
+        ${lib.optionalString buildPlatform.isAarch64 "tcc -c -D HAVE_CONFIG_H=1 lib/lib-arm64.c\n"}tcc -ar cr libtcc1.a ${libtcc1Name}.o${libtcc1Extra}
 
         # Rebuild tcc-musl with itself
         ./tcc-musl \
@@ -150,9 +156,9 @@ let
           tcc.c
         # libtcc1.a
         rm -f libtcc1.a
-        ./tcc-musl -c -D HAVE_CONFIG_H=1 lib/libtcc1.c
+        ./tcc-musl -c -D HAVE_CONFIG_H=1 lib/${libtcc1Name}.c
         ./tcc-musl -c -D HAVE_CONFIG_H=1 lib/alloca.S
-        ${lib.optionalString buildPlatform.isAarch64 "./tcc-musl -c -D HAVE_CONFIG_H=1 lib/lib-arm64.c\n"}./tcc-musl -ar cr libtcc1.a libtcc1.o alloca.o${libtcc1Extra}
+        ${lib.optionalString buildPlatform.isAarch64 "./tcc-musl -c -D HAVE_CONFIG_H=1 lib/lib-arm64.c\n"}./tcc-musl -ar cr libtcc1.a ${libtcc1Name}.o alloca.o${libtcc1Extra}
 
         # Install
         install -D tcc-musl $out/bin/tcc

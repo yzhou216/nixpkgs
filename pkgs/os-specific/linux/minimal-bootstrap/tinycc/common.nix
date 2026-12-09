@@ -5,6 +5,16 @@
   buildPlatform,
 }:
 
+let
+  # Runtime support in libtcc1.a, as janneke's boot.sh builds it.  RISC-V does
+  # 128-bit long double arithmetic in software, with the routines of
+  # lib-arm64.c, as does AArch64, and has no use for the x86_64-only va_list.c.
+  libtccNames = [
+    "libtcc1"
+  ]
+  ++ lib.optional (!buildPlatform.isRiscV64) "va_list"
+  ++ lib.optional (buildPlatform.isAarch64 || buildPlatform.isRiscV64) "lib-arm64";
+in
 rec {
 
   # Recompile libc: crt{1,n,i}, libtcc.a, libc.a, libgetopt.a
@@ -15,16 +25,8 @@ rec {
       version,
       src,
       libtccOptions,
-      libtccSources ? [
-        "${src}/lib/libtcc1.c"
-        "${src}/lib/va_list.c"
-      ]
-      ++ lib.optional buildPlatform.isAarch64 "${src}/lib/lib-arm64.c",
-      libtccObjects ? [
-        "libtcc1.o"
-        "va_list.o"
-      ]
-      ++ lib.optional buildPlatform.isAarch64 "lib-arm64.o",
+      libtccSources ? map (name: "${src}/lib/${name}.c") libtccNames,
+      libtccObjects ? map (name: "${name}.o") libtccNames,
     }:
     let
 
@@ -66,16 +68,8 @@ rec {
       src,
       prev,
       buildOptions,
-      libtccSources ? [
-        "${src}/lib/libtcc1.c"
-        "${src}/lib/va_list.c"
-      ]
-      ++ lib.optional buildPlatform.isAarch64 "${src}/lib/lib-arm64.c",
-      libtccObjects ? [
-        "libtcc1.o"
-        "va_list.o"
-      ]
-      ++ lib.optional buildPlatform.isAarch64 "lib-arm64.o",
+      libtccSources ? map (name: "${src}/lib/${name}.c") libtccNames,
+      libtccObjects ? map (name: "${name}.o") libtccNames,
       libtccBuildOptions,
       meta,
     }:
@@ -85,6 +79,7 @@ rec {
           aarch64-linux = "ARM64";
           i686-linux = "I386";
           x86_64-linux = "X86_64";
+          riscv64-linux = "RISCV64";
         }
         .${buildPlatform.system};
       options = lib.strings.concatStringsSep " " buildOptions;

@@ -15,6 +15,24 @@
 let
   inherit (callPackage ./common.nix { }) buildTinyccMes;
 
+  # Runtime support in libtcc1.a, a subset of what TinyCC's lib/Makefile puts
+  # there.  RISC-V takes the software long double routines of lib-arm64.c in
+  # place of libtcc1.c, and AArch64 adds them to it.
+  libtccNames =
+    if buildPlatform.isRiscV64 then
+      [
+        "lib-arm64.c"
+        "alloca.S"
+      ]
+    else
+      [
+        "libtcc1.c"
+        "alloca.S"
+      ]
+      ++ lib.optional buildPlatform.isAarch64 "lib-arm64.c";
+  libtccSources = map (name: "${src}/lib/${name}") libtccNames;
+  libtccObjects = map (name: "${lib.head (lib.splitString "." name)}.o") libtccNames;
+
   release = rec {
     version = "unstable-2025-12-03";
     rev = "cb41cbfe717e4c00d7bb70035cda5ee5f0ff9341";
@@ -62,6 +80,7 @@ let
       "aarch64-linux"
       "i686-linux"
       "x86_64-linux"
+      "riscv64-linux"
     ];
   };
 
@@ -92,16 +111,7 @@ let
       "-I ${tccdefs}"
       "-D CONFIG_TCC_SEMLOCK=0"
     ];
-    libtccSources = [
-      "${src}/lib/libtcc1.c"
-      "${src}/lib/alloca.S"
-    ]
-    ++ lib.optional buildPlatform.isAarch64 "${src}/lib/lib-arm64.c";
-    libtccObjects = [
-      "libtcc1.o"
-      "alloca.o"
-    ]
-    ++ lib.optional buildPlatform.isAarch64 "lib-arm64.o";
+    inherit libtccSources libtccObjects;
     libtccBuildOptions = [
       "-D HAVE_FLOAT=1"
       "-D HAVE_LONG_LONG=1"
@@ -125,16 +135,7 @@ buildTinyccMes {
     "-I ${tccdefs}"
     "-D CONFIG_TCC_SEMLOCK=0"
   ];
-  libtccSources = [
-    "${src}/lib/libtcc1.c"
-    "${src}/lib/alloca.S"
-  ]
-  ++ lib.optional buildPlatform.isAarch64 "${src}/lib/lib-arm64.c";
-  libtccObjects = [
-    "libtcc1.o"
-    "alloca.o"
-  ]
-  ++ lib.optional buildPlatform.isAarch64 "lib-arm64.o";
+  inherit libtccSources libtccObjects;
   libtccBuildOptions = [
     "-D HAVE_FLOAT=1"
     "-D HAVE_LONG_LONG=1"

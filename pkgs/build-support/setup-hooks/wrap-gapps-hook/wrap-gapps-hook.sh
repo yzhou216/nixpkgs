@@ -37,7 +37,12 @@ gappsWrapperArgsHook() {
         gappsWrapperArgs+=(--prefix GIO_EXTRA_MODULES : "$prefix/lib/gio/modules")
     fi
 
-    for v in ${wrapPrefixVariables:-} GST_PLUGIN_SYSTEM_PATH_1_0 GI_TYPELIB_PATH GRL_PLUGIN_PATH; do
+    local -a prefixVariables=()
+    concatTo prefixVariables wrapPrefixVariables
+    prefixVariables+=(GST_PLUGIN_SYSTEM_PATH_1_0 GI_TYPELIB_PATH GRL_PLUGIN_PATH)
+
+    local v
+    for v in "${prefixVariables[@]}"; do
         if [ -n "${!v:-}" ]; then
             gappsWrapperArgs+=(--prefix "$v" : "${!v}")
         fi

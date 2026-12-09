@@ -1,6 +1,7 @@
 {
   stdenv,
   lib,
+  bashNonInteractive,
   fetchurl,
   fetchsvn,
   fetchFromGitHub,
@@ -62,9 +63,9 @@ let
         lua
         speex
         srtp
-        wget
         curl
         iksemel
+        bashNonInteractive # Shebangs of safe_asterisk, astgenkey and ast_* scripts
       ]
       ++ lib.optionals withOpus [
         libopus
@@ -72,12 +73,14 @@ let
         libogg
       ]
       ++ lib.optionals ldapSupport [ openldap ];
+      strictDeps = true;
       nativeBuildInputs = [
         util-linux
         pkg-config
         autoconf
         libtool
         automake
+        wget # Download utility that configure requires for the bundled pjproject
       ];
 
       patches = [
@@ -131,6 +134,7 @@ let
         "--with-lua=${lua}/lib"
         "--with-pjproject-bundled"
         "--with-externals-cache=$(PWD)/externals_cache"
+        "--with-libcurl=${lib.getDev curl}"
       ];
 
       preBuild = ''

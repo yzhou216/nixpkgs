@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   cmake,
   versionCheckHook,
   nix-update-script,
@@ -35,7 +36,12 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.cmakeFeature "PIOASM_VERSION_STRING" finalAttrs.version)
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [ cmake ];
+
+  # Shebangs of tools/check_all_board_headers.sh and tools/check_configs.sh
+  buildInputs = [ bashNonInteractive ];
 
   # SDK contains libraries and build-system to develop projects for RP2040 chip
   # We only need to compile pioasm binary

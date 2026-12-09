@@ -3,6 +3,7 @@
   stdenv,
   fetchurl,
   fetchpatch,
+  bashNonInteractive,
   pkg-config,
   glib,
   libxml2,
@@ -32,8 +33,17 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
-  nativeBuildInputs = [ pkg-config ];
+  # Runtime tool that configure otherwise looks up in PATH
+  configureFlags = [ "ac_cv_path_getopt=${lib.getExe getopt}" ];
+
+  strictDeps = true;
+
+  nativeBuildInputs = [
+    glib # gdbus-codegen
+    pkg-config
+  ];
   buildInputs = [
+    bashNonInteractive # Shebangs of the installed scripts
     glib
     libxml2
     libxslt

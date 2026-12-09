@@ -6,6 +6,7 @@
   ninja,
   cmake,
   pkg-config,
+  glib,
   libdbusmenu-gtk3,
   gtk-layer-shell,
   libsass,
@@ -29,17 +30,20 @@ stdenv.mkDerivation {
     fetchSubmodules = true;
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     meson
     ninja
     cmake
     pkg-config
+    glib # gdbus-codegen
+    wayland-scanner
   ];
 
   buildInputs = [
     wayland
     wayland-protocols
-    wayland-scanner
     bluez
     gtk3
     gtk-layer-shell

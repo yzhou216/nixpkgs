@@ -1,4 +1,5 @@
 {
+  bashNonInteractive,
   busybox,
   cmake,
   coreutils,
@@ -43,14 +44,18 @@ stdenv.mkDerivation (finalAttrs: {
     "-DNM_WITH_USB=ON"
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
+    gettext
     ninja
     pkg-config
     makeWrapper
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of ntty and other scripts
     coreutils
     dbus
     gettext

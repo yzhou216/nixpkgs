@@ -28,6 +28,10 @@ stdenv.mkDerivation {
     meson
     ninja
     pkg-config
+  ]
+  ++ lib.optionals enablePython [
+    # meson runs python3 to build the bindings
+    python3Packages.python
   ];
 
   buildInputs = [
@@ -36,9 +40,10 @@ stdenv.mkDerivation {
     html-tidy
   ]
   ++ lib.optionals enablePython [
-    python3Packages.python
     python3Packages.pybind11
   ];
+
+  strictDeps = true;
 
   mesonFlags = [
     (lib.mesonBool "TO_JSON_BINARY" true)

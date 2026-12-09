@@ -23,12 +23,21 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-tEU2gDKjFx/BC3fzaaP5gtG30dQn9zpzbQpI8ISvYQI=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     gdk-pixbuf
     librsvg
     optipng
     gtk3
+    hicolor-icon-theme # Setup hook symlinks inherited parent icon themes
+  ];
+
+  # svgtopng, built and run during the build to render SVG icons to PNG
+  buildInputs = [
+    gdk-pixbuf
+    librsvg
   ];
 
   propagatedBuildInputs = [

@@ -29,6 +29,8 @@ stdenv.mkDerivation (finalAttrs: {
     ./migrated_to_blend2d_0.21.x.patch
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config

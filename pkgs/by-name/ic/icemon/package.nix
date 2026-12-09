@@ -25,15 +25,17 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-jN374J8PytnZgVEUSZ6DakmPmi411ABJffzuZ5CodJ8=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     asciidoc
     cmake
-    kdePackages.extra-cmake-modules
     pkg-config
     qt6.wrapQtAppsHook
   ];
   buildInputs = [
     icecream
+    kdePackages.extra-cmake-modules
     qt6.qtbase
     libcap_ng
     lzo

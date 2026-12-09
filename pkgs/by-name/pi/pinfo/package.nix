@@ -46,13 +46,15 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
+    texinfo
   ];
 
   buildInputs = [
     gettext
-    texinfo
     ncurses
     readline
   ];

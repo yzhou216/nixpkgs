@@ -4,6 +4,7 @@
   fetchurl,
   fetchpatch,
   autoreconfHook,
+  bashNonInteractive,
   perl,
   gdb,
   writeScript,
@@ -51,20 +52,25 @@ stdenv.mkDerivation rec {
     "doc"
   ];
 
+  strictDeps = true;
+
   hardeningDisable = [
     "stackprotector"
   ];
 
-  # GDB is needed to provide a sane default for `--db-command'.
-  # Perl is needed for `callgrind_{annotate,control}'.
+  # Bash is needed for the `#!/bin/sh' shebang of the installed `vgstack'
+  # script.  Perl is needed at runtime by `callgrind_{annotate,control}' and
+  # `ms_print'.
   buildInputs = [
-    gdb
+    bashNonInteractive
     perl
   ];
 
-  # Perl is also a native build input.
+  # GDB is detected by configure and used by the `regtest' target, and Perl
+  # runs `gen_insn_test.pl' during the build.
   nativeBuildInputs = [
     autoreconfHook
+    gdb
     perl
   ];
 

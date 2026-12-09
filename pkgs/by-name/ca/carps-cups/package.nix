@@ -31,6 +31,12 @@ stdenv.mkDerivation {
     install -m 644 carps.usb-quirks $CUPSDATADIR/usb/
   '';
 
+  strictDeps = true;
+
+  nativeBuildInputs = [
+    cups # ppdc and cups-config
+  ];
+
   buildInputs = [ cups ];
 
   meta = {

@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   cmake,
   makeBinaryWrapper,
   itk,
@@ -19,12 +20,15 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-6ncoXhIlEjZL7ABdqpupM7ebWKYeUits37SbT0Jr1Lk=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     makeBinaryWrapper
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of antsRegistrationSyN.sh and the other scripts
     itk
     vtk
   ];

@@ -18,6 +18,9 @@ callPackage ./generic.nix (
     additionalBuildInputs = [
       cairo
       libvterm-neovim
+    ];
+
+    additionalNativeBuildInputs = [
       robodoc
       cmake
     ];

@@ -1,4 +1,5 @@
 {
+  bashNonInteractive,
   fetchFromGitHub,
   lib,
   stdenvNoCC,
@@ -14,6 +15,11 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     rev = "v${finalAttrs.version}";
     hash = "sha256-SA2z1dqtc/whGe75Zbn9St7ekYnEr2xDuWowRMICYu0=";
   };
+
+  strictDeps = true;
+
+  # Shebang of bin/betterdiscordctl
+  buildInputs = [ bashNonInteractive ];
 
   postPatch = ''
     substituteInPlace betterdiscordctl \

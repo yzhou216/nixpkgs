@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   installShellFiles,
 }:
 
@@ -16,7 +17,12 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-7TvJnvtZEo5h45PcSy3tJN09UblswV0mQbTaKjgLyqw=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ installShellFiles ];
+
+  # Shebangs of tmuxifier and the libexec scripts
+  buildInputs = [ bashNonInteractive ];
 
   dontBuild = true;
 

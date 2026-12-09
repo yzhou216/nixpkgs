@@ -44,6 +44,8 @@ stdenv.mkDerivation {
     hash = "sha256-CsZp8keaouNUngryhITd5nmy7GbpxiPW7aJR3WMBEw4=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     jdk8
     ant

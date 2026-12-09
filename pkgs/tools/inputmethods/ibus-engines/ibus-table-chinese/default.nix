@@ -25,13 +25,15 @@ stdenv.mkDerivation {
     cmake
     pkg-config
     writableTmpDirAsHomeHook
+    ibus-table # provides ibus-table-createdb, run by cmake
   ];
 
   buildInputs = [
     ibus
-    ibus-table
     python3
   ];
+
+  strictDeps = true;
 
   meta = {
     isIbusEngine = true;

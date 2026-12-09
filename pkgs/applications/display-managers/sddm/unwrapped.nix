@@ -3,6 +3,7 @@
   lib,
   fetchFromGitHub,
   fetchpatch,
+  bashNonInteractive,
   cmake,
   pkg-config,
   qttools,
@@ -61,6 +62,8 @@ stdenv.mkDerivation (finalAttrs: {
       --replace "/usr/share/X11/xkb/rules/evdev.xml" "${xkeyboard-config}/share/X11/xkb/rules/evdev.xml"
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
@@ -69,6 +72,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of Xsession and wayland-session
     libxcb
     libxau
     pam

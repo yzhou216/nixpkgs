@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   scheme,
   texinfo,
   unzip,
@@ -26,12 +27,17 @@ stdenv.mkDerivation rec {
       --replace " clrnamdb.scm" ""
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     scheme
     texinfo
     unzip
   ];
-  buildInputs = [ scheme ];
+  buildInputs = [
+    bashNonInteractive # Shebang of slib
+    scheme
+  ];
 
   postInstall = ''
     ln -s mklibcat{.scm,}

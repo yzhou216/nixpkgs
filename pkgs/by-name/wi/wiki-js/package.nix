@@ -14,6 +14,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-z2Gfr4GBu/7RVbcbr3RGkIEeIcXlOuHOyphQnnW23Zs=";
   };
 
+  strictDeps = true;
+
   # Unpack the tarball into a subdir. All the contents are copied into `$out`.
   # Unpacking into the parent directory would also copy `env-vars` into `$out`
   # in the `installPhase` which ultimately means that the package retains

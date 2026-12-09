@@ -9,6 +9,7 @@
   stdenv,
   lib,
   fetchFromGitHub,
+  bashNonInteractive,
   curl,
   jq,
   coreutils,
@@ -27,6 +28,11 @@ stdenv.mkDerivation (finalAttrs: {
     rev = "v${finalAttrs.version}";
     sha256 = "022yr3cpfg0v7cxi62zzk08vp0l3w851qpfh6amyfgjiynnfyddl";
   };
+
+  strictDeps = true;
+
+  # Shebang of bin/.slack-wrapped
+  buildInputs = [ bashNonInteractive ];
 
   dontBuild = true;
 

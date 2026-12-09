@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   fetchPnpmDeps,
   pnpm_12,
   nodejs-slim,
@@ -43,6 +44,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-F3VTLmo0fQDWEcvaGdeRamuIUkHauGY/wW7RZ9OAkZE=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     nodejs-slim
     pnpmConfigHook
@@ -50,6 +53,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of the node_modules/.bin shims
     nodejs-slim
   ];
 

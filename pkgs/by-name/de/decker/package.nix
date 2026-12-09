@@ -19,17 +19,24 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-DRWKh92ddGMqMeCZGoKfc96VqYFv4WEA2QFfwHYMC9s=";
   };
 
+  strictDeps = true;
+
+  nativeBuildInputs = [
+    multimarkdown
+    unixtools.xxd
+  ];
+
   buildInputs = [
     SDL2
     SDL2_image
-    multimarkdown
-    unixtools.xxd
   ];
 
   doCheck = true;
 
   postPatch = ''
     patchShebangs ./scripts
+    substituteInPlace Makefile \
+      --replace-fail "sdl2-config" "${lib.getExe' (lib.getDev SDL2) "sdl2-config"}"
   '';
 
   buildPhase = ''

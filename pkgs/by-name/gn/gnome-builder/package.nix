@@ -78,6 +78,8 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     desktop-file-utils
     gi-docgen
@@ -129,6 +131,7 @@ stdenv.mkDerivation (finalAttrs: {
   mesonFlags = [
     "-Ddocs=true"
     "-Dhelp=true"
+    (lib.mesonOption "ctags_path" (lib.getExe' ctags "ctags"))
 
     # Making the build system correctly detect clang header and library paths
     # is difficult. Somebody should look into fixing this.

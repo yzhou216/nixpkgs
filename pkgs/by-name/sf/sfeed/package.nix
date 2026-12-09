@@ -2,6 +2,7 @@
   stdenv,
   lib,
   fetchgit,
+  bashNonInteractive,
   ncurses,
 }:
 
@@ -15,7 +16,12 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-4ItAZ3HYmFc/OlUErAhUANm/BkeCIHvPtriWn9N29lg=";
   };
 
-  buildInputs = [ ncurses ];
+  strictDeps = true;
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of the sfeed_* shell scripts
+    ncurses
+  ];
 
   makeFlags = [
     "RANLIB:=$(RANLIB)"

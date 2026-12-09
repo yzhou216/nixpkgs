@@ -163,6 +163,8 @@ stdenv.mkDerivation (finalAttrs: {
     (cmakeFeature "CMAKE_CXX_FLAGS" "-Wno-psabi")
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
@@ -178,6 +180,7 @@ stdenv.mkDerivation (finalAttrs: {
       boost
       libusb1
       protobuf
+      grpc # libraries; the native copy provides grpc_cpp_plugin
       openssl
     ]
     ++ optionals enableExamples [

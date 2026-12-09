@@ -97,13 +97,18 @@ stdenv.mkDerivation (finalAttrs: {
       "cmake_minimum_required(VERSION 3.10)"
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     yasm
     cmake
     pkg-config
     makeWrapper
   ]
-  ++ lib.optional withQT libsForQt5.wrapQtAppsHook;
+  ++ lib.optionals withQT [
+    libsForQt5.wrapQtAppsHook
+    libsForQt5.qttools # lrelease
+  ];
   buildInputs = [
     zlib
     gettext

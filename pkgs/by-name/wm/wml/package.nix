@@ -42,10 +42,13 @@ stdenv.mkDerivation (finalAttrs: {
 
   sourceRoot = "${finalAttrs.src.name}/src";
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     lynx
     makeBinaryWrapper
+    perl
   ];
 
   buildInputs = perlDeps ++ [

@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   boost,
   brotli,
   bzip2,
@@ -48,9 +49,11 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-KLVSsl8I4plrKVHfPD1rFumun4Bo2DEV+mGLS95U9WE=";
   };
 
+  strictDeps = true;
   nativeBuildInputs = [ makeWrapper ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of ug+ and ugrep+
     boost
     brotli
     bzip2

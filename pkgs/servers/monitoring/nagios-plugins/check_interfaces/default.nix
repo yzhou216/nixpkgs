@@ -19,6 +19,12 @@ stdenv.mkDerivation rec {
     net-snmp
   ];
 
+  nativeBuildInputs = [
+    net-snmp # configure runs net-snmp-config for the compiler flags
+  ];
+
+  strictDeps = true;
+
   configureFlags = [
     "CFLAGS=-std=gnu17"
     "--libexecdir=${placeholder "out"}/bin"

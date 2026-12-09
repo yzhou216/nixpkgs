@@ -36,6 +36,8 @@ stdenv.mkDerivation {
 
   propagatedBuildInputs = runtimeDeps;
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     makeWrapper
     installShellFiles
@@ -78,6 +80,7 @@ stdenv.mkDerivation {
   '';
 
   doInstallCheck = true;
+  nativeInstallCheckInputs = runtimeDeps;
   installCheckPhase = ''
     runHook preInstallCheck
     pushd $out

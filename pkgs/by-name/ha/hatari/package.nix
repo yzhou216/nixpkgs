@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitLab,
+  bashNonInteractive,
   cmake,
   zlib,
   SDL2,
@@ -22,9 +23,12 @@ stdenv.mkDerivation (finalAttrs: {
   # For pthread_cancel
   cmakeFlags = [ "-DCMAKE_EXE_LINKER_FLAGS=-lgcc_s" ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [ cmake ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of atari-hd-image, hatari-prg-args and zip2st
     zlib
     SDL2
   ];

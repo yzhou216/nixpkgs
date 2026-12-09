@@ -49,6 +49,8 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail 'env.Append(LINKFLAGS=["-no-pie"])' ""
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoPatchelfHook
     installShellFiles

@@ -3,6 +3,7 @@
   stdenv,
   fetchzip,
   fetchurl,
+  bashNonInteractive,
   makeDesktopItem,
 
   copyDesktopItems,
@@ -28,10 +29,15 @@ stdenv.mkDerivation rec {
     hash = "sha256-Jpqo/s1wO2U5Z1DSZvADTfdH+8ycr0KF6otQbAE+jts=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     copyDesktopItems
     makeWrapper
   ];
+
+  # Shebang of vtfedit
+  buildInputs = [ bashNonInteractive ];
 
   nativeRuntimeInputs = lib.makeBinPath [
     wine

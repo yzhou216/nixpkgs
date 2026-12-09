@@ -30,8 +30,11 @@ stdenv.mkDerivation (finalAttrs: {
     ./remove-tap-driver.patch
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
+    glib # gdbus-codegen
     pkg-config
   ];
 
@@ -57,6 +60,11 @@ stdenv.mkDerivation (finalAttrs: {
     # We need to run gdbus-codegen & xmlto in **offline mode** to make it work
     # See https://github.com/NixOS/nixpkgs/pull/301631
     "--disable-doc"
+
+    "KRB5_CONFIG=${lib.getExe' (lib.getDev libkrb5) "krb5-config"}"
+
+    # Samba 4.15 or newer, otherwise detected by running net from PATH
+    "--with-new-samba-cli-options=yes"
   ];
 
   hardeningDisable = [

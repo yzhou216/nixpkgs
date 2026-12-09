@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   copyDesktopItems,
   makeDesktopItem,
   unzip,
@@ -18,11 +19,16 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-zlQ1MOz++hybI0i7H0yZ/GhSNZQRut9+w22QNqsrTs0=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     copyDesktopItems
     unzip
     makeBinaryWrapper
   ];
+
+  # Shebang of run.sh
+  buildInputs = [ bashNonInteractive ];
 
   desktopItems = [
     (makeDesktopItem {

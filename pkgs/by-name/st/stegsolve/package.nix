@@ -19,11 +19,13 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-WiIZymeYnub0JilWGLXKhQKEoO1hce5DarbEjp+rTGQ==";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
+    jdk
     makeWrapper
     copyDesktopItems
   ];
-  buildInputs = [ jdk ];
 
   buildPhase = ''
     runHook preBuild

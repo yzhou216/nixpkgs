@@ -26,7 +26,13 @@ stdenv.mkDerivation rec {
     zlib
     libmagic
   ];
+  strictDeps = true;
   nativeBuildInputs = [ pkg-config ];
+
+  configureFlags = [
+    "XAPIAN_CONFIG=${lib.getExe' xapian "xapian-config"}"
+    "PERL=${lib.getExe perl}"
+  ];
 
   postInstall = ''
     mkdir -p $out/share/omega

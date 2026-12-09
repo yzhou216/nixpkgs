@@ -21,6 +21,8 @@ mkDerivation rec {
     sha256 = "sha256-3BDmk51CO5JZgc5n/rsaAVtvYcAiqcx+bIte/qRYi/8=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     qmake
     qttools

@@ -32,11 +32,15 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-ZcyWIj3nPxzkXVBAgx8g5BHw2sO7DqFUQuGrXe05NWg=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
+    grpc # grpc_cpp_plugin
     makeBinaryWrapper
     ninja
     pkg-config
+    protobuf # protoc
   ];
 
   buildInputs = [

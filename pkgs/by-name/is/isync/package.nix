@@ -9,6 +9,7 @@
   cyrus_sasl,
   zlib,
   autoreconfHook,
+  bashNonInteractive,
   # Disabled by default as XOAUTH2 is an "OBSOLETE" SASL mechanism and this relies
   # on a package that isn't really maintained anymore:
   withCyrusSaslXoauth2 ? false,
@@ -35,6 +36,8 @@ stdenv.mkDerivation (finalAttrs: {
     ./autogen.sh
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     pkg-config
@@ -43,6 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optionals withCyrusSaslXoauth2 [ makeWrapper ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of mbsync-get-cert
     openssl
     db
     cyrus_sasl

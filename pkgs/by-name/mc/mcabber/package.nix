@@ -32,6 +32,8 @@ stdenv.mkDerivation (finalAttrs: {
     ./add-missing-arguments-to-function-prototypes.patch
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [ pkg-config ];
   buildInputs = [
     openssl
@@ -44,6 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   configureFlags = [
     "--with-openssl=${openssl.dev}"
+    "--with-gpgme-prefix=${lib.getDev gpgme}"
     "--enable-modules"
     "--enable-otr"
   ];

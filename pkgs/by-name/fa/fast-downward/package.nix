@@ -19,8 +19,11 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-JwBdV44h6LAJeIjKHPouvb3ZleydAc55QiuaFGrFx1Y=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
+    python3 # Runs build.py
     python3.pkgs.wrapPython
   ];
   buildInputs = [

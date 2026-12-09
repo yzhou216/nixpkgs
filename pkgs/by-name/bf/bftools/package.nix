@@ -3,6 +3,7 @@
   lib,
   makeWrapper,
   fetchzip,
+  bashNonInteractive,
   jre,
 }:
 
@@ -35,7 +36,13 @@ stdenv.mkDerivation (finalAttrs: {
     wrapProgram $out/libexec/bf.sh --prefix PATH : "${lib.makeBinPath [ jre ]}"
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of the bin and libexec scripts
+  ];
 
   meta = {
     description = "Bundle of scripts for using Bio-Formats on the command line with bioformats_package.jar already included";

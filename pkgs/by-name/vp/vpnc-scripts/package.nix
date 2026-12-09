@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchgit,
+  bashNonInteractive,
   coreutils,
   gawk,
   gnugrep,
@@ -23,7 +24,12 @@ stdenv.mkDerivation {
     hash = "sha256-Gbu+UCw6uSXH5pGpzLx9mc8D1/tpRNwfF5h5QdEBbYE=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
+
+  # Shebang of vpnc-script
+  buildInputs = [ bashNonInteractive ];
 
   installPhase = ''
     mkdir -p $out/bin

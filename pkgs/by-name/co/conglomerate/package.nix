@@ -23,9 +23,12 @@ stdenv.mkDerivation {
     hash = "sha256-Inr4b2bxguzkcRQBURObsQQ0Rb3H/Zz6hEzNRd+IX3w=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     makeWrapper
+    perlPackages.perl
   ];
   buildInputs = [
     libminc

@@ -5,6 +5,7 @@
   pnpm_10,
   fetchFromGitHub,
   stdenv,
+  bashNonInteractive,
   makeWrapper,
   nodejs-slim_22,
   python3,
@@ -36,7 +37,12 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-NiptqZ+r8JsH47sapaKPo3D3DojCn6j0g/OXkhmjNuU=";
   };
 
-  buildInputs = [ sqlite ];
+  buildInputs = [
+    bashNonInteractive # Shebangs of node_modules/.bin shims
+    sqlite
+  ];
+
+  strictDeps = true;
 
   nativeBuildInputs = [
     python3

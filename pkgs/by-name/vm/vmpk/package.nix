@@ -18,6 +18,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-5T17gsIyw5SSjPzhnkRzsrnTqLQblKQoY77VWqGRVNs=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
@@ -27,6 +29,8 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    qt6.qtbase
+    qt6.qtsvg # SVG icons
     qt6Packages.drumstick
   ];
 

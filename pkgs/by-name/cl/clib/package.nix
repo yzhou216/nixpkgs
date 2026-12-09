@@ -16,7 +16,14 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-uL8prMk2DrYLjCmZW8DdbCg5FJ5uksT3vIATyOW2ZzY=";
   };
 
+  postPatch = ''
+    substituteInPlace Makefile \
+      --replace-fail '$(shell curl-config' '$(shell ${lib.getExe' (lib.getDev curl) "curl-config"}'
+  '';
+
   makeFlags = [ "PREFIX=$(out)" ];
+
+  strictDeps = true;
 
   buildInputs = [ curl ];
 

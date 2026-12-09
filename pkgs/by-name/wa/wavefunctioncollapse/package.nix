@@ -28,7 +28,8 @@ stdenv.mkDerivation {
     echo "'${mono}/bin/mono' '$out/bin/wavefunctioncollapse.exe' \"\$@\"" >>  "$out/bin/wavefunctioncollapse"
     chmod a+x "$out/bin/wavefunctioncollapse"
   '';
-  buildInputs = [ mono ];
+  strictDeps = true;
+  nativeBuildInputs = [ mono ];
   meta = {
     description = "Generator of bitmaps that are locally similar to the input bitmap";
     homepage = "https://github.com/mxgmn/WaveFunctionCollapse";

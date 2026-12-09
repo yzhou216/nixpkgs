@@ -1,5 +1,6 @@
 {
   asciidoctor,
+  bashNonInteractive,
   fetchFromGitLab,
   lib,
   stdenv,
@@ -9,7 +10,12 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "tapview";
   version = "1.15";
 
+  strictDeps = true;
+
   nativeBuildInputs = [ asciidoctor ];
+
+  # Shebangs of tapview and tapdiffer
+  buildInputs = [ bashNonInteractive ];
 
   src = fetchFromGitLab {
     owner = "esr";

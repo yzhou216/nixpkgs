@@ -43,11 +43,17 @@ stdenv.mkDerivation (finalAttrs: {
     runHook postInstall
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
-    cgreen
+    cgreen # cgreen-runner
     openjdk
     pkg-config
     which
+  ];
+
+  buildInputs = [
+    cgreen # Unit tests include and link it
   ];
 
   meta = {

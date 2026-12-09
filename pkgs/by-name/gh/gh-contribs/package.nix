@@ -1,4 +1,5 @@
 {
+  bashNonInteractive,
   coreutils,
   fetchFromGitHub,
   gh,
@@ -18,9 +19,14 @@ stdenvNoCC.mkDerivation rec {
     hash = "sha256-fqyxq/lpMcLXOYY0MNI5uv8Go2erpg7dEIsEI+ExSVI=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     makeWrapper
   ];
+
+  # Shebang of gh-contribs
+  buildInputs = [ bashNonInteractive ];
 
   installPhase = ''
     install -D -m755 "gh-contribs" "$out/bin/gh-contribs"

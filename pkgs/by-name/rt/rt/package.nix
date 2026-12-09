@@ -27,9 +27,12 @@ stdenv.mkDerivation (finalAttrs: {
     ./override-generated.patch
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     makeWrapper
+    perl # Run by configure and make testdeps
   ];
 
   buildInputs = [

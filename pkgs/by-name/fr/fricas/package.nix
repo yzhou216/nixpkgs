@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   sbcl,
   libx11,
   libxpm,
@@ -23,8 +24,12 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-v4/zVgrwQZ4fnuLXDip164UKsLDzN99KfP2R0URumyE=";
   };
 
+  strictDeps = true;
+
+  nativeBuildInputs = [ sbcl ];
+
   buildInputs = [
-    sbcl
+    bashNonInteractive # Shebangs of fricas, efricas and others
     libx11
     libxpm
     libice

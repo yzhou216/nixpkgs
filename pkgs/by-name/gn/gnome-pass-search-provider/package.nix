@@ -19,9 +19,12 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-AJyfvA7PrBwQROHcczvQjL+UxI/61mRir1HmCr3BwDY=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     python3Packages.wrapPython
     wrapGAppsHook3
+    gobject-introspection # Setup hook for GI_TYPELIB_PATH
   ];
 
   propagatedBuildInputs = [

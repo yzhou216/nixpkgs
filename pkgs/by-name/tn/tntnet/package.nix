@@ -4,6 +4,7 @@
   fetchFromGitHub,
   fetchpatch,
   autoreconfHook,
+  bashNonInteractive,
   cxxtools,
   zlib,
   openssl,
@@ -28,11 +29,14 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of tntnet-project
     cxxtools
     zlib
     openssl

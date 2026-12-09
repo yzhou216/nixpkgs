@@ -24,6 +24,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-K8MHBKtjVV+Mi6L2emG958T3bWDW28ba1Lx5kQOT8I8=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     copyDesktopItems

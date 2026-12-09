@@ -23,12 +23,15 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-RaWU6075PvgxbsH1+Lt/CEDAcl9Vx6kxcZAA/A/Af4o=";
   };
 
+  strictDeps = true;
+
   buildInputs = [ python3 ];
 
   nativeBuildInputs = [
     xmlto
     docbook-xsl-nons
     installShellFiles
+    python3 # Runs ./deheader in checkPhase
   ];
 
   # With upstream Makefile, xmlto is called without "--skip-validation". It

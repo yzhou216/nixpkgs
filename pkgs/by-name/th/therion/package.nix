@@ -48,6 +48,8 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
@@ -56,6 +58,8 @@ stdenv.mkDerivation (finalAttrs: {
     texliveTeTeX
     makeWrapper
     tcl.tclPackageHook
+    tcl # tclsh
+    gettext
   ];
 
   preConfigure = ''
@@ -64,6 +68,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   cmakeFlags = [
     "-DBUILD_THBOOK=OFF"
+    "-DwxWidgets_CONFIG_EXECUTABLE=${lib.getExe' (lib.getDev wxwidgets_3_2) "wx-config"}"
   ];
 
   buildInputs = [

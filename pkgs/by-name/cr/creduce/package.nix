@@ -63,10 +63,13 @@ stdenv.mkDerivation {
         lscpu ${util-linux}/bin/lscpu
     '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     makeWrapper
     llvmPackages.llvm.dev
+    flex
   ];
   buildInputs = [
     # Ensure stdenv's CC is on PATH before clang-unwrapped
@@ -74,7 +77,6 @@ stdenv.mkDerivation {
     # Actual deps:
     llvmPackages.llvm
     llvmPackages.libclang
-    flex
     zlib
   ]
   ++ (with perlPackages; [
@@ -85,6 +87,12 @@ stdenv.mkDerivation {
     RegexpCommon
     TermReadKey
   ]);
+
+  # Paths embedded in the installed creduce script and modules
+  cmakeFlags = [
+    (lib.cmakeFeature "PERL_EXECUTABLE" (lib.getExe perlPackages.perl))
+    (lib.cmakeFeature "CLANG_FORMAT" (lib.getExe' llvmPackages.libclang "clang-format"))
+  ];
 
   postInstall = ''
     wrapProgram $out/bin/creduce --prefix PERL5LIB : "$PERL5LIB"

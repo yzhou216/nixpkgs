@@ -19,12 +19,16 @@ stdenv.mkDerivation {
     hash = "sha256-cKRfmTcyWY2LyxqojTzxD2wnxu5eh3emHi51bhS3gYg=";
   };
 
+  strictDeps = true;
+
   buildInputs = [
     libjpeg
     libpng
     libxml2
     zlib
   ];
+
+  env.XML2_CONFIG = "${lib.getDev libxml2}/bin/xml2-config";
 
   meta = {
     homepage = "https://flam3.com/";

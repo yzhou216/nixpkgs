@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   pass-wayland,
   coreutils,
   gnugrep,
@@ -39,7 +40,12 @@ stdenv.mkDerivation rec {
     sha256 = "sha256-oRGDhr28UQjr+g//fWcLKWXqKSsRUWtdh39UMFSaPfw=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
+
+  # Shebang of wofi-pass
+  buildInputs = [ bashNonInteractive ];
 
   dontBuild = true;
 

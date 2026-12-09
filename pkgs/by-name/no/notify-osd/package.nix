@@ -11,6 +11,7 @@
   makeWrapper,
   gnome-common,
   gsettings-desktop-schemas,
+  gtk3,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -23,10 +24,15 @@ stdenv.mkDerivation (finalAttrs: {
     stripRoot = false;
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
+    glib # GLIB_GSETTINGS
     pkg-config
     makeWrapper
     libtool
+    gnome-common
+    gtk3 # AM_PATH_GTK_3_0
   ];
 
   buildInputs = [
@@ -35,7 +41,6 @@ stdenv.mkDerivation (finalAttrs: {
     libnotify
     dbus-glib
     gsettings-desktop-schemas
-    gnome-common
   ];
 
   env = {

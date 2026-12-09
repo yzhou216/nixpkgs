@@ -3,6 +3,7 @@
   lib,
   fetchFromGitHub,
   makeWrapper,
+  bashNonInteractive,
   ipcalc,
   iproute2,
   util-linux,
@@ -35,10 +36,15 @@ stdenv.mkDerivation (finalAttrs: {
     iproute2
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     makeWrapper
     udevCheckHook
   ];
+
+  # Shebangs of the bin scripts and google_nvme_id
+  buildInputs = [ bashNonInteractive ];
 
   dontConfigure = true;
   dontBuild = true;

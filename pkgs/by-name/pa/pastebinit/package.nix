@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   python3,
   libxslt,
   docbook_xsl,
@@ -23,12 +24,15 @@ stdenv.mkDerivation rec {
     ./use-drv-etc.patch
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     libxslt
     installShellFiles
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of pbput
     (python3.withPackages (p: [ p.distro ]))
   ];
 

@@ -16,6 +16,7 @@ stdenv.mkDerivation {
 
   pname = "tuxclocker-plugins";
 
+  strictDeps = true;
   nativeBuildInputs = [
     gettext
     meson
@@ -28,6 +29,8 @@ stdenv.mkDerivation {
     boost
     libdrm
     openssl
+    # Embedded libpython of the AMD plugin
+    (python3.withPackages (p: [ p.hwdata ]))
   ];
 
   mesonFlags = [

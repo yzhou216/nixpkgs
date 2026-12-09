@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   openssl,
   tcl,
 }:
@@ -15,7 +16,10 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-1mRrYwh54azZsFP/oS9GZn+QcUXymvHfD4J0nvMDKpQ=";
   };
 
+  strictDeps = true;
+
   buildInputs = [
+    bashNonInteractive # Shebangs of autobotchk, botchk and weed
     openssl
     tcl
   ];

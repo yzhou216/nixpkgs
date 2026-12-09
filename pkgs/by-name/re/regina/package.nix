@@ -14,11 +14,18 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-8TcB69VC500PyDsqeHaoErB9IeQ0ACde1lsayGAgS9Q=";
   };
 
+  strictDeps = true;
+
   buildInputs = [ ncurses ];
 
   configureFlags = [
     "--libdir=$(out)/lib"
   ];
+
+  # regina-config runs on the build platform
+  postFixup = ''
+    patchShebangs --build $out/bin/regina-config
+  '';
 
   meta = {
     description = "REXX interpreter";

@@ -11,11 +11,13 @@
   gtk-doc,
   meson,
   ninja,
+  peg,
   pkg-config,
   util-macros,
 
   # runtime
   alsa-lib,
+  bashNonInteractive,
   cairo,
   curl,
   elfutils,
@@ -30,10 +32,10 @@
   libunwind,
   libx11,
   libxext,
+  libxml2,
   libxrandr,
   libxv,
   openssl,
-  peg,
   pciutils,
   procps,
   python3,
@@ -55,6 +57,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-bm6CF8XsonQaWgNK+dN2hHJQ+xug7IM1SmQHybkizGQ=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     bison
     docbook_xsl
@@ -63,17 +67,21 @@ stdenv.mkDerivation (finalAttrs: {
     gtk-doc
     meson
     ninja
+    peg # leg
     pkg-config
+    python3
     util-macros
   ];
 
   buildInputs = [
     alsa-lib
+    bashNonInteractive # Shebang of intel_gpu_abrt
     cairo
     curl
     elfutils
     glib
     gsl
+    gtk-doc # Looked for with pkg-config
     jansson
     json_c
     kmod
@@ -83,10 +91,10 @@ stdenv.mkDerivation (finalAttrs: {
     libunwind
     libx11
     libxext
+    libxml2 # Required by xmlrpc.pc
     libxrandr
     libxv
     openssl
-    peg
     pciutils
     procps
     python3

@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   libseccomp,
   perl,
   which,
@@ -18,7 +19,12 @@ stdenv.mkDerivation {
     sha256 = "0z5arj1kq1xczgrbw1b8m9kicbv3vs9bd32wvgfr4r6ndingsp5m";
   };
 
-  buildInputs = [ libseccomp ];
+  strictDeps = true;
+
+  buildInputs = [
+    bashNonInteractive # Shebang of limit_syscalls_monitor.sh
+    libseccomp
+  ];
 
   installPhase = ''
     mkdir -p $out/bin

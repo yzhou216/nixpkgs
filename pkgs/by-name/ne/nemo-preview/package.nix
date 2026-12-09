@@ -2,6 +2,7 @@
   stdenv,
   lib,
   fetchFromGitHub,
+  bashNonInteractive,
   meson,
   pkg-config,
   ninja,
@@ -32,6 +33,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   sourceRoot = "${finalAttrs.src.name}/nemo-preview";
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     wrapGAppsHook3
     gobject-introspection
@@ -42,6 +45,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of the nemo-preview launcher
     gtk3
     cjs
     gtksourceview4

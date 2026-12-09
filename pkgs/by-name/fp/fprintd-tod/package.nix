@@ -24,17 +24,22 @@
       hash = "sha256-rOTVThHOY/Q2IIu2RGiv26UE2V/JFfWWnfKZQfKl5Mg=";
     };
 
+    strictDeps = true;
+
     nativeBuildInputs = previousAttrs.nativeBuildInputs or [ ] ++ [
-      libpam-wrapper
       python3Packages.python
       python3Packages.pycairo
       python3Packages.dbus-python
       python3Packages.python-dbusmock
       python3Packages.pygobject3
-      gusb
       python3Packages.pypamtest
       gobject-introspection
       libxml2 # for xmllint
+    ];
+
+    buildInputs = previousAttrs.buildInputs or [ ] ++ [
+      libpam-wrapper
+      gusb # Required by libfprint's typelib
     ];
 
     patches = previousAttrs.patches or [ ] ++ [

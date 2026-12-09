@@ -1,5 +1,6 @@
 {
   fetchFromGitHub,
+  bashNonInteractive,
   lib,
   stdenv,
 }:
@@ -14,6 +15,11 @@ stdenv.mkDerivation {
     rev = "354f661e40b358c5916c06957bd6b2c65426f452";
     hash = "sha256-V7rQOy+s9Lzdc+RTA2QGPfyavw4De/qQ+tWrzYtO2qA=";
   };
+
+  strictDeps = true;
+
+  # Shebang of bin/git-cache
+  buildInputs = [ bashNonInteractive ];
 
   dontBuild = true;
 

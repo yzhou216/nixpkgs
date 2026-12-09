@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   writeShellScriptBin,
   fetchurl,
   ant,
@@ -27,6 +28,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-uwShIj06mGCS4BD/2tE69QQp1VwagYdL8wIvlDa/sv8=";
   };
 
+  strictDeps = true;
+
   # note for the future:
   # if you use makeBinaryWrapper, you will trade bash for glibc, the closure will be slightly larger
   nativeBuildInputs = [
@@ -36,6 +39,9 @@ stdenv.mkDerivation (finalAttrs: {
     makeWrapper
     stripJavaArchivesHook
   ];
+
+  # Shebang of abcl
+  buildInputs = [ bashNonInteractive ];
 
   buildPhase = ''
     runHook preBuild

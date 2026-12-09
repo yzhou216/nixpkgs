@@ -46,10 +46,13 @@ stdenv.mkDerivation rec {
     sha256 = "5CKRoY33oh/+azUr9z8F1+KYu04FvOWWf5jujO5ECPE=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     meson
     ninja
+    python3
     vala
     glib
     itstool

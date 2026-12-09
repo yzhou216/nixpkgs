@@ -13,7 +13,14 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-aWETZZ5CZUBiUnSoslEFLMBDBtjuXEKgx2OfOcqQydY=";
   };
 
+  strictDeps = true;
+
   enableParallelBuilding = true;
+
+  # log4cpp-config runs on the build platform
+  postFixup = ''
+    patchShebangs --build $out/bin/log4cpp-config
+  '';
 
   meta = {
     homepage = "https://log4cpp.sourceforge.net/";

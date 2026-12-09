@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitLab,
+  bashNonInteractive,
   meson,
   ninja,
   pkg-config,
@@ -38,6 +39,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-dXu5uN1yMAXSdZQniDCYV6VcLbFw/XXpkkvWrPN0dB4=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     meson
     ninja
@@ -51,6 +54,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of deja-dup-find-fusermount and fusermount
     libsoup_3
     glib
     glib-networking

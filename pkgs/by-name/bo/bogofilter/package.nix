@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   db,
   flex,
   gnugrep,
@@ -30,19 +31,26 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail 'GREP=/bin/grep' 'GREP=${lib.getExe gnugrep}'
   '';
 
-  nativeBuildInputs = [ makeWrapper ];
+  strictDeps = true;
+
+  nativeBuildInputs = [
+    flex
+    makeWrapper
+  ];
 
   buildInputs = [
-    flex
+    bashNonInteractive # Shebangs of bf_compact, bf_copy and bf_tar
     database
   ]
   ++ lib.optional (dbName == "db") perl; # required by bogoupgrade
 
   configureFlags = [
     "--with-database=${dbName}"
-  ];
+  ]
+  ++ lib.optional (dbName == "db") "ac_cv_path_PERL=${lib.getExe perl}";
 
   nativeCheckInputs = [
+    perl
     valgrind
   ];
 

@@ -2,6 +2,7 @@
   stdenvNoCC,
   fetchFromGitHub,
   lib,
+  bashNonInteractive,
   python3,
   xclip,
   libnotify,
@@ -46,7 +47,10 @@ stdenvNoCC.mkDerivation {
       --replace notify-send ${libnotify}/bin/notify-send
   '';
 
+  strictDeps = true;
+
   buildInputs = [
+    bashNonInteractive # Shebang of emojipick
     python3
     xclip
     libnotify

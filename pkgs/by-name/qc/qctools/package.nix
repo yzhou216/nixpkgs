@@ -17,6 +17,8 @@ stdenv.mkDerivation rec {
 
   sourceRoot = "${pname}/Project/QtCreator";
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     libsForQt5.qmake
     libsForQt5.wrapQtAppsHook

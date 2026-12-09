@@ -83,6 +83,15 @@ else
             # from gcc4-cxx threw ended in std::terminate.  Use .init_array,
             # as GCC does from 4.7 on.  The 4.6 branch is closed.
             ./riscv-init-array.patch
+            # GCC 4.6 put the EH table of a function built with
+            # -ffunction-sections, as libstdc++ is, into
+            # .gcc_except_table.<function> outside the COMDAT group of the
+            # function.  When ld dropped a duplicate inline function, its table
+            # stayed behind and referred to the dropped code, which ld rejects
+            # on RISC-V, where the assembler leaves label differences to the
+            # linker, so gcc10 did not link with libstdc++.a.  Backport of the
+            # change of GCC 4.8 that puts the table into the group.
+            ./except-table-comdat.patch
           ]
         else
           [

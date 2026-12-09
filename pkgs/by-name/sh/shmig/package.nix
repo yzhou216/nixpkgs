@@ -25,6 +25,8 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "15ry1d51d6dlzzzhck2x57wrq48vs4n9pp20bv2sz6nk92fva5l5";
   };
 
+  strictDeps = true;
+
   makeFlags = [ "PREFIX=$(out)" ];
 
   postPatch = ''

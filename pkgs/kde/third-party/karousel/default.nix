@@ -25,12 +25,14 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail "build: lint test" "build: test"
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     kpackage
+    kwin # KWin/Script package structure for kpackagetool6
     nodejs
     typescript_5
   ];
-  buildInputs = [ kwin ];
   dontWrapQtApps = true;
 
   installPhase = ''

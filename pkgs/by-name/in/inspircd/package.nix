@@ -69,6 +69,7 @@ in
   stdenv,
   fetchFromGitHub,
   nixosTests,
+  bashNonInteractive,
   perl,
   pkg-config,
   http-parser,
@@ -168,9 +169,14 @@ stdenv.mkDerivation (finalAttrs: {
     "out"
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     perl
     pkg-config
+  ]
+  ++ lib.optionals (lib.elem "mysql" extraModules) [
+    libmysqlclient # mysql_config
   ]
   ++ lib.optionals (lib.elem "pgsql" extraModules) [
     libpq.pg_config
@@ -183,6 +189,7 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   buildInputs = [
+    bashNonInteractive # Shebang of deploy-ssl.sh
     http-parser
     utf8cpp
   ]

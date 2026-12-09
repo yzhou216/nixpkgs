@@ -35,6 +35,8 @@ stdenv.mkDerivation {
     }' configure
   '';
 
+  strictDeps = true;
+
   buildInputs = [
     gmp
     gwenhywfar
@@ -49,6 +51,11 @@ stdenv.mkDerivation {
     pkg-config
     gettext
   ];
+
+  # aqbanking-config runs on the build platform
+  postFixup = ''
+    patchShebangs --build $out/bin/aqbanking-config
+  '';
 
   meta = {
     description = "Interface to banking tasks, file formats and country information";

@@ -43,26 +43,23 @@ stdenv.mkDerivation {
     EOF
   '';
 
-  nativeBuildInputs = [ ed ];
-  buildInputs = [
+  strictDeps = true;
+  nativeBuildInputs = [
+    ed
     perl
     which
   ]
-  ++ (
-    if !stdenv.hostPlatform.isDarwin then
-      [
-        fontconfig
-        freetype # fontsrv uses these
-        libx11
-        libxext
-        libxt
-        xorgproto
-      ]
-    else
-      [
-        DarwinTools
-      ]
-  );
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+    DarwinTools # sw_vers
+  ];
+  buildInputs = lib.optionals (!stdenv.hostPlatform.isDarwin) [
+    fontconfig
+    freetype # fontsrv uses these
+    libx11
+    libxext
+    libxt
+    xorgproto
+  ];
 
   configurePhase = ''
     runHook preConfigure

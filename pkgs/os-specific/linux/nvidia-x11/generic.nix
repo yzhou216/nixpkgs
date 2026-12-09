@@ -36,6 +36,7 @@
   stdenv,
   runCommandLocal,
   patchutils,
+  bashNonInteractive,
   callPackage,
   pkgs,
   pkgsi686Linux,
@@ -207,6 +208,8 @@ stdenv.mkDerivation (finalAttrs: {
   libPath = libPathFor pkgs;
   libPath32 = lib.optionalString i686bundled (libPathFor pkgsi686Linux);
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     libarchive
     jq
@@ -214,6 +217,10 @@ stdenv.mkDerivation (finalAttrs: {
   # NVIDIA has changed the compression format of their driver to zstd since version 530.30.02
   # https://forums.developer.nvidia.com/t/linux-solaris-and-freebsd-driver-530-30-02-beta/244406
   ++ (if (lib.versionAtLeast version "530") then [ zstd ] else [ which ]);
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of nvidia-sleep.sh and lib/systemd/system-sleep/nvidia
+  ];
 
   passthru =
     let

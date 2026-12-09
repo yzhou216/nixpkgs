@@ -50,9 +50,12 @@ stdenv.mkDerivation (finalAttrs: {
     nss
     popt
     nspr
+  ];
+  strictDeps = true;
+  nativeBuildInputs = [
+    pkg-config
     mandoc
   ];
-  nativeBuildInputs = [ pkg-config ];
 
   makeFlags = [ "INSTALLROOT=$(out)" ];
 

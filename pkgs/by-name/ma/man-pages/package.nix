@@ -3,6 +3,7 @@
   stdenv,
   fetchurl,
   directoryListingUpdater,
+  bashNonInteractive,
   gawk,
   groff,
   man,
@@ -34,6 +35,11 @@ stdenv.mkDerivation (finalAttrs: {
     substituteInPlace man/man7/man.7 \
       --replace-fail '.so man7/groff_man.7' '.so ${lib.getMan groff}/share/man/man7/groff_man.7'
   '';
+
+  strictDeps = true;
+
+  # Shebangs of the scripts in the out output
+  buildInputs = [ bashNonInteractive ];
 
   nativeInstallCheckInputs = [
     gawk

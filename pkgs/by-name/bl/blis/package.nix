@@ -37,6 +37,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   inherit blas64;
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     perl
     python3
@@ -58,7 +60,7 @@ stdenv.mkDerivation (finalAttrs: {
   ++ [ withArchitecture ];
 
   postPatch = ''
-    patchShebangs configure build/flatten-headers.py
+    patchShebangs configure build/flatten-headers.py build/mirror-tree.sh build/gen-make-frags/gen-make-frag.sh
   '';
 
   postInstall = ''

@@ -21,6 +21,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     hash = "sha256-LgGbe3/8CoD9HGbk4sAJOH1YbB+bkQuzJufrb3m97+8=";
   };
 
+  strictDeps = true;
+
   buildInputs = [ php84 ];
 
   nativeBuildInputs = [

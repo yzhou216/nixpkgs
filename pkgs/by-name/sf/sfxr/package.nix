@@ -30,6 +30,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   postPatch = ''
     substituteInPlace Makefile --replace "usr/" ""
+    substituteInPlace Makefile --replace-fail "sdl-config" "${lib.getExe' SDL "sdl-config"}"
     substituteInPlace sdlkit.h --replace \
       "/usr/share/sfxr/sfxr.bmp" \
       "$out/share/sfxr/sfxr.bmp"
@@ -42,16 +43,18 @@ stdenv.mkDerivation (finalAttrs: {
       "$out/share/sfxr/ld48.tga"
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     desktop-file-utils
+    wrapGAppsHook3
   ];
 
   buildInputs = [
     SDL
     gtk3
     gsettings-desktop-schemas
-    wrapGAppsHook3
   ];
 
   makeFlags = [ "DESTDIR=$(out)" ];

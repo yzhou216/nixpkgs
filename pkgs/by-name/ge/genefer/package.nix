@@ -21,6 +21,7 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   enableParallelBuilding = true;
+  strictDeps = true;
   buildInputs = [
     gmp
     ocl-icd
@@ -43,8 +44,10 @@ stdenv.mkDerivation (finalAttrs: {
   makefile = if stdenv.hostPlatform.isAarch64 then "Makefile_linuxARM64" else "Makefile_linux64";
 
   makeFlags = [
-    "-C genefer"
-    "-f ${finalAttrs.makefile}"
+    "-C"
+    "genefer"
+    "-f"
+    finalAttrs.makefile
   ];
 
   installPhase =

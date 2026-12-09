@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   getopt,
   ip2location-c,
   openssl,
@@ -22,7 +23,14 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-+u+7XdW0bS3nE5djdy7I1/NHZdXU9QKukZAvTkWsCK0=";
   };
 
+  strictDeps = true;
+
+  nativeBuildInputs = [
+    perl
+  ];
+
   buildInputs = [
+    bashNonInteractive # Shebangs of share/ipv6calc/tools/*.sh
     libmaxminddb
     geolite-legacy
     getopt

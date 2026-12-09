@@ -48,9 +48,12 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-1mPeiey0hbJmg5k9R06wnDIGDDxbOfRixQ0zoFa4zYA=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
+    python312 # pybind11 queries the interpreter for its configuration
   ];
 
   buildInputs = [

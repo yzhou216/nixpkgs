@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchzip,
+  bashNonInteractive,
   jdk,
   makeWrapper,
 }:
@@ -15,7 +16,13 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-LzmROgzHnUZaK6uKxMUoM9/3q1wmBDlU0THfOOdUgcY=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
+
+  buildInputs = [
+    bashNonInteractive # Shebang of asciidoctorj
+  ];
 
   installPhase = ''
     rm bin/asciidoctorj.bat

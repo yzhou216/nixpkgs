@@ -16,7 +16,12 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-1XxexDAwsx7rYgtMjkfWK/COq0lF2+qw4JTxDIRHv5M=";
   };
 
-  nativeBuildInputs = [ pkg-config ];
+  strictDeps = true;
+
+  nativeBuildInputs = [
+    pkg-config
+    python3
+  ];
   buildInputs = [ python3 ];
 
   enableParallelBuilding = true;

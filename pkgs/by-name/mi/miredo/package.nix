@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   net-tools,
   iproute2,
   judy,
@@ -11,7 +12,12 @@ stdenv.mkDerivation (finalAttrs: {
   version = "1.2.6";
   pname = "miredo";
 
-  buildInputs = [ judy ];
+  strictDeps = true;
+
+  buildInputs = [
+    bashNonInteractive # Shebang of client-hook
+    judy
+  ];
 
   src = fetchurl {
     url = "https://www.remlab.net/files/miredo/miredo-${finalAttrs.version}.tar.xz";

@@ -26,6 +26,8 @@ stdenv.mkDerivation (finalAttrs: {
     fetchSubmodules = true;
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     copyDesktopItems
@@ -43,7 +45,8 @@ stdenv.mkDerivation (finalAttrs: {
   enableParallelBuilding = true;
 
   makeFlags = [
-    "-C Builds/LinuxMakefile"
+    "-C"
+    "Builds/LinuxMakefile"
     "CONFIG=Release"
     # Specify targets by hand, because it tries to build VST by default,
     # even though it's not supported in JUCE anymore

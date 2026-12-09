@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -12,6 +13,11 @@ stdenv.mkDerivation (finalAttrs: {
     url = "https://sg.danny.cz/sg/p/sdparm-${finalAttrs.version}.tar.xz";
     sha256 = "sha256-xMnvr9vrZi4vlxJwfsSQkyvU0BC7ESmueplSZUburb4=";
   };
+
+  strictDeps = true;
+
+  # Shebangs of bin/sas_disk_blink and bin/scsi_ch_swp
+  buildInputs = [ bashNonInteractive ];
 
   outputs = [
     "out"

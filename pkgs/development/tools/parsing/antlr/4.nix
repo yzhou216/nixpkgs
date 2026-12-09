@@ -43,6 +43,8 @@ let
           sha256 = jarSha256;
         };
 
+        strictDeps = true;
+
         dontUnpack = true;
 
         installPhase = ''

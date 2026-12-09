@@ -15,6 +15,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-vZrsMPhuu+xPVAww04nKyoOl7k0upvpIaxeMrCikDio=";
   };
 
+  strictDeps = true;
+
   dontBuild = true;
 
   installPhase = ''

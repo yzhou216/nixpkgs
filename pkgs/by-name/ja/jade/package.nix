@@ -22,7 +22,9 @@ stdenv.mkDerivation rec {
 
   patches = [ patchsrc ];
 
-  buildInputs = [ gnum4 ];
+  strictDeps = true;
+
+  nativeBuildInputs = [ gnum4 ];
 
   env.NIX_CFLAGS_COMPILE = "-Wno-deprecated";
 

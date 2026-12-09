@@ -2,6 +2,7 @@
   stdenv,
   lib,
   fetchFromGitHub,
+  bashNonInteractive,
   tmux,
   installShellFiles,
 }:
@@ -17,7 +18,12 @@ stdenv.mkDerivation {
     sha256 = "1y962nzvs7sf720pl3wa582l6irxc8vavd0gp4ag4243b2gs4qvm";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ installShellFiles ];
+
+  # Shebang of bin/wemux
+  buildInputs = [ bashNonInteractive ];
 
   installPhase = ''
     runHook preInstall

@@ -23,7 +23,11 @@ stdenv.mkDerivation (
   {
     name = "chicken-${name}";
     propagatedBuildInputs = buildInputs;
-    nativeBuildInputs = [ makeWrapper ];
+    strictDeps = true;
+    nativeBuildInputs = [
+      chicken # chicken-install and csc
+      makeWrapper
+    ];
     buildInputs = [ chicken ];
 
     env = {

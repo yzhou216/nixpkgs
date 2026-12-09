@@ -1,4 +1,5 @@
 {
+  bashNonInteractive,
   bison,
   buildPackages,
   curl,
@@ -14,6 +15,8 @@
   texinfo,
   unzip,
   which,
+  zlib,
+  zstd,
 }:
 
 let
@@ -48,19 +51,25 @@ stdenv.mkDerivation rec {
 
   env.NIX_CFLAGS_COMPILE = "-std=gnu89";
 
-  nativeBuildInputs = [
-    makeWrapper
-  ];
+  strictDeps = true;
 
-  buildInputs = [
+  nativeBuildInputs = [
     bison
     curl
     file
     flex
+    makeWrapper
     perl
     texinfo
     unzip
     which
+  ];
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of fixinc.sh, mkheaders and mkinstalldirs
+    flex # libfl for ar and ranlib
+    zlib # Checked by the build script, linked by gcc
+    zstd # LTO compression in gcc
   ];
 
   hardeningDisable = [ "format" ];

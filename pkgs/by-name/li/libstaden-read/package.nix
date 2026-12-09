@@ -31,6 +31,7 @@ stdenv.mkDerivation (finalAttrs: {
     xz
     zlib
   ];
+  strictDeps = true;
   nativeBuildInputs = [ autoreconfHook ];
 
   # autoreconfHook does not descend into htscodecs folder
@@ -38,6 +39,11 @@ stdenv.mkDerivation (finalAttrs: {
     pushd ./htscodecs
     autoreconf --install --force --verbose
     pushd
+  '';
+
+  # io_lib-config runs on the build platform
+  postFixup = ''
+    patchShebangs --build $out/bin/io_lib-config
   '';
 
   meta = {

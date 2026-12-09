@@ -13,6 +13,7 @@
   liburcu,
   nixosTests,
   python3,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -37,6 +38,8 @@ stdenv.mkDerivation (finalAttrs: {
     "man"
   ];
 
+  strictDeps = true;
+
   depsBuildBuild = [ buildPackages.stdenv.cc ];
   nativeBuildInputs = [
     autoreconfHook
@@ -46,6 +49,7 @@ stdenv.mkDerivation (finalAttrs: {
     liburcu # required by crc32selftest
   ];
   buildInputs = [
+    bashNonInteractive # Shebangs of fsck.xfs, xfs_admin, xfs_scrub_fail and other scripts
     readline
     icu
     inih

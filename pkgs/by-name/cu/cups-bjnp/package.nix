@@ -14,10 +14,17 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-yRSy/Z2OJs4i8t9iRNne/uwx7ppTYPcj7ss7APIWhQA=";
   };
 
+  postPatch = ''
+    substituteInPlace configure \
+      --replace-fail '`cups-config' '`${lib.getExe' (lib.getDev cups) "cups-config"}'
+  '';
+
   preConfigure = ''
     mkdir -p $out/lib/cups/backend
     configureFlags="--with-cupsbackenddir=$out/lib/cups/backend"
   '';
+
+  strictDeps = true;
 
   buildInputs = [ cups ];
 

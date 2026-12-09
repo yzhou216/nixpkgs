@@ -28,6 +28,8 @@ stdenv.mkDerivation {
       --replace /usr/lib/qtspim/qtspim.png qtspim
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     libsForQt5.wrapQtAppsHook
     libsForQt5.qttools

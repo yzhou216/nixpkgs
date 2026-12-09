@@ -13,7 +13,9 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-9/shOxoKwJ4uDTHmvXqhemgy3W+GUCmoqFm5e1t3W0M=";
   };
 
-  buildInputs = [ mitschemeX11 ];
+  strictDeps = true;
+
+  nativeBuildInputs = [ mitschemeX11 ];
 
   configurePhase = ''
     runHook preConfigure

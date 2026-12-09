@@ -2,6 +2,7 @@
   stdenvNoCC,
   lib,
   fetchFromGitHub,
+  bashNonInteractive,
   ffmpeg-full,
   xdotool,
   slop,
@@ -27,7 +28,12 @@ stdenvNoCC.mkDerivation rec {
 
   installFlags = [ "PREFIX=${placeholder "out"}" ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
+
+  # Shebang of giph
+  buildInputs = [ bashNonInteractive ];
 
   postInstall = ''
     wrapProgram $out/bin/giph \

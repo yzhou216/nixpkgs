@@ -3,6 +3,7 @@
   lib,
   fetchurl,
   buildPackages,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -14,7 +15,12 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-N9ht5oJUO6VlXAOQfCiIwtZvKaBpndDZUffTJ7RnjSg=";
   };
 
+  strictDeps = true;
+
   depsBuildBuild = [ buildPackages.stdenv.cc ];
+
+  # Shebang of wfindent
+  buildInputs = [ bashNonInteractive ];
 
   enableParallelBuilding = true;
 

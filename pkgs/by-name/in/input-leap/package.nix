@@ -37,6 +37,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   patches = [ ./macos-no-dmg.patch ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     cmake

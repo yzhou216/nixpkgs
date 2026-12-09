@@ -31,6 +31,8 @@ stdenv.mkDerivation (finalAttrs: {
     substituteInPlace src/CMakeLists.txt --replace-fail plutil echo
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     doxygen

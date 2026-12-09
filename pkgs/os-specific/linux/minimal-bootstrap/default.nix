@@ -563,9 +563,14 @@ lib.makeScope
           gcc-unwrapped = gcc-glibc-unwrapped;
           libc = glibc;
           targetPlatform = hostPlatform;
-          # The dynamic linker of glibc has another name on AArch64
+          # The dynamic linker of glibc has another name on AArch64 and RISC-V
           dynamicLinkerGlob = "${glibc}/lib/${
-            if hostPlatform.isAarch64 then "ld-linux-aarch64.so.1" else "ld-linux*.so.2"
+            if hostPlatform.isAarch64 then
+              "ld-linux-aarch64.so.1"
+            else if hostPlatform.isRiscV64 then
+              "ld-linux-riscv64-lp64d.so.1"
+            else
+              "ld-linux*.so.2"
           }";
           staticLibgcc = true;
         };

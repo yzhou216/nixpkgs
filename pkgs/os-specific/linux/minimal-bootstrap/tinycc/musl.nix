@@ -62,6 +62,11 @@ let
     # as when gawk builds its extensions.  Not for upstream, which links
     # dynamically by default.
     ./shared-dynamic.patch
+    # On RISC-V, libtcc1.a does long double arithmetic in software and calls
+    # memcpy and memmove, which a static link then lacks: a program that only
+    # calls strtold fails to link, so configure finds no strtold.  Not
+    # upstream yet.
+    ./libc-after-libtcc1.patch
   ];
 
   meta = {

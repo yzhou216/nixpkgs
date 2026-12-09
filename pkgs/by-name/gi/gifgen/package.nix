@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   ffmpeg,
   makeWrapper,
 }:
@@ -17,9 +18,14 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-ni9RL4LyMejmu8vm5HC8WSTqAPQMBQNRDOZ4ZfvrkSU=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     makeWrapper
   ];
+
+  # Shebang of gifgen
+  buildInputs = [ bashNonInteractive ];
 
   installPhase = ''
     runHook preInstall

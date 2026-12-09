@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   polyml,
   fetchFromGitHub,
   graphviz,
@@ -35,13 +36,21 @@ stdenv.mkDerivation {
     hash = "sha256-esgqSlQ4M2DLNu02aALetuPJYsV/1RSEv65tEeVNno0=";
   };
 
+  strictDeps = true;
+
+  nativeBuildInputs = [
+    polyml # Builds the heap image
+    graphviz # dot, looked up in PATH by smart-configure
+  ]
+  ++ lib.optional useMlton mlton;
+
   buildInputs = [
+    bashNonInteractive # Shebangs of bin/hol and bin/hol.bare
     polyml
     graphviz
     fontconfig
     liberation_ttf
-  ]
-  ++ lib.optional useMlton mlton;
+  ];
 
   enableParallelBuilding = true;
 

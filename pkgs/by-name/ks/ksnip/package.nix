@@ -23,14 +23,16 @@ stdenv.mkDerivation (finalAttrs: {
     "-DQT_FIND_PRIVATE_MODULES=ON"
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
-    kdePackages.extra-cmake-modules
     qt6.wrapQtAppsHook
     qt6.qttools
   ];
 
   buildInputs = [
+    kdePackages.extra-cmake-modules
     kdePackages.kcolorpicker
     kdePackages.kimageannotator
     qt6.qtsvg

@@ -44,7 +44,10 @@ stdenv.mkDerivation (finalAttrs: {
     stdenv.cc.cc.lib
     glib
     libsecret
+    bash # Shebangs of the bundled node_modules scripts
   ];
+
+  strictDeps = true;
   sourceRoot = "package";
   dontStrip = true;
   # computer.node requires GUI/media libraries (X11, pipewire, libei, libjpeg,

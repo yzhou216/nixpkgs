@@ -3,6 +3,7 @@
   stdenv,
   fetchurl,
   bash,
+  bashNonInteractive,
   btrfs-progs,
   openssh,
   perl,
@@ -26,12 +27,15 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "f1PPVaAHVwyd5aHE+UbKc3L61eBXyLHJ16/CF2zDLNM=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     asciidoctor
     makeWrapper
   ];
 
   buildInputs = with perlPackages; [
+    bashNonInteractive # Shebangs of btrbk-mail, btrbk-verify and ssh_filter_btrbk.sh
     perl
     DateCalc
   ];

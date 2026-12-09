@@ -3,6 +3,7 @@
   stdenv,
   fetchurl,
 
+  bashNonInteractive,
   libiconvReal,
   libz,
   lz4,
@@ -31,6 +32,8 @@ stdenv.mkDerivation (finalAttrs: {
     inherit (manifest.minimal) sha256;
   };
 
+  strictDeps = true;
+
   buildInputs = [
     libiconvReal
     libz
@@ -38,7 +41,9 @@ stdenv.mkDerivation (finalAttrs: {
     ncurses
     openssl
     sqlite.out
-  ];
+  ]
+  # Shebang of the raco launcher
+  ++ lib.optional (lib.meta.availableOn stdenv.hostPlatform bashNonInteractive) bashNonInteractive;
 
   preConfigure =
     /*

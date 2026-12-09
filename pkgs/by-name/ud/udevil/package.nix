@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   acl,
+  bashNonInteractive,
   glib,
   intltool,
   pkg-config,
@@ -21,12 +22,15 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-TTW2gPa4ND6ILq4yxKEL07AQpSqfiEo66S72lVEmpFk=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     intltool
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of devmon
     glib
     udev
   ];

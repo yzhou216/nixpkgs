@@ -4,6 +4,7 @@
   fetchpatch,
   lib,
   pkg-config,
+  bashNonInteractive,
   util-linux,
   libcap,
   libtirpc,
@@ -61,6 +62,8 @@ stdenv.mkDerivation (finalAttrs: {
     "man"
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     buildPackages.stdenv.cc
@@ -69,6 +72,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of start-statd
     libtirpc
     libcap
     libevent

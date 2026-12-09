@@ -34,6 +34,8 @@ stdenv.mkDerivation rec {
     fetchSubmodules = true;
   };
 
+  strictDeps = true;
+
   buildInputs = [
     libtoxcore
     dbus
@@ -67,7 +69,7 @@ stdenv.mkDerivation rec {
   '';
 
   doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
-  nativeCheckInputs = [ check ];
+  checkInputs = [ check ];
 
   meta = {
     description = "Lightweight Tox client";

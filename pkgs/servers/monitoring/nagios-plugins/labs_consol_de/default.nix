@@ -29,6 +29,11 @@ let
         makeWrapper
       ];
 
+      # Interpreter written into the plugin shebangs
+      configureFlags = [ "--with-perl=${lib.getExe perlPackages.perl}" ];
+
+      strictDeps = true;
+
       postPatch = ''
         substituteInPlace plugins-scripts/Makefile.am \
           --replace-fail /bin/cat  ${lib.getExe' coreutils "cat"} \

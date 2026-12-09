@@ -11,6 +11,7 @@
   copyDesktopItems,
   desktopToDarwinBundle,
   xcbuild,
+  bashNonInteractive,
   protobuf_21,
   ghidra-extensions,
   python3,
@@ -110,6 +111,8 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     gradle
     unzip
@@ -122,6 +125,10 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     xcbuild
     desktopToDarwinBundle
+  ];
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of ghidraRun and the support and debugger launcher scripts
   ];
 
   dontStrip = true;

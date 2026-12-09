@@ -57,6 +57,8 @@ stdenv.mkDerivation (finalAttrs: {
     fetchSubmodules = true;
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     asciidoctor
     autoreconfHook
@@ -66,14 +68,14 @@ stdenv.mkDerivation (finalAttrs: {
     findutils
     gettext
     git
+    glib # gdbus-codegen
     (lib.getBin libxslt)
     nodejs
     openssl
-    pam
     pkg-config
+    python3Packages.pip
     python3Packages.setuptools
     removeReferencesTo
-    systemdLibs
     xmlto
   ];
 
@@ -84,10 +86,11 @@ stdenv.mkDerivation (finalAttrs: {
     json-glib
     krb5
     libssh
+    pam
     polkit
+    systemdLibs
     udev
     python3Packages.pygobject3
-    python3Packages.pip
     bashInteractive
   ];
 

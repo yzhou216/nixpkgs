@@ -72,6 +72,7 @@ freecad-utils.makeCustomizable (
       fetchSubmodules = true;
     };
 
+    strictDeps = true;
     nativeBuildInputs = [
       cmake
       ninja
@@ -79,6 +80,7 @@ freecad-utils.makeCustomizable (
       swig
       doxygen
       qt6.wrapQtAppsHook
+      python3Packages.python # Python3_EXECUTABLE; configure imports pivy, PySide6 and matplotlib
     ];
 
     buildInputs = [

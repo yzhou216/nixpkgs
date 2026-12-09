@@ -11,6 +11,7 @@
   nodejs-slim_24,
   pkg-config,
 
+  bashNonInteractive,
   vips,
   sqlite,
 
@@ -46,6 +47,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-N53GctXhKH04rO+N8Tshln6bU+QuOyZPEuJf8hC0wHk=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     yarnConfigHook'
     yarnBuildHook
@@ -57,6 +60,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of scripts in node_modules such as open/xdg-open
     vips
     sqlite
   ];

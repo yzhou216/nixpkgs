@@ -27,7 +27,12 @@ stdenv.mkDerivation (
 
     pname = "akku-${pname}";
     propagatedBuildInputs = buildInputs;
-    buildInputs = [ ];
+    buildInputs = [
+      # patchShebangs bakes the scheme-script interpreter into the installed
+      # scripts and looks it up in HOST_PATH under strictDeps; chez is also in
+      # nativeBuildInputs to run the tests.
+      chez
+    ];
     nativeBuildInputs = [
       makeWrapper
       akku
@@ -35,6 +40,9 @@ stdenv.mkDerivation (
       chibi
     ]
     ++ nativeBuildInputs;
+
+    strictDeps = true;
+
     buildPhase = ''
       runHook preBuild
 

@@ -2,6 +2,7 @@
   lib,
   stdenvNoCC,
   fetchFromGitHub,
+  bashNonInteractive,
   makeWrapper,
   nix-update-script,
   coreutils,
@@ -27,6 +28,7 @@ let
 in
 stdenvNoCC.mkDerivation (finalAttrs: {
   __structuredAttrs = true;
+  strictDeps = true;
 
   pname = "tfenv";
   version = "3.2.2";
@@ -39,6 +41,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   };
 
   nativeBuildInputs = [ makeWrapper ];
+
+  # Shebangs of the bin, lib and libexec scripts
+  buildInputs = [ bashNonInteractive ];
 
   dontConfigure = true;
   dontBuild = true;

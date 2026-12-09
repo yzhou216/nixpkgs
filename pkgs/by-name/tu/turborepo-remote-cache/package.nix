@@ -1,6 +1,7 @@
 {
   lib,
   stdenvNoCC,
+  bashNonInteractive,
   nodejs-slim_24,
   pnpm_10,
   pnpmConfigHook,
@@ -29,6 +30,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     hash = "sha256-v1pU+MnWdBI73vdJfb/h31bYKlM6ZjxoDh4bSjORVSc=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     nodejs-slim_24
     pnpmConfigHook
@@ -36,6 +39,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     jq
     makeWrapper
   ];
+
+  # Shebangs of the node_modules/.bin shims
+  buildInputs = [ bashNonInteractive ];
 
   postPatch = ''
     # Replace build script to skip linting

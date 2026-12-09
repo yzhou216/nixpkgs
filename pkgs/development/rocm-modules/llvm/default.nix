@@ -184,6 +184,7 @@ let
         passthru.linked = linked;
         inherit linkPaths;
         __structuredAttrs = true;
+        strictDeps = true;
         # TODO(@LunNova): Try to use --sysroot with clang in its original location instead of
         # relying on copying the binary?
         # $clang/bin/clang++ --sysroot=$rocm-toolchain is not equivalent

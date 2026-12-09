@@ -4,6 +4,7 @@
   fetchFromGitHub,
   writeShellScriptBin,
   autoreconfHook,
+  bashNonInteractive,
   libtool,
   makeBinaryWrapper,
   coreutils,
@@ -109,6 +110,17 @@ stdenv.mkDerivation (finalAttrs: {
 
   enableParallelBuilding = true;
 
+  # Runtime programs located by configure through PATH
+  configureFlags = [
+    "ac_cv_path_PERLV_PATH=${getExe perl}"
+    "ac_cv_path_EXPECT_PATH=${getExe expect}"
+    "ac_cv_path_RSH=${lib.getExe' telnet' "rsh"}"
+    "ac_cv_path_SSH=${lib.getExe' openssh "ssh"}"
+    "ac_cv_path_TELNET=${lib.getExe' telnet' "telnet"}"
+  ];
+
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     libtool
@@ -117,6 +129,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of installed sh scripts
     expect
     openssh
     perl

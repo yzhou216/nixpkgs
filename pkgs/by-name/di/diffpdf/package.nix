@@ -23,6 +23,8 @@ stdenv.mkDerivation rec {
     ./fix_path_poppler_qt5.patch
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     libsForQt5.qmake
     libsForQt5.qttools

@@ -86,7 +86,11 @@ stdenv.mkDerivation rec {
     libzip
     libhdhomerun
   ];
+
+  strictDeps = true;
+
   nativeBuildInputs = [
+    perl # pod2man
     pkg-config
     which
     yasm

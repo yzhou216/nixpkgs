@@ -5,6 +5,7 @@
   pkgsi686Linux,
   fetchFromGitHub,
   fetchurl,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation rec {
@@ -26,7 +27,10 @@ stdenv.mkDerivation rec {
   buildInputs = [
     pkgsi686Linux.curl
     stdenv_32bit
+    bashNonInteractive # Shebang of opt/red/system/tests/run-all.sh
   ];
+
+  strictDeps = true;
 
   r2 = "./rebol/releases/rebol-core/rebol";
 

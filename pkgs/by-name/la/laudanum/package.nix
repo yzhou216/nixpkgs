@@ -15,6 +15,8 @@ stdenvNoCC.mkDerivation {
     hash = "sha256-Od/ciCQ5QM4b/u9nizHosj/zte2pdifO8IDZkrcmIeI=";
   };
 
+  strictDeps = true;
+
   installPhase = ''
     runHook preInstall
     mkdir -p $out/share/laudanum

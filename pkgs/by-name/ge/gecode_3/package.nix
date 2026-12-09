@@ -3,6 +3,7 @@
   stdenv,
   fetchurl,
   fetchpatch,
+  bashNonInteractive,
   perl,
 }:
 
@@ -29,7 +30,12 @@ stdenv.mkDerivation rec {
       --replace "register " ""
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [ perl ];
+
+  # Shebang of mzn-gecode
+  buildInputs = [ bashNonInteractive ];
 
   preConfigure = "patchShebangs configure";
 

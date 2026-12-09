@@ -24,6 +24,7 @@ stdenv.mkDerivation (finalAttrs: {
     yarnLock = "${finalAttrs.src}/yarn.lock";
     hash = "sha256-FZd/dSvb69YU41djXdGg7KI5ocgYfpOHXOjfKAg36/w=";
   };
+  strictDeps = true;
   nativeBuildInputs = [
     yarnConfigHook
     yarnInstallHook

@@ -32,6 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
     ninja
     pkg-config
     python3
+    scdoc # for the man pages
   ]
   ++ lib.optionals luaSupport [
     lua5_3
@@ -42,7 +43,6 @@ stdenv.mkDerivation (finalAttrs: {
     openssl
     zlib
     zstd
-    scdoc
     cmocka
   ]
   ++ lib.optional luaSupport lua5_3;

@@ -28,7 +28,10 @@ stdenv.mkDerivation (finalAttrs: {
 
   configureFlags = [
     (lib.enableFeature (!stdenv.hostPlatform.isDarwin) "sdltest")
+    "SDL_CONFIG=${lib.getExe' (lib.getDev SDL) "sdl-config"}"
   ];
+
+  strictDeps = true;
 
   buildInputs = [
     SDL

@@ -24,7 +24,12 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-3ulWbAOtYujaymN50u7buvnBdtYMEAe8Ji3arvPUH/s=";
   };
 
-  nativeBuildInputs = [ git ];
+  strictDeps = true;
+
+  nativeBuildInputs = [
+    beamPackages.erlang # erlc
+    git
+  ];
   buildInputs = [
     beamPackages.erlang
     cl

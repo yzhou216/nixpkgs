@@ -22,7 +22,10 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-2pXR9U2tTBd0lyeQ3BjnXW+Ne9aUQg/+rnpmYPPG06A=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
+    ncurses # tic
     pkg-config
   ];
   buildInputs = [
@@ -30,7 +33,6 @@ stdenv.mkDerivation (finalAttrs: {
     libx11
     libxext
     libxft
-    ncurses
   ];
 
   installFlags = [

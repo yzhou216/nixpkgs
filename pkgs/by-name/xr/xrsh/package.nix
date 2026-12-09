@@ -22,6 +22,8 @@ stdenv.mkDerivation {
 
   dontBuild = true;
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     makeWrapper
   ];

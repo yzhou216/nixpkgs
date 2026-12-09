@@ -62,6 +62,7 @@ in
   releaseRev = v: "v${v}";
 
   mlPlugin = true;
+  strictDeps = true;
   buildInputs = with coq.ocamlPackages; [
     ocaml
     findlib
@@ -85,7 +86,7 @@ in
   (
     o:
     lib.optionalAttrs (o.version != "dev" && lib.versions.isLe "1.0+9.0" o.version) {
-      nativeBuildInputs = [ autoreconfHook ];
+      nativeBuildInputs = o.nativeBuildInputs ++ [ autoreconfHook ];
 
       # dpd_compute.ml uses deprecated Pervasives.compare
       # Versions prior to 0.6.5 do not have the WARN_ERR build flag

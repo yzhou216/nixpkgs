@@ -4,6 +4,7 @@
   fetchFromGitHub,
   makeWrapper,
   bash,
+  bashNonInteractive,
   docker,
 }:
 
@@ -18,7 +19,12 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-nalBD4RCOFyZrNjuuK5leqHfolBvIZ0YMtSTO744Zqs=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
+
+  # Shebang of vackup
+  buildInputs = [ bashNonInteractive ];
 
   patchPhase = ''
     substituteInPlace vackup --replace-fail "/bin/bash" "${lib.getExe bash}"

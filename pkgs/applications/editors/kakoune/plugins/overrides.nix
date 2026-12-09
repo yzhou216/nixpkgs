@@ -8,6 +8,7 @@
   kakoune-lsp,
   parinfer-rust,
   rep,
+  bashNonInteractive,
   fzf,
   git,
   guile,
@@ -30,6 +31,13 @@ self: super: {
       hash = "sha256-t/FmcZr0WTNNnn0VS2w7xXqc8r1rR07OfXiqx2mWVgA=";
     };
     meta.homepage = "https://gitlab.com/FlyingWombat/case.kak";
+  };
+
+  connect-kak = super.connect-kak.overrideAttrs {
+    strictDeps = true;
+
+    # Shebangs of kak-shell, kak-desktop and the connect commands
+    buildInputs = [ bashNonInteractive ];
   };
 
   fzf-kak = super.fzf-kak.overrideAttrs (oldAttrs: {
@@ -89,6 +97,11 @@ self: super: {
       rev = "v${finalAttrs.version}";
       sha256 = "1rz6pr786slnf1a78m3sj09axr4d2lb5rg7sfa4mfg1zcjh06ps6";
     };
+
+    strictDeps = true;
+
+    # Shebang of bin/edit-client
+    buildInputs = [ bashNonInteractive ];
 
     installPhase = ''
       mkdir -p $out/bin $out/share/kak/autoload/plugins/

@@ -22,6 +22,12 @@
 }:
 let
   lua = lua5_5;
+  python = python3.withPackages (
+    pypkgs: with pypkgs; [
+      pygobject3
+      (toPythonModule ibus)
+    ]
+  );
 in
 
 stdenv.mkDerivation rec {
@@ -41,7 +47,11 @@ stdenv.mkDerivation rec {
     gobject-introspection.setupHook
     pkg-config
     wrapGAppsHook3
+    sqlite # Configure runs sqlite3
+    python # Configure imports gi
   ];
+
+  strictDeps = true;
 
   configureFlags = [
     "--enable-cloud-input-mode"
@@ -53,12 +63,7 @@ stdenv.mkDerivation rec {
     glib
     sqlite
     libpinyin
-    (python3.withPackages (
-      pypkgs: with pypkgs; [
-        pygobject3
-        (toPythonModule ibus)
-      ]
-    ))
+    python
     gtk3
     db
     lua

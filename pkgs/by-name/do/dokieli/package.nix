@@ -59,6 +59,8 @@ stdenv.mkDerivation (finalAttrs: {
     runHook postInstall
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     makeWrapper
     yarn-berry

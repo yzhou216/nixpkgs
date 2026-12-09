@@ -58,10 +58,13 @@ stdenv.mkDerivation rec {
   ++ lib.optional stdenv.hostPlatform.isLinux libcec
   ++ lib.optional withRPiDispmanx libraspberrypi;
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     gitMinimal
     libsForQt5.wrapQtAppsHook
+    python3 # Runs the JSON schema checks
   ]
   ++ lib.optional stdenv.hostPlatform.isDarwin perl; # for macos bundle
 

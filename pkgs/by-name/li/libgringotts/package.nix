@@ -18,6 +18,14 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "1ldz1lyl1aml5ci1mpnys8dg6n7khpcs4zpycak3spcpgdsnypm7";
   };
 
+  # Configure runs libmcrypt-config from PATH
+  postPatch = ''
+    substituteInPlace configure \
+      --replace-fail "libmcrypt-config" "${lib.getExe libmcrypt}"
+  '';
+
+  strictDeps = true;
+
   nativeBuildInputs = [ pkg-config ];
   buildInputs = [
     zlib

@@ -1,6 +1,7 @@
 {
   alsa-lib,
   autoPatchelfHook,
+  bashNonInteractive,
   darwin,
   fetchzip,
   gtk2,
@@ -67,7 +68,10 @@ stdenv.mkDerivation (finalAttrs: {
     alsa-lib
     gtk3
     libgbm
+    bashNonInteractive # Shebangs of the bundled node_modules scripts
   ];
+
+  strictDeps = true;
 
   runtimeDependencies = lib.optional stdenv.hostPlatform.isLinux (lib.getLib udev);
 

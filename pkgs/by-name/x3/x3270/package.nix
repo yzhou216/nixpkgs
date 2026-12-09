@@ -67,6 +67,8 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [
     m4
     python3
+    bdftopcf # Build-time font compiler
+    mkfontdir
   ];
   buildInputs = [
     expat
@@ -90,6 +92,8 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     libiconv
   ];
+
+  strictDeps = true;
 
   meta = {
     description = "IBM 3270 terminal emulator for the X Window System";

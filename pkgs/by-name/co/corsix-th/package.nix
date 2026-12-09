@@ -36,6 +36,8 @@ stdenv.mkDerivation (finalAttrs: {
     ./darwin-cmake-no-fixup-bundle.patch
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     doxygen
@@ -69,6 +71,7 @@ stdenv.mkDerivation (finalAttrs: {
   cmakeFlags = [
     "-Wno-dev"
     (lib.cmakeBool "WITH_MIDI_DEVICE" false)
+    (lib.cmakeFeature "CURL_CONFIG_EXECUTABLE" (lib.getExe' (lib.getDev curl) "curl-config"))
   ];
 
   postInstall =

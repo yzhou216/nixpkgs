@@ -2,6 +2,7 @@
   lib,
   stdenvNoCC,
   fetchFromGitHub,
+  bashNonInteractive,
   gitUpdater,
 }:
 stdenvNoCC.mkDerivation (finalAttrs: {
@@ -14,6 +15,11 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     tag = "v${finalAttrs.version}";
     hash = "sha256-LSp5UNXp4WBDk2MIb4UBxifTTYI36SpRU7BHL38p8VQ=";
   };
+
+  strictDeps = true;
+
+  # Shebang of bin/nerdfetch
+  buildInputs = [ bashNonInteractive ];
 
   dontUnpack = true;
   dontConfigure = true;

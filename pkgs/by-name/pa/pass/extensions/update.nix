@@ -15,6 +15,8 @@ stdenv.mkDerivation rec {
     sha256 = "sha256-NFdPnGMs8myiHufeHAQUNDUuvDzYeoWYZllI9+4HL+s=";
   };
 
+  strictDeps = true;
+
   postPatch = ''
     substituteInPlace Makefile \
       --replace "BASHCOMPDIR ?= /etc/bash_completion.d" "BASHCOMPDIR ?= $out/share/bash-completion/completions"

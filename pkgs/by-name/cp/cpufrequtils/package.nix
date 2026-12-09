@@ -31,10 +31,13 @@ stdenv.mkDerivation (finalAttrs: {
     "confdir=$(out)/etc/"
   ];
 
+  strictDeps = true;
+
+  nativeBuildInputs = [ gettext ];
+
   buildInputs = [
     stdenv.cc.libc.linuxHeaders
     libtool
-    gettext
   ];
 
   outputs = [

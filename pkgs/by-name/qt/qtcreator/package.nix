@@ -1,5 +1,6 @@
 {
   lib,
+  bashNonInteractive,
   fetchurl,
   cmake,
   pkg-config,
@@ -21,6 +22,7 @@
 }:
 let
   pname = "qtcreator";
+  qttools = qt6.qttools.override { withClang = true; };
   version = "20.0.1";
   src = fetchurl {
     url = "mirror://qt/official_releases/${pname}/${lib.versions.majorMinor version}/${version}/qt-creator-opensource-src-${version}.tar.xz";
@@ -40,10 +42,12 @@ in
 stdenv'.mkDerivation {
   inherit pname version src;
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
-    (qt6.qttools.override { withClang = true; })
+    qttools
     qt6.wrapQtAppsHook
     python3
     ninja
@@ -51,6 +55,7 @@ stdenv'.mkDerivation {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of qtcreator.sh
     qt6.qtbase
     qt6.qtdoc
     qt6.qtsvg
@@ -62,6 +67,7 @@ stdenv'.mkDerivation {
     qt6.qt5compat
     qt6.qtdeclarative
     qt6.qtquicktimeline
+    qttools # Designer and Help plugins link its libraries
     yaml-cpp
     litehtml
     libsecret

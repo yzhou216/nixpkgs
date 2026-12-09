@@ -18,12 +18,11 @@ stdenv.mkDerivation {
     hash = "sha256-fOxWVj6bB5nBiPXvVvjwc3MVjKWaOniqPe7UnsPsusE=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     kpackage
-  ];
-
-  buildInputs = [
-    kwin
+    kwin # KWin/Script package structure for kpackagetool6
   ];
 
   dontBuild = true;

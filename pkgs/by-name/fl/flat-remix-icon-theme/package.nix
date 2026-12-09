@@ -19,8 +19,11 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     hash = "sha256-3TkBRgoT2AW0Sb0CrXdxh53/jYARAMFC/TIj/r/zruo=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     gtk3
+    hicolor-icon-theme # Setup hook symlinks inherited parent icon themes
   ];
 
   propagatedBuildInputs = [

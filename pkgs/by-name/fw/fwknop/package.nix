@@ -26,11 +26,15 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-jnEBRJCt7pAmXRIBVT2OwJqT5Zr/JaRgPDqccx0W/9o=";
   };
 
-  nativeBuildInputs = [ autoreconfHook ];
+  strictDeps = true;
+
+  nativeBuildInputs = [
+    autoreconfHook
+    texinfo
+  ];
 
   buildInputs = [
     libpcap
-    texinfo
   ]
   ++ lib.optionals gnupgSupport [
     gnupg

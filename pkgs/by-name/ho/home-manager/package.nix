@@ -1,6 +1,7 @@
 {
   lib,
   bash,
+  bashNonInteractive,
   coreutils,
   fetchFromGitHub,
   findutils,
@@ -28,9 +29,15 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     hash = "sha256-TIDlLTLI1/pB7IqgjzcKQjpODQsZE2oII4XGG9B6KjI=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     gettext
     installShellFiles
+  ];
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of home-manager and home-manager.sh
   ];
 
   dontConfigure = true;

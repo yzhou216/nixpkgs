@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   linuxHeaders,
 }:
 
@@ -14,7 +15,12 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "1r74m7s7rs9d6y7cffi7mdap3jf96qwm1v6jcw53x5cikgmfxn4x";
   };
 
-  buildInputs = [ linuxHeaders ];
+  strictDeps = true;
+
+  buildInputs = [
+    bashNonInteractive # Shebang of lsfirewire
+    linuxHeaders
+  ];
 
   meta = {
     homepage = "https://github.com/cladisch/linux-firewire-utils";

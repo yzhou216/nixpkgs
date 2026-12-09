@@ -21,6 +21,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-951Sm2zu1mPxMbPdZy+kMH8RAQo0z+Gqf2lxsY/+Lrg=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     pkg-config
@@ -29,9 +31,8 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     numactl
     ncurses
+    check # Required by configure even without tests
   ];
-
-  nativeCheckInputs = [ check ];
 
   doCheck = true;
 

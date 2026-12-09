@@ -28,6 +28,8 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     intltool
     pkg-config
@@ -38,6 +40,10 @@ stdenv.mkDerivation (finalAttrs: {
     gpgme
     libgpg-error
     libassuan
+  ];
+
+  configureFlags = [
+    "GPGRT_CONFIG=${lib.getExe' (lib.getDev libgpg-error) "gpgrt-config"}"
   ];
 
   env.NIX_CFLAGS_COMPILE = "-Wno-error=implicit-function-declaration";

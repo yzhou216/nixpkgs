@@ -22,7 +22,14 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail 'cmake_minimum_required(VERSION 2.6.0)' 'cmake_minimum_required(VERSION 3.10)'
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [ cmake ];
+
+  # laszip-config runs on the build platform
+  postFixup = ''
+    patchShebangs --build $out/bin/laszip-config
+  '';
 
   meta = {
     description = "Turn quickly bulky LAS files into compact LAZ files without information loss";

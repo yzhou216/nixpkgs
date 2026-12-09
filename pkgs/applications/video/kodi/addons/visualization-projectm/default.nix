@@ -21,8 +21,10 @@ buildKodiBinaryAddon rec {
     hash = "sha256-J3RtVl+hO8DspLyF2KAVMLDIJBiEb0bKosKhJyKy9hk=";
   };
 
+  strictDeps = true;
+  extraNativeBuildInputs = [ pkg-config ];
+
   extraBuildInputs = [
-    pkg-config
     libGL
     projectm_3
   ];

@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   makeWrapper,
   writeText,
   shellspec,
@@ -32,7 +33,10 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-BMIvKaFQvtZisM3tesyO+0Yhs7g81LaFMLSZRkAP0+g=";
   };
 
+  strictDeps = true;
   nativeBuildInputs = [ makeWrapper ];
+  # Shebang of mommy
+  buildInputs = [ bashNonInteractive ];
   nativeCheckInputs = [ shellspec ];
   installFlags = [ "prefix=$(out)" ];
 

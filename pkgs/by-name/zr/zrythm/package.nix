@@ -5,6 +5,7 @@
   fetchzip,
   alsa-lib,
   appstream,
+  bashNonInteractive,
   bash-completion,
   boost,
   carla,
@@ -48,6 +49,7 @@
   rubberband,
   sassc,
   serd,
+  shared-mime-info,
   sord,
   sox,
   soxr,
@@ -95,24 +97,23 @@ stdenv.mkDerivation (finalAttrs: {
     update-source-version zrythm "$version"
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
-    chromaprint
     cmake
     flex
+    glib # glib-compile-schemas in meson-post-install.sh
     guile
     help2man
     jq
-    libxml2
-    lilv
+    libxml2 # xmllint for xml-stripblanks resources
     meson
     ninja
     pkg-config
     python3
     python3.pkgs.sphinx
     sassc
-    serd
-    sord
-    sratom
+    shared-mime-info # update-mime-database in meson-post-install.sh
     texi2html
     wrapGAppsHook4
   ];
@@ -120,9 +121,11 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     alsa-lib
     appstream
+    bashNonInteractive # Shebangs of zrythm_launch, zrythm_gdb and zrythm_valgrind
     bash-completion
     boost
     carla-unstable
+    chromaprint
     curl
     dbus
     dconf
@@ -142,14 +145,19 @@ stdenv.mkDerivation (finalAttrs: {
     libpulseaudio
     libsamplerate
     libsndfile
+    libxml2
     libyaml
+    lilv
     lv2
     pcre2
     rtaudio_6
     rtmidi
     rubberband
+    serd
+    sord
     sox
     soxr
+    sratom
     vamp-plugin-sdk
     xdg-utils
     xxhash
@@ -191,7 +199,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   postPatch = ''
     substituteInPlace meson.build \
-      --replace-fail "'/usr/lib', '/usr/local/lib', '/opt/homebrew/lib'" "'${fftw}/lib'"
+      --replace-fail "'/usr/lib', '/usr/local/lib', '/opt/homebrew/lib'" "'${fftw}/lib'" \
+      --replace-fail "find_program ('xdg-open').full_path ()" "'${lib.getExe' xdg-utils "xdg-open"}'"
 
     chmod +x scripts/meson-post-install.sh
     patchShebangs ext/sh-manpage-completions/run.sh scripts/generic_guile_wrap.sh \

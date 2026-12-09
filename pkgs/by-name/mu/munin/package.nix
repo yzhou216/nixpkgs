@@ -12,6 +12,7 @@
   jre8,
   net-tools,
   bc,
+  bashNonInteractive,
   nixosTests,
 }:
 
@@ -26,11 +27,17 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-44092VWR2NLqmStC7sPd9OhMLuhmr2w+oeICnhZXQRc=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     makeWrapper
+    net-tools # hostname
+    perlPackages.perl
+    jre8 # javac for the JMX plugins (jre8 is a full JDK on Darwin)
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of plugins
     which
     coreutils
     rrdtool

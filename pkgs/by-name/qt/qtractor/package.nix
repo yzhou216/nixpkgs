@@ -38,6 +38,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-rXjiDytSXb+aSZZVASSkzGvqvkxaCFduBSQWUXEKku8=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     libtool

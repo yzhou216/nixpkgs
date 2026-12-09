@@ -28,13 +28,15 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "0l1ms3nxnjzh4mpiadikvngcr9k3jnjqy3yna207za0va0c28dj5";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     autoconf
     automake
+    libtool
   ];
   buildInputs = [
-    libtool
     curl
     ncurses
     ocl-icd

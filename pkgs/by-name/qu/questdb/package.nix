@@ -1,4 +1,5 @@
 {
+  bashNonInteractive,
   fetchurl,
   jdk25_headless,
   lib,
@@ -15,9 +16,14 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-BJmHgfvfP7lvERLj++j9IoQ/SQvKRqts4rNRxIIjVJg=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     makeBinaryWrapper
   ];
+
+  # Shebangs of questdb.sh, env.sh and print-hello.sh
+  buildInputs = [ bashNonInteractive ];
 
   installPhase = ''
     runHook preInstall

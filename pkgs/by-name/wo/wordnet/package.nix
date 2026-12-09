@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   tcl,
   tk,
   makeWrapper,
@@ -15,8 +16,11 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "08pgjvd2vvmqk3h641x63nxp7wqimb9r30889mkyfh2agc62sjbc";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
   buildInputs = [
+    bashNonInteractive # Shebang of wnb
     tcl
     tk
   ];

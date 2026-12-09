@@ -39,15 +39,17 @@ stdenv.mkDerivation (finalAttrs: {
     fetchSubmodules = true;
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
     ninja
-    kdePackages.extra-cmake-modules
     wayland-scanner
   ];
 
   buildInputs = [
+    kdePackages.extra-cmake-modules
     obs-studio
     qt6.qtbase
     sdl3

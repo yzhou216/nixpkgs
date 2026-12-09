@@ -1,4 +1,5 @@
 {
+  bashNonInteractive,
   fetchFromGitHub,
   lib,
   stdenv,
@@ -16,7 +17,12 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-izSQ7VsI+zuX9t2GMjyb5JaXnfkXIGPSf1QUHwaiHvY=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ which ];
+
+  # Shebangs of ts-warp_autofw.sh and the etc/ts-warp*.sh scripts
+  buildInputs = [ bashNonInteractive ];
 
   env.PREFIX = "$(out)";
 

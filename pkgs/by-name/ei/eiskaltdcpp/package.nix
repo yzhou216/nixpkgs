@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   cmake,
   pkg-config,
   bzip2,
@@ -34,12 +35,15 @@ stdenv.mkDerivation {
     ./patches/cmake-raise-minimum-version-to-3.10.0.patch
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
     libsForQt5.wrapQtAppsHook
   ];
   buildInputs = [
+    bashNonInteractive # Shebangs of the example and now playing scripts
     libsForQt5.qtbase
     libsForQt5.qttools
     libsForQt5.qtmultimedia

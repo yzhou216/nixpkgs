@@ -3,6 +3,7 @@
   lib,
   makeWrapper,
   fetchurl,
+  bashNonInteractive,
   numactl,
   python3,
 }:
@@ -18,8 +19,11 @@ stdenv.mkDerivation (finalAttrs: {
 
   env.NIX_CFLAGS_COMPILE = "-Wno-error=format-overflow";
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
   buildInputs = [
+    bashNonInteractive # Shebang of determine_maximum_mpps.sh
     numactl
     python3
   ];

@@ -31,6 +31,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     hash = "sha256-rcHjbiMDrgCHweRMDlfcMvAJT4VULks44fbpctPpZps=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     yarnConfigHook
     yarnBuildHook

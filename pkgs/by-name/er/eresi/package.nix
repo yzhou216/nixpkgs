@@ -75,6 +75,8 @@ stdenv.mkDerivation (finalAttrs: {
   prefixKey = "--prefix ";
   dontDisableStatic = true;
 
+  strictDeps = true;
+
   nativeBuildInputs = [ which ];
   buildInputs = [
     openssl
@@ -86,6 +88,11 @@ stdenv.mkDerivation (finalAttrs: {
   enableParallelInstalling = false;
 
   installTargets = lib.singleton "install" ++ lib.optional stdenv.hostPlatform.is64bit "install64";
+
+  # Config scripts run on the build platform when other packages are built
+  postFixup = ''
+    patchShebangs --build $out/bin/eresi-config*
+  '';
 
   __structuredAttrs = true;
 

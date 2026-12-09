@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   openssl,
   makeWrapper,
   runtimeShell,
@@ -18,7 +19,10 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-3uGAFb5nrW+35hdwMoESi3Xu8SIuwZ22B9ZAfyd9MSY=";
   };
 
+  strictDeps = true;
   nativeBuildInputs = [ makeWrapper ];
+  # Shebang of easyrsa
+  buildInputs = [ bashNonInteractive ];
   nativeInstallCheckInputs = [ openssl.bin ];
 
   installPhase = ''

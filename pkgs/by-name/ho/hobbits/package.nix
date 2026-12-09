@@ -36,11 +36,15 @@ stdenv.mkDerivation (finalAttrs: {
     libpcap
     libusb1
     python3
+    qt5.qtbase
   ];
+
+  strictDeps = true;
 
   nativeBuildInputs = [
     cmake
     pkg-config
+    python3
     qt5.wrapQtAppsHook
   ];
 

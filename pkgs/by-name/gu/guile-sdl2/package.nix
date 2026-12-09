@@ -20,9 +20,12 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-V/XrpFrqOxS5mAphtIt2e3ewflK+HdLFEqOmix98p+w=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     libtool
+    guile
   ];
   buildInputs = [
     SDL2

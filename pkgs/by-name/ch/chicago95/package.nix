@@ -16,6 +16,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     hash = "sha256-EHcDIct2VeTsjbQWnKB2kwSFNb97dxuydAu+i/VquBA=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ gtk3 ];
 
   buildPhase = ''

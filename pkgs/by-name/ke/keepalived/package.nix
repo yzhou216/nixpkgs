@@ -40,6 +40,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   passthru.tests = nixosTests.keepalived;
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     autoreconfHook
@@ -50,6 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
   ]
   ++ lib.optionals withNetSnmp [
     "--enable-snmp"
+    "NETSNMP_CONFIG=${lib.getExe' (lib.getDev net-snmp) "net-snmp-config"}"
   ];
 
   meta = {

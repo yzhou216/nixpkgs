@@ -1,6 +1,7 @@
 {
   lib,
   fetchFromGitHub,
+  bashNonInteractive,
   python3Packages,
   intltool,
   mate-applets,
@@ -37,6 +38,7 @@ python3Packages.buildPythonApplication rec {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of the marco-* scripts
     gtk3
     gdk-pixbuf
     libnotify
@@ -54,8 +56,6 @@ python3Packages.buildPythonApplication rec {
     psutil
     setproctitle
   ];
-
-  strictDeps = false;
 
   dontWrapGApps = true;
 

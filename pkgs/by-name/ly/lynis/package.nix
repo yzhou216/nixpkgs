@@ -3,6 +3,7 @@
   stdenv,
   makeWrapper,
   fetchFromGitHub,
+  bashNonInteractive,
   gawk,
   installShellFiles,
 }:
@@ -18,10 +19,15 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-trD0/t7f3JChlv9aLyeGlieAEcxfUl4iPfubfpieoVA=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     installShellFiles
     makeWrapper
   ];
+
+  # Shebang of libexec/lynis
+  buildInputs = [ bashNonInteractive ];
 
   postPatch = ''
     grep -rl '/usr/local/lynis' ./ | xargs sed -i "s@/usr/local/lynis@$out/share/lynis@g"

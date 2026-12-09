@@ -17,6 +17,8 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "0flpl97d2231gp51n3y4qvf3y1l8xzafi1sgpwc305vwc2h4dl2x";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     python3Packages.wrapPython
     installShellFiles

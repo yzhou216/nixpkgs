@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   smlnj-legacy,
 }:
 
@@ -16,7 +17,13 @@ stdenv.mkDerivation {
     sha256 = "0slrwcxglp0sdbp6wr65cdkl5wcap2i0fqxbwqfi1q3cpb6ph6hq";
   };
 
-  buildInputs = [ smlnj-legacy ];
+  strictDeps = true;
+
+  nativeBuildInputs = [ smlnj-legacy ];
+
+  buildInputs = [
+    bashNonInteractive # Shebang of bin/celf
+  ];
 
   # (can also build with MLton)
   buildPhase = ''

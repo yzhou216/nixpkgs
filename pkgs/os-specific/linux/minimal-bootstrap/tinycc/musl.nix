@@ -87,7 +87,10 @@ let
 
         # Patch
         ${lib.concatMapStringsSep "\n" (f: "patch -Np0 -i ${f}") patches}
-        ${if buildPlatform.isAarch64 then aarch64.patches else releasePatches}
+        ${
+          (if buildPlatform.isAarch64 then aarch64.patches else releasePatches)
+          + lib.optionalString buildPlatform.isRiscV64 (import ./riscv64-asm.nix)
+        }
         # Configure
         touch config.h
 

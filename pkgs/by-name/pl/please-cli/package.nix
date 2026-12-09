@@ -1,5 +1,6 @@
 {
   lib,
+  bashNonInteractive,
   curl,
   fetchFromGitHub,
   jq,
@@ -20,7 +21,11 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-QDC8514zYRj5Q9ey4Zai52HGBKGx/li6UqCbetn29iU=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeBinaryWrapper ];
+  # Shebang of please
+  buildInputs = [ bashNonInteractive ];
 
   installPhase = ''
     runHook preInstall

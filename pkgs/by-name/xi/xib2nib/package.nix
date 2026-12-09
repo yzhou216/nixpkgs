@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   boost,
   plistcpp,
   pugixml,
@@ -18,7 +19,10 @@ stdenv.mkDerivation {
     hash = "sha256-GMf/XQYYCzuX1rcU3l7bTxhGlCnZliHtZCqf14kThCA=";
   };
 
+  strictDeps = true;
+
   buildInputs = [
+    bashNonInteractive # Shebang of ibtool
     boost
     plistcpp
     pugixml

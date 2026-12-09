@@ -56,7 +56,15 @@ stdenv.mkDerivation (finalAttrs: {
     + ''
       substituteInPlace script/liquidwar6.scm \
         --replace-fail "(lazy-catch #t" "(catch #t"
+    ''
+    # Configure runs sdl-config and caca-config by name
+    + ''
+      substituteInPlace configure \
+        --replace-fail '`sdl-config' '`${lib.getExe' (lib.getDev SDL) "sdl-config"}' \
+        --replace-fail '`caca-config' '`${lib.getExe' (lib.getDev libcaca) "caca-config"}'
     '';
+
+  strictDeps = true;
 
   buildInputs = [
     xorgproto
@@ -86,7 +94,11 @@ stdenv.mkDerivation (finalAttrs: {
     libGLU
   ];
 
-  nativeBuildInputs = [ pkg-config ];
+  nativeBuildInputs = [
+    gettext
+    guile # guile-config
+    pkg-config
+  ];
 
   hardeningDisable = [ "format" ];
 
@@ -99,7 +111,12 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   # To avoid problems finding SDL_types.h.
-  configureFlags = [ "CFLAGS=-I${lib.getDev SDL}/include/SDL" ];
+  configureFlags = [
+    "CFLAGS=-I${lib.getDev SDL}/include/SDL"
+    # Run by name, see postPatch
+    "ac_cv_prog_CACA_CONFIG=yes"
+    "ac_cv_prog_SDL_CONFIG=yes"
+  ];
 
   meta = {
     description = "Quick tactics game";

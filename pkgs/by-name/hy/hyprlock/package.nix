@@ -30,6 +30,8 @@ gcc16Stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-P8pBEk0fKsYlWfYe/Qrt1ovGa5fPSFlqRPn2D3nMV6w=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
@@ -48,6 +50,7 @@ gcc16Stdenv.mkDerivation (finalAttrs: {
     systemdLibs
     wayland
     wayland-protocols
+    wayland-scanner # wayland.xml
   ];
 
   # Install hyprlock config in location upstream looks

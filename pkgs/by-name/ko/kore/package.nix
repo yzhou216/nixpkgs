@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchFromGitHub,
   fetchpatch,
   openssl,
@@ -31,7 +32,16 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
+  postPatch = ''
+    # Host curl-config, which is not on PATH with strictDeps
+    substituteInPlace Makefile \
+      --replace-fail "curl-config" "${lib.getExe' (lib.getDev curl) "curl-config"}"
+  '';
+
+  strictDeps = true;
+
   buildInputs = [
+    bashNonInteractive # Shebangs of the scripts in share/kore/misc
     openssl
     curl
     libpq

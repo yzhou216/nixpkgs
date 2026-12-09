@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   nodejs,
   npmHooks,
   pnpm_10,
@@ -36,6 +37,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-fdGPwyFR1hRJxaJRgayFLe/9xu3SkRm8fKDgSLX/wRY=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     nodejs
     npmHooks.npmInstallHook
@@ -43,7 +46,10 @@ stdenv.mkDerivation (finalAttrs: {
     pnpm_10
   ];
 
-  buildInputs = lib.optionals withSystemd [
+  buildInputs = [
+    bashNonInteractive # Shebangs of the node_modules/.bin shims
+  ]
+  ++ lib.optionals withSystemd [
     systemdMinimal
   ];
 

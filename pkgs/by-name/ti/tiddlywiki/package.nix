@@ -18,6 +18,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-nHD8bb78MexdpHpM6n805dfqQwJw3wB78PR7V7AS3Ek=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     makeBinaryWrapper
     nodejs

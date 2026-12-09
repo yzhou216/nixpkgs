@@ -3,6 +3,7 @@
   stdenv,
   makeWrapper,
   fetchFromGitHub,
+  bashNonInteractive,
   writeShellScriptBin,
   imagemagick,
   i3lock-color,
@@ -47,7 +48,11 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "1bfpbazvhaz9x356nsghz0czysh9b75g79cd9s35v0x0rrzdr9qj";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
+  # Shebang of multilockscreen
+  buildInputs = [ bashNonInteractive ];
 
   installPhase = ''
     mkdir -p $out/bin

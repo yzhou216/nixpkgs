@@ -18,6 +18,8 @@ stdenvNoCC.mkDerivation rec {
     hash = "sha256-x40+h6tRfcp2YewPvzkHAZAj6jSLtcjiQyA73sBPugo=";
   };
 
+  strictDeps = true;
+
   postPatch = ''
     substituteInPlace index.php \
       --replace "define('ENVIRONMENT', 'development');" "define('ENVIRONMENT', 'production');"

@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   makeWrapper,
   coreutils,
   gawk,
@@ -22,7 +23,12 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "1gmy5inlghycsxiwnyyjyv81jn2fmfk3s9x78kcgyf7khzb5kwvj";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
+
+  # Shebang of todofi.sh
+  buildInputs = [ bashNonInteractive ];
 
   installPhase = ''
     install -Dm 755 todofi.sh -t $out/bin

@@ -24,6 +24,8 @@ stdenv.mkDerivation (finalAttrs: {
     ./fix-bool-c23-keyword.patch
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     makeWrapper
@@ -45,6 +47,8 @@ stdenv.mkDerivation (finalAttrs: {
     "--with-nslcd-pidfile=/run/nslcd/nslcd.pid"
     "--with-pam-seclib-dir=$(out)/lib/security"
     "--enable-kerberos=no"
+    # Interpreter of chsh.ldap and getent.ldap, which also enables them
+    "PYTHON=${lib.getExe python3}"
   ];
 
   postInstall = ''

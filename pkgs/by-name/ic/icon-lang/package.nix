@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   libx11,
   libxpm,
   libxt,
@@ -18,7 +19,12 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-COXB03j5keTaRP/ggOU4065NFk3bmK5NTSet4CBGFSM=";
   };
 
-  buildInputs = lib.optionals withGraphics [
+  strictDeps = true;
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of the compiled Icon programs in bin
+  ]
+  ++ lib.optionals withGraphics [
     libx11
     libxpm
     libxt

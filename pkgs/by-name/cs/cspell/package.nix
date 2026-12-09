@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   nodejs,
   pnpm_12,
   fetchPnpmDeps,
@@ -37,6 +38,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-pBTR3WJzky/aEDAv2bD51JXGbpt6ZW+8MLKegB6gEZ4=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     nodejs
     pnpmConfigHook
@@ -44,6 +47,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of the node_modules/.bin shims
     nodejs
     gitMinimal
   ];

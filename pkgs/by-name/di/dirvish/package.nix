@@ -16,6 +16,8 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "6b7f29c3541448db3d317607bda3eb9bac9fb3c51f970611ffe27e9d63507dcd";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
   buildInputs = [
     perl
@@ -47,7 +49,9 @@ stdenv.mkDerivation (finalAttrs: {
 
     "
 
-    for executable in $executables; do
+    local executablesArray=()
+    concatTo executablesArray executables
+    for executable in "''${executablesArray[@]}"; do
       (
         echo "$HEADER"
         cat $executable.pl loadconfig.pl
@@ -57,10 +61,14 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   installPhase = ''
-    mkdir -p $out/bin
-    cp --target-directory=$out/bin $executables
+    local executablesArray=() manpagesArray=()
+    concatTo executablesArray executables
+    concatTo manpagesArray manpages
 
-    for manpage in $manpages; do
+    mkdir -p $out/bin
+    cp --target-directory=$out/bin "''${executablesArray[@]}"
+
+    for manpage in "''${manpagesArray[@]}"; do
       if [[ $manpage =~ \.([[:digit:]]+)$ ]]; then
         section=''${BASH_REMATCH[1]}
         mkdir -p $out/man/man$section
@@ -73,7 +81,9 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   postFixup = ''
-    for executable in $executables; do
+    local executablesArray=()
+    concatTo executablesArray executables
+    for executable in "''${executablesArray[@]}"; do
       wrapProgram $out/bin/$executable \
         --set PERL5LIB "$PERL5LIB"
     done

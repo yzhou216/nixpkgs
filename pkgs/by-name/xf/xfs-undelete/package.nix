@@ -20,6 +20,8 @@ stdenv.mkDerivation {
     hash = "sha256-ENa/r3+o7abW8iun6V/2LhTVmFVSwVM6v46KXBcKJ1g=";
   };
 
+  strictDeps = true;
+
   buildInputs = [
     tcl-8_6
     tclPackages.tcllib
@@ -31,12 +33,11 @@ stdenv.mkDerivation {
     installShellFiles
   ];
 
-  tclWrapperArgs = [
-    "--prefix"
-    "PATH"
-    ":"
-    (lib.makeBinPath [ tcl-8_6 ])
-  ];
+  # With structuredAttrs, tclPackageHook keeps only the first element of a
+  # tclWrapperArgs list, so append to the array here.
+  postInstall = ''
+    tclWrapperArgs+=(--prefix PATH : ${lib.makeBinPath [ tcl-8_6 ]})
+  '';
 
   installPhase = ''
     runHook preInstall

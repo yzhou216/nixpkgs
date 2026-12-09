@@ -47,15 +47,19 @@ stdenv.mkDerivation {
     cp ${gettext}/share/gettext/m4/nls.m4 macros/
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     intltool
-  ];
-  buildInputs = [
     which
     gnome-common
-    glib
+    glib # glib-gettextize and its m4 macros for autogen.sh
     libtool
+    wrapGAppsHook3
+  ];
+  buildInputs = [
+    glib
     cairo
     gtk3
     xwininfo
@@ -68,7 +72,6 @@ stdenv.mkDerivation {
     gst-plugins-good
     gst-plugins-ugly
     gst-libav
-    wrapGAppsHook3
   ]);
 
   meta = {

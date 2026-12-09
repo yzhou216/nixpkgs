@@ -9,6 +9,7 @@
   pkg-config,
   wrapGAppsNoGuiHook,
 
+  bashNonInteractive,
   glib,
   gtk3,
   dbus-glib,
@@ -31,21 +32,15 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-POQMCNjVIG4iuOKPteIp0pPmT6MMLyQifoXyn3dav68=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     gobject-introspection
     intltool
     pkg-config
     wrapGAppsNoGuiHook
-  ];
-
-  buildInputs = [
-    glib
-    gtk3
-    dbus-glib
-    libayatana-appindicator
-    libnotify
-    python3.pkgs.wrapPython
+    # AM_PATH_PYTHON, embedded in the installed launchers
     (python3.withPackages (
       pp: with pp; [
         chardet
@@ -54,6 +49,16 @@ stdenv.mkDerivation (finalAttrs: {
         pygobject3
       ]
     ))
+  ];
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of bin/osdlyrics-daemon and bin/osdlyrics-create-lyricsource
+    glib
+    gtk3
+    dbus-glib
+    libayatana-appindicator
+    libnotify
+    python3.pkgs.wrapPython
   ];
 
   dontWrapGApps = true;

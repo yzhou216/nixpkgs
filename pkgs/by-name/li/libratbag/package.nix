@@ -41,13 +41,14 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     meson
     ninja
     pkg-config
     gitMinimal
     swig
-    check
     valgrind
     wrapGAppsNoGuiHook
     gobject-introspection
@@ -58,6 +59,7 @@ stdenv.mkDerivation (finalAttrs: {
     systemdLibs
     udev
     libevdev
+    check # Tests are always built
     json-glib
     libunistring
     (python3.withPackages (

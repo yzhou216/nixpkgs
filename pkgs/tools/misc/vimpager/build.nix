@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   coreutils,
   sharutils,
   version,
@@ -20,8 +21,13 @@ stdenv.mkDerivation {
     rev = version;
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ sharutils ]; # for uuencode
-  buildInputs = [ coreutils ];
+  buildInputs = [
+    bashNonInteractive # Shebangs of vimcat and vimpager
+    coreutils
+  ];
 
   makeFlags = [
     "PREFIX=$(out)"

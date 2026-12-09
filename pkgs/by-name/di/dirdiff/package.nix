@@ -1,4 +1,5 @@
 {
+  bashNonInteractive,
   copyDesktopItems,
   fetchurl,
   lib,
@@ -17,8 +18,10 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-yzc2VNV4gCeAQ1XjVd8GlYYsO/wfaj/GAUcisxVqklI=";
   };
 
+  strictDeps = true;
   nativeBuildInputs = [ copyDesktopItems ];
   buildInputs = [
+    bashNonInteractive # Shebang of dirdiff
     tcl
     tk
   ];

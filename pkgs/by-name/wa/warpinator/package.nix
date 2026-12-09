@@ -51,6 +51,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-DnQ5BjvPjMAwe2Rp8OeOKRjOraUwn8YQ1KtX13yqNNg=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     meson
     ninja
@@ -58,6 +60,7 @@ stdenv.mkDerivation (finalAttrs: {
     wrapGAppsHook3
     gettext
     polkit # for its gettext
+    pythonEnv # Install scripts and shebangs patched in postPatch
   ];
 
   buildInputs = [

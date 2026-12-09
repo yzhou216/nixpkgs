@@ -2,6 +2,7 @@
   stdenv,
   lib,
   fetchurl,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -12,6 +13,11 @@ stdenv.mkDerivation (finalAttrs: {
     url = "https://cdb.cr.yp.to/cdb-${finalAttrs.version}.tar.gz";
     hash = "sha256-jlMdY5C818mky9Fv7TYybu546LDlwHg6gVimp5Q3490=";
   };
+
+  strictDeps = true;
+
+  # Shebangs of the cdbmake scripts
+  buildInputs = [ bashNonInteractive ];
 
   outputs = [
     "out"

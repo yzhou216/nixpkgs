@@ -1,6 +1,7 @@
 {
   lib,
   gccStdenv,
+  bashNonInteractive,
   fetchurl,
   cmake,
   netcdf,
@@ -39,6 +40,8 @@ gccStdenv.mkDerivation rec {
       --replace '$'{CMAKE_INSTALL_PREFIX}/'$'{INSTALL_INCLUDE_DIR} '$'{'$'{PROJECT_NAME}_FULL_INSTALL_INCLUDE_DIR}
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     gfortran
@@ -50,6 +53,7 @@ gccStdenv.mkDerivation rec {
     openjpeg
     libaec
     libpng
+    bashNonInteractive # Shebangs of codes_config, bufr_filter and bufr_compare_dir
   ];
 
   propagatedBuildInputs = lib.optionals enablePython [

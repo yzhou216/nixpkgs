@@ -14,6 +14,8 @@ runCommand "${pname}-${version}"
   {
     inherit pname version;
 
+    strictDeps = true;
+
     script = replaceVarsWith {
       src = ./service-wrapper.sh;
       isExecutable = true;

@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   rocmUpdateScript,
 }:
 
@@ -20,6 +21,11 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-orfTXKjcZJ5E73cmXEyltZVYhCQo8FLExVHM3J/rqUM=";
   };
   sourceRoot = "${finalAttrs.src.name}/projects/hip";
+
+  strictDeps = true;
+
+  # Shebangs of bin/hipcc_cmake_linker_helper and bin/hipdemangleatp, which clr installs
+  buildInputs = [ bashNonInteractive ];
 
   dontConfigure = true;
   dontBuild = true;

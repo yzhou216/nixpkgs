@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   fetchPnpmDeps,
   nodejs,
   pnpm_10,
@@ -22,11 +23,16 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-wqXyDGBMSPPuMnkilhAFQ4kkdOZ22mpqD2ErH45HT2E=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     nodejs
     pnpmConfigHook
     pnpm
   ];
+
+  # Shebang of the node_modules/.bin shim
+  buildInputs = [ bashNonInteractive ];
 
   pnpmDeps = fetchPnpmDeps {
     inherit (finalAttrs) pname version src;

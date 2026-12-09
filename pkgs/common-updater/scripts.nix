@@ -2,6 +2,7 @@
   lib,
   stdenv,
   makeWrapper,
+  bashNonInteractive,
   coreutils,
   diffutils,
   git,
@@ -15,10 +16,15 @@
 stdenv.mkDerivation {
   name = "common-updater-scripts";
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     makeWrapper
     python3Packages.wrapPython
   ];
+
+  # Shebangs of the wrapped bash scripts
+  buildInputs = [ bashNonInteractive ];
 
   pythonPath = [
     python3Packages.beautifulsoup4

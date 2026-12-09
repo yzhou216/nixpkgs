@@ -25,6 +25,8 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-6ooSp7A7wOCHZZZ/n9jipr0MXrkAkvfwIMf5x2RWqO0=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     intltool
@@ -40,6 +42,10 @@ stdenv.mkDerivation (finalAttrs: {
     freetype
     libx11
     libxft
+  ];
+
+  configureFlags = [
+    "FOX_CONFIG=${lib.getExe' fox_1_6 "fox-config"}"
   ];
 
   preConfigure = ''

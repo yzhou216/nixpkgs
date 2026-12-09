@@ -18,13 +18,16 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-OMK0ROrbuMDKt42QpE7D6/9CvUEMW4SpEBjO5+tk0rs=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
-  ];
-  buildInputs = [
     gperf
     guile
-    guile-lib
+    guile-lib # Documentation extraction
+  ];
+  buildInputs = [
+    guile
     libffi
   ];
 

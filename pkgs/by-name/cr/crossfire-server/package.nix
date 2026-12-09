@@ -5,7 +5,9 @@
   fetchgit,
   autoconf,
   automake,
+  bashNonInteractive,
   libtool,
+  libxcrypt,
   flex,
   perl,
   check,
@@ -26,16 +28,23 @@ stdenv.mkDerivation {
     hash = "sha256-e7e3xN7B1cv9+WkZGzOJgrFer50Cs0L/2dYB9RmGCiE=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoconf
     automake
     libtool
     flex
     perl
-    check
     pkg-config
     python3
   ];
+  buildInputs = [
+    bashNonInteractive # Shebang of crossloop
+    libxcrypt
+    python3
+  ];
+  checkInputs = [ check ];
   hardeningDisable = [ "format" ];
 
   preConfigure = ''

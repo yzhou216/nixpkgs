@@ -7,6 +7,7 @@
   zstd,
   acl,
   attr,
+  bashNonInteractive,
   e2fsprogs,
   libuuid,
   lzo,
@@ -28,6 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-03tjQD0l/gJXBMdY5qPaCXmuUMMMXwKqeORBDns0bjo=";
   };
 
+  strictDeps = true;
   nativeBuildInputs = [
     pkg-config
   ]
@@ -46,6 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     acl
     attr
+    bashNonInteractive # Shebang of fsck.btrfs
     e2fsprogs
     libuuid
     lzo

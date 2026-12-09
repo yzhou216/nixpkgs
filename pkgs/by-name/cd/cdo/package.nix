@@ -24,12 +24,17 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-QYv5HoZMv+VHw8jhUNMUGc+nFefTRVCMVZGxq9pUV9E=";
   };
 
+  strictDeps = true;
+
+  nativeBuildInputs = [
+    python3 # AM_PATH_PYTHON in configure
+  ];
+
   # Dependencies
   buildInputs = [
     curl
     netcdf
     hdf5
-    python3
   ];
 
   configureFlags = [

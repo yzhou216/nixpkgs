@@ -68,7 +68,10 @@ let
       cd ${source.dir}
       # Static link by default
       replace --file libtcc.c --output libtcc.c --match-on "s->ms_extensions = 1;" --replace-with "s->ms_extensions = 1; s->static_link = 1;"
-      ${if buildPlatform.isAarch64 then aarch64.patches else releasePatches}'')
+      ${
+        (if buildPlatform.isAarch64 then aarch64.patches else releasePatches)
+        + lib.optionalString buildPlatform.isRiscV64 (import ./riscv64-asm.nix)
+      }'')
     + "/${source.dir}";
 
   meta = {

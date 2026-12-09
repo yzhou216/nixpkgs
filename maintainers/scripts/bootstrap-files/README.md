@@ -60,18 +60,18 @@ The exact paths and hashes are provided in each bootstrap update commit message 
 
 ## How to request the bootstrap seed update
 
-To get the tarballs updated let's use an example `i686-unknown-linux-gnu` target:
+To get the tarballs updated let's use an example `powerpc64le-unknown-linux-gnu` target:
 
 1. Create a local update:
 
    ```
-   $ maintainers/scripts/bootstrap-files/refresh-tarballs.bash --commit --targets=i686-unknown-linux-gnu
+   $ maintainers/scripts/bootstrap-files/refresh-tarballs.bash --commit --targets=powerpc64le-unknown-linux-gnu
    ```
 
 2. Test the update locally. I'll build local `hello` derivation with the result:
 
    ```
-   $ nix-build -A hello --argstr system i686-linux
+   $ nix-build -A hello --argstr system powerpc64le-linux
    ```
 
    To validate cross-targets `binfmt` `NixOS` helper can be useful.
@@ -104,10 +104,10 @@ To do that you will need the following:
 There are two types of bootstrap files:
 
 - natively built `stdenvBootstrapTools.build` Hydra jobs in [`nixpkgs:trunk`](https://hydra.nixos.org/jobset/nixpkgs/trunk#tabs-jobs) jobset.
-  Incomplete list of examples is:
-
-  * `aarch64-unknown-linux-musl.nix`
-  * `i686-unknown-linux-gnu.nix`
+  The Linux platforms of these jobs that `minimal-bootstrap` supports, such as
+  `aarch64-unknown-linux-gnu` and `i686-unknown-linux-gnu`, build their stdenv
+  without bootstrap files, so `pkgs/stdenv/linux/bootstrap-files` holds no
+  file of this type for them.
 
   These are Tier 1 Hydra platforms.
 

@@ -53,6 +53,15 @@ let
 
   patches = [
     ./static-link.patch
+  ]
+  # Only on riscv64, since they would change the stdenv of i686-linux and
+  # x86_64-linux
+  ++ lib.optionals buildPlatform.isRiscV64 [
+    # static-link.patch makes every link static, also that of a shared
+    # object, which TinyCC for RISC-V then fails in fill_local_got_entries,
+    # as when gawk builds its extensions.  Not for upstream, which links
+    # dynamically by default.
+    ./shared-dynamic.patch
   ];
 
   meta = {

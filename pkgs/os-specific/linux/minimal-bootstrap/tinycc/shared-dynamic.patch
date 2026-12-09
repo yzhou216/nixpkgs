@@ -1,0 +1,11 @@
+--- libtcc.c
++++ libtcc.c
+@@ -2008,6 +2008,8 @@
+             break;
+         case TCC_OPTION_shared:
+             x = TCC_OUTPUT_DLL;
++            /* A shared object cannot be linked statically */
++            s->static_link = 0;
+             goto set_output_type;
+         case TCC_OPTION_soname:
+             tcc_set_str(&s->soname, optarg);

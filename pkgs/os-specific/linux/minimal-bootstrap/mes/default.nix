@@ -98,6 +98,7 @@ let
       aarch64-linux = "long";
       i686-linux = "int";
       x86_64-linux = "long";
+      riscv64-linux = "long";
     }
     .${buildPlatform.system};
   uintptr = "unsigned ${intptr}";
@@ -126,6 +127,7 @@ let
       aarch64-linux = "aarch64";
       i686-linux = "x86";
       x86_64-linux = "x86_64";
+      riscv64-linux = "riscv64";
     }
     .${buildPlatform.system};
 
@@ -151,6 +153,7 @@ let
       "aarch64-linux"
       "i686-linux"
       "x86_64-linux"
+      "riscv64-linux"
     ];
   };
 
@@ -236,6 +239,22 @@ let
         c = *++p;
       } else if (0)"
     replace --file ''${vsnprintf_c} --output ''${vsnprintf_c} --match-on "va_arg8" --replace-with "va_arg"
+  '';
+
+  # Fix for a bug in the release that breaks mescc on riscv64.  Only there,
+  # since it would change the stdenv of i686-linux and x86_64-linux.
+  riscv64Fixups = ''
+    # M2-Planet's int is 64 bits wide on 64-bit platforms, and the kernel
+    # sets only the low 32 bits of the status.  So mes-m2 reads garbage
+    # in the upper half, and on riscv64 mescc then takes the M1 and hex2
+    # it runs for failures.  Backported from GNU Mes 0.27.2, commit
+    # ecbc87b85779891649cd3186a568c3bdffdf93c4.
+    wait4_c=lib/linux/wait4.c
+    replace --file ''${wait4_c} --output ''${wait4_c} --match-on "return _sys_call4 (SYS_wait4," --replace-with "
+    #if __M2__
+      *long_status_ptr = 0;
+    #endif
+      return _sys_call4 (SYS_wait4,"
   '';
 
   # Add the AArch64 port.  These are the changes of commits 4327eb76 ("lib:
@@ -371,7 +390,7 @@ let
 
         cp ${config_h} include/mes/config.h
 
-        ${releaseFixups}${lib.optionalString buildPlatform.isAarch64 aarch64Fixups}
+        ${releaseFixups}${lib.optionalString buildPlatform.isRiscV64 riscv64Fixups}${lib.optionalString buildPlatform.isAarch64 aarch64Fixups}
         mkdir include/arch
         cp include/linux/${arch}/kernel-stat.h include/arch/kernel-stat.h
         cp include/linux/${arch}/signal.h include/arch/signal.h

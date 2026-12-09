@@ -21,6 +21,7 @@ stdenv.mkDerivation (finalAttrs: {
     id3lib
     zlib
   ];
+  strictDeps = true;
 
   makeFlags = [ "PREFIX=$(out)" ];
   buildFlags = [

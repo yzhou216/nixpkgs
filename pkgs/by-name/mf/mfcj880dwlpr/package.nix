@@ -44,13 +44,17 @@ stdenv.mkDerivation rec {
     hash = "sha256-FoCzAfZgpAf+C2n13lnHRz0tZtxHKhWJsM2fUXNr/qc=";
   };
 
-  nativeBuildInputs = [ makeWrapper ];
+  nativeBuildInputs = [
+    makeWrapper
+    dpkg # unpackPhase
+  ];
   buildInputs = [
     cups
     ghostscript
-    dpkg
     a2ps
   ];
+
+  strictDeps = true;
 
   dontUnpack = true;
 

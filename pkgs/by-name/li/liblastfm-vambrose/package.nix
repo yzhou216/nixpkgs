@@ -12,6 +12,7 @@ stdenv.mkDerivation (finalAttrs: {
   version = "0.5";
 
   nativeBuildInputs = [ pkg-config ];
+  strictDeps = true;
 
   propagatedBuildInputs = [
     curl

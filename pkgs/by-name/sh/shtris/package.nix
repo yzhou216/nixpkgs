@@ -2,6 +2,7 @@
   lib,
   stdenvNoCC,
   fetchFromGitHub,
+  bashNonInteractive,
   versionCheckHook,
   nix-update-script,
 }:
@@ -17,6 +18,11 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   };
 
   dontConfigure = true;
+
+  strictDeps = true;
+
+  # Shebang of shtris
+  buildInputs = [ bashNonInteractive ];
 
   installPhase = ''
     runHook preInstall

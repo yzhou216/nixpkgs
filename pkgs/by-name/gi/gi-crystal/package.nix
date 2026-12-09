@@ -1,6 +1,7 @@
 {
   lib,
   fetchFromGitHub,
+  bashNonInteractive,
   crystal,
   gobject-introspection,
   gitUpdater,
@@ -21,6 +22,8 @@ crystal.buildCrystalPackage rec {
   ];
 
   nativeBuildInputs = [ gobject-introspection ];
+  # Shebangs of bin/format and bin/spec
+  buildInputs = [ bashNonInteractive ];
   buildTargets = [ "generator" ];
 
   doCheck = false;

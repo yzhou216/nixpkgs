@@ -68,6 +68,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bash # Shebangs of the bin/ scripts
     glib
     udev
     libusb1

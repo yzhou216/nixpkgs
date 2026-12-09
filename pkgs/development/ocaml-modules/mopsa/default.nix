@@ -1,6 +1,8 @@
 {
   lib,
   buildDunePackage,
+  bashNonInteractive,
+  python3,
   fetchFromGitLab,
   clang,
   libclang,
@@ -38,8 +40,10 @@ buildDunePackage (finalAttrs: {
 
   buildInputs = [
     arg-complete
+    bashNonInteractive # Shebang of bin/mopsa-completion
     camlidl
     mpfr
+    python3 # Shebangs of bin/mopsa-diff and bin/mopsa-sv-comp
   ];
 
   propagatedBuildInputs = [

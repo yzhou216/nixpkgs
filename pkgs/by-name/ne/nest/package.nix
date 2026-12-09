@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   testers,
+  bashNonInteractive,
   cmake,
   gsl,
   libtool,
@@ -37,13 +38,19 @@ stdenv.mkDerivation (finalAttrs: {
       --replace "\''${CMAKE_INSTALL_LIBDIR}/python" "lib/python"
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
     findutils
-  ];
+    python3 # generate_modelsmodule.py
+  ]
+  ++ lib.optional withPython python3.pkgs.cython # FindCython needs the cython program
+  ++ lib.optional withMpi mpi; # mpicc and mpicxx for FindMPI
 
   buildInputs = [
+    bashNonInteractive # Shebangs of nest-config and nest-server
     gsl
     readline
     libtool # libltdl

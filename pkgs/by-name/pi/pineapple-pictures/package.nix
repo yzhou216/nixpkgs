@@ -18,6 +18,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-xCHQnujL7xXLg3I9h067v/1g/Xk5CyK5JPDZ6o4Yhxg=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     qt6.qttools

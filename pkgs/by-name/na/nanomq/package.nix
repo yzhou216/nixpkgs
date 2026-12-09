@@ -60,11 +60,13 @@ stdenv.mkDerivation (finalAttrs: {
     fetchSubmodules = true;
   };
 
+  strictDeps = true;
   nativeBuildInputs = [
     cmake
     ninja
     pkg-config
     idl-serial
+    cyclonedds # idlc
   ];
 
   buildInputs = [

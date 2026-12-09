@@ -35,6 +35,7 @@ tcl.mkTclDerivation (finalAttrs: {
     libx11
     zlib
   ];
+  strictDeps = true;
 
   addTclConfigureFlags = false;
   configureFlags = [

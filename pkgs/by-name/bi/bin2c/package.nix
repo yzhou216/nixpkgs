@@ -16,11 +16,13 @@ stdenv.mkDerivation {
     sha256 = "sha256-PLo5kkN2k3KutVGumoXEB2x9MdxDUtpwAQZLwm4dDvw=";
   };
 
+  strictDeps = true;
+
   makeFlags = [ "prefix=$(out)" ];
 
   doCheck = !stdenv.hostPlatform.isDarwin;
   checkTarget = "test";
-  checkInputs = [ util-linux ]; # uuidgen
+  nativeCheckInputs = [ util-linux ]; # uuidgen
 
   meta = {
     description = "Embed binary & text files inside C binaries";

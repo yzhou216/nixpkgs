@@ -5,6 +5,7 @@
   qmake,
   qtbase,
   qttools,
+  qtwayland,
 }:
 
 mkDerivation rec {
@@ -20,12 +21,17 @@ mkDerivation rec {
 
   sourceRoot = "${src.name}/src-qt5";
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     qmake
     qttools
   ];
 
-  buildInputs = [ qtbase ];
+  buildInputs = [
+    qtbase
+    qtwayland # Wayland QPA plugin and QML paths for wrapQtAppsHook
+  ];
 
   qmakeFlags = [
     "CONFIG+=WITH_I18N"

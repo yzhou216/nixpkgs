@@ -53,6 +53,8 @@ stdenv.mkDerivation (finalAttrs: {
       --replace "<drm_fourcc.h>" "<libdrm/drm_fourcc.h>"
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     meson
     ninja
@@ -85,8 +87,9 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeCheckInputs = [
     cmake
-    doctest
   ];
+
+  checkInputs = [ doctest ];
 
   # CMake is just used for finding doctest.
   dontUseCmakeConfigure = true;
@@ -94,7 +97,7 @@ stdenv.mkDerivation (finalAttrs: {
   doCheck = true;
 
   mesonFlags = [
-    "--sysconfdir /etc"
+    "--sysconfdir=/etc"
     "-Duse_system_wlroots=enabled"
     "-Duse_system_wfconfig=enabled"
     (lib.mesonEnable "wf-touch:tests" (stdenv.buildPlatform.canExecute stdenv.hostPlatform))

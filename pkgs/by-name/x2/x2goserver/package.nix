@@ -43,15 +43,21 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-Q1vbB84iQZ2eRWDf+Kyn+utrNgkdVayrwXZCm5Ia65Y=";
   };
 
+  strictDeps = true;
+
   buildInputs = [
     finalAttrs.passthru.perlEnv
     bash
   ];
 
-  nativeBuildInputs = [ makeWrapper ];
+  nativeBuildInputs = [
+    makeWrapper
+    perl # pod2man
+  ];
 
   prePatch = ''
-    patchShebangs .
+    # Interpreters of installed scripts
+    patchShebangs --host .
     sed -i '/Makefile.PL\|Makefile.perl/d' Makefile
     substituteInPlace */Makefile \
       --replace-fail '-o root -g root ' ""

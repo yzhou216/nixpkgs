@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   makeWrapper,
   parallel,
   sqlite,
@@ -20,7 +21,11 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-gY6fmm6B6H7tg3xENnqaoy1QEMIf+a3k/C+JcnkyZwo=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
+  # Shebang of profile-cleaner
+  buildInputs = [ bashNonInteractive ];
 
   installPhase = ''
     PREFIX=\"\" DESTDIR=$out make install

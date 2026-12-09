@@ -26,6 +26,8 @@ stdenv.mkDerivation (finalAttrs: {
     ./no_error.patch
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     scons
     pkg-config

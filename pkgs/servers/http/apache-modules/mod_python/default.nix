@@ -29,6 +29,9 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = [
     ensureNewerSourcesForZipFilesHook
+    apacheHttpd
+    # configure looks up python3 and apxs from PATH
+    python3
   ];
 
   buildInputs = [
@@ -44,6 +47,8 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     libintl
   ];
+
+  strictDeps = true;
 
   passthru = {
     inherit apacheHttpd;

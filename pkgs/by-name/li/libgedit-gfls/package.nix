@@ -49,6 +49,7 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     gtk3
   ];
+  strictDeps = true;
 
   propagatedBuildInputs = [
     # Required by libgedit-gfls-1.pc

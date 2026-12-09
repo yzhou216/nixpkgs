@@ -5,6 +5,7 @@
   qmake,
   qtbase,
   qttools,
+  qtwayland,
   poppler,
 }:
 
@@ -21,6 +22,8 @@ mkDerivation rec {
 
   sourceRoot = "${src.name}/src-qt5";
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     qmake
     qttools
@@ -28,6 +31,7 @@ mkDerivation rec {
 
   buildInputs = [
     qtbase
+    qtwayland # Wayland QPA plugin and QML paths for wrapQtAppsHook
     poppler
   ];
 

@@ -45,23 +45,29 @@ stdenv.mkDerivation rec {
     hash = "sha256-n+1SlgmjSe0ul/iuK3kjTGSvyYwdxwcRrCAnZyavZA8=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     ninja
     pkg-config
+    python3
     rustc
     cargo
     rustPlatform.cargoSetupHook
+  ]
+  ++ lib.optionals buildClient [
+    glslang
+    spirv-tools
   ];
 
-  nativeCheckInputs = [
+  checkInputs = [
     gtest
   ];
 
   buildInputs = [
     curl
     libnotify
-    python3
     sqlite
   ]
   ++ lib.optionals buildClient (
@@ -76,8 +82,6 @@ stdenv.mkDerivation rec {
       x264
       vulkan-loader
       vulkan-headers
-      glslang
-      spirv-tools
     ]
     ++ lib.optionals stdenv.hostPlatform.isLinux [
       libx11

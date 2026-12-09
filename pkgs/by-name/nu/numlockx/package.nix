@@ -23,6 +23,7 @@ stdenv.mkDerivation {
     libxext
     autoconf
   ];
+  strictDeps = true;
 
   meta = {
     description = "Allows to start X with NumLock turned on";

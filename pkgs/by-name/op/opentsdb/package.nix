@@ -3,6 +3,7 @@
   stdenv,
   autoconf,
   automake,
+  bashNonInteractive,
   curl,
   fetchFromGitHub,
   fetchMavenArtifact,
@@ -315,18 +316,22 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoconf
     automake
     makeWrapper
+    curl
+    jdk
+    net-tools # hostname for gen_build_data.sh
+    python3 # Used by gen_build_data.sh
+    git
   ];
 
   buildInputs = [
-    curl
-    jdk
-    net-tools
+    bashNonInteractive # Shebangs of installed scripts
     python3
-    git
   ];
 
   preConfigure = ''

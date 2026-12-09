@@ -25,6 +25,8 @@ stdenv.mkDerivation (finalAttrs: {
   inherit (getdns) src;
   sourceRoot = "${getdns.pname}-${getdns.version}/stubby";
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     yq

@@ -25,6 +25,7 @@ stdenv.mkDerivation (finalAttrs: {
     pkg-config
     glib
   ];
+  strictDeps = true;
 
   meta = {
     homepage = "https://lxde.org/";

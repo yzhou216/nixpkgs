@@ -22,6 +22,8 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   buildInputs = [ nlohmann_json ];
+  strictDeps = true;
+
   nativeBuildInputs = [ cmake ];
 
   cmakeFlags = [

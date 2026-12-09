@@ -19,6 +19,7 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
     argp-standalone
   ];
+  strictDeps = true;
 
   # Don't blow up on warnings; it makes upgrading the compiler difficult.
   postPatch = ''

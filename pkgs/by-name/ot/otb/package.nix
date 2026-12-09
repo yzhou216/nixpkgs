@@ -1,4 +1,5 @@
 {
+  bashNonInteractive,
   cmake,
   fetchFromGitHub,
   fetchFromGitLab,
@@ -342,6 +343,10 @@ stdenv.mkDerivation (finalAttrs: {
   ++ optionals enablePython [
     python3
     swig
+  ];
+
+  buildInputs = [
+    bashNonInteractive # Shebang of bin/otbcli
   ];
 
   # https://www.orfeo-toolbox.org/CookBook/CompilingOTBFromSource.html#native-build-with-system-dependencies

@@ -20,10 +20,18 @@ stdenv.mkDerivation (finalAttrs: {
 
   patches = lib.optionals stdenv.hostPlatform.isDarwin [ ./no-lrt.patch ];
 
+  # Host sdl-config, which is not on PATH with strictDeps
+  postPatch = ''
+    substituteInPlace makefile \
+      --replace-fail "sdl-config" "${lib.getExe' (lib.getDev SDL) "sdl-config"}"
+  '';
+
   makeFlags = lib.optionals stdenv.hostPlatform.isDarwin [
     "CC=cc"
     "LD=clang"
   ];
+
+  strictDeps = true;
 
   buildInputs = [
     libx11

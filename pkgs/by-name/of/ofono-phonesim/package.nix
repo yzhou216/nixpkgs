@@ -16,6 +16,8 @@ stdenv.mkDerivation {
     sha256 = "1840914sz46l8h2jwa0lymw6dvgj72wq9bhp3k4v4rk6masbf6hp";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     pkg-config
@@ -24,6 +26,7 @@ stdenv.mkDerivation {
 
   buildInputs = [
     libsForQt5.qtbase
+    libsForQt5.qtdeclarative # Qt5Qml
   ];
 
   makeFlags = [

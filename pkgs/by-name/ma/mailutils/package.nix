@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchurl,
   fetchpatch,
   autoreconfHook,
@@ -55,9 +56,14 @@ stdenv.mkDerivation (finalAttrs: {
     gnum4
     pkg-config
     texinfo
-  ];
+  ]
+  # Configure probes python3 and guile on the build PATH for the bindings
+  ++ lib.optionals pythonSupport [ python3 ]
+  ++ lib.optionals guileSupport [ guile ];
 
   buildInputs = [
+    # Shebang of bin/mailutils-config
+    bashNonInteractive
     fribidi
     gdbm
     gnutls

@@ -2,6 +2,7 @@
   lib,
   stdenvNoCC,
   fetchFromGitHub,
+  bashNonInteractive,
   makeWrapper,
   trash-cli,
   coreutils,
@@ -20,7 +21,11 @@ stdenvNoCC.mkDerivation rec {
     sha256 = "sha256-vCtIM6jAYfrAOopiTcb4M5GNtucVnK0XEEKbMq1Cbc4=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
+  # Shebangs of rmtrash and rmdirtrash
+  buildInputs = [ bashNonInteractive ];
 
   installPhase = ''
     for f in rm{,dir}trash; do

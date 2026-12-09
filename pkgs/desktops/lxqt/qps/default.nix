@@ -26,6 +26,8 @@ stdenv.mkDerivation rec {
     hash = "sha256-a2g2nZbfZT1/U23G1W11/ga7MCuT0RNo5bTvRCQ43c0=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     lxqt-build-tools

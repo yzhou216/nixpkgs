@@ -2,6 +2,7 @@
   lib,
   buildNpmPackage,
   stdenv,
+  bashNonInteractive,
   chromium,
   ffmpeg,
   jq,
@@ -85,6 +86,11 @@ let
   playwright-core = stdenv.mkDerivation (finalAttrs: {
     pname = "playwright-core";
     inherit (playwright) version src meta;
+
+    strictDeps = true;
+
+    # Shebang of lib/xdg-open
+    buildInputs = [ bashNonInteractive ];
 
     installPhase = ''
       runHook preInstall

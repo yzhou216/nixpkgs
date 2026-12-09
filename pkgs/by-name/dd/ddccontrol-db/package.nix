@@ -27,6 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
     libtool
     ddccontrol-dbgen
   ];
+  strictDeps = true;
 
   preConfigure = ''
     ./autogen.sh

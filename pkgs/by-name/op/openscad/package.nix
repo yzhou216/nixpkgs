@@ -114,6 +114,8 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail ": public std::unary_function<const GlyphData *, void>" ""
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     bison
     flex

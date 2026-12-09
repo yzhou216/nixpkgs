@@ -11,6 +11,7 @@
   qtmultimedia,
   qtsvg,
   qttools,
+  qtwayland,
   qtx11extras,
   libxcb-wm,
   libxcb-image,
@@ -32,10 +33,17 @@ mkDerivation rec {
     hash = "sha256-2GUVTasdfFICP1iKbYmXtnFMFf181eQQmsAxGl8xmdI=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     qmake
     qttools
     wrapGAppsHook3
+    # qmake finds the Qt modules through QMAKEPATH, which the qtbase hook only
+    # fills from nativeBuildInputs
+    qtmultimedia
+    qtsvg
+    qtx11extras
   ];
 
   buildInputs = [
@@ -46,6 +54,7 @@ mkDerivation rec {
     qtbase
     qtmultimedia
     qtsvg
+    qtwayland # Wayland QPA plugin and QML paths for wrapQtAppsHook
     qtx11extras
     libxcursor
     libxdamage

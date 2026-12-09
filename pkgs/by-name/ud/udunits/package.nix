@@ -31,6 +31,7 @@ stdenv.mkDerivation {
   buildInputs = [
     expat
   ];
+  strictDeps = true;
 
   configureFlags = [
     "CFLAGS=-std=gnu17"

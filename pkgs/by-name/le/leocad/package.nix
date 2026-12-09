@@ -35,6 +35,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-Utiy9JBKaPddb2yNv1Ta61KIB1vCsayZlxagn3or5UE=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     libsForQt5.qmake
     libsForQt5.qttools
@@ -42,6 +44,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    libsForQt5.qtbase
     zlib
     libGL
   ];

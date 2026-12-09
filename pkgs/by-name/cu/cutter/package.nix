@@ -63,6 +63,7 @@ let
     ++ lib.optionals stdenv.hostPlatform.isLinux [
       qt6.qtwayland
     ];
+    strictDeps = true;
 
     cmakeFlags = [
       "-DCUTTER_USE_BUNDLED_RIZIN=OFF"

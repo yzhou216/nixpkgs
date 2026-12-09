@@ -3,6 +3,7 @@
   stdenv,
   replaceVars,
   fetchFromGitHub,
+  bashNonInteractive,
   gnused,
   ncurses,
   xprop,
@@ -20,7 +21,10 @@ stdenv.mkDerivation {
     sha256 = "1dxzsnir3158p8y2128s08r9ca0ywr9mcznivmhn1lycw8mg4nfl";
   };
 
+  strictDeps = true;
+
   buildInputs = [
+    bashNonInteractive # Shebang of stumpish
     gnused
     xprop
     rlwrap

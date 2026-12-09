@@ -42,7 +42,10 @@ mkCoqDerivation {
 
   mlPlugin = true;
 
-  buildInputs = [ dune ];
+  nativeBuildInputs = [ dune ];
+
+  strictDeps = true;
+
   propagatedBuildInputs = [
     coq.ocamlPackages.findlib
     coq.ocamlPackages.malfunction

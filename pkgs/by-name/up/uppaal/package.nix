@@ -9,6 +9,7 @@
   wrapGAppsHook3,
   shared-mime-info,
   gdk-pixbuf,
+  bashNonInteractive,
 }:
 
 stdenvNoCC.mkDerivation rec {
@@ -44,7 +45,10 @@ stdenvNoCC.mkDerivation rec {
     jdk17
     gdk-pixbuf
     shared-mime-info
+    bashNonInteractive # Shebangs of the bundled shell scripts
   ];
+
+  strictDeps = true;
 
   dontBuild = true;
 

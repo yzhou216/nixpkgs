@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   cmake,
   pkg-config,
   libsForQt5,
@@ -57,6 +58,8 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail 'SNDCPY_APK=sndcpy.apk' "SNDCPY_APK=$out/share/qtscrcpy/sndcpy.apk"
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
@@ -74,7 +77,9 @@ stdenv.mkDerivation (finalAttrs: {
     qtbase
     qtmultimedia
     qtx11extras
-  ]);
+  ])
+  # Shebang of sndcpy.sh
+  ++ lib.optional (lib.meta.availableOn stdenv.hostPlatform bashNonInteractive) bashNonInteractive;
 
   env.NIX_CFLAGS_COMPILE = toString [
     "-Wno-error=sign-compare"

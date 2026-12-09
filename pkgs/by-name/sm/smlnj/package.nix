@@ -51,6 +51,9 @@ stdenv.mkDerivation {
     cmake
   ];
 
+  # Shebangs of bin/.run-sml, bin/.link-sml, bin/.arch-n-opsys and bin/ml-makedepend
+  buildInputs = [ bashInteractive ];
+
   __structuredAttrs = true;
   strictDeps = true;
 

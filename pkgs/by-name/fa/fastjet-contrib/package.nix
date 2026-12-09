@@ -15,6 +15,7 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   buildInputs = [ fastjet ];
+  strictDeps = true;
 
   postPatch = ''
     for f in Makefile.in */Makefile scripts/internal/Template/Makefile; do

@@ -1,5 +1,6 @@
 {
   lib,
+  bashNonInteractive,
   fetchFromGitHub,
   jdk,
   maven,
@@ -22,6 +23,10 @@ maven.buildMavenPackage (finalAttrs: {
   mvnHash = "sha256-z7i71feg66BEM1w8KcZrucQDi0sO2E2DrTS8OKF1yoA=";
 
   nativeBuildInputs = [ jdk ];
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of bin/gephi
+  ];
 
   installPhase = ''
     runHook preInstall

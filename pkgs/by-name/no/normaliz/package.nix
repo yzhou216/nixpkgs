@@ -24,6 +24,7 @@ stdenv.mkDerivation (finalAttrs: {
     flint
     nauty
   ];
+  strictDeps = true;
 
   outputs = [
     "out"

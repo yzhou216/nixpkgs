@@ -4,6 +4,7 @@
   fetchurl,
   fetchpatch,
   gettext,
+  libintl,
   libx11,
   libxext,
   xorgproto,
@@ -22,10 +23,13 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-e0y9Ef/Uy+15oKrbJfKxw04lqCARgvuyWc4vRQ/lAV0=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ gettext ];
 
   buildInputs = [
     libice
+    libintl # NLS where libc has no gettext
     libpng
     libsm
     libx11

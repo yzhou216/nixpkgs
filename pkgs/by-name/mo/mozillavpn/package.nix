@@ -64,6 +64,7 @@ stdenv.mkDerivation (finalAttrs: {
     qt6.qtwayland
     qt6.qtwebsockets
   ];
+  strictDeps = true;
   nativeBuildInputs = [
     cargo
     cmake

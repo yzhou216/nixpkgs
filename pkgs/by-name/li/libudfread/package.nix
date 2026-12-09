@@ -15,6 +15,7 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   nativeBuildInputs = [ autoreconfHook ];
+  strictDeps = true;
 
   meta = {
     description = "UDF reader";

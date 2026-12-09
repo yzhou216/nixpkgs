@@ -19,6 +19,8 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-7CDTRQncpjY0HO0S1lM57aUvV6ZseEp+/nxXp4ZuuQs=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ rake ];
 
   nativeCheckInputs = [ ruby ];
@@ -30,6 +32,11 @@ stdenv.mkDerivation (finalAttrs: {
   installPhase = ''
     mkdir $out
     cp -R include build/host/{bin,lib} $out
+  '';
+
+  # mruby-config runs on the build platform
+  postFixup = ''
+    patchShebangs --build $out/bin/mruby-config
   '';
 
   doCheck = true;

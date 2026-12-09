@@ -21,6 +21,7 @@ maven.buildMavenPackage (finalAttrs: {
   mvnParameters = "compile";
 
   nativeBuildInputs = [ makeWrapper ];
+  strictDeps = true;
 
   doCheck = false;
 

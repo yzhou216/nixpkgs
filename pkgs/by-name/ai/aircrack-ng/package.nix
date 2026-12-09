@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   fetchzip,
+  bashNonInteractive,
   makeWrapper,
   autoreconfHook,
   pkg-config,
@@ -74,6 +75,8 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.withFeatureAs useAirpcap "airpcap" airpcap-sdk)
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     makeWrapper
@@ -81,6 +84,9 @@ stdenv.mkDerivation (finalAttrs: {
   ];
   buildInputs =
     lib.singleton (if useGcrypt then libgcrypt else openssl)
+    ++ [
+      bashNonInteractive # Shebangs of airmon-ng and airodump-ng-oui-update
+    ]
     ++ lib.optionals stdenv.hostPlatform.isLinux [
       libpcap
       zlib

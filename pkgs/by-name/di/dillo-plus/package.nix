@@ -9,6 +9,7 @@
   libpng,
   libxdmcp,
   openssl,
+  perl,
   pkg-config,
   wget,
 }:
@@ -45,6 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
     libpng
     libxdmcp
     openssl
+    perl # Shebang of bin/dillo-install-hyphenation
   ];
 
   strictDeps = true;

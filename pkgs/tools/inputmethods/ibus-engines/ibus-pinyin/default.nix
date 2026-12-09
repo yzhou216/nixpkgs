@@ -15,6 +15,7 @@
   pyzy,
   sqlite,
   nix-update-script,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation rec {
@@ -36,15 +37,19 @@ stdenv.mkDerivation rec {
     })
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     intltool
     pkg-config
     python3
+    sqlite # sqlite3 generates english.db
     wrapGAppsHook3
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of ibus-setup-pinyin
     glib
     gtk3
     ibus

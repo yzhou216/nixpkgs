@@ -12,6 +12,7 @@
   coreutils,
   which,
   perl,
+  bashNonInteractive,
 }:
 let
   version = "1.0.2-0";
@@ -30,6 +31,11 @@ stdenv.mkDerivation {
     dpkg
     makeWrapper
   ];
+  buildInputs = [
+    bashNonInteractive # Shebangs of cupswrapperdcpl3550cdw and setupPrintcapij
+  ];
+
+  strictDeps = true;
 
   unpackPhase = ''
     runHook preUnpack

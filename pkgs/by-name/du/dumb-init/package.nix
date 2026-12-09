@@ -21,6 +21,7 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   buildInputs = lib.optional (stdenv.hostPlatform.isGnu && stdenv.hostPlatform.isStatic) glibc.static;
+  strictDeps = true;
 
   installPhase = ''
     runHook preInstall

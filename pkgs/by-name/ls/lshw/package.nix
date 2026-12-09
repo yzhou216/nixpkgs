@@ -36,6 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
     gtk3
     sqlite
   ];
+  strictDeps = true;
 
   makeFlags = [
     "PREFIX=$(out)"

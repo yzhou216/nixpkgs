@@ -275,10 +275,13 @@ let
       // {
         pname = "mariadb-server";
 
+        strictDeps = true;
+
         nativeBuildInputs = common'.nativeBuildInputs ++ [
           bison
           boost.dev
           flex
+          git # Patch step of the duckdb storage engine
         ];
 
         buildInputs =
@@ -294,7 +297,6 @@ let
             judy
             libevent
             libxml2
-            git
           ]
           ++ lib.optional withNuma numactl
           ++ lib.optionals stdenv.hostPlatform.isLinux [ linux-pam ]

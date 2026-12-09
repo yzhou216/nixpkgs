@@ -1,6 +1,7 @@
 {
   alsa-lib,
   autoPatchelfHook,
+  bashNonInteractive,
   darwin,
   fetchzip,
   gtk2,
@@ -62,12 +63,17 @@ stdenv.mkDerivation (finalAttrs: {
     (buildPackages.wrapGAppsHook3.override { makeWrapper = buildPackages.makeShellWrapper; })
   ];
 
-  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
+  buildInputs = [
+    bashNonInteractive # Shebangs of the bundled node_modules scripts
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isLinux [
     nss
     alsa-lib
     gtk3
     libgbm
   ];
+
+  strictDeps = true;
 
   runtimeDependencies = lib.optional stdenv.hostPlatform.isLinux (lib.getLib udev);
 

@@ -144,9 +144,12 @@ stdenv.mkDerivation (finalAttrs: {
     hash = sourceSha256;
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config # required for finding MySQl
+    sqlite # ThirdParty/sqlite looks up the sqlite3 binary
   ]
   ++ lib.optionals pythonSupport [
     python3Packages.python

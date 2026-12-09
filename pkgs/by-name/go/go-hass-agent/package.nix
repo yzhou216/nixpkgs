@@ -34,6 +34,7 @@ buildGo127Module (finalAttrs: {
     nodejs
     npmHooks.npmConfigHook
   ];
+  strictDeps = true;
 
   preBuild = ''
     npm run build:js

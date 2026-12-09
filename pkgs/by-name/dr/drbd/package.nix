@@ -40,7 +40,6 @@ stdenv.mkDerivation (finalAttrs: {
     libxslt
     docbook_xsl
     asciidoctor
-    keyutils
     udevCheckHook
     gettext
     perl
@@ -48,6 +47,9 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    # drbd's keyring integration for DRBD TLS links against libkeyutils and
+    # configure probes it with AC_SEARCH_LIBS, so it is a host input
+    keyutils
     gettext
   ];
 

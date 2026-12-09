@@ -56,6 +56,8 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.mesonEnable "sctp" withSCTP)
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     bison
     flex
@@ -66,6 +68,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    libtool # ltdl
     libxcrypt
     openssl
     sqlite

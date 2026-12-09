@@ -7,6 +7,7 @@
   ninja,
   pkg-config,
   wrapGAppsHook3,
+  bashNonInteractive,
   cfitsio,
   curl,
   eigen_3_4_0,
@@ -39,18 +40,21 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     ninja
     pkg-config
+    gettext
     wrapGAppsHook3
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of the phd2 launcher script
     cfitsio
     curl
     eigen_3_4_0
-    gettext
     glib
     gtest
     gtk3
@@ -66,6 +70,7 @@ stdenv.mkDerivation (finalAttrs: {
     "-DUSE_SYSTEM_LIBUSB=ON"
     "-DUSE_SYSTEM_EIGEN3=ON"
     "-DUSE_SYSTEM_GTEST=ON"
+    "-DwxWidgets_CONFIG_EXECUTABLE=${lib.getExe' (lib.getDev wxwidgets_3_2) "wx-config"}"
   ];
 
   # Fix broken wrapped name scheme by moving wrapped binary to where wrapper expects it

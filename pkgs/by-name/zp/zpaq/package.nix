@@ -19,6 +19,7 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [
     perl # for pod2man
   ];
+  strictDeps = true;
 
   env = {
     CPPFLAGS = toString (

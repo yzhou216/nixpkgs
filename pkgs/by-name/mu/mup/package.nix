@@ -3,6 +3,7 @@
   stdenv,
   fetchurl,
   autoreconfHook,
+  bashNonInteractive,
   bison,
   flex,
   ghostscript,
@@ -28,6 +29,8 @@ stdenv.mkDerivation {
     hash = "sha256-XbfIsSzE7cwdK0DlOyS8PEJbBGc7Doa1HGLsVfx2ZaY=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     bison
@@ -38,10 +41,15 @@ stdenv.mkDerivation {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of mupprnt
     fltk
     libxinerama
     libxpm
     libjpeg
+  ];
+
+  configureFlags = [
+    "FLTK_CONFIG=${lib.getExe' (lib.getDev fltk) "fltk-config"}"
   ];
 
   patches = [ ./ghostscript-permit-file-write.patch ];

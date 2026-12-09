@@ -30,6 +30,8 @@ stdenv.mkDerivation {
     categories = [ "Game" ];
   });
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     libsForQt5.wrapQtAppsHook
     copyDesktopItems

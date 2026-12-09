@@ -145,10 +145,11 @@ stdenv.mkDerivation rec {
     stripJavaArchivesHook
     wrapGAppsHook3
     unzip
+    ant # runs build/build.xml in buildPhase
+    jdk # jar and javac at build time
   ];
   buildInputs = [
-    jdk
-    ant
+    jdk # java at run time, patched into the arduino wrapper
     libusb-compat-0_1
     libusb1
     zlib
@@ -156,6 +157,9 @@ stdenv.mkDerivation rec {
     readline
   ]
   ++ lib.optionals withTeensyduino [ upx ];
+
+  strictDeps = true;
+
   downloadSrcList = builtins.attrValues externalDownloads;
   downloadDstList = builtins.attrNames externalDownloads;
 

@@ -4,6 +4,7 @@
   fetchFromGitHub,
   pam,
   openldap,
+  libxcrypt,
   perl,
   unstableGitUpdater,
 }:
@@ -28,10 +29,13 @@ stdenv.mkDerivation (finalAttrs: {
     substituteInPlace Makefile --replace '-o root -g root' ''
   ";
 
+  strictDeps = true;
+
   nativeBuildInputs = [ perl ];
   buildInputs = [
     pam
     openldap
+    libxcrypt
   ];
 
   passthru.updateScript = unstableGitUpdater { };

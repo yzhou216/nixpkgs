@@ -80,17 +80,21 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-y5XZYe5PM6dK2wtq9zVQkIRE1bZBZSJgJjngcSRr2/k=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cargo
     pkg-config
     cmake
-    kdePackages.extra-cmake-modules
     rustc
     rustPlatform.cargoSetupHook
     qt6Packages.wrapQtAppsHook
-  ];
+  ]
+  # lconvert for the client translations
+  ++ lib.optional buildClient qt6Packages.qttools;
 
   buildInputs = [
+    kdePackages.extra-cmake-modules # Setup hook adds XDG_DATA_DIRS of host inputs to wrappers
     libzip
     qt6Packages.qtwebsockets
   ]

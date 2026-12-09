@@ -27,6 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-FMLpzt/VFzzFdn2b8MUxjPowLJu+tHiJhCDum5I6kSU=";
   };
 
+  strictDeps = true;
   nativeBuildInputs = [
     git
     makeWrapper

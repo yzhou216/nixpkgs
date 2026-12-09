@@ -31,6 +31,7 @@ stdenv.mkDerivation (finalAttrs: {
     kdePackages.qtbase
     kdePackages.poppler
   ];
+  strictDeps = true;
 
   dontWrapQtApps = true;
 

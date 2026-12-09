@@ -90,6 +90,8 @@ stdenv.mkDerivation {
     KERN_INCL = "${kernel.dev}/lib/modules/${kernel.modDirVersion}/source/include";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     patchelf
     makeWrapper
@@ -110,10 +112,13 @@ stdenv.mkDerivation {
   buildPhase = ''
     runHook preBuild
 
+    local -a flagsArray=()
+    concatTo flagsArray makeFlags
+
     # Build kernel modules.
     cd src/vboxguest-${virtualboxVersion}_NixOS
     # Run just make first. If we only did make install, we get symbol warnings during build.
-    make $makeFlags
+    make "''${flagsArray[@]}"
     cd ../..
 
     # Change the interpreter for various binaries
@@ -146,11 +151,14 @@ stdenv.mkDerivation {
   installPhase = ''
     runHook preInstall
 
+    local -a flagsArray=()
+    concatTo flagsArray makeFlags
+
     mkdir -p $out/bin
 
     # Install kernel modules.
     cd src/vboxguest-${virtualboxVersion}_NixOS
-    make $makeFlags install KBUILD_EXTRA_SYMBOLS=$PWD/vboxsf/Module.symvers
+    make "''${flagsArray[@]}" install KBUILD_EXTRA_SYMBOLS=$PWD/vboxsf/Module.symvers
     cd ../..
 
     # Install binaries

@@ -21,6 +21,7 @@ stdenv.mkDerivation (finalAttrs: {
     cmake
     python3
   ];
+  strictDeps = true;
 
   meta = {
     description = "Source code beautifier for C, C++, C#, ObjectiveC, D, Java, Pawn and VALA";

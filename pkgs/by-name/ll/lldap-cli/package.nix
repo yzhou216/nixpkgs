@@ -3,6 +3,7 @@
   lib,
   fetchFromGitHub,
   bash,
+  bashNonInteractive,
   coreutils,
   gnugrep,
   gnused,
@@ -24,7 +25,12 @@ stdenv.mkDerivation {
     hash = "sha256-k6UDLOyP+EvKmC1TmbMObgAw2IIs7ekIZxJOWbwc+jg=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
+
+  # Shebang of lldap-cli
+  buildInputs = [ bashNonInteractive ];
 
   patchPhase = ''
     runHook prePatch

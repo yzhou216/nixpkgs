@@ -2,6 +2,7 @@
   lib,
   stdenv,
   pkgs,
+  bashNonInteractive,
   buildPythonPackage,
   fetchFromGitHub,
 
@@ -72,6 +73,9 @@ buildPythonPackage {
     urllib3
     whisper
   ];
+
+  # Shebang of bin/build-index.sh
+  buildInputs = [ bashNonInteractive ];
 
   pythonRelaxDeps = [
     "django"

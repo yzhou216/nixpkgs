@@ -7,6 +7,7 @@
   autoreconfHook,
   pkg-config,
 
+  bashNonInteractive,
   cairo,
   glib,
   libnotify,
@@ -58,6 +59,7 @@ stdenv.mkDerivation (finalAttrs: {
      }
   '';
 
+  strictDeps = true;
   nativeBuildInputs = [
     autoreconfHook
     pkg-config
@@ -65,6 +67,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of clipboard-adapter.sh
     cairo
     glib
     rofi-unwrapped

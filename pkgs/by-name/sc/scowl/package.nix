@@ -35,6 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
     dos2unix
   ];
   buildInputs = lib.optional (!stdenv.hostPlatform.isLinux) libiconv;
+  strictDeps = true;
 
   env.NIX_CFLAGS_COMPILE = "-Wno-narrowing";
 

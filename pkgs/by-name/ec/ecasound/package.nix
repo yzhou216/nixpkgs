@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchurl,
   fetchpatch,
   pkg-config,
@@ -14,6 +15,7 @@
   lilv,
   lv2,
   ncurses,
+  python3,
   readline,
 }:
 
@@ -43,6 +45,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of bin/libecasound-config and bin/libecasoundc-config
     alsa-lib
     audiofile
     libjack2
@@ -68,6 +71,14 @@ stdenv.mkDerivation (finalAttrs: {
       s@^#include <readline.h>@#include <readline/readline.h>@
       s@^#include <history.h>@#include <readline/history.h>@
       ' ecasound/eca-curses.cpp
+  '';
+
+  # bin/ecamonitor keeps "#!/usr/bin/env python".  python3 is deliberately kept
+  # out of buildInputs so that configure's optional Python module detection
+  # stays as it is (see the TODO above), so patch the shebang directly.
+  postFixup = ''
+    substituteInPlace $out/bin/ecamonitor \
+      --replace-fail '#!/usr/bin/env python' '#!${python3}/bin/python'
   '';
 
   meta = {

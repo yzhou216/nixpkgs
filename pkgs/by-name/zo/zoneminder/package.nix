@@ -218,9 +218,12 @@ stdenv.mkDerivation rec {
     DataEntropy # zmupdate.pl
   ]);
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     makeWrapper
+    perl # Configure scripts and pod2man
     pkg-config
   ];
 
@@ -234,6 +237,12 @@ stdenv.mkDerivation rec {
     "-DZM_PATH_SHUTDOWN=${systemd}/bin/shutdown"
     "-DZM_WEB_USER=${user}"
     "-DZM_WEB_GROUP=${user}"
+    # Programs looked up in PATH whose paths end up in the output
+    "-DARP_SCAN_EXECUTABLE=${lib.getExe arp-scan}"
+    "-DFFMPEG_EXECUTABLE=${lib.getExe ffmpeg}"
+    "-DIP_EXECUTABLE=${lib.getExe' iproute2 "ip"}"
+    "-DIP_FOR_ARP_EXECUTABLE=${lib.getExe' iproute2 "ip"}"
+    "-DZM_DB_CLIENT_EXECUTABLE=${lib.getExe' mariadb "mariadb"}"
   ];
 
   passthru = {

@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchpatch,
   fetchzip,
   ncurses,
@@ -44,7 +45,10 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   nativeBuildInputs = [ ncurses ];
-  buildInputs = [ ncurses ];
+  buildInputs = [
+    bashNonInteractive # Shebangs of bin/dvtm-pager and bin/dvtm-status
+    ncurses
+  ];
 
   # 'tic' does not reliably create the target directory, so we make it first
   preInstall = ''

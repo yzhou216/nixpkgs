@@ -42,6 +42,7 @@ stdenv.mkDerivation (finalAttrs: {
   ]
   ++ lib.optional (buildBluetooth || buildBluetoothLowEnergy) bluez
   ++ lib.optional useLibFTDI libftdi1;
+  strictDeps = true;
 
   nativeBuildInputs = [
     cmake

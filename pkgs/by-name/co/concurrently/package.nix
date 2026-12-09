@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   makeWrapper,
   nodejs,
   pnpm_10,
@@ -32,12 +33,17 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-UVsmOneTICl3Ybmv7ebebkXmr1qwNh17dPhL0qlPgyg=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     makeWrapper
     nodejs
     pnpmConfigHook
     pnpm_10
   ];
+
+  # Shebangs of the node_modules/.bin shims
+  buildInputs = [ bashNonInteractive ];
 
   buildPhase = ''
     runHook preBuild

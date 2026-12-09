@@ -38,6 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
     libidn2
     libmilter
     openssl
+    python3 # Shebang of bin/openarc-keygen
   ];
 
   enableParallelBuilding = true;

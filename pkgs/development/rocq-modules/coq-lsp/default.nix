@@ -61,7 +61,12 @@
       }
     ] null;
 
-  nativeBuildInputs = [ makeWrapper ];
+  strictDeps = true;
+
+  nativeBuildInputs = [
+    makeWrapper
+    coq.ocamlPackages.menhir # run by dune during the build
+  ];
 
   installPhase = ''
     runHook preInstall

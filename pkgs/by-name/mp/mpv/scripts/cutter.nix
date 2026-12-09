@@ -2,6 +2,7 @@
   lib,
   buildLua,
   fetchFromGitHub,
+  bashNonInteractive,
   makeWrapper,
   unstableGitUpdater,
 }:
@@ -18,7 +19,12 @@ buildLua {
   };
   passthru.updateScript = unstableGitUpdater { };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
+  buildInputs = [
+    bashNonInteractive # Shebang of c_concat.sh
+  ];
 
   postPatch = ''
     substituteInPlace cutter.lua \

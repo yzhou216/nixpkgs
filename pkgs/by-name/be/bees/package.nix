@@ -10,6 +10,7 @@
   btrfs-progs,
   util-linux,
   python3Packages,
+  bashNonInteractive,
   # bees-service-wrapper
   bash,
   coreutils,
@@ -34,7 +35,10 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
+  strictDeps = true;
+
   buildInputs = [
+    bashNonInteractive # Shebang of beesd
     btrfs-progs # for btrfs/ioctl.h
     util-linux # for uuid.h
   ];

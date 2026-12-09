@@ -1,5 +1,6 @@
 {
   alsa-lib,
+  bashNonInteractive,
   cargo,
   dbus,
   fetchFromGitHub,
@@ -39,12 +40,17 @@ stdenv.mkDerivation (finalAttrs: {
   };
   cargoRoot = "extensions";
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cargo
     godot_4_6
     pkg-config
     rustPlatform.cargoSetupHook
   ];
+
+  # Shebangs of opengamepadui, make_nice and manage_input
+  buildInputs = [ bashNonInteractive ];
 
   dontStrip = withDebug;
 

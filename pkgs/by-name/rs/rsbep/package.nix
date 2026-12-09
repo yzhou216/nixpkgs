@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   coreutils,
   gawk,
   fetchFromGitHub,
@@ -16,6 +17,11 @@ stdenv.mkDerivation (finalAttrs: {
     rev = "v${finalAttrs.version}";
     sha256 = "0is4jgil3wdqbvx9h66xcyzbqy84ndyydnnay2g9k81a4mcz4dns";
   };
+
+  strictDeps = true;
+
+  # Shebangs of bin/freeze.sh and bin/melt.sh
+  buildInputs = [ bashNonInteractive ];
 
   postFixup = ''
     cd $out/bin

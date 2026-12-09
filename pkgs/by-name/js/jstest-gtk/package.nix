@@ -2,6 +2,7 @@
   stdenv,
   lib,
   fetchFromGitHub,
+  bashNonInteractive,
   cmake,
   pkg-config,
   gtkmm3,
@@ -20,11 +21,14 @@ stdenv.mkDerivation {
     sha256 = "sha256-ypGMxN0k+Y72Hjk5OKJMdc4mci38xg3DJYkboOpa/fs=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
   ];
   buildInputs = [
+    bashNonInteractive # Shebang of the jstest-gtk launcher script
     gtkmm3
     libsigcxx_2_0
     libx11

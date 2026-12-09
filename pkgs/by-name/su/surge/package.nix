@@ -50,11 +50,14 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     gitMinimal
     pkg-config
     python3
+    rsync
   ];
 
   buildInputs = [
@@ -67,7 +70,6 @@ stdenv.mkDerivation (finalAttrs: {
     libxcb-keysyms
     zenity
     curl
-    rsync
   ];
 
   # Fix build with gcc 15

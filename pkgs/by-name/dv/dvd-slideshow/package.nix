@@ -3,6 +3,7 @@
   lib,
   fetchurl,
   writeScript,
+  bashNonInteractive,
   cdrtools,
   dvdauthor,
   ffmpeg,
@@ -59,6 +60,11 @@ stdenv.mkDerivation (finalAttrs: {
     url = "mirror://sourceforge/dvd-slideshow/files/dvd-slideshow-${finalAttrs.version}.tar.gz";
     sha256 = "17c09aqvippiji2sd0pcxjg3nb1mnh9k5nia4gn5lhcvngjcp1q5";
   };
+
+  strictDeps = true;
+
+  # Shebangs of the bin/*.real scripts
+  buildInputs = [ bashNonInteractive ];
 
   patchPhase = ''
     # fix upstream typos

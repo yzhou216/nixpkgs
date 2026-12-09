@@ -4,6 +4,7 @@
   stdenv,
   fetchzip,
   ant,
+  bashNonInteractive,
   jdk,
   makeWrapper,
   stripJavaArchivesHook,
@@ -27,12 +28,17 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-dmNfI6T0MU7UtMH+C/2hiAeDwZlFCB4JofQViZezoqI=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     ant
     jdk
     makeWrapper
     stripJavaArchivesHook
   ];
+
+  # Shebang of tvbrowser.sh
+  buildInputs = [ bashNonInteractive ];
 
   buildPhase = ''
     runHook preBuild

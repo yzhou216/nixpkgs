@@ -32,6 +32,8 @@ stdenvNoCC.mkDerivation {
 
   outputs = [ "out" ] ++ extraOutputs;
 
+  strictDeps = true;
+
   nativeBuildInputs = [ p7zip ];
 
   unpackPhase = ''

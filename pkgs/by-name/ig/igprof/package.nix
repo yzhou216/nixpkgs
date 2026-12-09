@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   libunwind,
   cmake,
   pcre2,
@@ -19,7 +20,10 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-0W2P1jXegTBHgLi+Qb2oYnaGRF9brlmKhKdXzWv+n2E=";
   };
 
+  strictDeps = true;
+
   buildInputs = [
+    bashNonInteractive # Shebangs of igprof and igtrace
     libunwind
     gdb
     pcre2

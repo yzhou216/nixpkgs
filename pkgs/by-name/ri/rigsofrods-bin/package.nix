@@ -5,6 +5,7 @@
   autoPatchelfHook,
   makeWrapper,
   unzip,
+  bashNonInteractive,
   libGL,
   libice,
   libsm,
@@ -23,8 +24,10 @@ stdenv.mkDerivation {
     hash = "sha256-jj152fd4YHlU6YCVCnN6DKRfmi5+ORpMQVDacy/TPeE=";
   };
 
-  sourceRoot = ".";
+  # Unpack into a directory so that installPhase does not copy .attrs.json and .attrs.sh
+  unpackCmd = "unzip -d rigsofrods $curSrc";
 
+  strictDeps = true;
   nativeBuildInputs = [
     autoPatchelfHook
     makeWrapper
@@ -32,6 +35,7 @@ stdenv.mkDerivation {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of RunRoR
     libGL
     libice
     libsm

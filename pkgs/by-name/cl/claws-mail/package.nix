@@ -6,6 +6,7 @@
   autoreconfHook,
   bison,
   flex,
+  gobject-introspection,
   curl,
   gtk3,
   pkg-config,
@@ -310,11 +311,15 @@ stdenv.mkDerivation (finalAttrs: {
       --subst-var-by MIMEROOTDIR ${shared-mime-info}/share
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     pkg-config
     bison
     flex
+    gobject-introspection # Setup hook populating GI_TYPELIB_PATH of the wrapper
+    perl
     wrapGAppsHook3
   ];
   propagatedBuildInputs = pythonPkgs;
@@ -332,9 +337,9 @@ stdenv.mkDerivation (finalAttrs: {
     "--disable-compface" # Missing compface library
     "--disable-jpilot" # Missing jpilot library
   ]
-  ++ (map (
+  ++ lib.concatMap (
     feature: map (flag: lib.strings.enableFeature feature.enabled flag) feature.flags
-  ) features);
+  ) features;
 
   enableParallelBuilding = true;
 

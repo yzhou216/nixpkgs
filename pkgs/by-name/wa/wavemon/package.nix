@@ -18,6 +18,13 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-PLdlh9xs0bROShpFESvRYy78Hig4/rZ8MkQ4LMcgXTg=";
   };
 
+  postPatch = ''
+    substituteInPlace configure \
+      --replace-fail '"ncursesw6-config"' '"${lib.getExe' (lib.getDev ncurses) "ncursesw6-config"}"'
+  '';
+
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
   ];

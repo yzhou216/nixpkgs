@@ -12,6 +12,7 @@
   gnused,
   lib,
   makeWrapper,
+  bashNonInteractive,
   sshpass,
   gnutar,
 }:
@@ -38,7 +39,10 @@ stdenv.mkDerivation (finalAttrs: {
     rev = finalAttrs.version;
     hash = "sha256-61zO8zsFE8C104hCTv04z6a4H8U03OEMrRAXtGsszkE=";
   };
+  strictDeps = true;
   nativeBuildInputs = [ makeWrapper ];
+  # Shebangs of nixos-anywhere and get-facts.sh
+  buildInputs = [ bashNonInteractive ];
   installPhase = ''
     install -D -m 0755 src/nixos-anywhere.sh $out/bin/nixos-anywhere
     install -D -m 0755 src/get-facts.sh $out/bin/get-facts.sh

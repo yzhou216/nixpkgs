@@ -36,14 +36,16 @@ stdenv.mkDerivation (finalAttrs: {
     ++ [
       openssl
       libpulseaudio
-      typescript_5
-      nodejs
     ];
+
+  strictDeps = true;
 
   nativeBuildInputs = [
     makeWrapper
     qt6.wrapQtAppsHook
     cmake
+    typescript_5
+    nodejs
   ];
 
   extraOutputsToLink = [ "doc" ];

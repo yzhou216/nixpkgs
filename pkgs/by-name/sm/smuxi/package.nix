@@ -30,15 +30,19 @@ stdenv.mkDerivation rec {
     fetchSubmodules = true;
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
+    autoconf
+    automake
+    gettext
+    intltool
+    itstool
+    mono
     pkg-config
     makeWrapper
   ];
   buildInputs = [
-    autoconf
-    automake
-    itstool
-    intltool
     gettext
     mono
     stfl

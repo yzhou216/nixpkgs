@@ -13,6 +13,7 @@
   lib,
   fetchurl,
   makeWrapper,
+  bashNonInteractive,
   python314,
   openssl,
   jq,
@@ -57,7 +58,12 @@ stdenv.mkDerivation rec {
 
   src = fetchurl (sources stdenv.hostPlatform.system);
 
-  buildInputs = [ python3 ];
+  strictDeps = true;
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of gcloud, bq, gsutil and other scripts
+    python3
+  ];
 
   nativeBuildInputs = [
     jq

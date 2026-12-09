@@ -15,7 +15,12 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-cbU379Zz+mwRqEHiDUlGvWheLkkr0YidHeVs/1Leg38=";
   };
 
-  nativeBuildInputs = [ help2man ];
+  strictDeps = true;
+
+  nativeBuildInputs = [
+    help2man
+    python3 # Runs src/fead.py for help2man
+  ];
   buildInputs = [ python3 ];
 
   # Needed for man page generation in build phase

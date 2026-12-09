@@ -20,6 +20,8 @@ stdenv.mkDerivation rec {
     hash = "sha256-hfqrNZFZdL4XAcvMahhgajTmLMfIbgM28VKsvGFWqKY=";
   };
 
+  strictDeps = true;
+
   # LaTeX is used from $PATH, as people often want to have it with extra pkgs
   nativeBuildInputs = [
     pkg-config

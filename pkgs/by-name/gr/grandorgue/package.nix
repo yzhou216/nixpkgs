@@ -4,6 +4,7 @@
   fetchFromGitHub,
   wrapGAppsHook3,
   cmake,
+  curl,
   pkg-config,
   fftwFloat,
   alsa-lib,
@@ -34,6 +35,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   patches = [ ./darwin-fixes.patch ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
@@ -44,6 +47,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    curl
     fftwFloat
     zlib
     wavpack
@@ -63,7 +67,8 @@ stdenv.mkDerivation (finalAttrs: {
       "-DGO_USE_JACK=OFF"
       "-DINSTALL_DEPEND=OFF"
     ]
-    ++ lib.optional (!includeDemo) "-DINSTALL_DEMO=OFF";
+    ++ lib.optional (!includeDemo) "-DINSTALL_DEMO=OFF"
+    ++ [ "-DwxWidgets_CONFIG_EXECUTABLE=${lib.getExe' (lib.getDev wxwidgets_3_2) "wx-config"}" ];
 
   postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
     mkdir -p $out/{Applications,bin,lib}

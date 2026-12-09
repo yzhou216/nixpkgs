@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   autoreconfHook,
   pkg-config,
   acl,
@@ -23,12 +24,15 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-jZSrHq3dL9Za71E2k4UDTHe10ESAgkBy5bogY2AqtnM=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     pkg-config
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of burp_ca and the scripts in share/burp
     librsync
     ncurses
     openssl

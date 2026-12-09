@@ -2,6 +2,7 @@
   fetchFromGitHub,
   stdenvNoCC,
   lib,
+  bashNonInteractive,
   vcpkg-tool,
   makeWrapper,
   doWrap ? true,
@@ -35,7 +36,12 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     '';
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
+
+  # Shebangs of the port configure scripts and helper scripts in share/vcpkg
+  buildInputs = [ bashNonInteractive ];
 
   postPatch = ''
     substituteInPlace scripts/toolchains/linux.cmake \

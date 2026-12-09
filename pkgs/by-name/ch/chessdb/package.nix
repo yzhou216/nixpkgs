@@ -6,6 +6,7 @@
   tk,
   libx11,
   makeWrapper,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -17,11 +18,17 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "0brc3wln3bxp979iqj2w1zxpfd0pch8zzazhdmwf7acww4hrsz62";
   };
 
-  nativeBuildInputs = [ makeWrapper ];
+  strictDeps = true;
+
+  nativeBuildInputs = [
+    makeWrapper
+    tcl # tclsh runs configure
+  ];
   buildInputs = [
     tcl
     tk
     libx11
+    bashNonInteractive # Shebangs of chessdb and the sc_* scripts
   ];
 
   makeFlags = [

@@ -3,6 +3,7 @@
   stdenv,
   fetchurl,
   fetchpatch2,
+  bashNonInteractive,
   autoreconfHook,
   pkg-config,
   perl,
@@ -69,6 +70,8 @@ stdenv.mkDerivation rec {
 
   depsBuildBuild = [ buildPackages.stdenv.cc ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     pkg-config
@@ -77,6 +80,7 @@ stdenv.mkDerivation rec {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of apachectl
     perl
     libxcrypt
     zlib

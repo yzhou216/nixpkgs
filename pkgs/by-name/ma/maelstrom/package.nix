@@ -25,10 +25,14 @@ stdenv.mkDerivation (finalAttrs: {
     ./add-maelstrom-netd-include-time.diff
   ];
 
+  strictDeps = true;
+
   buildInputs = [
     SDL2
     SDL2_net
   ];
+
+  configureFlags = [ "SDL2_CONFIG=${lib.getExe' (lib.getDev SDL2) "sdl2-config"}" ];
 
   postInstall = ''
     mkdir -p $out/bin

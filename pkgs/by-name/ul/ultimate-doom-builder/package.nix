@@ -5,6 +5,7 @@
   makeWrapper,
   msbuild,
   mono,
+  bashNonInteractive,
   libGL,
   libpng,
   libx11,
@@ -26,6 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-FwGfrvF+UrmEw1lvcU4qL9OOP0n/ZmQTsIjQIxRvkmg=";
   };
 
+  strictDeps = true;
   nativeBuildInputs = [
     msbuild
     makeWrapper
@@ -34,6 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of builder
     libGL
     libpng
     libx11

@@ -2,6 +2,7 @@
   stdenv,
   lib,
   makeWrapper,
+  bashNonInteractive,
   fetchzip,
   cacert,
   testdisk,
@@ -26,11 +27,15 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-4MADKow3FX0n4IzblWxcfNLfDKSkLDtIil24/QioF7U=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     makeWrapper
     findutils
+    testdisk # PhotoRec check of unix_setup.sh
   ];
   buildInputs = [
+    bashNonInteractive # Shebangs of bin/autopsy and the Solr scripts
     testdisk
     imagemagick
     jdkWithJfx

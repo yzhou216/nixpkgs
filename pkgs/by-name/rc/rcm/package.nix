@@ -13,6 +13,8 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-9P37xFHR+1dkUxKQogKgqHH2uBujwBprdsSUNchQgKU=";
   };
 
+  strictDeps = true;
+
   patches = [ ./fix-rcmlib-path.patch ];
 
   postPatch = ''

@@ -4,6 +4,7 @@
   lib,
   stdenv,
   autoconf,
+  bashNonInteractive,
   libpcap,
   ncurses,
   pkg-config,
@@ -19,11 +20,14 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "1855np7c4b0bqzhf1l1dyzxb90fpnvrirdisajhci5am6als31z9";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     autoconf
   ];
   buildInputs = [
+    bashNonInteractive # Shebang of jnettop-lookup-nmb
     libpcap
     ncurses
     glib

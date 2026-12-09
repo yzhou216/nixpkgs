@@ -3,6 +3,7 @@
   lib,
   fetchFromGitHub,
   makeWrapper,
+  bashNonInteractive,
   xdpyinfo,
   killall,
   xwinwrap,
@@ -21,7 +22,12 @@ stdenvNoCC.mkDerivation {
     sha256 = "sha256-IymFjyfqNycTLalZBiqmjJP5U6AFefe9BSWn3Mpoz4c=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
+
+  # Shebang of the wrapped smart-wallpaper
+  buildInputs = [ bashNonInteractive ];
 
   installPhase = ''
     install -Dm755 -t $out/bin smart-wallpaper

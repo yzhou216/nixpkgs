@@ -2,6 +2,7 @@
   stdenv,
   fetchurl,
   unzip,
+  bashNonInteractive,
 }:
 let
   version = "4.6.7";
@@ -16,9 +17,14 @@ stdenv.mkDerivation {
     hash = "sha256-QgF08amdCh4q3E3/wat4e/KhIWMtBTkFJzT3p5m61FU=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     unzip
   ];
+
+  # Shebang of the yeswicli command line tool
+  buildInputs = [ bashNonInteractive ];
 
   installPhase = ''
     runHook preInstall

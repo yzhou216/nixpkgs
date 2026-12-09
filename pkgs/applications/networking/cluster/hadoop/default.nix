@@ -8,6 +8,7 @@
   jdk11_headless,
   jdk21_headless,
   bash,
+  bashNonInteractive,
   coreutils,
   which,
   bzip2,
@@ -67,11 +68,15 @@ let
         else
           "";
 
+      strictDeps = true;
       nativeBuildInputs = [
         makeWrapper
       ]
       ++ lib.optionals stdenv.hostPlatform.isLinux [ autoPatchelfHook ];
-      buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
+      buildInputs = [
+        bashNonInteractive # Shebangs of installed shell scripts
+      ]
+      ++ lib.optionals stdenv.hostPlatform.isLinux [
         (lib.getLib stdenv.cc.cc)
         openssl
         protobuf

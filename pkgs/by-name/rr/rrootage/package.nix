@@ -48,7 +48,11 @@ stdenv.mkDerivation {
     substituteInPlace "src/screen.c" --replace "/usr/share/games/rrootage" "$out/share/games/rrootage"
     substituteInPlace "src/soundmanager.c" --replace "/usr/share/games/rrootage" "$out/share/games/rrootage"
     substituteInPlace "src/barragemanager.cc" --replace "/usr/share/games/rrootage" "$out/share/games/rrootage"
+    substituteInPlace src/makefile.lin \
+      --replace-fail "sdl-config" "${lib.getExe' (lib.getDev SDL) "sdl-config"}"
   '';
+
+  strictDeps = true;
 
   buildInputs = [
     libGL
@@ -59,8 +63,8 @@ stdenv.mkDerivation {
   ];
 
   makeFlags = [
-    "-C src"
-    "-f makefile.lin"
+    "--directory=src"
+    "--file=makefile.lin"
   ];
 
   hardeningDisable = [

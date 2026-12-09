@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   glib,
   gtk4,
   libffcall,
@@ -22,11 +23,14 @@ stdenv.mkDerivation (finalAttrs: {
     cd src
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     wrapGAppsHook4
   ];
   buildInputs = [
+    bashNonInteractive # Shebangs of select-gtk-server and stop-gtk-server
     libffcall
     glib
     gtk4

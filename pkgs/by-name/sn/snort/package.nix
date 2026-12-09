@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   cmake,
   libdaq,
   libdnet,
@@ -28,13 +29,17 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-YxWIWR8E1bf8+xRFFasZqe284ecd0R922OXDJ2IclDA=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
+    flex
     libdaq
     pkg-config
     cmake
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of appid_detector_builder.sh
     libdaq
     libpcap
     stdenv.cc.cc # libstdc++

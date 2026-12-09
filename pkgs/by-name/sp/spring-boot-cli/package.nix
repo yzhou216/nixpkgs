@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchzip,
+  bashNonInteractive,
   jdk,
   makeWrapper,
   installShellFiles,
@@ -19,10 +20,15 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-0QexrxlQBOq917CyFFZzt6AV/HCwxIafNAPGLnOlN/o=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     makeWrapper
     installShellFiles
   ];
+
+  # Shebang of spring
+  buildInputs = [ bashNonInteractive ];
 
   installPhase = ''
     runHook preInstall

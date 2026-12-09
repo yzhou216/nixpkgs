@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   boost,
   cmake,
   fetchFromGitHub,
@@ -19,13 +20,18 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "02w1bfm7xvq0dzkhwqiq0camkzz9kvciyhnsis61c8vzp39cwx0x";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
     txt2tags
     udevCheckHook
   ];
-  buildInputs = [ boost ];
+  buildInputs = [
+    bashNonInteractive # Shebangs of tbtacl and tbtxdomain
+    boost
+  ];
 
   cmakeFlags = [
     "-DUDEV_BIN_DIR=${placeholder "out"}/bin"

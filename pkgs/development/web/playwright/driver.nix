@@ -86,6 +86,8 @@ let
     pname = "playwright-core";
     inherit (playwright) version src meta;
 
+    strictDeps = true;
+
     installPhase = ''
       runHook preInstall
 

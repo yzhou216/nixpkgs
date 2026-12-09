@@ -23,6 +23,8 @@ stdenv.mkDerivation (finalAttrs: {
                      "cmake_minimum_required(VERSION 3.10)"
   '';
 
+  strictDeps = true;
+
   buildInputs = with libsForQt5; [
     qtbase
     qtcharts

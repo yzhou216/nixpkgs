@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   gitMinimal,
   python3,
   m4,
@@ -31,6 +32,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   hardeningDisable = [ "fortify" ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     python3
     gitMinimal
@@ -40,6 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of magic, ext2sim, ext2spice and tkcon.tcl
     cairo
     libx11
     m4

@@ -33,7 +33,12 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
-  nativeBuildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
+  strictDeps = true;
+
+  nativeBuildInputs = [
+    gettext # msgfmt
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
     iconv
     makeBinaryWrapper
   ];
@@ -60,6 +65,9 @@ stdenv.mkDerivation (finalAttrs: {
       lib.optionalString (!stdenv.hostPlatform.isDarwin) " -lX11"
       + lib.optionalString stdenv.cc.isGNU " -lgcc_s"
     }@' Makefile
+    substituteInPlace Makefile \
+      --replace-fail 'sdl2-config' '${lib.getExe' (lib.getDev SDL2) "sdl2-config"}' \
+      --replace-fail 'libpng-config' '${lib.getExe' (lib.getDev libpng) "libpng-config"}'
   ''
   + lib.optionalString stdenv.hostPlatform.isDarwin ''
     for game in ball putt; do

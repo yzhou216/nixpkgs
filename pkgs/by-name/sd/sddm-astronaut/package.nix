@@ -27,6 +27,8 @@ stdenvNoCC.mkDerivation {
 
   dontWrapQtApps = true;
 
+  strictDeps = true;
+
   nativeBuildInputs = [ installFonts ];
 
   propagatedBuildInputs = with kdePackages; [

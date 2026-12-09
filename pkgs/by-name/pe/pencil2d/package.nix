@@ -30,6 +30,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   patches = [ ./git-inherit.patch ];
 
+  strictDeps = true;
+
   nativeBuildInputs = with qt5; [
     qmake
     wrapQtAppsHook

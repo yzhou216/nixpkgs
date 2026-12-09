@@ -37,6 +37,8 @@ stdenvNoCC.mkDerivation {
     hash = "sha256-zgXwYmpD31vs2Gyg21m0MdOkwqzSn6V21Kva+nvNeVI=";
   };
 
+  strictDeps = true;
+
   postPatch = ''
     patchShebangs install.sh
 

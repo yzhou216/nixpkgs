@@ -19,6 +19,13 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "1pl55in0sj7h5r06n1v91im7d18pplvhbjhjm1fdl39zwnyxiash";
   };
 
+  postPatch = ''
+    substituteInPlace Makefile \
+      --replace-fail "sdl-config" "${lib.getExe' (lib.getDev SDL) "sdl-config"}"
+  '';
+
+  strictDeps = true;
+
   nativeBuildInputs = [ pkg-config ];
   buildInputs = [
     SDL

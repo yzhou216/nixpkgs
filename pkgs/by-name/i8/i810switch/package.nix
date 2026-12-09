@@ -3,6 +3,7 @@
   stdenv,
   fetchurl,
   installShellFiles,
+  bashNonInteractive,
   pciutils,
 }:
 
@@ -15,7 +16,12 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-1xSEDjsU4fqcQyxL4ARLfACNkE3s4NYRVUZVuXnK1MM=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ installShellFiles ];
+
+  # Shebang of i810rotate
+  buildInputs = [ bashNonInteractive ];
 
   preBuild = ''
     make clean

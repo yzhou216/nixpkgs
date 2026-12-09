@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   makeWrapper,
   nodejs,
   pnpm_10,
@@ -55,6 +56,7 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   buildInputs = [
+    bashNonInteractive # Shebangs of the node_modules/.bin shims
     llvmPackages.libcxx
     llvmPackages.libunwind
   ]
@@ -63,6 +65,7 @@ stdenv.mkDerivation (finalAttrs: {
     libx11 # for the clipboardy package
   ];
 
+  strictDeps = true;
   nativeBuildInputs = [
     makeWrapper
     nodejs

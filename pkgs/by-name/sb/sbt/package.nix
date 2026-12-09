@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   jre,
   autoPatchelfHook,
   makeWrapper,
@@ -42,12 +43,17 @@ stdenv.mkDerivation (finalAttrs: {
       echo -java-home ${jre.home} >>conf/sbtopts
     '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     makeWrapper
   ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [ autoPatchelfHook ];
 
-  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
+  buildInputs = [
+    bashNonInteractive # Shebang of share/sbt/bin/sbt
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isLinux [
     stdenv.cc.cc # libstdc++.so.6
     zlib
   ];

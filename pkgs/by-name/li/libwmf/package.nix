@@ -4,6 +4,7 @@
   fetchFromGitHub,
   autoreconfHook,
   pkg-config,
+  bashNonInteractive,
   expat,
   freetype,
   glib,
@@ -30,12 +31,15 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-cQY0DFG+S35G7vblbBxWMTWFp8WqnpNSvjohQSLzijU=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     pkg-config
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of libwmf-config and libwmf-fontmap
     zlib
     imagemagick
     libpng

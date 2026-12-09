@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   autoreconfHook,
+  bashNonInteractive,
   pkg-config,
   bison,
   flex,
@@ -138,6 +139,8 @@ stdenv.mkDerivation (finalAttrs: {
     ./updown-path.patch
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     pkg-config
@@ -167,6 +170,9 @@ stdenv.mkDerivation (finalAttrs: {
     ++ lib.optionals (features.nm or false) [
       networkmanager
       glib
+    ]
+    ++ [
+      bashNonInteractive # Shebangs of ipsec and _updown
     ];
 
   configureFlags = (lib.mapAttrsToList (lib.flip lib.enableFeature)) features ++ [

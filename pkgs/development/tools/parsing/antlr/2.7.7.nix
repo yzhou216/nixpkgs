@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   jdk,
 }:
 
@@ -13,7 +14,12 @@ stdenv.mkDerivation rec {
     sha256 = "1ffvcwdw73id0dk6pj2mlxjvbg0662qacx4ylayqcxgg381fnfl5";
   };
   patches = [ ./2.7.7-fixes.patch ];
-  buildInputs = [ jdk ];
+  strictDeps = true;
+  nativeBuildInputs = [ jdk ];
+  buildInputs = [
+    bashNonInteractive # Shebangs of antlr and antlr-config
+    jdk
+  ];
 
   env = lib.optionalAttrs stdenv.hostPlatform.isDarwin {
     CXXFLAGS = "-D_LIBCPP_ENABLE_CXX17_REMOVED_UNARY_BINARY_FUNCTION";

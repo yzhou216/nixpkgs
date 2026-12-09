@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   pkg-config,
+  SDL,
   sparrow3d,
   zlib,
 }:
@@ -19,6 +20,14 @@ stdenv.mkDerivation {
   };
 
   patches = [ ./prefer-dynamic.patch ];
+
+  # Host sdl-config, which is not on PATH with strictDeps
+  postPatch = ''
+    substituteInPlace Makefile \
+      --replace-fail '`sdl-config' '`${lib.getExe' (lib.getDev SDL) "sdl-config"}'
+  '';
+
+  strictDeps = true;
 
   nativeBuildInputs = [
     pkg-config

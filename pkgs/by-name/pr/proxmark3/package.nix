@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   pkg-config,
+  bashNonInteractive,
   gcc-arm-embedded,
   readline,
   bzip2,
@@ -54,6 +55,8 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail "sed -E -i '''" "sed -i"
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     gcc-arm-embedded
@@ -61,6 +64,7 @@ stdenv.mkDerivation (finalAttrs: {
   ]
   ++ lib.optional withGui libsForQt5.wrapQtAppsHook;
   buildInputs = [
+    bashNonInteractive # Shebangs of pm3 and the other installed scripts
     readline
     bzip2
     openssl

@@ -2,6 +2,7 @@
   stdenvNoCC,
   lib,
   fetchFromGitHub,
+  bashNonInteractive,
   makeWrapper,
   apk-tools,
   coreutils,
@@ -25,7 +26,12 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     hash = "sha256-ktGJXPJK94RbdqcgsA3fA8+MO0inaRcwaDLx18KFo1w=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
+
+  # Shebang of alpine-make-rootfs
+  buildInputs = [ bashNonInteractive ];
 
   dontBuild = true;
   makeFlags = [ "PREFIX=$(out)" ];

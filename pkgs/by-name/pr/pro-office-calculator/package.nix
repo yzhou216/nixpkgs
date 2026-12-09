@@ -17,6 +17,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-7cYItmWOBDP/ajanwYnyBZobVny/9HumI7e+rLRn5ew=";
   };
 
+  strictDeps = true;
+
   buildInputs = [
     qt5.qtbase
     qt5.qtmultimedia

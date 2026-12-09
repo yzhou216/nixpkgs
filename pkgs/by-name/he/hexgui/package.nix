@@ -1,5 +1,6 @@
 {
   ant,
+  bashNonInteractive,
   fetchFromGitHub,
   jdk,
   lib,
@@ -17,11 +18,17 @@ stdenv.mkDerivation {
     hash = "sha256-W5klRwVsSlrSp3Pw5D4uknIRjaNMv+OTUtXXTmd6P3I=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     ant
     jdk
     makeWrapper
   ];
+
+  # Shebang of hexgui
+  buildInputs = [ bashNonInteractive ];
+
   buildPhase = ''
     ant
   '';

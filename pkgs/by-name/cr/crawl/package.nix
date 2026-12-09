@@ -44,12 +44,15 @@ stdenv.mkDerivation rec {
       --replace 'SDL_image.h' 'SDL2/SDL_image.h'
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     which
     perl
     pngcrush
     advancecomp
+    (python3.withPackages (ps: [ ps.pyyaml ]))
   ];
 
   # Still unstable with luajit
@@ -59,7 +62,6 @@ stdenv.mkDerivation rec {
     sqlite
     ncurses
   ]
-  ++ (with python3.pkgs; [ pyyaml ])
   ++ lib.optionals tileMode [
     libpng
     SDL2

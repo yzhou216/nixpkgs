@@ -3,6 +3,7 @@
   stdenv,
   fetchurl,
   buildPackages,
+  bashNonInteractive,
   pkg-config,
   glib,
   gpm,
@@ -34,6 +35,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-yuFJ1C+ETlGF2MgdfbOROo+iFMZfhSIAqdiWtGivFkw=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     unzip
@@ -45,6 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of extfs and ext.d helpers
     file
     gettext
     glib
@@ -67,6 +71,8 @@ stdenv.mkDerivation (finalAttrs: {
     "PERL=${perl}/bin/perl"
     # used for .hlp generation at build time:
     "PERL_FOR_BUILD=${buildPackages.perl}/bin/perl"
+    # used by the uzip vfs helper at run time:
+    "ZIP=${lib.getExe zip}"
 
     # configure arguments have a bunch of build-only dependencies.
     # Avoid their retention in final closure.

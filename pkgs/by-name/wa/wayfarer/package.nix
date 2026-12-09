@@ -34,6 +34,8 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-warn 'platform.freedesktop_os_release()["NAME"]' '"NixOS"'
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     blueprint-compiler
     desktop-file-utils

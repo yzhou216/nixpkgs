@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   fetchpatch,
+  bashNonInteractive,
   cmake,
   sqlite,
   wxwidgets_3_2,
@@ -39,12 +40,20 @@ stdenv.mkDerivation rec {
     })
   ];
 
+  postPatch = lib.optionalString withGui ''
+    substituteInPlace QuickTest/CMakeLists.txt \
+      --replace-fail "COMMAND fltk-config" "COMMAND ${fltk}/bin/fltk-config"
+  '';
+
+  strictDeps = true;
+
   nativeBuildInputs = [ cmake ];
 
   cmakeFlags = [
     "-DOpenGL_GL_PREFERENCE=GLVND"
   ]
-  ++ lib.optional (!withGui) "-DENABLE_GUI=OFF";
+  ++ lib.optional (!withGui) "-DENABLE_GUI=OFF"
+  ++ lib.optional withGui "-DwxWidgets_CONFIG_EXECUTABLE=${lib.getExe' (lib.getDev wxwidgets_3_2) "wx-config"}";
 
   buildInputs = [
     libusb1
@@ -54,6 +63,7 @@ stdenv.mkDerivation rec {
     soapysdr
   ]
   ++ lib.optionals withGui [
+    bashNonInteractive # Shebangs of share/Lime/Desktop scripts
     fltk
     libx11
     mesa_glu

@@ -3,6 +3,7 @@
   stdenv,
   fetchurl,
   fetchpatch,
+  bashNonInteractive,
   pkg-config,
   smlnj,
   rsync,
@@ -25,10 +26,14 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
-  nativeBuildInputs = [ pkg-config ];
-  buildInputs = [
+  strictDeps = true;
+  nativeBuildInputs = [
+    pkg-config
     smlnj
     rsync
+  ];
+  buildInputs = [
+    bashNonInteractive # Shebangs of bin/twelf-server and bin/buildid
   ];
 
   buildPhase = ''

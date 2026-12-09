@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   libaio,
 }:
 
@@ -16,7 +17,12 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-1t7aA4Yt4r0bG5+6cpu7hi2bynleaqf3yoa2VoEacNY=";
   };
 
-  buildInputs = [ libaio ];
+  strictDeps = true;
+
+  buildInputs = [
+    bashNonInteractive # Shebang of btrace
+    libaio
+  ];
 
   makeFlags = [
     "prefix=${placeholder "out"}"

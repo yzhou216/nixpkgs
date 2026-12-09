@@ -3,7 +3,6 @@
   stdenv,
   fetchurl,
   kernel,
-  pahole,
 }:
 
 stdenv.mkDerivation (
@@ -17,7 +16,9 @@ stdenv.mkDerivation (
       sed -i 's@/sbin/depmod -A@@g' Makefile
     '';
 
-    buildInputs = [ pahole ] ++ kernel.moduleBuildDependencies;
+    strictDeps = true;
+
+    nativeBuildInputs = kernel.moduleBuildDependencies;
 
     makeFlags = [
       "LINUX_SRCDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"

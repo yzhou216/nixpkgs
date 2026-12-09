@@ -20,6 +20,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   __structuredAttrs = true;
 
+  strictDeps = true;
+
   nativeBuildInputs = with qt6; [
     qmake
     pkg-config

@@ -20,6 +20,14 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-5BtXwtVvenzTm6JEGh4oSlQQrcwLCWXnlykhfPFhuIQ=";
   };
 
+  postPatch = ''
+    substituteInPlace Makefile \
+      --replace-fail "curl-config" "${lib.getExe' (lib.getDev curl) "curl-config"}" \
+      --replace-fail "xml2-config" "${lib.getExe' (lib.getDev libxml2) "xml2-config"}"
+  '';
+
+  strictDeps = true;
+
   buildInputs = [
     libxml2
     curl

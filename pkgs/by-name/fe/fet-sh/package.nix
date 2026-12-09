@@ -15,6 +15,8 @@ stdenvNoCC.mkDerivation rec {
     sha256 = "sha256-xhX2nVteC3T3IjQh++mYlm0btDJQbyQa6b8sGualV0E=";
   };
 
+  strictDeps = true;
+
   postPatch = ''
     patchShebangs fet.sh
   '';

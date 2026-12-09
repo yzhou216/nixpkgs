@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   makeWrapper,
   installShellFiles,
   python3,
@@ -20,12 +21,17 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-ESdhp65OclwhbqXjC5bA+qTx22H5haINZPg7G1PXnaI=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     makeWrapper
     installShellFiles
   ];
 
-  buildInputs = [ python3 ];
+  buildInputs = [
+    bashNonInteractive # Shebang of db-tuptime-migrate-4.0-to-5.0.sh
+    python3
+  ];
 
   outputs = [
     "out"

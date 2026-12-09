@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   tk,
 }:
 
@@ -13,6 +14,11 @@ stdenv.mkDerivation (finalAttrs: {
     url = "https://www-e.uni-magdeburg.de/jschulen/ocr/gocr-${finalAttrs.version}.tar.gz";
     sha256 = "11l6gds1lrm8lwrrsxnm5fjlwz8q1xbh896cprrl4psz21in946z";
   };
+
+  strictDeps = true;
+
+  # Shebang of bin/gocr.tcl
+  buildInputs = [ bashNonInteractive ];
 
   buildFlags = [
     "all"

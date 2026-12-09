@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   nix-update-script,
   versionCheckHook,
 }:
@@ -17,6 +18,11 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-JrO5P3JaO4vxcDVbexzbEJqNxM8b/pbVbIqQ/hmwVE8=";
     fetchSubmodules = true;
   };
+
+  strictDeps = true;
+
+  # Shebang of xrepo
+  buildInputs = lib.optional (lib.meta.availableOn stdenv.hostPlatform bashNonInteractive) bashNonInteractive;
 
   doInstallCheck = true;
   nativeInstallCheckInputs = [ versionCheckHook ];

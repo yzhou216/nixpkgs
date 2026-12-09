@@ -90,11 +90,11 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeCheckInputs = [
     dbus
+    dbus-test-runner
     (python3.withPackages (ps: with ps; [ python-dbusmock ]))
   ];
 
   checkInputs = [
-    dbus-test-runner
     gtest
     libsForQt5.qtbase
     libsForQt5.libqtdbusmock

@@ -11,6 +11,7 @@
   gnused,
   which,
   perl,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation rec {
@@ -26,6 +27,11 @@ stdenv.mkDerivation rec {
     dpkg
     makeWrapper
   ];
+  buildInputs = [
+    bashNonInteractive # Shebang of setupPrintcap
+  ];
+
+  strictDeps = true;
 
   dontUnpack = true;
 

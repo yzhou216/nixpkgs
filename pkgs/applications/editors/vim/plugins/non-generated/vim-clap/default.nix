@@ -1,6 +1,7 @@
 {
   lib,
   rustPlatform,
+  bashNonInteractive,
   fetchFromGitHub,
   fetchpatch2,
   pkg-config,
@@ -35,8 +36,6 @@ let
     pname = "maple";
     inherit version src meta;
 
-    strictDeps = false;
-
     cargoHash = "sha256-RMDlLpPWDLHCRWLz7NAAQhp6FhKA7aNYqx9MCqR8vYM=";
 
     cargoPatches = [
@@ -65,7 +64,11 @@ vimUtils.buildVimPlugin {
   pname = "vim-clap";
   inherit version src meta;
 
-  strictDeps = false;
+  strictDeps = true;
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of install.sh, test/*.sh and ci/run_test.sh
+  ];
 
   postInstall = ''
     ln -s ${maple}/bin/maple $out/bin/maple

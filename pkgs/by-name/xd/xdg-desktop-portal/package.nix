@@ -135,8 +135,6 @@ stdenv.mkDerivation (finalAttrs: {
     bubblewrap
   ];
 
-  checkInputs = [ umockdev ];
-
   mesonFlags = [
     "--sysconfdir=/etc"
     "-Dinstalled-tests=true"

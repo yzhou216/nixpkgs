@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchFromGitHub,
   replaceVars,
   dbus,
@@ -123,6 +124,8 @@ stdenv.mkDerivation (finalAttrs: {
     )
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     meson
     ninja
@@ -131,6 +134,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of the yabridge-host.exe wrapper script
     libxcb
     dbus
   ];

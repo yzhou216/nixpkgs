@@ -53,6 +53,8 @@ stdenv.mkDerivation rec {
 
   env.NIX_CFLAGS_COMPILE = "-I${qt5.qtdeclarative.dev}/include/QtQuick/${qt5.qtdeclarative.version}/QtQuick";
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     ninja
@@ -65,6 +67,8 @@ stdenv.mkDerivation rec {
     ))
   ];
 
+  # The CMake site-packages probe and setup.py in postInstall run with the
+  # plain interpreter, which reaches these modules only through PYTHONPATH.
   buildInputs =
     (with qt5; [
       qtbase
@@ -81,7 +85,10 @@ stdenv.mkDerivation rec {
       qtsvg
       qt3d
     ])
-    ++ (with python.pkgs; [ setuptools ]);
+    ++ (with python.pkgs; [
+      setuptools
+      distutils
+    ]);
 
   propagatedBuildInputs = [ shiboken2 ];
 

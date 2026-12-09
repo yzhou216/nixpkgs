@@ -4,6 +4,7 @@
   fetchFromGitHub,
   autoreconfHook,
   pkg-config,
+  bashNonInteractive,
   expat,
   libproxy,
   neon,
@@ -30,17 +31,22 @@ stdenv.mkDerivation (finalAttrs: {
     sed -i /NE_REQUIRE_VERSIONS/d configure.ac
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     pkg-config
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of bin/litmus
     expat
     libproxy
     neon
     zlib
   ];
+
+  configureFlags = [ "--with-neon=${lib.getDev neon}" ];
 
   autoreconfFlags = [
     "-I"

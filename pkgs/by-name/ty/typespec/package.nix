@@ -2,6 +2,7 @@
   lib,
   stdenvNoCC,
   fetchFromGitHub,
+  bashNonInteractive,
   makeWrapper,
   nix-update-script,
   nodejs,
@@ -27,12 +28,17 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     hash = "sha256-huyEQA+XhlGVxnxUzQH1aIZUE4EbCN6HakitzuDyR18=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     makeWrapper
     nodejs
     pnpmConfigHook
     pnpm
   ];
+
+  # Shebangs of the node_modules/.bin shims
+  buildInputs = [ bashNonInteractive ];
 
   pnpmWorkspaces = [ workspace ];
   pnpmDeps = fetchPnpmDeps {

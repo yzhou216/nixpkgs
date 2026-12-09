@@ -8,6 +8,7 @@
   # nativeBuildInputs
   cmake,
   ninja,
+  python3,
   qt6,
 
   # buildInputs
@@ -28,7 +29,6 @@
   libzip,
   onetbb,
   openssl,
-  python3,
   range-v3,
   re2,
   spdlog,
@@ -120,9 +120,15 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_TRACY" "${tracy.src}")
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     ninja
+    (python3.withPackages (ps: [
+      ps.geopandas
+      ps.jinja2
+    ]))
     qt6.wrapQtAppsHook
   ];
 
@@ -144,10 +150,6 @@ stdenv.mkDerivation (finalAttrs: {
     libzip
     onetbb
     openssl
-    (python3.withPackages (ps: [
-      ps.geopandas
-      ps.jinja2
-    ]))
     qt6.qtbase
     qt6.qtimageformats
     qt6.qtmultimedia

@@ -37,6 +37,8 @@ stdenv.mkDerivation {
       --replace-fail '-std=c++17' '-std=c++20'
   '';
 
+  strictDeps = true;
+
   buildInputs = [
     yosys
     readline
@@ -46,7 +48,9 @@ stdenv.mkDerivation {
   nativeBuildInputs = [ pkg-config ];
 
   doCheck = true;
+  nativeCheckInputs = [ yosys ];
   makeFlags = [
+    "YOSYS_CONFIG=${lib.getExe' yosys "yosys-config"}"
     "PREFIX=$(out)/share/yosys/plugins"
     "STATIC_BSC_PATH=${bluespec}/bin/bsc"
     "STATIC_BSC_LIBDIR=${bluespec}/lib"

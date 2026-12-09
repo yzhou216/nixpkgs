@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   gettext,
   help2man,
   meson,
@@ -45,6 +46,8 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail "app_command='timeshift-gtk'" "app_command=$out/bin/timeshift-gtk"
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     gettext
     help2man
@@ -55,6 +58,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of timeshift-launcher
     gtk3
     json-glib
     libgee

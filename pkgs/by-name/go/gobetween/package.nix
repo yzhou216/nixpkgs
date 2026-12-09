@@ -2,6 +2,7 @@
   stdenv,
   buildGoModule,
   fetchFromGitHub,
+  bashNonInteractive,
   lib,
   enableStatic ? stdenv.hostPlatform.isStatic,
 }:
@@ -22,6 +23,9 @@ buildGoModule (finalAttrs: {
   env = {
     CGO_ENABLED = 0;
   };
+
+  # Shebangs of the healthcheck, discovery and REST scripts in share/.
+  buildInputs = [ bashNonInteractive ];
 
   buildPhase = ''
     runHook preBuild

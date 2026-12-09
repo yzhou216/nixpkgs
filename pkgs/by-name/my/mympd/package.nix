@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchFromGitHub,
   cmake,
   pkg-config,
@@ -39,6 +40,8 @@ stdenv.mkDerivation (finalAttrs: {
     env MYMPD_BUILDDIR=$PWD/build ./build.sh createassets
   '';
   buildInputs = [
+    # for the shebang of bin/mympd-config
+    bashNonInteractive
     libmpdclient
     openssl
     lua5_5

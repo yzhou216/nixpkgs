@@ -4,6 +4,7 @@
   fetchFromGitHub,
   nix-update-script,
 
+  bashNonInteractive,
   libcap,
   zlib,
   libnetfilter_queue,
@@ -30,7 +31,10 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-jwhGhxqIhJfkmjT3Zzsy4injQWqSVRet8fZr9VA04sQ=";
   };
 
+  strictDeps = true;
+
   buildInputs = [
+    bashNonInteractive # Shebangs of blockcheck, the init script and the ipset scripts
     libcap
     zlib
     libnetfilter_queue

@@ -3,6 +3,7 @@
   stdenv,
   fetchurl,
   fetchpatch2,
+  bashNonInteractive,
   makeWrapper,
   haskellPackages,
   haskell,
@@ -45,7 +46,11 @@ in
 stdenv.mkDerivation {
   inherit pname version src;
 
-  buildInputs = [ swi-prolog ];
+  strictDeps = true;
+  buildInputs = [
+    bashNonInteractive # Shebangs of the installed scripts
+    swi-prolog
+  ];
   nativeBuildInputs = [
     which
     makeWrapper
@@ -54,6 +59,7 @@ stdenv.mkDerivation {
 
   makeFlags = [
     "CURRYFRONTEND=${curry-frontend}/bin/curry-frontend"
+    "SWIPROLOG=${lib.getExe' swi-prolog "swipl"}"
     "DISTPKGINSTALL=yes"
     # Not needed, just to make script pass
     "CURRYTOOLSDIR=0"

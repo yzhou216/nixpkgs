@@ -22,6 +22,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     hash = "sha256-Yawl6InBYSWNw3clHyGAeC2PVfXEzWmbd6vcYrqAPO0=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     wrapGAppsHook3
     gdk-pixbuf

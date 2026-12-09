@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchFromGitHub,
   fetchpatch2,
   nix-update-script,
@@ -97,30 +98,32 @@ stdenv.mkDerivation (finalAttrs: {
     (python3.withPackages (ps: [ ps.ply ]))
   ];
 
-  buildInputs =
-    lib.optionals withStackTraces [
-      libiberty
-      libunwind
-    ]
-    ++ lib.optional withOpenssl openssl
-    ++ lib.optional withLibPcap libpcap
-    ++ lib.optionals withNetlinkLibs [
-      libnl
-      libmnl
-    ]
-    ++ lib.optionals withDpdk [
-      dpdk'
-      jansson
-      libelf
-      zlib
-    ]
-    ++ lib.optional withRdma rdma-core
-    ++ lib.optionals withAfXdp [
-      libelf
-      libbpf
-      xdp-tools
-      zlib
-    ];
+  buildInputs = [
+    bashNonInteractive # Shebang of bin/vpp-check-libvnet-exports.sh
+  ]
+  ++ lib.optionals withStackTraces [
+    libiberty
+    libunwind
+  ]
+  ++ lib.optional withOpenssl openssl
+  ++ lib.optional withLibPcap libpcap
+  ++ lib.optionals withNetlinkLibs [
+    libnl
+    libmnl
+  ]
+  ++ lib.optionals withDpdk [
+    dpdk'
+    jansson
+    libelf
+    zlib
+  ]
+  ++ lib.optional withRdma rdma-core
+  ++ lib.optionals withAfXdp [
+    libelf
+    libbpf
+    xdp-tools
+    zlib
+  ];
 
   strictDeps = true;
 

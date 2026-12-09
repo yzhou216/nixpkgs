@@ -2,6 +2,7 @@
   lib,
   buildGoModule,
   fetchFromGitHub,
+  bashNonInteractive,
   installShellFiles,
   perl,
   file,
@@ -33,6 +34,9 @@ buildGoModule (finalAttrs: {
   ];
 
   subPackages = [ "src/holo-build" ];
+
+  # src/holo-build.sh is installed as bin/holo-build.
+  buildInputs = [ bashNonInteractive ];
 
   ldflags = [
     "-s"

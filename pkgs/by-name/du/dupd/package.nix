@@ -40,9 +40,15 @@ stdenv.mkDerivation (finalAttrs: {
     sqlite
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     perl
     which
+  ];
+
+  nativeCheckInputs = [
+    sqlite # sqlite3 in tests/test.56
   ];
 
   makeFlags = [

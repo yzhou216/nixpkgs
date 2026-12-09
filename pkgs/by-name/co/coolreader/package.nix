@@ -23,6 +23,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   patches = [ ./cmake_policy_version_3_5.patch ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config

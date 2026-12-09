@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchurl,
   perl,
   versionCheckHook,
@@ -15,7 +16,11 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-H9zS8qvIpp8YJjGlOQLQcg/IsAcD4tkTHa2rfjJ/R4s=";
   };
 
-  buildInputs = [ perl ];
+  buildInputs = [
+    # for the shebangs of bin/addr2name, bin/tcpspray6 and bin/tracert6
+    bashNonInteractive
+    perl
+  ];
 
   nativeBuildInputs = [ perl ];
 

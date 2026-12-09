@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchurl,
   gd,
   giflib,
@@ -20,6 +21,8 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   buildInputs = [
+    # for the shebang of bin/npietedit
+    bashNonInteractive
     gd
     giflib
     libpng

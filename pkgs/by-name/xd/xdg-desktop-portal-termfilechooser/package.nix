@@ -2,6 +2,7 @@
   stdenv,
   fetchFromGitHub,
   lib,
+  bashNonInteractive,
   xdg-desktop-portal,
   ninja,
   meson,
@@ -22,6 +23,13 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-U3Fv6Q8HYQEi8rZfGUJCEMVxZwxtpQNIAwctKWDyjZw=";
   };
 
+  strictDeps = true;
+
+  depsBuildBuild = [
+    # To find native scdoc
+    pkg-config
+  ];
+
   nativeBuildInputs = [
     meson
     ninja
@@ -30,6 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of the contrib wrapper scripts
     xdg-desktop-portal
     inih
     systemdLibs

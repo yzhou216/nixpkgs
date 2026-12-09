@@ -21,7 +21,13 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-BuDvoQgMdZIDHYwXqigM78DQ+WtT+K0FdXERMUjmXc0=";
   };
 
-  nativeBuildInputs = [ cmake ];
+  strictDeps = true;
+
+  nativeBuildInputs = [
+    cmake
+  ]
+  # mpicc and mpicxx for FindMPI
+  ++ lib.optional mpiSupport mpi;
 
   buildInputs = [
     hdf5

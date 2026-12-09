@@ -1,6 +1,7 @@
 {
   stdenv,
   lib,
+  bashNonInteractive,
   fetchsvn,
   readline,
   ncurses,
@@ -23,6 +24,8 @@ stdenv.mkDerivation (finalAttrs: {
   strictDeps = true;
 
   buildInputs = [
+    # for the shebangs of bin/algebramix-config and the other bin/*config scripts
+    bashNonInteractive
     gmp
     libtool
     mpfr
@@ -38,6 +41,16 @@ stdenv.mkDerivation (finalAttrs: {
 
   preConfigure = ''
     export HOME="$PWD"
+  '';
+
+  # The bin/autoglue, bin/automagix, bin/mmx-* and bin/tm-* scripts run this
+  # package's own interpreter, so resolve it to the installed path.
+  postFixup = ''
+    for script in autoglue automagix mmx-operate mmx-replace mmx-search \
+      tm-operate tm-replace tm-search; do
+      substituteInPlace "$out/bin/$script" \
+        --replace-fail '#!/usr/bin/env mmx-light' "#!$out/bin/mmx-light"
+    done
   '';
 
   meta = {

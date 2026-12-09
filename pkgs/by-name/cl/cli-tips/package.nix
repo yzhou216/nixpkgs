@@ -2,6 +2,7 @@
   lib,
   stdenvNoCC,
   fetchFromGitHub,
+  bashNonInteractive,
   makeWrapper,
   nix-update-script,
 }:
@@ -17,7 +18,12 @@ stdenvNoCC.mkDerivation {
     hash = "sha256-Pjb3p2EIM+7fz83t9QTjSeFoxbvDYWTYoxtJ0MAMB2s=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
+
+  # Shebang of cli-tips
+  buildInputs = [ bashNonInteractive ];
 
   dontBuild = true;
 

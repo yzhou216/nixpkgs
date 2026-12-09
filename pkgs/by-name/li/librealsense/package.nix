@@ -1,5 +1,6 @@
 {
   stdenv,
+  bashNonInteractive,
   config,
   coreutils,
   lib,
@@ -56,6 +57,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
   };
 
   buildInputs = [
+    bashNonInteractive # Shebangs of libexec/.rs-enum.sh-wrapped, libexec/.rs_ipu6_d457_bind.sh-wrapped
     libusb1
     gcc.cc.lib
     nlohmann_json

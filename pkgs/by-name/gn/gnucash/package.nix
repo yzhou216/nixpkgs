@@ -45,11 +45,17 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-PRioj1uCMPAeBMLS1zv5Xn3NO/jYzub/pUuyTe5YuF8=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     gettext
     gobject-introspection
+    libxslt # xsltproc
     makeWrapper
+    perlPackages.perl # CMake runs pod2man and elegant-sort.pl
+    py # CMake queries sysconfig
+    swig
     wrapGAppsHook3
     pkg-config
   ];
@@ -90,7 +96,6 @@ stdenv.mkDerivation (finalAttrs: {
     libsecret
     libxml2
     libxslt
-    swig
     webkitgtk_4_1
     py
   ]

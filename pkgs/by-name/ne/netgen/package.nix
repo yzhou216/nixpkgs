@@ -92,10 +92,13 @@ stdenv.mkDerivation (finalAttrs: {
     rm tests/pytest/test_tutorials.py
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     libicns
     imagemagick
     cmake
+    mpi # mpicc and mpicxx for FindMPI
     python3Packages.pybind11-stubgen
     python3Packages.pythonImportsCheckHook
   ]
@@ -192,8 +195,9 @@ stdenv.mkDerivation (finalAttrs: {
 
   installCheckTarget = "test";
 
+  installCheckInputs = [ catch2 ];
+
   nativeInstallCheckInputs = [
-    catch2
     python3Packages.pytest
     python3Packages.pytest-check
     python3Packages.pytest-mpi

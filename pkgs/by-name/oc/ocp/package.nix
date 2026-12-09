@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   buildPackages,
+  bashNonInteractive,
   pkg-config,
   xa,
   perl,
@@ -61,6 +62,8 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    # for the shebangs of bin/ocp-curses, bin/ocp-sdl3 and bin/ocp-vcsa
+    bashNonInteractive
     ncurses
     zlib
     bzip2

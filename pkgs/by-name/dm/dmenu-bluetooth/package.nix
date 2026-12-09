@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   makeWrapper,
+  bashNonInteractive,
   bluez,
   dmenu,
   nix-update-script,
@@ -19,7 +20,12 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-0G2PXWq9/JsLHnbOIJWSWWqfnBgOxaA8N2VyCbTUGmI=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
+
+  # Shebang of dmenu-bluetooth
+  buildInputs = [ bashNonInteractive ];
 
   installPhase = ''
     runHook preInstall

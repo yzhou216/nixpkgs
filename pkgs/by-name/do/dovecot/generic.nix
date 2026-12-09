@@ -9,11 +9,13 @@
   stdenv,
   lib,
   buildPackages,
+  bashNonInteractive,
   fetchzip,
   flex,
   bison,
   perl,
   pkg-config,
+  python3,
   systemdLibs,
   openssl,
   bzip2,
@@ -85,6 +87,8 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optional (withMySQL && lib.versionOlder version "2.4") fake_mysql_config;
 
   buildInputs = [
+    bashNonInteractive # Shebangs of bin/dovecot-sysreport and libexec/dovecot/health-check.sh
+    python3 # Shebang of libexec/dovecot/settings-history.py
     openssl
     bzip2
     lz4

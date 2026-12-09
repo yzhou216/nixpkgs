@@ -18,11 +18,13 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-JtKE66J/yJfKsS7K6j4wYd1C7A1iVcajsQA+vzL18AY=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     kpackage
+    kwin # KWin/Script package structure for kpackagetool6
     zip
   ];
-  buildInputs = [ kwin ];
   dontWrapQtApps = true;
 
   buildFlags = [ "build" ];

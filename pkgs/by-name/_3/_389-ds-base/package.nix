@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchFromGitHub,
   fetchpatch,
   autoconf,
@@ -79,6 +80,7 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optional withCockpit rsync;
 
   buildInputs = [
+    bashNonInteractive # Shebangs of libexec/ds_selinux_restorecon.sh and libexec/ds_systemd_ask_password_acl
     cracklib
     lmdb
     json_c

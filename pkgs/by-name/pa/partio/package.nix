@@ -37,11 +37,11 @@ stdenv.mkDerivation (finalAttrs: {
     cmake
     doxygen
     python3
+    swig # for the python bindings
   ];
 
   buildInputs = [
     zlib
-    swig
     libxi
     libxmu
   ]

@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchurl,
   ncurses,
   autoreconfHook,
@@ -27,7 +28,11 @@ stdenv.mkDerivation {
       --replace-fail "ar " "${stdenv.cc.targetPrefix}ar "
   '';
 
-  buildInputs = [ ncurses ];
+  buildInputs = [
+    # for the shebangs of bin/mmh and the other bin scripts
+    bashNonInteractive
+    ncurses
+  ];
   nativeBuildInputs = [
     autoreconfHook
     flex

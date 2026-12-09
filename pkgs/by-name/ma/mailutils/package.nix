@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchurl,
   fetchpatch,
   autoreconfHook,
@@ -58,6 +59,8 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    # for the shebang of bin/mailutils-config
+    bashNonInteractive
     fribidi
     gdbm
     gnutls

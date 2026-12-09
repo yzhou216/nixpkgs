@@ -2,6 +2,7 @@
   stdenv,
   lib,
   fetchFromGitHub,
+  bashNonInteractive,
   meson,
   pkg-config,
   ninja,
@@ -26,6 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-omQ1cWVqAoIwKJRUUmGBLDyJy80Pwk3OnHWOrfzdvj8=";
   };
 
+  strictDeps = true;
   nativeBuildInputs = [
     meson
     pkg-config
@@ -34,6 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
     udevCheckHook
   ];
   buildInputs = [
+    bashNonInteractive # Shebangs of iscsi-gen-initiatorname, iscsi_fw_login and ibft-rule-generator
     kmod
     open-isns
     openssl

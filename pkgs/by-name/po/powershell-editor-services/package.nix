@@ -15,6 +15,8 @@ stdenvNoCC.mkDerivation rec {
     stripRoot = false;
   };
 
+  strictDeps = true;
+
   installPhase = ''
     mkdir -p $out/lib/powershell-editor-services/ $out/bin
     mv * $out/lib/powershell-editor-services/

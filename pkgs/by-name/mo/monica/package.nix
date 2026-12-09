@@ -5,6 +5,7 @@
   cacert,
   nixosTests,
   dataDir ? "/var/lib/monica",
+  bashNonInteractive,
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "monica";
@@ -14,6 +15,12 @@ stdenv.mkDerivation (finalAttrs: {
     url = "https://github.com/monicahq/monica/releases/download/v${finalAttrs.version}/monica-v${finalAttrs.version}.tar.bz2";
     hash = "sha256-7ZdOSI/gldSWub5FIyYQw3gpLe+PRAnq03u6DXdZ2YE=";
   };
+
+  strictDeps = true;
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of the vendored vendor/bin and vendor script files
+  ];
 
   dontBuild = true;
 

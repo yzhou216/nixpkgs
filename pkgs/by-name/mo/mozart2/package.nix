@@ -1,5 +1,6 @@
 {
   lib,
+  bashNonInteractive,
   fetchurl,
   fetchpatch,
   cmake,
@@ -67,10 +68,12 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   fixupPhase = ''
+    patchShebangs --host $out/bin
     wrapProgram $out/bin/oz --set OZEMACS ${emacs}/bin/emacs
   '';
 
   buildInputs = [
+    bashNonInteractive # Shebang of bin/oz
     boost183
     gmp
     emacs

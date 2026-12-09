@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchFromGitHub,
   autoreconfHook,
   pkg-config,
@@ -34,6 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
     flex
   ];
   buildInputs = [
+    bashNonInteractive # Shebangs of bin/traceconvert, bin/tracefilter, bin/tracesummary, bin/tracetopends
     zlib
     bzip2
     xz

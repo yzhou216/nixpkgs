@@ -28,5 +28,8 @@ addToAkkuEnv () {
     $adder DYLD_LIBRARY_PATH "$1/lib/ffi"
 }
 
-addEnvHooks "$targetOffset" addToAkkuEnv
+# Register the hook for the dependencies that share this library's host
+# platform.  Under strictDeps both the runtime libraries (propagatedBuildInputs)
+# and the dev-dependencies (nativeBuildInputs) then reach the search paths.
+addEnvHooks "$hostOffset" addToAkkuEnv
 

@@ -1,5 +1,6 @@
 {
   bash,
+  bashNonInteractive,
   fetchFromGitHub,
   fetchpatch2,
   gawk,
@@ -51,6 +52,8 @@ stdenvNoCC.mkDerivation {
 
   installFlags = [ "PREFIX=\${out}" ];
 
+  strictDeps = true;
+
   nativeBuildInputs =
     let
       # We need a `steam` command in order to install the compat tool
@@ -62,6 +65,9 @@ stdenvNoCC.mkDerivation {
     [
       fakeSteam
     ];
+
+  # Shebang of misc/sbstweaks/108800.sh
+  buildInputs = [ bashNonInteractive ];
 
   postInstall =
     let

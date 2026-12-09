@@ -17,12 +17,19 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-JhEiWM3q8X+eEBHxv8k9yYOaTGoJOzI+/iFYC0gZJJs=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     perl
   ];
 
   enableParallelBuilding = true;
+
+  # chardet-config runs on the build platform
+  postFixup = ''
+    patchShebangs --build $out/bin/chardet-config
+  '';
 
   meta = {
     description = "Mozilla's Universal Charset Detector C/C++ API";

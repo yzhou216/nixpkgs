@@ -28,6 +28,8 @@ stdenv.mkDerivation {
     echo "'${mono}/bin/mono' '$out/bin/syntex.exe' \"\$@\"" >>  "$out/bin/syntex"
     chmod a+x "$out/bin/syntex"
   '';
+  strictDeps = true;
+  nativeBuildInputs = [ mono ]; # mcs
   buildInputs = [ mono ];
   meta = {
     description = "Texture synthesis from examples";

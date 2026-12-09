@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchFromGitHub,
   pkg-config,
   autoreconfHook,
@@ -31,6 +32,8 @@ stdenv.mkDerivation {
   ];
 
   buildInputs = [
+    # for the shebang of bin/rdup-simple
+    bashNonInteractive
     glib
     pcre2
   ];

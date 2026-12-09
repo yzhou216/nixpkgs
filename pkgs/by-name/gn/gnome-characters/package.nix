@@ -29,6 +29,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-i5Dp1/z/Q2Iu00Z38AKc10tEAYXxY5r0jEOfY7663DE=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     gettext
     gobject-introspection

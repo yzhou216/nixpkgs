@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchFromGitHub,
   makeDesktopItem,
   copyDesktopItems,
@@ -45,6 +46,8 @@ stdenv.mkDerivation {
     ./0002-dont-build-javadoc.patch
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     jdk17
     ant
@@ -54,7 +57,11 @@ stdenv.mkDerivation {
     stripJavaArchivesHook
   ];
 
-  buildInputs = [ jdk17 ];
+  buildInputs = [
+    jdk17
+  ]
+  # Shebangs of the wpcleaner and wpcleaner-run-task scripts
+  ++ lib.optional (lib.meta.availableOn stdenv.hostPlatform bashNonInteractive) bashNonInteractive;
 
   buildPhase = ''
     runHook preBuild

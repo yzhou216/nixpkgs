@@ -13,6 +13,8 @@ in
 stdenv.mkDerivation {
   pname = "inform7";
   inherit version;
+  strictDeps = true;
+  nativeBuildInputs = [ perl ]; # install-inform7.sh rewrites the prefix
   buildInputs = [
     perl
     coreutils

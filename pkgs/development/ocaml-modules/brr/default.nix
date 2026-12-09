@@ -17,12 +17,14 @@ stdenv.mkDerivation (finalAttrs: {
     url = "https://erratique.ch/software/brr/releases/brr-${finalAttrs.version}.tbz";
     hash = "sha256-hch4Qy3nUjA78U5tPs85zJNKId02SgspFhYXIdKMIOA=";
   };
-  buildInputs = [
+  nativeBuildInputs = [
     ocaml
     findlib
     ocamlbuild
-    topkg
   ];
+  # pkg.ml requires the topkg library
+  buildInputs = [ topkg ];
+  strictDeps = true;
   propagatedBuildInputs = [
     js_of_ocaml-compiler
     js_of_ocaml-toplevel

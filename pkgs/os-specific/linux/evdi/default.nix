@@ -41,7 +41,10 @@ stdenv.mkDerivation (finalAttrs: {
     make library pyevdi
   '';
 
-  nativeBuildInputs = kernel.moduleBuildDependencies;
+  strictDeps = true;
+  nativeBuildInputs = kernel.moduleBuildDependencies ++ [
+    python3WithLibs # python3 -m pybind11 and python3-config in pyevdi/Makefile
+  ];
 
   buildInputs = [
     kernel

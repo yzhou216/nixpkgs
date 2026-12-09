@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   makeWrapper,
   jdk11,
   atlassian-plugin-sdk,
@@ -26,8 +27,13 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-6svtGwk9d+/ipPHy/1kCQ5kyt1v9uaTwjYv6/ncCStc=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
-  buildInputs = [ jdk11 ];
+  buildInputs = [
+    bashNonInteractive # Shebangs of the atlas-* and bundled Maven scripts
+    jdk11
+  ];
 
   unpackPhase = "tar -xzf $src";
 

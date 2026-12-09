@@ -90,6 +90,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "umami";
   version = "3.5.0";
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     makeWrapper
     nodejs

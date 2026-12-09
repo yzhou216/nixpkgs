@@ -4,6 +4,7 @@
   fetchFromGitHub,
   autoconf,
   automake,
+  bashNonInteractive,
   boost,
   zlib,
   libx11,
@@ -27,6 +28,8 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-BsWalXzEnymiRbBfE/gsNyWgAqzbxEzO/EQiJpbwoKs=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     automake
     autoconf
@@ -34,6 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of scripts under share/povray-3.8/scripts
     boost
     libx11
     libice

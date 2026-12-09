@@ -34,7 +34,8 @@ stdenv.mkDerivation {
     echo "'${mono}/bin/mono' '$out/bin/convchainfast.exe' \"\$@\"" >>  "$out/bin/convchainfast"
     chmod a+x "$out/bin/convchainfast"
   '';
-  buildInputs = [ mono ];
+  strictDeps = true;
+  nativeBuildInputs = [ mono ];
   meta = {
     description = "Bitmap generation from a single example with convolutions and MCMC";
     homepage = "https://github.com/mxgmn/ConvChain";

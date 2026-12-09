@@ -2,6 +2,7 @@
   lib,
   stdenvNoCC,
   fetchFromGitHub,
+  bashNonInteractive,
   imagemagick,
   makeWrapper,
 }:
@@ -18,6 +19,10 @@ stdenvNoCC.mkDerivation rec {
 
   strictDeps = true;
   nativeBuildInputs = [ makeWrapper ];
+
+  buildInputs = [
+    bashNonInteractive # Shebang of bin/yunfaavatar
+  ];
 
   makeFlags = [
     "PREFIX=${placeholder "out"}"

@@ -1,5 +1,6 @@
 {
   lib,
+  bashNonInteractive,
   elixir,
   fetchFromGitHub,
   makeWrapper,
@@ -23,9 +24,14 @@ stdenv.mkDerivation rec {
     ./launch.sh.patch
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     makeWrapper
   ];
+
+  # Shebangs of the launcher scripts in scripts/, which the bin wrappers run
+  buildInputs = [ bashNonInteractive ];
 
   # for substitution
   env.elixir = elixir;

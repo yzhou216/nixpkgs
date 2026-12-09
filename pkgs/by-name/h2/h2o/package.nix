@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   cacert,
   pkg-config,
   cmake,
@@ -44,11 +45,14 @@ stdenv.mkDerivation (finalAttrs: {
     "lib"
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     cmake
     makeBinaryWrapper
     ninja
+    perl
     perlPackages.JSON
   ]
   ++ lib.optional withBrotli brotli
@@ -56,10 +60,10 @@ stdenv.mkDerivation (finalAttrs: {
     bison
     ruby
   ]
-  ++ lib.optional withUring liburing
   ++ lib.optional withZstandard zstd;
 
   buildInputs = [
+    bashNonInteractive # Shebangs of h2olog and the scripts in share/h2o
     brotli
     openssl
     libcap
@@ -69,6 +73,7 @@ stdenv.mkDerivation (finalAttrs: {
     wslay
   ]
   ++ lib.optional withBrotli brotli
+  ++ lib.optional withUring liburing
   ++ lib.optional withZstandard zstd;
 
   cmakeFlags = [

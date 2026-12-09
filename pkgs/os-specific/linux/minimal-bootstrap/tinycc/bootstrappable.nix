@@ -42,13 +42,33 @@ let
     srcDir = "tinycc-bootstrappable";
   };
 
-  inherit (if buildPlatform.isAarch64 then aarch64 else release) version tarball srcDir;
+  # janneke's mes-0.27 branch carries the fixes of releasePatches as commits,
+  # and fixes va_list and zero-extension on RISC-V
+  riscv64 = rec {
+    version = "unstable-2026-11-04";
+    rev = "7ae10d0a5e85e424f79324ab0be26921b5532d4a";
+    tarball = fetchurl {
+      url = "https://gitlab.com/janneke/tinycc/-/archive/${rev}/tinycc-${rev}.tar.gz";
+      sha256 = "sha256-oUlCP8yzeRbZk2dI8XfSpU5+5cNCpWxV1mif17CVNO4=";
+    };
+    srcDir = "tinycc-${rev}";
+  };
+
+  source =
+    if buildPlatform.isAarch64 then
+      aarch64
+    else if buildPlatform.isRiscV64 then
+      riscv64
+    else
+      release;
+  inherit (source) version tarball srcDir;
 
   arch =
     {
       aarch64-linux = "aarch64";
       i686-linux = "x86";
       x86_64-linux = "x86_64";
+      riscv64-linux = "riscv64";
     }
     .${buildPlatform.system};
 
@@ -57,11 +77,12 @@ let
       aarch64-linux = "ARM64";
       i686-linux = "I386";
       x86_64-linux = "X86_64";
+      riscv64-linux = "RISCV64";
     }
     .${buildPlatform.system};
 
   # Workarounds for MesCC bugs and fixes from later revisions, which the
-  # AArch64 branch carries as commits
+  # AArch64 and RISC-V branches carry as commits
   releasePatches = ''
     # TODO: may not need following patches for mes 0.28.
     # Or maybe we don't need tinycc-bootstrappable for mes 0.28?
@@ -107,7 +128,7 @@ let
       # Static link by default
       replace --file libtcc.c --output libtcc.c --match-on "s->ms_extensions = 1;" --replace-with "s->ms_extensions = 1; s->static_link = 1;"
 
-      ${lib.optionalString (!buildPlatform.isAarch64) releasePatches}'')
+      ${lib.optionalString (!buildPlatform.isAarch64 && !buildPlatform.isRiscV64) releasePatches}'')
     + "/${srcDir}";
 
   meta = {
@@ -119,6 +140,7 @@ let
       "aarch64-linux"
       "i686-linux"
       "x86_64-linux"
+      "riscv64-linux"
     ];
   };
 

@@ -54,11 +54,17 @@ bash.runCommand "${pname}-${version}"
     # Unpack
     tar xzf ${src}
     cd sed-${version}
+    ${
+      # On riscv64, gnutar-musl unpacks the tarball and keeps its times.
+      # touch works there, and the touches would make configure newer than
+      # the files generated from it.
+      lib.optionalString (!hostPlatform.isRiscV64) ''
 
-    # Defeat parallel-build automake regen race: refresh generated-file
-    # mtimes and restore +x on autotools helpers.
-    touch Makefile.in Makefile aclocal.m4 config.h.in configure 2>/dev/null || true
-    for f in */Makefile.in; do touch "$f" 2>/dev/null || true; done
+        # Defeat parallel-build automake regen race: refresh generated-file
+        # mtimes and restore +x on autotools helpers.
+        touch Makefile.in Makefile aclocal.m4 config.h.in configure 2>/dev/null || true
+        for f in */Makefile.in; do touch "$f" 2>/dev/null || true; done''
+    }
     chmod +x configure config.guess config.sub install-sh missing compile \
       depcomp mkinstalldirs help2man 2>/dev/null || true
     [ -d build-aux ] && chmod +x build-aux/* 2>/dev/null || true

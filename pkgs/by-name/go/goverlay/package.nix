@@ -1,5 +1,6 @@
 {
   bash,
+  bashNonInteractive,
   coreutils,
   curl,
   fetchFromGitHub,
@@ -23,6 +24,7 @@
   polkit,
   procps,
   psmisc,
+  python3,
   qt6Packages,
   SDL2,
   stdenv,
@@ -51,6 +53,8 @@ stdenv.mkDerivation (finalAttrs: {
     substituteInPlace data/goverlay.sh.in --replace-fail 'mangohud' "${lib.getExe mangohud}"
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     fpc
     lazarus-qt6
@@ -60,6 +64,8 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of goverlay and the asset scripts
+    python3 # Shebangs of share/goverlay/assets/goverlay-steam-shortcut.py
     qt6Packages.libqtpas
     qt6Packages.qtbase
     SDL2

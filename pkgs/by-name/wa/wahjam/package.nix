@@ -37,6 +37,9 @@ stdenv.mkDerivation {
   buildInputs = [
     libsForQt5.qtbase
     libsForQt5.qtkeychain
+    # Wayland QPA plugin: wrapQtAppsHook does not pick it up from qtbase
+    # propagation under strictDeps
+    libsForQt5.qtwayland
     libogg
     libvorbis
     libresample

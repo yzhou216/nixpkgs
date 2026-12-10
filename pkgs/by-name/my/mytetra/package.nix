@@ -18,6 +18,8 @@ stdenv.mkDerivation rec {
     sha256 = "sha256-eku8bwFcQd0Hjffzg/GyiMzJ4S19PtviR0RIjQ+Ysdc=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     libsForQt5.qmake
     makeWrapper

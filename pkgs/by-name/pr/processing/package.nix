@@ -40,6 +40,8 @@ stdenv.mkDerivation rec {
     ./use-nixpkgs-jogl.patch
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     gradle
     makeWrapper

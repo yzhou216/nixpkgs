@@ -46,6 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
     doxygen
     graphviz
   ];
+  strictDeps = true;
 
   cmakeFlags = [
     (lib.cmakeBool "EIGEN_BUILD_DOC" withDoc)

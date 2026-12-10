@@ -2,6 +2,7 @@
   lib,
   stdenvNoCC,
   fetchFromGitHub,
+  bashNonInteractive,
   unstableGitUpdater,
 }:
 
@@ -15,6 +16,11 @@ stdenvNoCC.mkDerivation {
     rev = "a781d2c5d962c375ba189dec49f6e6633eaebc5a";
     hash = "sha256-5Hl/yLXgc0Mk26K3zFkJFL6YQqP6n1Yn8Sz2ZmdS2sY=";
   };
+
+  strictDeps = true;
+
+  # Shebang of etc/ananicy.d/sort-games.sh
+  buildInputs = [ bashNonInteractive ];
 
   dontConfigure = true;
   dontBuild = true;

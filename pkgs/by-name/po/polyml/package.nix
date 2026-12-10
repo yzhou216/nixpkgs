@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   pkgsHostTarget,
   fetchFromGitHub,
   autoreconfHook,
@@ -34,6 +35,8 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   buildInputs = [
+    # Shebang of bin/polyc
+    bashNonInteractive
     libffi
     gmp
     pkgsHostTarget.stdenv.cc

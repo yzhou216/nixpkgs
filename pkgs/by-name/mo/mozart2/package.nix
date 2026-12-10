@@ -1,5 +1,6 @@
 {
   lib,
+  bashNonInteractive,
   fetchurl,
   fetchpatch,
   cmake,
@@ -55,6 +56,7 @@ stdenv.mkDerivation (finalAttrs: {
     makeWrapper
     unzip
     jre8_headless
+    emacs # Byte-compiles the Emacs mode in share/mozart/elisp
   ];
 
   cmakeFlags = [
@@ -67,10 +69,12 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   fixupPhase = ''
+    patchShebangs --host $out/bin
     wrapProgram $out/bin/oz --set OZEMACS ${emacs}/bin/emacs
   '';
 
   buildInputs = [
+    bashNonInteractive # Shebang of bin/oz
     boost183
     gmp
     emacs

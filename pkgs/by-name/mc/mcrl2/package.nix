@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   cmake,
   libGLU,
   libGL,
@@ -45,12 +46,15 @@ stdenv.mkDerivation rec {
     done
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     ninja
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of mcrl2compilerewriter
     libGLU
     libGL
     qt6.qtbase

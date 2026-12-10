@@ -33,6 +33,8 @@ stdenv.mkDerivation (finalAttrs: {
     substituteInPlace Makefile --replace "-pm755" "-pDm755"
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     makeWrapper
     installShellFiles

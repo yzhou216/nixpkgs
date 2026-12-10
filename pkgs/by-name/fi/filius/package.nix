@@ -34,6 +34,7 @@ maven.buildMavenPackage rec {
     makeWrapper
     wrapGAppsHook3
   ];
+  strictDeps = true;
 
   installPhase = ''
     runHook preInstall

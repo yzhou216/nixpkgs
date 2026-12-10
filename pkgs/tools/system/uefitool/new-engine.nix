@@ -20,6 +20,7 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   buildInputs = [ qt6.qtbase ];
+  strictDeps = true;
 
   nativeBuildInputs = [
     cmake

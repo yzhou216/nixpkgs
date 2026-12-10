@@ -17,8 +17,12 @@ stdenv.mkDerivation {
     sha256 = "ikC6S1LNkmv474dlhajtEuHat497Rcdo9O+bCQMXTHQ=";
   };
 
-  buildInputs = [ docutils ];
-  nativeBuildInputs = [ installShellFiles ];
+  strictDeps = true;
+
+  nativeBuildInputs = [
+    docutils # rst2man
+    installShellFiles
+  ];
 
   outputs = [
     "out"

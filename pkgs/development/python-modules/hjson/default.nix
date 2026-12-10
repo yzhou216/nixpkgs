@@ -1,5 +1,6 @@
 {
   lib,
+  bashNonInteractive,
   buildPythonPackage,
   fetchFromGitHub,
   makeWrapper,
@@ -23,6 +24,9 @@ buildPythonPackage rec {
   build-system = [ setuptools ];
 
   nativeBuildInputs = [ makeWrapper ];
+
+  # Shebang of bin/.hjson-wrapped
+  buildInputs = [ bashNonInteractive ];
 
   nativeCheckInputs = [ pytestCheckHook ];
 

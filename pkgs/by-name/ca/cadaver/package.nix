@@ -20,7 +20,10 @@ stdenv.mkDerivation (finalAttrs: {
 
   configureFlags = [
     "--with-ssl"
+    "--with-neon=${lib.getDev neon}"
   ];
+
+  strictDeps = true;
 
   nativeBuildInputs = [
     pkg-config

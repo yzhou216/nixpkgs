@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   autoreconfHook,
   yodl,
   perl,
@@ -49,6 +50,8 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    # for the shebang of the harden script in share/zsh
+    bashNonInteractive
     ncurses
     pcre2
   ];

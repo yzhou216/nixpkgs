@@ -40,6 +40,8 @@ buildGo126Module (finalAttrs: {
   ];
 
   nativeBuildInputs = [ installShellFiles ];
+  strictDeps = true;
+
   nativeInstallCheckInputs = [ versionCheckHook ];
   nativeCheckInputs = [ writableTmpDirAsHomeHook ];
 

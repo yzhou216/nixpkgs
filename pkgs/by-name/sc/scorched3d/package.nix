@@ -46,6 +46,8 @@ stdenv.mkDerivation (finalAttrs: {
     fftwSinglePrec
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [ pkg-config ];
 
   patches = [
@@ -63,7 +65,13 @@ stdenv.mkDerivation (finalAttrs: {
 
   sourceRoot = "scorched";
 
-  configureFlags = [ "--with-fftw=${fftwSinglePrec.dev}" ];
+  configureFlags = [
+    "--with-fftw=${fftwSinglePrec.dev}"
+    "--with-wx-config=${lib.getExe' (lib.getDev wxwidgets_3_2) "wx-config"}"
+    "ac_cv_path_FREEALUT_CONFIG=${lib.getExe' freealut "freealut-config"}"
+    "ac_cv_path_FT2_CONFIG=${lib.getExe' (lib.getDev freetype) "freetype-config"}"
+    "ac_cv_path_SDL_CONFIG=${lib.getExe' SDL "sdl-config"}"
+  ];
 
   env.NIX_LDFLAGS = "-lopenal";
 

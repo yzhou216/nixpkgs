@@ -29,6 +29,7 @@ buildGo126Module (finalAttrs: {
   ];
 
   nativeBuildInputs = [ makeWrapper ];
+  strictDeps = true;
 
   postFixup = ''
     wrapProgram $out/bin/lazytrivy \

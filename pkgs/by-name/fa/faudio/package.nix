@@ -22,6 +22,7 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [ cmake ];
 
   buildInputs = [ sdl3 ];
+  strictDeps = true;
 
   meta = {
     description = "XAudio reimplementation focusing to develop a fully accurate DirectX audio library";

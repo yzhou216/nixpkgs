@@ -31,6 +31,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-Z8ralqJAnIWfN46C++hosOnACmnmt7iF1ULGTqKhKX0=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     desktop-file-utils
     gettext
@@ -56,6 +58,10 @@ stdenv.mkDerivation (finalAttrs: {
 
   postPatch = ''
     patchShebangs data/set-mime-type-entry.py
+
+    # Upstream ignores -Dcpio=<path>, so set the fallback path instead
+    substituteInPlace meson.build \
+      --replace-fail "cpio_path = 'cpio'" "cpio_path = '${lib.getExe cpio}'"
   '';
 
   passthru = {

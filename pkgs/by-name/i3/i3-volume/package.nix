@@ -4,6 +4,7 @@
   fetchFromGitHub,
   gitUpdater,
   makeWrapper,
+  bashNonInteractive,
   gawk,
   bc,
   jq,
@@ -27,9 +28,12 @@ stdenv.mkDerivation rec {
     hash = "sha256-PWK26eWl2FDytglCUz/b9dXNOZzO51ci+W0qlfJc4Q8=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of i3-volume
     libpulseaudio
     alsa-lib
     libnotify

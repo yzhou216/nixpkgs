@@ -1,4 +1,5 @@
 {
+  bashNonInteractive,
   buildDotnetModule,
   cmake,
   dconf,
@@ -133,9 +134,14 @@ buildDotnetModule (finalAttrs: {
     patchShebangs build.sh tools/
   '';
 
+  strictDeps = true;
   nativeBuildInputs = [
     cmake
     gcc
+  ];
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of renode-test and other installed scripts
   ];
 
   runtimeDeps = [

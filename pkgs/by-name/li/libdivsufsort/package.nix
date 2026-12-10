@@ -22,6 +22,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   nativeBuildInputs = [ cmake ];
+  strictDeps = true;
 
   meta = {
     homepage = "https://github.com/y-256/libdivsufsort";

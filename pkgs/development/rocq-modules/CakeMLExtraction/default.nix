@@ -43,6 +43,8 @@
   mlPlugin = false;
   useDune = false;
 
+  strictDeps = true;
+
   buildInputs = [
     equations
     metarocq-erasure-plugin

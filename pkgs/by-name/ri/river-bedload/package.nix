@@ -32,13 +32,15 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [
     pkg-config
     zig
+    wayland-scanner # generates the protocol bindings
   ];
 
   buildInputs = [
     wayland
     wayland-protocols
-    wayland-scanner
   ];
+
+  strictDeps = true;
 
   zigBuildFlags = [
     "--system"

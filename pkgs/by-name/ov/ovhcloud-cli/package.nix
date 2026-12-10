@@ -33,6 +33,7 @@ buildGo127Module (finalAttrs: {
   excludedPackages = [ "cmd/docgen" ];
 
   nativeBuildInputs = [ installShellFiles ];
+  strictDeps = true;
 
   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
     installShellCompletion --cmd ovhcloud \

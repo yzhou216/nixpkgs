@@ -51,6 +51,8 @@ stdenv.mkDerivation (finalAttrs: {
     cereal
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     re2c
     gperf
@@ -61,6 +63,11 @@ stdenv.mkDerivation (finalAttrs: {
     cmake
     ninja
     makeWrapper
+  ];
+
+  buildInputs = [
+    # shebang of the installed emilua_gperf.awk
+    gawk
   ];
 
   dontUseCmakeConfigure = true;

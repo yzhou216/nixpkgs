@@ -3,6 +3,7 @@
   lib,
   fetchFromGitHub,
   nix-update-script,
+  gettext,
   glib,
   meson,
   ninja,
@@ -39,7 +40,14 @@ stdenv.mkDerivation (finalAttrs: {
     ./hide-onscreen-keyboard-settings.patch
   ];
 
+  strictDeps = true;
+
+  depsBuildBuild = [
+    pkg-config
+  ];
+
   nativeBuildInputs = [
+    gettext
     glib # glib-compile-resources
     meson
     ninja

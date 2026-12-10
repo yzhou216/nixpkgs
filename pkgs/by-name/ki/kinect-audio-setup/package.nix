@@ -57,6 +57,8 @@ stdenv.mkDerivation (finalAttrs: {
     pkg-config
   ];
 
+  strictDeps = true;
+
   makeFlags = [
     "PREFIX=$(out)"
     "DESTDIR=$(out)"
@@ -66,12 +68,16 @@ stdenv.mkDerivation (finalAttrs: {
 
   buildPhase = ''
     runHook preBuild
-    make -C kinect_upload_fw kinect_upload_fw $makeFlags "''${makeFlagsArray[@]}"
+    local -a flagsArray=()
+    concatTo flagsArray makeFlags makeFlagsArray
+    make -C kinect_upload_fw kinect_upload_fw "''${flagsArray[@]}"
     runHook postBuild
   '';
 
   installPhase = ''
     runHook preInstall
+    local -a flagsArray=()
+    concatTo flagsArray makeFlags makeFlagsArray
     mkdir -p $out/libexec/ $out/lib/firmware $out/lib/udev/rules.d
 
     install -Dm755 kinect_upload_fw/kinect_upload_fw $out/libexec/
@@ -81,7 +87,7 @@ stdenv.mkDerivation (finalAttrs: {
     # The filename is bound to change with the Firmware SDK
     mv UACFirmware.* $out/lib/firmware/UACFirmware
 
-    make install_udev_rules $makeFlags "''${makeFlagsArray[@]}"
+    make install_udev_rules "''${flagsArray[@]}"
 
     runHook postInstall
   '';

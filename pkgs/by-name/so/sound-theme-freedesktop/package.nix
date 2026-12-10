@@ -15,6 +15,7 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   nativeBuildInputs = [ intltool ];
+  strictDeps = true;
 
   meta = {
     description = "Freedesktop reference sound theme";

@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchzip,
+  bashNonInteractive,
   pkg-config,
   libressl,
 }:
@@ -15,11 +16,14 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "0s9c1xx0iggyzclqw3294bjv7qgvd5l5zgbryks4hvfibr73r6ps";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of git-notemap
     libressl
   ];
 

@@ -34,7 +34,10 @@ stdenv.mkDerivation (finalAttrs: {
     imagemagick
     qt5.qtbase
     qt5.qttools
-  ];
+  ]
+  # wrapQtAppsHook only sees this native propagation without strictDeps, so
+  # the Wayland QPA plugins would otherwise be missing from QT_PLUGIN_PATH
+  ++ lib.optional stdenv.hostPlatform.isLinux qt5.qtwayland;
 
   passthru.updateScript = nix-update-script { };
 

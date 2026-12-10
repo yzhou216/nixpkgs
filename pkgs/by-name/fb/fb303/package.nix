@@ -46,6 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
     fizz
     wangle
   ];
+  strictDeps = true;
 
   cmakeFlags = [
     (lib.cmakeBool "BUILD_SHARED_LIBS" (!stdenv.hostPlatform.isStatic))

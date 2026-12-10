@@ -1,4 +1,5 @@
 {
+  bashNonInteractive,
   lib,
   mkKdeDerivation,
   qtwebengine,
@@ -28,6 +29,7 @@ mkKdeDerivation {
   ];
 
   extraBuildInputs = [
+    bashNonInteractive # Shebangs of bin/kdevelop! and bin/kdevplatform_shell_environment.sh
     qttools
     apr
     aprutil

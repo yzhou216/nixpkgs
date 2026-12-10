@@ -17,6 +17,7 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   nativeBuildInputs = [ which ];
+  strictDeps = true;
 
   configureFlags = [
     "--cc=cc"

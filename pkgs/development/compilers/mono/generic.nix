@@ -52,6 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
     ncurses
     zlib
     bash
+    python3 # Shebangs of bin/mono-heapviz
   ];
 
   configureFlags = [

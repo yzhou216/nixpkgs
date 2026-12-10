@@ -29,6 +29,8 @@ stdenv.mkDerivation (finalAttrs: {
     qt6.qtmultimedia
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     qt6.qttools

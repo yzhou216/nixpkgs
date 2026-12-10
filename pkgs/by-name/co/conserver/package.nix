@@ -4,6 +4,7 @@
   fetchFromGitHub,
   fetchpatch,
   autoreconfHook,
+  bashNonInteractive,
   libxcrypt,
   gssapiSupport ? false,
   libkrb5,
@@ -36,9 +37,12 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [ autoreconfHook ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of the conserver.rc example
     libxcrypt
   ]
   ++ lib.optionals freeipmiSupport [ freeipmi ]

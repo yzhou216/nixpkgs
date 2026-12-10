@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchurl,
   pkg-config,
   libfontenc,
@@ -21,6 +22,7 @@ stdenv.mkDerivation (finalAttrs: {
   strictDeps = true;
   nativeBuildInputs = [ pkg-config ];
   buildInputs = [
+    bashNonInteractive # Shebang of bin/mkfontdir
     libfontenc
     freetype
     xorgproto

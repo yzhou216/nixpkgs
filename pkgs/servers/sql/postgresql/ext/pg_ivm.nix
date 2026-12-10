@@ -1,4 +1,5 @@
 {
+  bashNonInteractive,
   fetchFromGitHub,
   lib,
   postgresql,
@@ -15,6 +16,8 @@ postgresqlBuildExtension (finalAttrs: {
     tag = "v${finalAttrs.version}";
     hash = "sha256-fZsd0GU+syKf6B8Da1zbV7hdfUd9KBmGmkZlB5+uvCw=";
   };
+
+  buildInputs = [ bashNonInteractive ]; # Shebang of bin/pg_ivm_dump_metadata
 
   meta = {
     description = "Materialized views with IVM (Incremental View Maintenance) for PostgreSQL";

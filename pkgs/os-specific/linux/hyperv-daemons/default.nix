@@ -82,6 +82,8 @@ stdenv.mkDerivation {
   ];
 
   buildInputs = [ daemons ];
+  strictDeps = true;
+
   passthru = {
     inherit daemons;
   };

@@ -34,6 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
     giflib
     libjpeg
   ];
+  strictDeps = true;
 
   meta = {
     description = "Simple library for loading/saving images and animations, written in C";

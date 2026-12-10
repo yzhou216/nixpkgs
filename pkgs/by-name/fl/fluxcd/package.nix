@@ -51,6 +51,7 @@ buildGo127Module (finalAttrs: {
   subPackages = [ "cmd/flux" ];
 
   nativeBuildInputs = [ installShellFiles ];
+  strictDeps = true;
 
   # Required to workaround test error:
   #   panic: mkdir /homeless-shelter: permission denied

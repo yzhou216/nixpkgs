@@ -55,12 +55,15 @@ stdenv.mkDerivation rec {
     ))
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     docbook2x
     pkg-config
     gobject-introspection
     wrapGAppsHook3
+    python3 # configure looks up a Python interpreter on PATH
   ];
 
   postUnpack = ''

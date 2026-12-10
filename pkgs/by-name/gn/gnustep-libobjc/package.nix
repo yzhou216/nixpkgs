@@ -21,6 +21,7 @@ clangStdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [ cmake ];
 
   buildInputs = [ robin-map ];
+  strictDeps = true;
 
   cmakeFlags = [ "-DCMAKE_INSTALL_LIBDIR=lib" ];
 

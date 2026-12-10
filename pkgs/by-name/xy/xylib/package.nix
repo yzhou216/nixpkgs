@@ -23,6 +23,7 @@ stdenv.mkDerivation (finalAttrs: {
     bzip2
     wxwidgets_3_2
   ];
+  strictDeps = true;
 
   configureFlags = [
     "--with-wx-config=${lib.getExe' (lib.getDev wxwidgets_3_2) "wx-config"}"

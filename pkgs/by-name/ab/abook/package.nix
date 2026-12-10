@@ -38,6 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
     ncurses
     readline
   ];
+  strictDeps = true;
 
   configureFlags = [ "CFLAGS=-std=gnu17" ];
 

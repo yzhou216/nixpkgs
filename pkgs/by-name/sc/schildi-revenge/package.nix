@@ -34,6 +34,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-OhASitog//ojP4zy/u05x9nN4+KhQKgYDEjItCgAwJo=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     jetbrains.jdk-no-jcef
     gradle_9

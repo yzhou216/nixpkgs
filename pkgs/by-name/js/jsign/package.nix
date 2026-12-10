@@ -29,6 +29,7 @@ maven.buildMavenPackage rec {
   mvnHash = "sha256-51K3IuKiyJOK85/9MeYvFdbDsGr+XUObmYooTjJjSAE=";
 
   nativeBuildInputs = [ makeBinaryWrapper ];
+  strictDeps = true;
 
   # The tests try to access the network
   doCheck = false;

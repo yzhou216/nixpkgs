@@ -19,9 +19,12 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sFbCOdvf4z7QzIQx+zUAqTj3h7Weh19f+TV4umb2gNY=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     gettext
+    python3Packages.python # AM_PATH_PYTHON
     python3Packages.wrapPython
   ];
 

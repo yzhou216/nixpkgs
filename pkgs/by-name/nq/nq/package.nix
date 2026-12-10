@@ -2,6 +2,7 @@
   stdenv,
   lib,
   fetchFromGitHub,
+  bashNonInteractive,
   perl, # for tests
 }:
 
@@ -16,6 +17,11 @@ stdenv.mkDerivation (finalAttrs: {
     rev = "v${finalAttrs.version}";
     hash = "sha256-gdVBSE2a4rq46o0uO9ICww6zicVgn6ykf4CeJ/MmiF4=";
   };
+
+  strictDeps = true;
+
+  # Shebang of nqterm
+  buildInputs = [ bashNonInteractive ];
 
   nativeCheckInputs = [ perl ];
 

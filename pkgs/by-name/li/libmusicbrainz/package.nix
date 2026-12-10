@@ -31,6 +31,7 @@ stdenv.mkDerivation {
     libdiscid
     libxml2
   ];
+  strictDeps = true;
 
   meta = {
     homepage = "http://musicbrainz.org/doc/libmusicbrainz";

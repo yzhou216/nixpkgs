@@ -36,6 +36,7 @@ stdenv.mkDerivation rec {
     openssl
     zookeeper
   ];
+  strictDeps = true;
 
   # Generate the C marshallers/unmarshallers for the Jute-encoded
   # definitions.

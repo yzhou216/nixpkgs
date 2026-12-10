@@ -1,4 +1,5 @@
 {
+  bashNonInteractive,
   composefs,
   curl,
   dbus,
@@ -31,6 +32,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   enableParallelBuilding = true;
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     meson
@@ -39,6 +42,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of rauc-service.sh
     composefs
     curl
     dbus

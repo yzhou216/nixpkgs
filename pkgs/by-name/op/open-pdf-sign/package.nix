@@ -37,6 +37,7 @@ maven.buildMavenPackage rec {
   nativeBuildInputs = [
     makeBinaryWrapper
   ];
+  strictDeps = true;
 
   installPhase = ''
     runHook preInstall

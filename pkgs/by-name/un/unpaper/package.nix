@@ -45,6 +45,7 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     ffmpeg-headless
   ];
+  strictDeps = true;
 
   nativeCheckInputs = with python3Packages; [
     pytest

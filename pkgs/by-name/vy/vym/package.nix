@@ -15,6 +15,7 @@ let
     qtbase
     qtscript
     qtsvg
+    qtwayland
     wrapQtAppsHook
     ;
 in
@@ -51,7 +52,9 @@ stdenv.mkDerivation (finalAttrs: {
     qtbase
     qtscript
     qtsvg
-  ];
+  ]
+  # Wayland QPA plugin: wrapQtAppsHook does not pick it up from qtbase propagation under strictDeps
+  ++ lib.optional stdenv.hostPlatform.isLinux qtwayland;
 
   qtWrapperArgs = [
     "--prefix"

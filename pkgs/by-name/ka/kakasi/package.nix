@@ -24,6 +24,8 @@ stdenv.mkDerivation (finalAttrs: {
     ./gettext-0.25.patch
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [ autoreconfHook ];
   buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ libiconv ];
 
@@ -37,6 +39,11 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   doCheck = false; # fails 1 of 6 tests
+
+  # kakasi-config runs on the build platform
+  postFixup = ''
+    patchShebangs --build $out/bin/kakasi-config
+  '';
 
   meta = {
     description = "Kanji Kana Simple Inverter";

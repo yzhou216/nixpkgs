@@ -81,6 +81,7 @@ stdenv.mkDerivation (finalAttrs: {
     jkqtplotter
     qt6.qttools
   ];
+  strictDeps = true;
 
   # Fix the broken CMake files to use the correct paths
   postInstall = ''

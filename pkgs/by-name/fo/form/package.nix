@@ -42,6 +42,7 @@ stdenv.mkDerivation (finalAttrs: {
     zlib
     flint
   ];
+  strictDeps = true;
 
   postUnpack = ''
     mkdir -p source/extern/zstd

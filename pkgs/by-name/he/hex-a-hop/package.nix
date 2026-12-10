@@ -29,11 +29,15 @@ stdenv.mkDerivation rec {
     sha256 = "sha256-j6gKRq+8b1NDwP1WcCaScfmwNxAl78CfK6pemROrRak=";
   };
 
+  strictDeps = true;
+
   buildInputs = [
     SDL
     SDL_mixer
     SDL_ttf
   ];
+
+  env.SDL_CONFIG = lib.getExe' (lib.getDev SDL) "sdl-config";
 
   makeFlags = [ "PREFIX=$(out)" ];
 

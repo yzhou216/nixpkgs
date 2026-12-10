@@ -43,6 +43,8 @@ stdenv.mkDerivation (finalAttrs: {
   };
   sourceRoot = "${finalAttrs.src.name}/projects/roctracer";
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     clr
@@ -53,6 +55,8 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    # hsa-runtime64 cmake config, propagated by clr
+    clr
     libxml2
     libbacktrace
     python3Packages.python

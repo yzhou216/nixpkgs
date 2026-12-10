@@ -1,5 +1,6 @@
 {
   bash,
+  bashNonInteractive,
   stdenv,
   lib,
   runCommand,
@@ -19,6 +20,11 @@ let
       rev = "v${version}";
       hash = "sha256-UW4tRZSir7KG7KXg0sOCd8kkIydEwZ6kdwxCeo0Ojgo=";
     };
+
+    strictDeps = true;
+
+    # Shebang of bin/shab
+    buildInputs = [ bashNonInteractive ];
 
     postPatch = ''
       for f in test.sh test/*.sh; do

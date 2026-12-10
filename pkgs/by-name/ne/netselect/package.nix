@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation rec {
@@ -14,6 +15,11 @@ stdenv.mkDerivation rec {
     rev = "${pname}-${version}";
     sha256 = "1zncyvjzllrjbdvz7c50d1xjyhs9mwqfy92ndpfc5b3mxqslw4kx";
   };
+
+  strictDeps = true;
+
+  # Shebang of bin/netselect-apt
+  buildInputs = [ bashNonInteractive ];
 
   postPatch = ''
     substituteInPlace netselect-apt \

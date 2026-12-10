@@ -37,6 +37,7 @@ maven.buildMavenPackage {
     makeWrapper
     copyDesktopItems
   ];
+  strictDeps = true;
 
   desktopItems = [
     (makeDesktopItem {

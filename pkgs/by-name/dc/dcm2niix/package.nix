@@ -53,6 +53,7 @@ stdenv.mkDerivation (finalAttrs: {
       openjpeg
       openjpeg.dev
     ];
+  strictDeps = true;
 
   cmakeFlags =
     lib.optionals batchVersion [

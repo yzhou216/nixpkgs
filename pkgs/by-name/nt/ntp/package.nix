@@ -40,8 +40,12 @@ stdenv.mkDerivation (finalAttrs: {
     "--with-openssl-incdir=${openssl.dev}/include"
     "--enable-ignore-dns-errors"
     "--with-yielding-select=yes"
+    # Interpreter of the installed Perl scripts
+    "PATH_PERL=${lib.getExe perl}"
   ]
   ++ lib.optional stdenv.hostPlatform.isLinux "--enable-linuxcaps";
+
+  strictDeps = true;
 
   nativeBuildInputs = [ autoreconfHook ];
 

@@ -21,6 +21,7 @@ stdenv.mkDerivation (finalAttrs: {
     pkg-config
     autoreconfHook
   ];
+  strictDeps = true;
 
   meta = {
     description = "Lightweight event loop library for Linux epoll() family APIs";

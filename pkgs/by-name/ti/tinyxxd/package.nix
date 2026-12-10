@@ -18,6 +18,7 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   nativeBuildInputs = [ installShellFiles ];
+  strictDeps = true;
 
   installFlags = [ "PREFIX=$(out)" ];
 

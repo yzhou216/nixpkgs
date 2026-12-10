@@ -8,6 +8,7 @@
   makeWrapper,
   nixosTests,
   jre,
+  bashNonInteractive,
 }:
 
 let
@@ -39,11 +40,13 @@ let
     dontStrip = true;
     dontPatchShebangs = true;
 
+    strictDeps = true;
     nativeBuildInputs = [
       makeWrapper
     ];
 
     buildInputs = [
+      bashNonInteractive # Shebangs of logstash and logstash-plugin
       jre
     ];
 

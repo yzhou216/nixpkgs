@@ -36,6 +36,7 @@ stdenv.mkDerivation rec {
     openssl
     boost
   ];
+  strictDeps = true;
 
   nativeBuildInputs = [
     gperf

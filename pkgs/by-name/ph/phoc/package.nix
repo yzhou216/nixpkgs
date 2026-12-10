@@ -55,6 +55,8 @@ stdenv.mkDerivation (finalAttrs: {
     forceFetchGit = true;
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     gobject-introspection
     meson

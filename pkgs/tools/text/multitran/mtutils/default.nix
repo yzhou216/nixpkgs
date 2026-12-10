@@ -18,13 +18,18 @@ stdenv.mkDerivation rec {
     sha256 = "e407702c90c5272882386914e1eeca5f6c5039393af9a44538536b94867b0a0e";
   };
 
+  nativeBuildInputs = [
+    help2man # mtquery.1
+  ];
+
   buildInputs = [
     libmtsupport
     libfacet
     libbtree
     libmtquery
-    help2man
   ];
+
+  strictDeps = true;
 
   patchPhase = ''
     sed -i -e 's@\$(DESTDIR)/usr@'$out'@' \

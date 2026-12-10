@@ -32,6 +32,8 @@ stdenv.mkDerivation rec {
     })
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     appstream-glib
     gettext
@@ -39,6 +41,7 @@ stdenv.mkDerivation rec {
     wrapGAppsHook3
     gobject-introspection.setupHook
     autoreconfHook
+    python3 # configure looks up a Python interpreter on PATH
   ];
 
   buildInputs = [

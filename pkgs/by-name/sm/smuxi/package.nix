@@ -30,15 +30,19 @@ stdenv.mkDerivation rec {
     fetchSubmodules = true;
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
+    autoconf
+    automake
+    gettext # msgfmt and autopoint for the translations
+    intltool
+    itstool
+    mono # mcs compiles the C# code
     pkg-config
     makeWrapper
   ];
   buildInputs = [
-    autoconf
-    automake
-    itstool
-    intltool
     gettext
     mono
     stfl

@@ -1,6 +1,7 @@
 {
   lib,
   stdenvNoCC,
+  bashNonInteractive,
   fetchFromGitHub,
 }:
 stdenvNoCC.mkDerivation {
@@ -16,6 +17,10 @@ stdenvNoCC.mkDerivation {
 
   strictDeps = true;
   dontBuild = true;
+
+  buildInputs = [
+    bashNonInteractive # Shebang of bin/bemoji
+  ];
 
   postInstall = ''
     install -Dm555 bemoji -t $out/bin

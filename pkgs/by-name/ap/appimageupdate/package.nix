@@ -35,6 +35,8 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail '<local dev build>' '<nixpkgs build>'
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config

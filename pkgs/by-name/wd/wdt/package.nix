@@ -1,6 +1,7 @@
 {
   stdenv,
   lib,
+  bashNonInteractive,
   fetchFromGitHub,
   cmake,
   folly,
@@ -22,8 +23,11 @@ stdenv.mkDerivation {
     hash = "sha256-dj+PDi9gxKgYhRRBpqEQlBFEnqtxpdOHLqqrT2LbJhk=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ cmake ];
   buildInputs = [
+    bashNonInteractive # Shebang of wcp
     folly
     gflags
     glog

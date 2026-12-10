@@ -23,12 +23,15 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "1v1schvnps7ypjqgcbqi74a45w8r2gbhrawz7filym22h1qr9wn0";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoconf
     automake
     libtool
     pkg-config
     libxml2
+    glib # glib-compile-resources
   ];
   buildInputs = [
     deadbeef

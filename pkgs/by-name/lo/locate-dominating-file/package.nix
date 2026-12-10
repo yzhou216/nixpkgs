@@ -30,6 +30,7 @@ resholve.mkDerivation {
     getopt
     coreutils
   ];
+  strictDeps = true;
 
   checkInputs = [
     (bats.withLibraries (p: [

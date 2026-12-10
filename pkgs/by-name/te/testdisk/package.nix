@@ -50,10 +50,15 @@ stdenv.mkDerivation rec {
     libsForQt5.qwt
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
   ]
-  ++ lib.optional enableQt qt5.wrapQtAppsHook;
+  ++ lib.optionals enableQt [
+    qt5.qttools # lrelease
+    qt5.wrapQtAppsHook
+  ];
 
   env.NIX_CFLAGS_COMPILE = "-Wno-unused";
 

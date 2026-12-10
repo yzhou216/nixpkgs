@@ -7,6 +7,7 @@
   docbook_xml_dtd_412,
   docbook-xsl-nons,
   fetchFromGitHub,
+  glib,
   gtk-doc,
   libevdev,
   libtool,
@@ -33,12 +34,15 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-SFVQQzWOG8vdxiWV9lFnz9niVJB5QaclWGENzGgqZCk=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoconf
     autoconf-archive
     automake
     docbook-xsl-nons
     docbook_xml_dtd_412
+    glib # gdbus-codegen
     gtk-doc
     libtool
     pkg-config
@@ -47,6 +51,7 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     dbus
     dbus-glib
+    gtk-doc # Looked for with pkg-config
     libevdev
     libxml2
     upower

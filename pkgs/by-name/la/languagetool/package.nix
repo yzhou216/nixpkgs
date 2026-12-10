@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchzip,
+  bashNonInteractive,
   jre_minimal,
   makeWrapper,
   nixosTests,
@@ -28,9 +29,14 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-BNiUIk5h38oEM4IliHdy8rNmZY0frQ1RaFeJ7HI5nOI=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
 
-  buildInputs = [ jre ];
+  buildInputs = [
+    bashNonInteractive # Shebang of testrules.sh
+    jre
+  ];
 
   installPhase = ''
     runHook preInstall

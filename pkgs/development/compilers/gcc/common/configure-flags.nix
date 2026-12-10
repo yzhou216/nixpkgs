@@ -257,6 +257,11 @@ let
       hostIsTarget && targetPlatform.isx86_32
     ) "--with-arch=${stdenv.hostPlatform.parsed.cpu.name}"
     ++ lib.optional (targetPlatform.isNetBSD || targetPlatform.isCygwin) "--disable-libssp" # Provided by libc.
+    # With LTO, GCC links four compilers proper (cc1, cc1plus, lto1 and
+    # lto-dump), each from most of the compiler, and parallel make links them
+    # at once.  That ran a riscv64 board with 4 cores and 15 GiB of memory out
+    # of memory, so link them one at a time on RISC-V.
+    ++ lib.optional (hostPlatform.isRiscV && enableLTO) "--enable-link-serialization"
     ++ lib.optionals hostPlatform.isSunOS [
       "--enable-long-long"
       "--enable-libssp"

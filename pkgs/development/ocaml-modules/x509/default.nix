@@ -25,6 +25,7 @@ buildDunePackage (finalAttrs: {
     url = "https://github.com/mirleft/ocaml-x509/releases/download/v${finalAttrs.version}/x509-${finalAttrs.version}.tbz";
     hash = "sha256-SD9SkJah/O3D+YJ7gmgZ1qKU+Xq6CPkD62v4n7D2FnQ=";
   };
+  __structuredAttrs = true;
 
   checkInputs = [ alcotest ];
   propagatedBuildInputs = [

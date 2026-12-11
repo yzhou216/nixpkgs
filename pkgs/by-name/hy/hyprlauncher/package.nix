@@ -23,8 +23,11 @@ gcc16Stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-Sle245RO67pPNFd7IdvGHluB3bFqoFZlbIgYxrG3AZ0=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
+    hyprwire # hyprwire-scanner
     pkg-config
   ];
 

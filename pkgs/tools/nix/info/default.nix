@@ -35,11 +35,17 @@ stdenv.mkDerivation {
   '';
 
   buildPhase = ''
-    substituteAllInPlace ./nix-info
+    substituteInPlace ./nix-info \
+      --subst-var path \
+      --subst-var is_darwin \
+      --subst-var multiusertest \
+      --subst-var sandboxtest \
+      --subst-var relaxedsandboxtest
   '';
 
   inherit doCheck;
   strictDeps = true;
+  __structuredAttrs = true;
   nativeCheckInputs = [ shellcheck ];
   buildInputs = [ bash ];
 

@@ -28,6 +28,7 @@ stdenv.mkDerivation {
     ncurses
     the-foundation
   ];
+  strictDeps = true;
 
   cmakeFlags = [ "-DCMAKE_INSTALL_LIBDIR=lib" ];
 

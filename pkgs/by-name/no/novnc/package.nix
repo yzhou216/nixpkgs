@@ -4,6 +4,7 @@
   stdenv,
   replaceVars,
   fetchFromGitHub,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -16,6 +17,11 @@ stdenv.mkDerivation (finalAttrs: {
     rev = "v${finalAttrs.version}";
     sha256 = "sha256-vObaEjP8ZgA4a4bEYbSBsSTl6CfYa/B7qmghM+iVDnQ=";
   };
+
+  strictDeps = true;
+
+  # Shebang of bin/novnc
+  buildInputs = [ bashNonInteractive ];
 
   patches =
     with python3.pkgs;

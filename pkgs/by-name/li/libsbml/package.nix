@@ -28,7 +28,11 @@ stdenv.mkDerivation (finalAttrs: {
     pkg-config
     swig
   ]
-  ++ lib.optional withPython python.pkgs.pythonImportsCheckHook;
+  ++ lib.optionals withPython [
+    python.pkgs.pythonImportsCheckHook
+    # find_package(PythonInterp) and the binding generator scripts
+    python.pythonOnBuildForHost
+  ];
 
   buildInputs = [
     bzip2
@@ -36,6 +40,8 @@ stdenv.mkDerivation (finalAttrs: {
     zlib
   ]
   ++ lib.optional withPython python;
+
+  strictDeps = true;
 
   # libSBML doesn't always make use of pkg-config
   cmakeFlags = [

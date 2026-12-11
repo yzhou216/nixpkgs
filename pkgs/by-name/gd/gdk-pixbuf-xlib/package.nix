@@ -38,6 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
     docbook_xml_dtd_43
     gtk-doc
   ];
+  strictDeps = true;
 
   propagatedBuildInputs = [
     gdk-pixbuf

@@ -65,6 +65,7 @@ stdenv.mkDerivation rec {
   passthru.updateScript = gitUpdater { rev-prefix = "r"; };
 
   strictDeps = true;
+  __structuredAttrs = true;
 
   nativeBuildInputs = lib.optionals withQt [
     zip

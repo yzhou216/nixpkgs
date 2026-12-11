@@ -56,8 +56,11 @@ stdenv.mkDerivation (finalAttrs: {
     "--with-udev-dir=${placeholder "out"}/lib/udev"
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
+    glib # AM_GLIB_GNU_GETTEXT
     gtk-doc
     intltool
     pkg-config

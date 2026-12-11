@@ -20,8 +20,11 @@ stdenv.mkDerivation {
     sha256 = "sha256:1i0vqbp05l29f5v9ygp7flm4s05pcnn5ivl578mxmhb51s7ncw6l";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
+    gtk-sharp-3_0 # gapi3-parser, gapi3-fixup and gapi3-codegen
     mono
     pkg-config
   ];
@@ -29,9 +32,10 @@ stdenv.mkDerivation {
   buildInputs = [
     gtk-sharp-3_0
     libappindicator
+    mono # mono.pc
   ];
 
-  ac_cv_path_MDOC = "no";
+  configureFlags = [ "ac_cv_path_MDOC=no" ];
   installFlags = [ "GAPIXMLDIR=/tmp/gapixml" ];
 
   meta = {

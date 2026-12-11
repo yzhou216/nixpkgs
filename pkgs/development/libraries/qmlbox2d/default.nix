@@ -31,6 +31,7 @@ stdenv.mkDerivation {
     qtbase
     qtdeclarative
   ];
+  strictDeps = true;
 
   passthru = {
     updateScript = unstableGitUpdater {

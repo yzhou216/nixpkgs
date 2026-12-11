@@ -3,6 +3,7 @@
   stdenvNoCC,
   fetchFromGitHub,
   makeWrapper,
+  bashNonInteractive,
   ffmpeg,
   feh,
   imagemagick_light,
@@ -19,7 +20,12 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     hash = "sha256-Uw7lRQv+NKSJzb29MIr6ki5BvLpetKHdeudHtyQnc4A=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
+
+  # Shebang of the wrapped reSnap
+  buildInputs = [ bashNonInteractive ];
 
   runtimeInputs = [
     ffmpeg

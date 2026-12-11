@@ -54,6 +54,7 @@ maven.buildMavenPackage rec {
     makeWrapper
     wrapGAppsHook3
   ];
+  strictDeps = true;
 
   dontWrapGApps = true; # prevent double wrapping
 

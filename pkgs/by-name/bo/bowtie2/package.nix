@@ -41,6 +41,8 @@ stdenv.mkDerivation (finalAttrs: {
     python3
     perl
   ];
+  strictDeps = true;
+  __structuredAttrs = true;
 
   cmakeFlags = lib.optionals (!stdenv.hostPlatform.isx86) [
     "-DCMAKE_CXX_FLAGS=-I${finalAttrs.src}/third_party"

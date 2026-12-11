@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchFromGitHub,
   autoconf,
   automake,
@@ -29,6 +30,10 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [
     autoconf
     automake
+  ];
+
+  buildInputs = [
+    bashNonInteractive # Shebang of bin/dnsmap-bulk
   ];
 
   meta = {

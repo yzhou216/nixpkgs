@@ -26,6 +26,7 @@ buildGo127Module (finalAttrs: {
   vendorHash = "sha256-ZHgggZ97U89Kz8qMNsCPTFvVtfSQ2WmFc7bg+Q9Amf4=";
 
   nativeBuildInputs = [ installShellFiles ];
+  strictDeps = true;
 
   ldflags = [
     "-s"

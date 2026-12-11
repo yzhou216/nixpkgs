@@ -16,6 +16,7 @@ buildGo127Module (finalAttrs: {
   };
 
   vendorHash = "sha256-0Z2TmEFH24wETl8V4PaSuSmiUz63mmlsr2l3hMUnY9E=";
+  __structuredAttrs = true;
 
   doCheck = false;
 

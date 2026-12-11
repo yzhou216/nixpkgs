@@ -1,6 +1,7 @@
 {
   lib,
   buildDunePackage,
+  bashNonInteractive,
   replaceVars,
   base64,
   cmdliner,
@@ -39,6 +40,7 @@ buildDunePackage {
     lwt_ppx
     sha
     tyxml
+    bashNonInteractive # Shebang of bin/git-imgdiff
   ];
 
   meta = {

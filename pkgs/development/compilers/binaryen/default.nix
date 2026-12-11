@@ -41,6 +41,7 @@ stdenv.mkDerivation rec {
   ];
 
   strictDeps = true;
+  __structuredAttrs = true;
 
   preConfigure = ''
     if [ -n "$doCheck" ]; then
@@ -69,7 +70,9 @@ stdenv.mkDerivation rec {
   ];
   checkInputs = [ gtest ];
   checkPhase = ''
-    LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$PWD/lib python3 ../check.py --binaryen-bin=$PWD/bin $tests
+    local -a testsArray=()
+    concatTo testsArray tests
+    LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$PWD/lib python3 ../check.py --binaryen-bin=$PWD/bin "''${testsArray[@]}"
   '';
 
   # bin/binaryen-unittests is absent on cross builds which don't have doCheck,

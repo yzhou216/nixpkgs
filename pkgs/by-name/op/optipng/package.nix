@@ -18,6 +18,7 @@ stdenv.mkDerivation rec {
   };
 
   buildInputs = [ libpng ];
+  strictDeps = true;
 
   postPatch = ''
     substituteInPlace ./third_party/gifread/Makefile ./third_party/minitiff/Makefile ./third_party/pnmio/Makefile \

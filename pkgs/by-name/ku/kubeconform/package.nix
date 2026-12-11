@@ -25,6 +25,7 @@ buildGoModule (finalAttrs: {
   ];
 
   vendorHash = null;
+  __structuredAttrs = true;
 
   excludedPackages = [ "./openapi2jsonschema-go" ];
 

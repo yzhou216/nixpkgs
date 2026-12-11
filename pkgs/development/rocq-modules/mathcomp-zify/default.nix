@@ -48,6 +48,8 @@ mkRocqDerivation {
   release."1.6.0+2.3+8.18".hash = "sha256-rI5ZWtgO0a2sxCVChTdASxWxhgYEbM4OhC0dnSMRzZ8=";
   release."1.7.0+2.4+9.0".hash = "sha256-2dEIx/c0zLagT9jW1aDE/87ztg51HrY1wP7ioQYpUTQ=";
 
+  strictDeps = true;
+
   propagatedBuildInputs = [
     mathcomp-boot
     mathcomp-order

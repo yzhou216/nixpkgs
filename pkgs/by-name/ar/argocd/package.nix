@@ -56,6 +56,7 @@ buildGoModule (finalAttrs: {
 
   proxyVendor = true; # darwin/linux hash mismatch
   vendorHash = "sha256-2nkajSy6Lmy5b0Yf20NBOTe5VAlZQEYhK5b19/N/c84=";
+  __structuredAttrs = true;
 
   # Set target as ./cmd per cli-local
   # https://github.com/argoproj/argo-cd/blob/master/Makefile

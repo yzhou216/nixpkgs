@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchFromGitHub,
   makeWrapper,
   ffmpeg,
@@ -25,6 +26,10 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   nativeBuildInputs = [ makeWrapper ];
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of bin/.gopro-tool-wrapped
+  ];
 
   strictDeps = true;
   __structuredAttrs = true;

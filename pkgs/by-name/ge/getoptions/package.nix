@@ -8,6 +8,7 @@
   mksh,
   yash,
   zsh,
+  bashNonInteractive,
 }:
 
 stdenvNoCC.mkDerivation rec {
@@ -20,6 +21,11 @@ stdenvNoCC.mkDerivation rec {
     rev = "v${version}";
     hash = "sha256-hapOGPibqt2Mm6k73v63gHxrX+lifZ8xcwzj8vWbtgo=";
   };
+
+  strictDeps = true;
+
+  # Shebangs of getoptions and gengetoptions
+  buildInputs = lib.optional (lib.meta.availableOn stdenvNoCC.hostPlatform bashNonInteractive) bashNonInteractive;
 
   makeFlags = [ "PREFIX=${placeholder "out"}" ];
 

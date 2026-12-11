@@ -72,6 +72,7 @@ mkCoqDerivation rec {
     ];
   useMelquiondRemake.logpath = "Interval";
   mlPlugin = true;
+  strictDeps = true;
 
   meta = {
     description = "Tactics for simplifying the proofs of inequalities on expressions of real numbers for the Coq proof assistant";

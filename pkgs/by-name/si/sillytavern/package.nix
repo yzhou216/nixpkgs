@@ -14,6 +14,7 @@ buildNpmPackage (finalAttrs: {
     hash = "sha256-igzzV64pqD7d5nyFMuAbagTTuKY8m/BC3FKKjpi90IU=";
   };
   npmDepsHash = "sha256-DL+4AP7EVHdeKzuuxiTJQJJleXihkiow98OojTf1Uqs=";
+  __structuredAttrs = true;
 
   dontNpmBuild = true;
 

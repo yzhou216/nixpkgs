@@ -62,6 +62,7 @@ let
     nativeBuildInputs = [
       makeWrapper
     ];
+    strictDeps = true;
 
     installPhase = ''
       runHook preInstall

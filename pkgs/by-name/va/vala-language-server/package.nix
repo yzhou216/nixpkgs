@@ -30,11 +30,19 @@ stdenv.mkDerivation (finalAttrs: {
     updateScript = nix-update-script { };
   };
 
+  strictDeps = true;
+
+  depsBuildBuild = [
+    # To find native scdoc
+    pkg-config
+  ];
+
   nativeBuildInputs = [
     meson
     ninja
     pkg-config
     scdoc
+    vala # valac
   ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [
     # GNOME Builder Plugin

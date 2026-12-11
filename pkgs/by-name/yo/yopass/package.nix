@@ -30,6 +30,7 @@ buildGoLatestModule (finalAttrs: {
   vendorHash = "sha256-7cN47LWlGHSAnhK31O3V9ryetcWczG/fyUVANdhG5VY=";
 
   nativeBuildInputs = [ makeBinaryWrapper ];
+  strictDeps = true;
 
   subPackages = [
     "cmd/yopass"

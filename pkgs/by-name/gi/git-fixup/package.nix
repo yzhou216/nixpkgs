@@ -3,6 +3,7 @@
   stdenvNoCC,
   fetchFromGitHub,
   makeWrapper,
+  bashNonInteractive,
   git,
   coreutils,
   gnused,
@@ -21,7 +22,12 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     hash = "sha256-Mue2xgYxJSEu0VoDmB7rnoSuzyT038xzETUO1fwptrs=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
+
+  # Shebang of git-fixup
+  buildInputs = [ bashNonInteractive ];
 
   dontBuild = true;
 

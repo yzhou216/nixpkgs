@@ -27,6 +27,8 @@ mkCoqDerivation {
 
   useDuneifVersion = lib.versions.isGe "0.4.1";
 
+  strictDeps = true;
+
   propagatedBuildInputs = [ stdlib ];
 
   meta = {

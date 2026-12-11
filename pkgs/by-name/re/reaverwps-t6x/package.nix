@@ -23,6 +23,7 @@ stdenv.mkDerivation (finalAttrs: {
     libpcap
     pixiewps
   ];
+  strictDeps = true;
 
   sourceRoot = "${finalAttrs.src.name}/src";
 

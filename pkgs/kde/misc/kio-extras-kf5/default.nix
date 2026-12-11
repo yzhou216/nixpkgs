@@ -27,10 +27,12 @@ stdenv.mkDerivation rec {
     hash = "sha256-qar1jzuALINBu6HOuVBU+RUFnqRH9Z/8e5M8ynGxKsk=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
-    extra-cmake-modules
+    gperf
     libsForQt5.wrapQtAppsHook
   ];
 
@@ -44,6 +46,7 @@ stdenv.mkDerivation rec {
     with libsForQt5;
     with libsForQt5.__internalKF5;
     [
+      extra-cmake-modules
       qtbase
 
       kactivities
@@ -68,7 +71,6 @@ stdenv.mkDerivation rec {
       libssh
       libmtp
       libimobiledevice
-      gperf
       libtirpc
       openexr
       taglib

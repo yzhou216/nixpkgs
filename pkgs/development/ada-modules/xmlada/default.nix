@@ -24,6 +24,7 @@ stdenv.mkDerivation (finalAttrs: {
     gnat
     gprbuild-boot
   ];
+  strictDeps = true;
 
   meta = {
     description = "XML/Ada: An XML parser for Ada";

@@ -26,6 +26,7 @@ buildGo127Module rec {
     installShellFiles
     scdoc
   ];
+  strictDeps = true;
 
   ldflags = [
     "-s"

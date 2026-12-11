@@ -67,6 +67,7 @@ stdenv.mkDerivation {
   };
 
   strictDeps = true;
+  __structuredAttrs = true;
   nativeBuildInputs = [
     autoconf
     automake
@@ -110,7 +111,7 @@ stdenv.mkDerivation {
   ++ lib.optional (ffcallAvailable && (libffi != null)) "--with-dynamic-ffi"
   ++ lib.optional ffcallAvailable "--with-ffcall"
   ++ lib.optional (!ffcallAvailable) "--without-ffcall"
-  ++ map (x: " --with-module=" + x) withModules
+  ++ map (x: "--with-module=" + x) withModules
   ++ lib.optional threadSupport "--with-threads=POSIX_THREADS";
 
   preBuild = ''

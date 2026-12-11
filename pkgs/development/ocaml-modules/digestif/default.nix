@@ -16,6 +16,7 @@ buildDunePackage (finalAttrs: {
     url = "https://github.com/mirage/digestif/releases/download/v${finalAttrs.version}/digestif-${finalAttrs.version}.tbz";
     hash = "sha256-Df+Aeg5vN1Kh0Hx5aCDEpnMN47pHiclxC+/ZYFE40y4=";
   };
+  __structuredAttrs = true;
 
   propagatedBuildInputs = [ eqaf ];
 

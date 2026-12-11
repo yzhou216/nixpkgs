@@ -23,6 +23,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   buildInputs =
     lib.optional (checksumType == "mhash") libmhash ++ lib.optional (checksumType == "openssl") openssl;
+  strictDeps = true;
 
   src = fetchurl {
     urls = [

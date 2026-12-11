@@ -66,23 +66,28 @@ stdenv.mkDerivation (finalAttrs: {
         --replace-fail " install_man7" ""
     '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     makeWrapper
     pkg-config
     python3Packages.wrapPython
+    dpkg # dpkg-parsechangelog and dpkg-vendor
+    help2man
+    libxslt # xsltproc
+    perlPackages.perl # pod2man
+    python # Runs setup.py build
+    setuptools
   ];
 
   buildInputs = [
     xz
     dpkg
-    libxslt
     python
-    setuptools
     curl
     gnupg
     diffutils
     bash-completion
-    help2man
   ]
   ++ (with perlPackages; [
     perl

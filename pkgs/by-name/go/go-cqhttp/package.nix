@@ -16,6 +16,7 @@ buildGoModule (finalAttrs: {
   };
 
   vendorHash = "sha256-YNARh25xrcPGvhhXzYmg3CsWwzvXq44uWt0S1PjRVdM=";
+  __structuredAttrs = true;
 
   meta = {
     description = "Golang implementation of OneBot based on Mirai and MiraiGo";

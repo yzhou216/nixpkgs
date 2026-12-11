@@ -34,6 +34,8 @@ stdenv.mkDerivation (finalAttrs: {
     pcre2
     zlib
   ];
+  strictDeps = true;
+  __structuredAttrs = true;
 
   cmakeFlags = [
     (lib.cmakeFeature "UNISTRING_DIR" "${libunistring}")

@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   perlPackages,
   makeWrapper,
   installShellFiles,
@@ -33,12 +34,14 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail "check_updates()" ""
   '';
 
+  strictDeps = true;
   nativeBuildInputs = [
     makeWrapper
     installShellFiles
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of utils/nikto-bulk.sh
     perlPackages.perl
     perlPackages.NetSSLeay
     perlPackages.JSON

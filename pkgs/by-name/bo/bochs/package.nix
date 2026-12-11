@@ -36,6 +36,14 @@ stdenv.mkDerivation (finalAttrs: {
   # https://sourceforge.net/p/bochs/bugs/1466/
   patches = lib.optional stdenv.hostPlatform.isDarwin ./fix-darwin-build.patch;
 
+  # Host sdl2-config, which is not on PATH with strictDeps
+  postPatch = lib.optionalString enableSDL2 ''
+    substituteInPlace configure \
+      --replace-fail "sdl2-config" "${lib.getExe' (lib.getDev SDL2) "sdl2-config"}"
+  '';
+
+  strictDeps = true;
+
   nativeBuildInputs = [
     docbook_xml_dtd_45
     docbook_xsl
@@ -45,6 +53,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   buildInputs = [
     curl
+    libtool # libltdl
     readline
     wget
   ]
@@ -124,6 +133,7 @@ stdenv.mkDerivation (finalAttrs: {
   ]
   ++ lib.optionals enableWx [
     (lib.withFeature true "wx")
+    "WX_CONFIG=${lib.getExe' (lib.getDev wxwidgets_3_2) "wx-config"}"
   ]
   ++ lib.optionals enableX11 [
     (lib.withFeature true "x")

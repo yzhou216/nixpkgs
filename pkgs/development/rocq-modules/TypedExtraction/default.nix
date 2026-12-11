@@ -86,6 +86,7 @@ let
               ;
 
             mlPlugin = true;
+            strictDeps = true;
             propagatedBuildInputs = [
               stdlib
               coq.ocamlPackages.findlib

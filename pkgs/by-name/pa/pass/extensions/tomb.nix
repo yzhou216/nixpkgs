@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchFromGitHub,
   tomb,
 }:
@@ -16,7 +17,12 @@ stdenv.mkDerivation rec {
     sha256 = "sha256-kbbMHmYmeyt7HM8YiNhknePm1vUaXWWXPWePKGpbU+o=";
   };
 
-  buildInputs = [ tomb ];
+  strictDeps = true;
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of the installed extensions
+    tomb
+  ];
 
   dontBuild = true;
 

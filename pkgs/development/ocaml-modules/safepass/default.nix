@@ -14,6 +14,7 @@ buildDunePackage (finalAttrs: {
     tag = "v${finalAttrs.version}";
     hash = "sha256-uOhP6MMN5yitNOHu0OVlq8Vd/UySMgaro+ScsBqnmrM=";
   };
+  __structuredAttrs = true;
 
   meta = {
     homepage = "https://github.com/darioteixeira/ocaml-safepass";

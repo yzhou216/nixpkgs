@@ -32,6 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
     boost
     lz4
   ];
+  strictDeps = true;
 
   cmakeFlags = [
     (lib.cmakeBool "INSTALL_GDALCPP" true)

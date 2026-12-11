@@ -46,6 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = lib.optionals stdenv.cc.isClang [
     llvmPackages.openmp
   ];
+  strictDeps = true;
 
   doCheck = true;
 

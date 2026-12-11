@@ -16,4 +16,7 @@ qtModule {
     hunspell
   ];
   nativeBuildInputs = [ pkg-config ];
+  strictDeps = true;
+  __structuredAttrs = true;
+
 }

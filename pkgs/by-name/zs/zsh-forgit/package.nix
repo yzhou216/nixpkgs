@@ -36,6 +36,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = [ makeWrapper ];
 
+  buildInputs = [
+    bash # Shebang of bin/git-forgit
+  ];
+
   installPhase = ''
     runHook preInstall
 

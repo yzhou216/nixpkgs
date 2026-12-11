@@ -36,6 +36,8 @@ let
         (case (range "8.5" "8.14") "1.0.0")
       ] null;
 
+    strictDeps = true;
+
     propagatedBuildInputs = [ mathcomp-boot ];
 
     useCoqifVersion = v: v != null && v != "dev" && lib.versions.isLe "1.0.3" v;

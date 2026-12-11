@@ -4,6 +4,7 @@
   fetchurl,
   makeWrapper,
   beamPackages,
+  bashNonInteractive,
   python3,
   python3Packages,
   perlPackages,
@@ -19,8 +20,15 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-kehkMCYBfj0AiKZxD7EcT2F0d+gm6+TF/lhqpjFH/JI=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     makeWrapper
+    beamPackages.erlang # erlc, erl
+  ];
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of tsung and tsung-recorder
   ];
 
   propagatedBuildInputs = [

@@ -20,6 +20,8 @@ stdenv.mkDerivation {
     pkg-config
   ];
   buildInputs = [ libconfig ];
+  strictDeps = true;
+
   meta = {
     description = "C library encapsulating the kernel USB gadget-configfs userspace API functionality";
     homepage = "https://github.com/linux-usb-gadgets/libusbgx";

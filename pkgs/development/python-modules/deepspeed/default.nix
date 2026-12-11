@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   buildPythonPackage,
   fetchFromGitHub,
   fetchpatch,
@@ -129,7 +130,10 @@ buildPythonPackage.override { inherit (torch) stdenv; } (finalAttrs: {
     export TRITON_HOME=$(mktemp -d)
   '';
 
-  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
+  buildInputs = [
+    bashNonInteractive # Shebang of bin/ds_ssh
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
     llvmPackages.openmp
   ];
 

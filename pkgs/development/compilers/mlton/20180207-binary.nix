@@ -4,6 +4,7 @@
   fetchurl,
   patchelf,
   gmp,
+  bashNonInteractive,
 }:
 let
   dynamic-linker = stdenv.cc.bintools.dynamicLinker;
@@ -21,7 +22,12 @@ stdenv.mkDerivation rec {
     else
       throw "Architecture not supported";
 
-  buildInputs = [ gmp ];
+  strictDeps = true;
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of mlton and static-library
+    gmp
+  ];
   nativeBuildInputs = lib.optional stdenv.hostPlatform.isLinux patchelf;
 
   buildPhase = ''

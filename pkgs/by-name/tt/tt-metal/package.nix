@@ -81,11 +81,14 @@ stdenv.mkDerivation (finalAttrs: {
 
   enableParallelBuilding = true;
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     ninja
     pkg-config
     python3
+    mpi # mpicc for FindMPI
   ];
 
   buildInputs = [

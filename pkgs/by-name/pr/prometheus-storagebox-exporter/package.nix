@@ -16,6 +16,7 @@ buildGoModule (finalAttrs: {
   };
 
   vendorHash = "sha256-NlTAmurQz7c+Gor0ExQoXUxAzcuCnk0ra3J4bojoFeU=";
+  __structuredAttrs = true;
 
   meta = {
     description = "Prometheus exporter for Hetzner storage boxes";

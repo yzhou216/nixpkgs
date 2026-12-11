@@ -14,6 +14,8 @@ stdenv.mkDerivation (finalAttrs: {
     rev = "reptyr-${finalAttrs.version}";
     sha256 = "sha256-jlO/ykrwGJkgKiPxfRQEX4TSksrbPQhkQs+QddwqaQ4=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   makeFlags = [
     "PREFIX="

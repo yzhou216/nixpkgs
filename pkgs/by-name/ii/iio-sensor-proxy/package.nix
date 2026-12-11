@@ -39,6 +39,7 @@ stdenv.mkDerivation rec {
     polkit
     libssc
   ];
+  strictDeps = true;
 
   nativeBuildInputs = [
     meson

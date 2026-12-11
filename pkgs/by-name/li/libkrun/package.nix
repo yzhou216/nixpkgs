@@ -93,6 +93,8 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optional withSound pipewire
   ++ lib.optional (variant == "sev" || variant == "tdx") openssl
   ++ lib.optional stdenv.hostPlatform.isx86_64 zstd;
+  strictDeps = true;
+  __structuredAttrs = true;
 
   makeFlags = [
     "PREFIX=${placeholder "out"}"

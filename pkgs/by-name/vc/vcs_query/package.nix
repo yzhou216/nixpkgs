@@ -16,9 +16,15 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "05va0na9yxkpqhm9v0x3k58148qcf2bbcv5bnmj7vn9r7fwyjrlx";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     python3
     python3.pkgs.wrapPython
+  ];
+
+  buildInputs = [
+    python3 # Shebang of vcs_query
   ];
 
   dontBuild = true;

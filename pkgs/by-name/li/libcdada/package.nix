@@ -19,6 +19,7 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [
     autoreconfHook
   ];
+  strictDeps = true;
 
   configureFlags = [
     "--without-tests"

@@ -22,6 +22,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [ gd ];
+  strictDeps = true;
 
   meta = {
     description = "Library for converting ANSI, ASCII, and other formats to PNG";

@@ -34,6 +34,7 @@ stdenv.mkDerivation rec {
     lib.optional withEmscripten emscripten
     ++ lib.optional withCurl curl
     ++ lib.optional withNcurses ncurses;
+  strictDeps = true;
 
   postPatch = ''
     cp -r ${imgui.src}/* third-party/imgui/imgui

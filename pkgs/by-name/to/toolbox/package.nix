@@ -21,6 +21,7 @@ buildGoModule (finalAttrs: {
   patches = [ ./glibc.patch ];
 
   vendorHash = "sha256-k79TcC9voQROpJnyZ0RsqxJnBT83W5Z+D+D3HnuQGsI=";
+  __structuredAttrs = true;
 
   postPatch = ''
     substituteInPlace src/cmd/create.go --subst-var-by glibc ${glibc}

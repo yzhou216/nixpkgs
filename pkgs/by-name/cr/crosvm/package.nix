@@ -33,6 +33,7 @@ rustPlatform.buildRustPackage {
   separateDebugInfo = true;
 
   cargoHash = "sha256-wZm3bjXQJXHOgRVq5+AxMA0DJpEp96xvgwxzKBeI9HU=";
+  __structuredAttrs = true;
 
   nativeBuildInputs = [
     pkg-config

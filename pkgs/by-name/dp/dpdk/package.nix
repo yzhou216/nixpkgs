@@ -1,6 +1,7 @@
 {
   stdenv,
   lib,
+  bashNonInteractive,
   fetchurl,
   fetchpatch2,
   pkg-config,
@@ -55,6 +56,7 @@ stdenv.mkDerivation (finalAttrs: {
     python3.pkgs.pyelftools
   ];
   buildInputs = [
+    bashNonInteractive # Shebangs of the installed share/dpdk/examples ipsec-secgw test scripts
     jansson
     libbpf
     elfutils

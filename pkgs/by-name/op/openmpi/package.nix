@@ -115,6 +115,7 @@ stdenv.mkDerivation (finalAttrs: {
     libpsm2
     libfabric
   ];
+  strictDeps = true;
 
   nativeBuildInputs = [
     perl

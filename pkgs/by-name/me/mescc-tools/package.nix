@@ -14,6 +14,8 @@ stdenv.mkDerivation (finalAttrs: {
     url = "mirror://savannah/${finalAttrs.pname}/${finalAttrs.pname}-${finalAttrs.version}.tar.gz";
     hash = "sha256-toL3v1dvieVdCxxjjZ3i2b6yhVciaPWPq/TtFNm2V1w=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   # Don't use vendored M2libc
   postPatch = ''

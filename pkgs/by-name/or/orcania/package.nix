@@ -31,6 +31,8 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   nativeBuildInputs = [ cmake ];
+  strictDeps = true;
+  __structuredAttrs = true;
 
   nativeCheckInputs = [
     check

@@ -52,8 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
     sed -i accounts-qml-module.pro -e '/tests/d'
   '';
 
-  # QMake can't find Qt modules in buildInputs
-  strictDeps = false;
+  strictDeps = true;
 
   nativeBuildInputs = [
     pkg-config

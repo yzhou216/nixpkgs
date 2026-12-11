@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   glibc,
   python3,
 }:
@@ -22,7 +23,12 @@ stdenv.mkDerivation (finalAttrs: {
       --replace /usr/include/asm/unistd_64.h ${glibc.dev}/include/asm/unistd_64.h
   '';
 
-  buildInputs = [ python3 ];
+  strictDeps = true;
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of cpuactturbo, cpumhz, cpumhzturbo and vmtop
+    python3
+  ];
 
   makeFlags = [ "PREFIX=${placeholder "out"}" ];
 

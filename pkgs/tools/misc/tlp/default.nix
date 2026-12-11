@@ -1,6 +1,7 @@
 {
   stdenv,
   lib,
+  bashNonInteractive,
   checkbashisms,
   coreutils,
   ethtool,
@@ -49,7 +50,10 @@ stdenv.mkDerivation (finalAttrs: {
     substituteInPlace Makefile --replace-fail ' ?= /usr/' ' ?= /'
   '';
 
-  buildInputs = [ perl ];
+  buildInputs = [
+    bashNonInteractive # Shebangs of bin/tlp, bin/tlp-stat and the other bin/ scripts
+    perl
+  ];
   nativeBuildInputs = [
     makeWrapper
     udevCheckHook

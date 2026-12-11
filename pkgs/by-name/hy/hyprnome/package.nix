@@ -18,6 +18,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   cargoHash = "sha256-qCexb8D0iN3BWOz5L45mR5n9x0nqAh8MHHTp9QTHSOg=";
+  __structuredAttrs = true;
 
   # Upstream has 'missing_docs = "deny"', which trips up test builds for 0.3.1 release.
   # Let's just treat lints as warnings.

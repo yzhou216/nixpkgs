@@ -12,6 +12,8 @@ stdenv.mkDerivation (finalAttrs: {
     url = "mirror://gnu/time/time-${finalAttrs.version}.tar.xz";
     hash = "sha256-cGv3uERMqeuQN+ntoY4dDrfCMnrn2MLOOkgjxfgMexE=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   outputs = [
     "out"

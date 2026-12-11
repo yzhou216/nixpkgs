@@ -26,6 +26,7 @@
   release."1.6-8.19".hash = "sha256-fDk60B8AzJwiemxHGgWjNu6PTu6NcJoI9uK7Ww2AT14=";
   releaseRev = v: "v${v}";
   mlPlugin = true;
+  strictDeps = true;
   meta = {
     description = "Enhanced unification algorithm for Coq";
     license = lib.licenses.mit;

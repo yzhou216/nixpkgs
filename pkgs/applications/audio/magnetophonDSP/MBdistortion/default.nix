@@ -24,10 +24,12 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
-  buildInputs = [
+  nativeBuildInputs = [
     faust2jaqt
     faust2lv2
   ];
+
+  strictDeps = true;
 
   dontWrapQtApps = true;
 

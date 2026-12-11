@@ -33,6 +33,8 @@ stdenv.mkDerivation (finalAttrs: {
     libx11
     libxcomposite
   ];
+  strictDeps = true;
+
   enableParallelBuilding = true;
 
   preConfigure = ''

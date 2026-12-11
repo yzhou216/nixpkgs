@@ -43,6 +43,8 @@ let
     release."3.3.0".hash = "sha256:0az4gkp5m8sq0p73dlh0r7ckkzhk7zkg5bndw01bdsy5ywj0vilp";
     releaseRev = v: "iris-${v}";
 
+    strictDeps = true;
+
     propagatedBuildInputs = [ stdpp ];
 
     preBuild = ''

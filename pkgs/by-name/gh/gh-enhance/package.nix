@@ -33,6 +33,8 @@ buildGo127Module (finalAttrs: {
   nativeCheckInputs = [ writableTmpDirAsHomeHook ];
   doInstallCheck = true;
   nativeBuildInputs = [ installShellFiles ];
+  strictDeps = true;
+
   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
     installShellCompletion --cmd gh-enhance \
       --bash <($out/bin/gh-enhance completion bash) \

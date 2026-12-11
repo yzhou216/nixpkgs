@@ -18,6 +18,8 @@ stdenv.mkDerivation rec {
     hash = "sha256-/yQtwoolGhtn19I+vus27OjaZgXXfhnWKQi+rUMozCY=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     libsForQt5.qmake

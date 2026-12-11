@@ -29,6 +29,7 @@ stdenv.mkDerivation rec {
     avahi
     apr
   ];
+  strictDeps = true;
 
   patches = [
     (fetchpatch {

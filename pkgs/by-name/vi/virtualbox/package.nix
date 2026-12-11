@@ -4,6 +4,7 @@
   fetchpatch,
   callPackage,
   lib,
+  bashNonInteractive,
   acpica-tools,
   dev86,
   pam,
@@ -26,6 +27,7 @@
   libxinerama,
   libopus,
   libtpms,
+  libxcrypt,
   qt6,
   pkg-config,
   which,
@@ -128,6 +130,8 @@ stdenv_32bit.mkDerivation (finalAttrs: {
 
   outputs = [ "out" ] ++ optional withModsrc "modsrc";
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     which
@@ -135,10 +139,19 @@ stdenv_32bit.mkDerivation (finalAttrs: {
     docbook_xml_dtd_43
     yasm
     glslang
+    acpica-tools
+    dev86
+    libxslt # xsltproc
+    libxml2 # xmllint
+    makeself
+    perl
+    python3 # Build scripts
   ]
+  ++ optional javaBindings jdk8 # Configure looks for javac and wsimport in PATH
   ++ optionals (!headless) [
     wrapQtAppsHook
     wrapGAppsHook3
+    SDL2 # sdl2-config
   ];
 
   # Wrap manually because we wrap just a small number of executables.
@@ -146,9 +159,7 @@ stdenv_32bit.mkDerivation (finalAttrs: {
   dontWrapGApps = true;
 
   buildInputs = [
-    acpica-tools
-    dev86
-    libxslt
+    bashNonInteractive # Shebangs of VBox.sh and the other installed scripts
     libxml2
     xorgproto
     libx11
@@ -161,14 +172,12 @@ stdenv_32bit.mkDerivation (finalAttrs: {
     curl
     libvpx
     pam
-    makeself
-    perl
     libxmu
     libxrandr
     libpng
     libopus
     libtpms
-    python3
+    libxcrypt # crypt.h, previously propagated by perl
     xz
     libGL
   ]

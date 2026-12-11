@@ -17,8 +17,7 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail '$$[QT_INSTALL_QML]' '${placeholder "out"}/${qtbase.qtQmlPrefix}'
   '';
 
-  # QMake doesn't handle strictDeps well
-  strictDeps = false;
+  strictDeps = true;
 
   nativeBuildInputs = [
     pkg-config

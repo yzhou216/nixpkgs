@@ -26,6 +26,7 @@ stdenv.mkDerivation rec {
     apacheHttpd
     jdk
   ];
+  strictDeps = true;
 
   configureFlags = [
     "--with-apxs=${apacheHttpd.dev}/bin/apxs"

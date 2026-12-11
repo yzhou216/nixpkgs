@@ -53,6 +53,7 @@
   makeWrapper,
   wayland,
   pipewire,
+  bashNonInteractive,
   proprietaryCodecs ? false,
   vivaldi-ffmpeg-codecs ? null,
   enableWidevine ? false,
@@ -92,6 +93,7 @@ stdenv.mkDerivation rec {
     runHook postUnpack
   '';
 
+  strictDeps = true;
   nativeBuildInputs = [
     patchelf
     makeWrapper
@@ -150,6 +152,7 @@ stdenv.mkDerivation rec {
     vulkan-loader
     wayland
     pipewire
+    bashNonInteractive # Shebangs of opt/vivaldi/vivaldi, update-ffmpeg and cron/vivaldi
   ]
   ++ lib.optional proprietaryCodecs vivaldi-ffmpeg-codecs
   ++ lib.optional pulseSupport libpulseaudio

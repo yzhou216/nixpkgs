@@ -50,6 +50,10 @@ stdenv.mkDerivation {
     substituteInPlace "src/barragemanager.cc" --replace "/usr/share/games/rrootage" "$out/share/games/rrootage"
   '';
 
+  strictDeps = true;
+
+  nativeBuildInputs = [ SDL ];
+
   buildInputs = [
     libGL
     libGLU
@@ -59,8 +63,8 @@ stdenv.mkDerivation {
   ];
 
   makeFlags = [
-    "-C src"
-    "-f makefile.lin"
+    "--directory=src"
+    "--file=makefile.lin"
   ];
 
   hardeningDisable = [

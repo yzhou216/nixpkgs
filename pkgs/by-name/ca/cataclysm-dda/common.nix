@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   pkg-config,
   gettext,
   ncurses,
@@ -22,7 +23,15 @@ in
 stdenv.mkDerivation (finalAttrs: {
   pname = "cataclysm-dda";
 
-  nativeBuildInputs = [ pkg-config ];
+  strictDeps = true;
+
+  nativeBuildInputs = [
+    pkg-config
+    gettext # msgfmt
+  ]
+  ++ lib.optionals (tiles && stdenv.hostPlatform.isDarwin) [
+    SDL2 # sdl2-config
+  ];
 
   buildInputs = [
     gettext
@@ -36,7 +45,8 @@ stdenv.mkDerivation (finalAttrs: {
     libx11
     freetype
   ]
-  ++ lib.optional (!tiles) ncurses;
+  ++ lib.optional (!tiles) ncurses
+  ++ lib.optional (tiles && stdenv.hostPlatform.isDarwin) bashNonInteractive; # Shebang of Cataclysm.sh
 
   postPatch = ''
     patchShebangs lang/compile_mo.sh

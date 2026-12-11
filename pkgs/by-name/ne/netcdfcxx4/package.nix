@@ -35,6 +35,8 @@ stdenv.mkDerivation (finalAttrs: {
     appendToVar cmakeFlags "-Dabs_top_srcdir=$(readlink -f ./)"
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     ninja
@@ -49,6 +51,11 @@ stdenv.mkDerivation (finalAttrs: {
   enableParallelChecking = false;
   preCheck = ''
     export HDF5_PLUGIN_PATH=${netcdf}/lib/hdf5-plugins
+  '';
+
+  # ncxx4-config runs on the build platform
+  postFixup = ''
+    patchShebangs --build $out/bin/ncxx4-config
   '';
 
   meta = {

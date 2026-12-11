@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   coreutils,
   findutils,
   fuse3,
@@ -22,6 +23,11 @@ stdenv.mkDerivation (finalAttrs: {
     rev = "v${finalAttrs.version}";
     hash = "sha256-G2w5V9Eq19Jjx7PZcKH8bBZ3tOoghYaPQyMjlwFkARY=";
   };
+
+  strictDeps = true;
+
+  # Shebangs of bin/profile-sync-daemon and bin/psd-suspend-sync
+  buildInputs = [ bashNonInteractive ];
 
   installPhase = ''
     PREFIX=\"\" DESTDIR=$out make install

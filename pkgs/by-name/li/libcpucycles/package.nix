@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchzip,
   python3,
   librandombytes,
@@ -22,7 +23,12 @@ stdenv.mkDerivation (finalAttrs: {
     patchShebangs scripts-build
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [ python3 ];
+
+  # Shebang of cpucycles-open
+  buildInputs = [ bashNonInteractive ];
 
   inherit (librandombytes) hardeningDisable configurePlatforms env;
 

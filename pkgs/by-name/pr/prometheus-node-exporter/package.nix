@@ -18,6 +18,7 @@ buildGoModule (finalAttrs: {
   };
 
   vendorHash = "sha256-WFRxkwMM9D612tLJjij+kwpcwhcl3KhR8xXxx43SC9o=";
+  __structuredAttrs = true;
 
   # FIXME: tests fail due to read-only nix store
   doCheck = false;

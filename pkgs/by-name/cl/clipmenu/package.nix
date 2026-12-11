@@ -2,6 +2,7 @@
   stdenv,
   lib,
   fetchFromGitHub,
+  bashNonInteractive,
   makeWrapper,
   clipnotify,
   coreutils,
@@ -27,11 +28,17 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   makeFlags = [ "PREFIX=$(out)" ];
+
+  strictDeps = true;
+
   nativeBuildInputs = [
     makeWrapper
     xsel
     clipnotify
   ];
+
+  # Shebangs of clipmenu, clipmenud, clipctl and clipdel
+  buildInputs = [ bashNonInteractive ];
 
   postFixup = ''
     sed -i "$out/bin/clipctl" -e 's,clipmenud\$,\.clipmenud-wrapped\$,'

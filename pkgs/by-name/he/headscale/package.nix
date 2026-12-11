@@ -32,6 +32,7 @@ buildGo127Module (finalAttrs: {
   subPackages = [ "cmd/headscale" ];
 
   nativeBuildInputs = [ installShellFiles ];
+  strictDeps = true;
 
   nativeCheckInputs = [
     libredirect.hook

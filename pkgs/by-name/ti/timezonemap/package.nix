@@ -51,6 +51,8 @@ stdenv.mkDerivation {
     json-glib
     libsoup_3
   ];
+  strictDeps = true;
+  __structuredAttrs = true;
 
   configureFlags = [
     "CFLAGS=-Wno-error"

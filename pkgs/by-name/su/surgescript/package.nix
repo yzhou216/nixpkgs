@@ -31,6 +31,7 @@ stdenv.mkDerivation (finalAttrs: {
     cmake
     ninja
   ];
+  strictDeps = true;
 
   nativeInstallCheckInputs = [ versionCheckHook ];
   doInstallCheck = true;

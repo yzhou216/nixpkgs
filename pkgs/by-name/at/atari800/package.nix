@@ -22,6 +22,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-cDiEFPE9JPonLdlBcKWZ1FGDMAQwuVihYtshcd8bcyM=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
   ];
@@ -43,6 +45,7 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.withFeature true "x")
     (lib.withFeatureAs true "sound" "sdl2")
     (lib.withFeatureAs true "video" "sdl2")
+    "SDL2_CONFIG=${lib.getExe' (lib.getDev SDL2) "sdl2-config"}"
   ];
 
   meta = {

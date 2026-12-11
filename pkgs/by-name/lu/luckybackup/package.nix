@@ -1,5 +1,6 @@
 {
   lib,
+  bashNonInteractive,
   fetchurl,
   libtool,
   openssh,
@@ -32,6 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of bin/luckybackup-pkexec
     rsync
     openssh
     qt5.qtwayland

@@ -1,5 +1,6 @@
 {
   bash,
+  bashNonInteractive,
   coreutils-prefixed,
   curl,
   fetchFromCodeberg,
@@ -46,11 +47,16 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     runHook postBuild
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     scdoc
     installShellFiles
     makeWrapper
   ];
+
+  # Shebang of the wrapped wtwitch
+  buildInputs = [ bashNonInteractive ];
 
   installPhase = ''
     runHook preInstall

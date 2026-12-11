@@ -28,17 +28,19 @@ stdenv.mkDerivation rec {
     patchShebangs ./meson_post_install.py
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     meson
     ninja
     pkg-config
+    python3 # Runs meson_post_install.py
     wrapGAppsHook4
   ];
 
   buildInputs = [
     vips
     gtk4
-    python3
   ];
 
   # No tests implemented.

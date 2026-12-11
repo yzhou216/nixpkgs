@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   pnpm_10,
   nodejs_24,
   makeWrapper,
@@ -20,12 +21,17 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-ewtFvWeNFb6LowvA83p53+ilsMDugLzXK1I63lhZUAU=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     makeWrapper
     nodejs_24
     pnpmConfigHook
     pnpm_10
   ];
+
+  # Shebangs of the node_modules/.bin shims
+  buildInputs = [ bashNonInteractive ];
 
   pnpmWorkspaces = [ "vite" ];
   pnpmDeps = fetchPnpmDeps {

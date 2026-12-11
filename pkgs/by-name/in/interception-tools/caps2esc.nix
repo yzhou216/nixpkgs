@@ -24,6 +24,7 @@ stdenv.mkDerivation rec {
     })
   ];
   nativeBuildInputs = [ cmake ];
+  strictDeps = true;
 
   meta = {
     homepage = "https://gitlab.com/interception/linux/plugins/caps2esc";

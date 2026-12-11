@@ -28,6 +28,7 @@ stdenv.mkDerivation (finalAttrs: {
     };
 
   nativeBuildInputs = kernel.moduleBuildDependencies ++ [ kmod ];
+  strictDeps = true;
 
   patches =
     lib.optionals (lib.versionAtLeast kernel.version "6.15") [

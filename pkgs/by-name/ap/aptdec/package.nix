@@ -29,6 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
     libpng
     libsndfile
   ];
+  strictDeps = true;
 
   cmakeFlags = [ (lib.cmakeFeature "CMAKE_POLICY_VERSION_MINIMUM" "3.10") ];
 

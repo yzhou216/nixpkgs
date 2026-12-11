@@ -130,7 +130,8 @@ stdenv.mkDerivation {
     done
     substituteInPlace Arc/backends/backend-sdl/build.gradle \
       --replace-fail "addLinux(x64, x86){" "addLinux(x64, x86){
-          compilerPrefix = '${stdenv.cc}/bin/'"
+          compilerPrefix = '${stdenv.cc}/bin/'" \
+      --replace-fail 'execCmd("sdl2-config' 'execCmd("${lib.getDev SDL2}/bin/sdl2-config'
 
     cd Mindustry
 
@@ -152,6 +153,8 @@ stdenv.mkDerivation {
   };
 
   __darwinAllowLocalNetworking = true;
+
+  strictDeps = true;
 
   buildInputs = lib.optionals enableClient [
     SDL2

@@ -11,6 +11,7 @@
   pkg-config,
   pkg-config-unwrapped,
   stdenv,
+  bashNonInteractive,
   testers,
   dosbox,
   SDL_image,
@@ -51,6 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
   propagatedNativeBuildInputs = [ pkg-config-unwrapped ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of bin/sdl-config
     libx11
     sdl2-compat
   ]

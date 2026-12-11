@@ -4,6 +4,7 @@
   fetchurl,
   zip,
   unzip,
+  bashNonInteractive,
   jdk,
   python3,
   confFile ? "",
@@ -22,10 +23,15 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-W7a/4vJgGhiAxk0l+1jY+38Mpz8WOLodhlW6l6nQHEc=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     zip
     unzip
   ];
+
+  # Shebangs of the bin scripts and conf/storm-env.sh
+  buildInputs = [ bashNonInteractive ];
 
   installPhase = ''
     mkdir -p $out/share/${finalAttrs.name}

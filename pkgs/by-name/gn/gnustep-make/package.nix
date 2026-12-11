@@ -4,6 +4,7 @@
   fetchurl,
   gnustep-libobjc,
   which,
+  bashNonInteractive,
 }:
 
 clangStdenv.mkDerivation (finalAttrs: {
@@ -18,17 +19,21 @@ clangStdenv.mkDerivation (finalAttrs: {
   configureFlags = [
     "--with-layout=fhs-system"
     "--disable-install-p"
+    "--with-config-file=${placeholder "out"}/etc/GNUstep/GNUstep.conf"
   ];
-
-  preConfigure = ''
-    configureFlags="$configureFlags --with-config-file=$out/etc/GNUstep/GNUstep.conf"
-  '';
 
   makeFlags = [
     "GNUSTEP_INSTALLATION_DOMAIN=SYSTEM"
   ];
 
-  buildInputs = [ gnustep-libobjc ];
+  strictDeps = true;
+
+  nativeBuildInputs = [ which ]; # Called by make install to find gzip
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of installed scripts
+    gnustep-libobjc
+  ];
 
   propagatedBuildInputs = [ which ];
 

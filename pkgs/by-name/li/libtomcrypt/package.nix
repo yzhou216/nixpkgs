@@ -27,6 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     libtommath
   ];
+  strictDeps = true;
 
   postPatch = ''
     substituteInPlace makefile.shared \

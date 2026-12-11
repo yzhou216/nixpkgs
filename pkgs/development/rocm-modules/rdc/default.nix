@@ -80,10 +80,13 @@ stdenv.mkDerivation (finalAttrs: {
     ./fix-libcap-pkgconfig.patch
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
     protobuf
+    grpc # grpc_cpp_plugin
   ]
   ++ lib.optionals buildDocs [
     doxygen
@@ -98,6 +101,7 @@ stdenv.mkDerivation (finalAttrs: {
     libcap
     libdrm
     grpc
+    protobuf # protobufConfig.cmake and libprotobuf
     openssl
   ]
   ++ lib.optionals buildTests [

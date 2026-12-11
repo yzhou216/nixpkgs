@@ -64,6 +64,7 @@ buildGo127Module (finalAttrs: {
     makeWrapper
     installShellFiles
   ];
+  strictDeps = true;
 
   nativeCheckInputs = [
     # misc/git_hook/githook tests create a scratch repository

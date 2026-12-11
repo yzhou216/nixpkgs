@@ -29,7 +29,10 @@ stdenv.mkDerivation {
     readline
     gcc
     gmp
+    libffi
   ];
+
+  strictDeps = true;
 
   nativeBuildInputs = [
     autoreconfHook
@@ -37,7 +40,6 @@ stdenv.mkDerivation {
     bison
     flex
     gcc
-    libffi
     makeWrapper
     pkg-config
   ];

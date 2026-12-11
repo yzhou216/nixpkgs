@@ -42,6 +42,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   patches = [ ./remove-fetchcontent.patch ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
@@ -72,6 +74,9 @@ stdenv.mkDerivation (finalAttrs: {
   cmakeFlags = [
     "-DwxWidgets_LIBRARIES=${wxwidgets_3_3}/lib"
     (lib.cmakeFeature "CL_WX_CONFIG" (lib.getExe' (lib.getDev wxwidgets_3_3) "wx-config"))
+    (lib.cmakeFeature "wxWidgets_CONFIG_EXECUTABLE" (
+      lib.getExe' (lib.getDev wxwidgets_3_3) "wx-config"
+    ))
   ];
 
   env.NIX_CFLAGS_COMPILE = "-Wno-narrowing";

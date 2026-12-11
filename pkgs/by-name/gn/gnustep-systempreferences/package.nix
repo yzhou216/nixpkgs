@@ -18,6 +18,7 @@ clangStdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [ wrapGNUstepAppsHook ];
 
   buildInputs = [ gnustep-back ];
+  strictDeps = true;
 
   meta = {
     description = "Settings manager for the GNUstep environment and its applications";

@@ -17,6 +17,7 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   nativeBuildInputs = [ cmake ];
+  strictDeps = true;
 
   meta = {
     description = "Functional Programming Library for C++";

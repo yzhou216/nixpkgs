@@ -10,6 +10,8 @@ stdenv.mkDerivation {
   pname = "rpmextract";
   inherit (rpm) version;
 
+  strictDeps = true;
+
   buildCommand = ''
     install -Dm755 $script $out/bin/rpmextract
   '';

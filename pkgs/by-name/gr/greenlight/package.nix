@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchFromGitHub,
   bundlerEnv,
   fetchNpmDeps,
@@ -57,6 +58,11 @@ stdenv.mkDerivation (finalAttrs: {
     nodejs
     npmHooks.npmConfigHook
     finalAttrs.rubyEnv.wrappedRuby
+  ];
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of share/greenlight/bin/dev, share/greenlight/bin/start
+    ruby # Shebangs of share/greenlight/bin/bundle, share/greenlight/bin/rails, share/greenlight/bin/rake, share/greenlight/bin/setup
   ];
 
   npmDeps = fetchNpmDeps {

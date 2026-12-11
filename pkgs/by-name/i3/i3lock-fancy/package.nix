@@ -1,4 +1,5 @@
 {
+  bashNonInteractive,
   coreutils,
   fetchFromGitHub,
   fontconfig,
@@ -32,6 +33,10 @@ stdenv.mkDerivation {
   nativeBuildInputs = [
     makeWrapper
     installShellFiles
+  ];
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of bin/.i3lock-fancy-wrapped
   ];
 
   postPatch = ''

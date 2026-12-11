@@ -18,6 +18,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = [ pkg-config ];
   buildInputs = lib.optionals withSystemd [ systemd ];
+  strictDeps = true;
 
   configureFlags = [
     "--enable-rfc3195"

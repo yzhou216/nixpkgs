@@ -7,6 +7,7 @@
   yarnInstallHook,
   nodejs,
   testers,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -24,10 +25,15 @@ stdenv.mkDerivation (finalAttrs: {
     yarnLock = "${finalAttrs.src}/yarn.lock";
     hash = "sha256-FZd/dSvb69YU41djXdGg7KI5ocgYfpOHXOjfKAg36/w=";
   };
+  strictDeps = true;
   nativeBuildInputs = [
     yarnConfigHook
     yarnInstallHook
     nodejs
+  ];
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of the ajv and figlet scripts
   ];
 
   passthru.tests.version = testers.testVersion {

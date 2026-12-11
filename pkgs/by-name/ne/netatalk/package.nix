@@ -5,6 +5,7 @@
   acl,
   autoreconfHook,
   avahi,
+  bashNonInteractive,
   bstring,
   db,
   libevent,
@@ -46,11 +47,14 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-yXQS9/S7u/qSJmT1K51qX3UoK5mlL+BGMTS7R3/qcV4=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     meson
     ninja
     file
+    pandoc
   ]
   ++ lib.optionals localsearchSupport [
     flex
@@ -60,6 +64,7 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     acl
     avahi
+    bashNonInteractive # Shebang of fce_ev_script
     bstring
     db
     libevent
@@ -75,7 +80,6 @@ stdenv.mkDerivation (finalAttrs: {
     perl
     dbus
     iniparser
-    pandoc
     sqlite
     talloc
   ]
@@ -99,6 +103,7 @@ stdenv.mkDerivation (finalAttrs: {
     "-Dwith-lockfile-path=/run/lock"
     "-Dwith-cracklib=true"
     "-Dwith-cracklib-path=${cracklib.out}"
+    "-Dwith-perl-path=${lib.getBin perl}/bin"
     "-Dwith-statedir-creation=false"
     "-Dwith-spotlight-backends=${
       lib.concatStringsSep "," (

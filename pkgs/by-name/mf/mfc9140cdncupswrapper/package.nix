@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   dpkg,
   makeWrapper,
   coreutils,
@@ -25,9 +26,15 @@ stdenv.mkDerivation rec {
     dpkg-deb -x $src $out
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     dpkg
     makeWrapper
+  ];
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of cupswrappermfc9140cdn and brother_lpdwrapper_mfc9140cdn
   ];
 
   dontBuild = true;

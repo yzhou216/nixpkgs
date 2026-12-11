@@ -20,6 +20,7 @@ stdenv.mkDerivation (finalAttrs: {
     libx11
     libxfixes
   ];
+  strictDeps = true;
 
   installPhase = ''
     mkdir -p $out/bin

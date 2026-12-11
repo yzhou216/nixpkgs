@@ -52,6 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
     autoreconfHook
     libtool
   ];
+  strictDeps = true;
 
   enableParallelBuilding = true;
 

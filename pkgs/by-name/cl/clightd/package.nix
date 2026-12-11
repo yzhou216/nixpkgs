@@ -94,6 +94,7 @@ stdenv.mkDerivation (finalAttrs: {
     libdrm
     wayland
   ];
+  strictDeps = true;
 
   postInstall = ''
     mkdir -p $out/bin

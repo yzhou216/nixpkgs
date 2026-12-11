@@ -23,6 +23,7 @@ stdenv.mkDerivation (finalAttrs: {
     p7zip
     rsync
   ];
+  strictDeps = true;
 
   src = fetchFromGitHub {
     owner = "iovisor";

@@ -46,6 +46,7 @@ stdenv.mkDerivation rec {
   ]
   ++ lib.optional withGtk gtk3
   ++ lib.optional stdenv.hostPlatform.isLinux libcap;
+  strictDeps = true;
 
   enableParallelBuilding = true;
 

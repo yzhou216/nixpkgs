@@ -36,6 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
     libadwaita
     libchewing
   ];
+  strictDeps = true;
 
   enableParallelBuilding = true;
 

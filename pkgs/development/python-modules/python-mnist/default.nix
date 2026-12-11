@@ -1,5 +1,6 @@
 {
   lib,
+  bashNonInteractive,
   buildPythonPackage,
   fetchPypi,
 }:
@@ -13,6 +14,9 @@ buildPythonPackage rec {
     inherit pname version;
     hash = "sha256-oMztAeg7W4RM/4YQkoDfemcqjk44/Bn6aJmaF/ip+9g=";
   };
+
+  # Shebangs of bin/emnist_get_data.sh and bin/mnist_get_data.sh
+  buildInputs = [ bashNonInteractive ];
 
   meta = {
     homepage = "https://github.com/sorki/python-mnist";

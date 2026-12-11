@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitLab,
   fetchFromGitHub,
+  bashNonInteractive,
   git,
   cmake,
   gfortran,
@@ -94,14 +95,18 @@ stdenv.mkDerivation rec {
 
   passthru = { inherit mpi; };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     gfortran
     git
     pkg-config
-  ];
+  ]
+  ++ lib.optional enableMpi mpi;
 
   buildInputs = [
+    bashNonInteractive # Shebangs of the PWgui scripts
     fftw
     blas
     lapack

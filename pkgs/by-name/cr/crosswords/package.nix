@@ -12,6 +12,7 @@
   ninja,
   nix-update-script,
   pkg-config,
+  python3,
   shared-mime-info,
   wrapGAppsHook4,
   _experimental-update-script-combinators,
@@ -47,6 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
     json-glib
     libadwaita
     libipuz
+    python3 # Shebang of libexec/ipuz-convertor
   ];
 
   mesonFlags = [

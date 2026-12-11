@@ -17,6 +17,7 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   nativeBuildInputs = [ gradle ];
+  strictDeps = true;
 
   mitmCache = gradle.fetchDeps {
     inherit (finalAttrs) pname;

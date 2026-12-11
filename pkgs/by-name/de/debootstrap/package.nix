@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitLab,
+  bashNonInteractive,
   dpkg,
   gawk,
   perl,
@@ -56,7 +57,12 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-4vINaMRo6IrZ6e2/DAJ06ODy2BWm4COR1JDSY52upUc=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
+
+  # Shebang of debootstrap
+  buildInputs = [ bashNonInteractive ];
 
   dontBuild = true;
 

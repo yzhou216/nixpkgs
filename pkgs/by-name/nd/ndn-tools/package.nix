@@ -22,6 +22,13 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-rzGd+8SkztrkXRXcEcQm6rOtAGnF7h/Jg8jaBb7FP9w=";
   };
 
+  postPatch = ''
+    substituteInPlace tools/dump/wscript \
+      --replace-fail "path='pcap-config'" "path='${lib.getExe' (lib.getDev libpcap) "pcap-config"}'"
+  '';
+
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     sphinx

@@ -19,6 +19,7 @@ stdenv.mkDerivation {
 
   nativeBuildInputs = [ cmake ];
   buildInputs = [ tinycmmc ];
+  strictDeps = true;
 
   postPatch = ''
     substituteInPlace CMakeLists.txt \

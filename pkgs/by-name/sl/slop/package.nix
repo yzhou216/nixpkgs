@@ -42,6 +42,7 @@ stdenv.mkDerivation (finalAttrs: {
     icu74
     libsm
   ];
+  strictDeps = true;
 
   meta = {
     inherit (finalAttrs.src.meta) homepage;

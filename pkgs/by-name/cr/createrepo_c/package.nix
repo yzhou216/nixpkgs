@@ -42,21 +42,23 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail "CMAKE_MINIMUM_REQUIRED (VERSION 3.7)" "cmake_minimum_required(VERSION 3.10)"
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     doxygen
     pkg-config
-    rpm
-    bash-completion
     python3.pkgs.setuptools
   ];
 
   buildInputs = [
+    bash-completion # Completions are installed only if pkg-config finds it
     bzip2
     glib
     curl
     libxml2
     python3
+    rpm
     openssl
     sqlite
     file

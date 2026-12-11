@@ -1,6 +1,7 @@
 {
   lib,
   stdenvNoCC,
+  bashNonInteractive,
   fetchurl,
   autoPatchelfHook,
   installShellFiles,
@@ -33,7 +34,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   ]
   ++ lib.optional stdenvNoCC.hostPlatform.isLinux autoPatchelfHook;
 
-  buildInputs = lib.optionals stdenvNoCC.hostPlatform.isLinux [
+  buildInputs = [
+    bashNonInteractive # Shebangs of bin/git-remote-isx
+  ]
+  ++ lib.optionals stdenvNoCC.hostPlatform.isLinux [
     zlib
   ];
 

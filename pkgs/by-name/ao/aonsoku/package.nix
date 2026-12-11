@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   nodejs,
   pnpm_11,
   fetchPnpmDeps,
@@ -36,6 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-YV3ZpXBSX9EEDUfWmk1aNbwGQI+5zNQ3eoXvNg7k0yQ=";
   };
 
+  strictDeps = true;
   nativeBuildInputs = [
     nodejs
     pnpm_11
@@ -45,7 +47,10 @@ stdenv.mkDerivation (finalAttrs: {
     copyDesktopItems
   ];
 
-  buildInputs = [ finalAttrs.pnpmDeps ];
+  buildInputs = [
+    finalAttrs.pnpmDeps
+    bashNonInteractive # Shebangs of node_modules/.bin shims
+  ];
 
   desktopItems = [
     (makeDesktopItem {

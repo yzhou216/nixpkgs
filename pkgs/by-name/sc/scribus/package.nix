@@ -37,6 +37,14 @@
   qt6,
   stdenv,
 }:
+let
+  pythonEnv = python3.withPackages (
+    ps: with ps; [
+      pillow
+      tkinter
+    ]
+  );
+in
 stdenv.mkDerivation (finalAttrs: {
   pname = "scribus";
 
@@ -47,9 +55,12 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-iC7lXKRJfALE4F8wrMaJ6h9IXC6AI8nrKT9RwsW+Bq0=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
+    pythonEnv # FindPython also requires the interpreter
     qt6.wrapQtAppsHook
   ];
 
@@ -80,12 +91,7 @@ stdenv.mkDerivation (finalAttrs: {
     podofo
     poppler
     poppler_data
-    (python3.withPackages (
-      ps: with ps; [
-        pillow
-        tkinter
-      ]
-    ))
+    pythonEnv
     qt6.qt5compat
     qt6.qtbase
     qt6.qtdeclarative

@@ -27,6 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
     pkg-config
     blueprint-compiler
   ];
+  strictDeps = true;
 
   meta = {
     homepage = "https://github.com/ryonakano/chcase";

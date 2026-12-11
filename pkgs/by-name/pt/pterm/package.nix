@@ -11,6 +11,8 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "pterm";
   version = "6.0.4";
 
+  strictDeps = true;
+
   buildInputs = [
     libsndfile
     SDL
@@ -28,6 +30,12 @@ stdenv.mkDerivation (finalAttrs: {
     substituteInPlace Makefile.common Makefile.wxpterm --replace "/bin/echo" "echo"
     echo "exit 0" > wxversion.py
   '';
+
+  # Makefile.wxpterm runs $(SDLPATH)/bin/sdl-config and $(WXCONFIG)
+  makeFlags = [
+    "SDLPATH=${lib.getDev SDL}"
+    "WXCONFIG=${lib.getExe' (lib.getDev wxwidgets_3_2) "wx-config"}"
+  ];
 
   hardeningDisable = [ "format" ];
 

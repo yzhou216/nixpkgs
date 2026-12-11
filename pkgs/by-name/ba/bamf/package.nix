@@ -1,6 +1,7 @@
 {
   stdenv,
   lib,
+  bashNonInteractive,
   autoreconfHook,
   gitUpdater,
   gnome-common,
@@ -60,6 +61,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of libexec/bamf/bamfdaemon-dbus-runner
     glib
     libgtop
     libstartup_notification

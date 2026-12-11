@@ -5,6 +5,7 @@
   testers,
   autoreconfHook,
   bash,
+  bashNonInteractive,
   dbus,
   dbus-glib,
   glib,
@@ -51,6 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of the installed share/dbus-test-runner/dbus-test-bustle-handler
     dbus-glib
     glib
   ];

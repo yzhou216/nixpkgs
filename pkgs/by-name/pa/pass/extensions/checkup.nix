@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchFromGitHub,
   curl,
   findutils,
@@ -23,7 +24,13 @@ stdenv.mkDerivation {
     sha256 = "1p65yxr00k35g4bnagszp8i03pmhnrcmipgrdsawps2ba8faqp6r";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ shellcheck ];
+
+  buildInputs = [
+    bashNonInteractive # Shebang of lib/password-store/extensions/checkup.bash
+  ];
 
   postPatch = ''
     substituteInPlace checkup.bash \

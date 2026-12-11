@@ -74,6 +74,7 @@ stdenv.mkDerivation (finalAttrs: {
     xkeyboard-config
     libtirpc
   ];
+  strictDeps = true;
 
   env = {
     NIX_CFLAGS_COMPILE = toString [ "-I${libtirpc.dev}/include/tirpc" ];

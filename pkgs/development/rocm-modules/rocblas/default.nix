@@ -56,6 +56,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   outputs = [ "out" ] ++ lib.optional buildBenchmarks "benchmark" ++ lib.optional buildTests "test";
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     # no ninja, it buffers console output and nix times out long periods of no output
@@ -64,12 +66,16 @@ stdenv.mkDerivation (finalAttrs: {
     gitMinimal
     pkg-config
     removeReferencesTo
+    python3 # Run by cmake and the Tensile helpers
   ]
   ++ lib.optionals buildTensile [
     tensile
   ];
 
   buildInputs = [
+    # cmake package configs, found through CMAKE_PREFIX_PATH
+    rocm-cmake
+    clr
     python3
     hipblas-common
     roctracer

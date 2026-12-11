@@ -41,6 +41,8 @@ stdenv.mkDerivation (finalAttrs: {
     sed -i 1i'#include <algorithm>' include/hal_core/utilities/utils.h
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     ninja

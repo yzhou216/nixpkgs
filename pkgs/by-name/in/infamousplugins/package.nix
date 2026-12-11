@@ -25,9 +25,12 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-AhW4hLmCxz7yHMdxM6kOvtCXk1jEg/XtyPgt4yk1xqs=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     cmake
+    ntk # ntk-fluid
   ];
   buildInputs = [
     cairomm_1_0

@@ -27,22 +27,25 @@ gcc16Stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-Wi8kgoWStgYopfjEmHZWsAG7Gkghr9RGFjYLVmxSKpQ=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
     hyprwayland-scanner
     wayland-scanner
-    hyprland-protocols
     wayland-protocols
   ];
 
   buildInputs = [
+    hyprland-protocols
     hyprlang
     hyprutils
     sdbus-cpp_2
     systemdLibs
     wayland
     wayland-protocols
+    wayland-scanner # wayland.xml
   ];
 
   cmakeBuildType = "RelWithDebInfo";

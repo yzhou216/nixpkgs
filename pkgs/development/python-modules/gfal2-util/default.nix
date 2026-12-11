@@ -23,9 +23,11 @@
   # Replace the ad-hoc python executable finding
   # and change the shebangs from `#!/bin/sh` to `#!/usr/bin/env python`
   # for fixup phase to work correctly.
+  # --no-backup-if-mismatch keeps patch from leaving src/gfal-*.orig backups,
+  # which setup.py would install into bin with unpatchable /bin/sh shebangs.
   postPatch = ''
     for script in src/gfal-*; do
-      patch "$script" ${./gfal-util-script.patch}
+      patch --no-backup-if-mismatch "$script" ${./gfal-util-script.patch}
     done
   '';
 

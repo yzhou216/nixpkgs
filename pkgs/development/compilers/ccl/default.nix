@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   bootstrap_cmds,
   coreutils,
   glibc,
@@ -63,9 +64,14 @@ stdenv.mkDerivation (finalAttrs: {
     hash = cfg.hash;
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ m4 ] ++ lib.optional stdenv.hostPlatform.isDarwin bootstrap_cmds;
 
-  buildInputs = lib.optional stdenv.hostPlatform.isLinux glibc;
+  buildInputs = [
+    bashNonInteractive # Shebangs of the scripts in share/ccl-installation
+  ]
+  ++ lib.optional stdenv.hostPlatform.isLinux glibc;
 
   env = {
     CCL_RUNTIME = cfg.runtime;

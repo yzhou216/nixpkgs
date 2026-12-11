@@ -25,6 +25,7 @@ stdenv.mkDerivation rec {
     gtest
     zlib
   ];
+  strictDeps = true;
 
   cmakeFlags = [
     (lib.cmakeFeature "CMAKE_INSTALL_LIBDIR" "lib")

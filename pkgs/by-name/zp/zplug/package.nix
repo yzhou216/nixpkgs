@@ -1,6 +1,7 @@
 {
   stdenv,
   lib,
+  zsh,
   fetchFromGitHub,
 }:
 
@@ -19,6 +20,10 @@ stdenv.mkDerivation (finalAttrs: {
   dontConfigure = true;
   dontBuild = true;
   dontPatch = true;
+
+  buildInputs = [
+    zsh # Shebang of share/zplug/bin/zplug-env
+  ];
 
   installPhase = ''
     mkdir -p $out/share/zplug

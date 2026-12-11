@@ -41,7 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
     "--libs=-lncurses"
   ];
 
-  strictDeps = false;
+  strictDeps = true;
 
   postPatch = ''
     substituteInPlace configure \

@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchFromGitHub,
   python3,
   fuse3,
@@ -27,6 +28,8 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    # for the shebangs of the bin/mfs* scripts
+    bashNonInteractive
     fuse3
     libpcap
     zlib

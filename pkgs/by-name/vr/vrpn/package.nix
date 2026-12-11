@@ -28,6 +28,7 @@ stdenv.mkDerivation (finalAttrs: {
     libGLU
     libGL
   ];
+  strictDeps = true;
 
   meta = {
     description = "Virtual Reality Peripheral Network";

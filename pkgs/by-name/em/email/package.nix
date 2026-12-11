@@ -45,6 +45,7 @@ stdenv.mkDerivation {
   env.NIX_CFLAGS_COMPILE = toString [ "-std=gnu17" ];
 
   buildInputs = [ openssl ];
+  strictDeps = true;
 
   unpackPhase = ''
     unpackPhase;

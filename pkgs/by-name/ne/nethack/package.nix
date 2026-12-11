@@ -8,6 +8,7 @@
   gzip,
   less,
   bash,
+  bashNonInteractive,
   buildPackages,
   x11Mode ? false,
   qtMode ? false,
@@ -79,7 +80,10 @@ stdenv.mkDerivation (finalAttrs: {
       tar zxf ${lua548} -C NetHack-${finalAttrs.version}/lib
     '';
 
+  strictDeps = true;
+
   buildInputs = [
+    bashNonInteractive # Shebang of games/nethack
     ncurses
   ]
   ++ lib.optionals x11Mode [
@@ -90,7 +94,9 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optionals qtMode [
     gzip
     qt5.qtbase.bin
+    qt5.qtbase.dev # Qt5Gui and Qt5Widgets for pkg-config
     qt5.qtmultimedia.bin
+    qt5.qtmultimedia.dev # Qt5Multimedia for pkg-config
   ];
 
   nativeBuildInputs = [
@@ -104,8 +110,6 @@ stdenv.mkDerivation (finalAttrs: {
   ]
   ++ lib.optionals qtMode [
     mkfontdir
-    qt5.qtbase.dev
-    qt5.qtmultimedia.dev
     qt5.wrapQtAppsHook
     bdftopcf
   ];

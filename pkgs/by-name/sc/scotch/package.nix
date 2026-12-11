@@ -55,6 +55,7 @@ stdenv.mkDerivation (finalAttrs: {
     xz
     zlib
   ];
+  strictDeps = true;
 
   propagatedBuildInputs = lib.optionals withPtScotch [
     mpi

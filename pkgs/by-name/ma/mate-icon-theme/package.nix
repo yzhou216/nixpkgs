@@ -20,8 +20,15 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "lNYHkGDKXfdFQpId5O6ji30C0HVhyRk1bZXeh2+abTo=";
   };
 
-  nativeBuildInputs = [
+  strictDeps = true;
+
+  # Configure's pkg-config check for icon-naming-utils must search the build
+  # platform, where the native iconnamingutils is
+  depsBuildBuild = [
     pkg-config
+  ];
+
+  nativeBuildInputs = [
     gettext
     iconnamingutils
   ];

@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchzip,
   fetchFromGitHub,
   sdl3,
@@ -147,12 +148,15 @@ stdenv.mkDerivation rec {
     chmod +w -R daemon/external_deps/"$TARGET"/
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     copyDesktopItems
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of the wrapper scripts from wrapBinary
     gmp
     libGL
     zlib

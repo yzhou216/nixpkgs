@@ -5,6 +5,7 @@
   makeWrapper,
   tcl,
   bashNonInteractive,
+  python3,
   tk,
   libx11,
   zlib,
@@ -32,6 +33,7 @@ tcl.mkTclDerivation (finalAttrs: {
 
   buildInputs = [
     bashNonInteractive
+    python3 # Shebang of bin/pgnfix
     tk
     libx11
     zlib

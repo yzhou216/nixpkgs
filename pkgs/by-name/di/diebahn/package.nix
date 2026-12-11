@@ -38,6 +38,8 @@ stdenv.mkDerivation rec {
     hash = "sha256-ADJTkR0Lmr2mmhSvLhqryZYKLFjTHA+pGUbZPEBM7r4=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cargo
     desktop-file-utils

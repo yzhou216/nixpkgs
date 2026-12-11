@@ -90,12 +90,15 @@ stdenv.mkDerivation (finalAttrs: {
       NIX_CFLAGS_COMPILE = "-Wno-error=array-bounds";
     };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     cmake
     git
     bison
     makeWrapper
+    protobuf # protoc
   ]
   ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [ rpcsvc-proto ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
@@ -145,6 +148,7 @@ stdenv.mkDerivation (finalAttrs: {
       "-DWITH_ZLIB=system"
       "-DWITH_PROTOBUF=system"
       "-DHAVE_PYTHON=1"
+      "-DPYTHON_EXECUTABLE=${python3.interpreter}"
     )
   '';
 

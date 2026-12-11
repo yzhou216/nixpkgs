@@ -8,6 +8,7 @@
   apksigner,
   apktool,
   asar,
+  bashNonInteractive,
   binutils-unwrapped-all-targets,
   bzip2,
   cbfstool,
@@ -141,6 +142,10 @@ python.pkgs.buildPythonApplication rec {
   ];
 
   build-system = with python.pkgs; [ setuptools ];
+
+  buildInputs = [
+    bashNonInteractive # Shebang of the extract-vmlinux script that diffoscope executes
+  ];
 
   # Most of the non-Python dependencies here are optional command-line tools for various file-format parsers.
   # To help figuring out what's missing from the list, run: ./pkgs/by-name/di/diffoscope/list-missing-tools.sh

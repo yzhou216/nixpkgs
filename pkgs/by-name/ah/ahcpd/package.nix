@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -12,6 +13,11 @@ stdenv.mkDerivation (finalAttrs: {
     url = "http://www.pps.univ-paris-diderot.fr/~jch/software/files/ahcpd-${finalAttrs.version}.tar.gz";
     sha256 = "0lhdmky3zdyk51hclv2lrhw3hzymbdc8bw2khs3rnaibgn0jwqm4";
   };
+
+  strictDeps = true;
+
+  # Shebang of etc/ahcp/ahcp-config.sh
+  buildInputs = [ bashNonInteractive ];
 
   preBuild = ''
     makeFlags="PREFIX=$out ETCDIR=$out/etc"

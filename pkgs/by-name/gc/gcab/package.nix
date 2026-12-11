@@ -55,6 +55,7 @@ stdenv.mkDerivation (finalAttrs: {
     glib
     zlib
   ];
+  strictDeps = true;
 
   # required by libgcab-1.0.pc
   propagatedBuildInputs = [

@@ -20,6 +20,8 @@ stdenv.mkDerivation {
 
   nativeBuildInputs = [ cmake ];
   buildInputs = [ tinycmmc ];
+  strictDeps = true;
+
   propagatedBuildInputs = [ libiconv ];
 
   meta = {

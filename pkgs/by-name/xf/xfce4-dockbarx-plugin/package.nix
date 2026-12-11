@@ -30,6 +30,8 @@ stdenv.mkDerivation rec {
     python3Packages.pygobject3
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     gobject-introspection
@@ -54,7 +56,7 @@ stdenv.mkDerivation rec {
       --replace "g_free(argv[3]);" "g_free(argv[2]);" \
       --replace "g_free(argv[5]);" "g_free(argv[4]);"
 
-    patchShebangs src/xfce4-dockbarx-plug.py
+    patchShebangs --host src/xfce4-dockbarx-plug.py
   '';
 
   postFixup = ''

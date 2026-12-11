@@ -34,6 +34,8 @@ stdenv.mkDerivation (finalAttrs: {
       substituteInPlace generate-manpage.sh --replace '${docbook_loop} \' '${docbook_loop} ${docbook-xsl-ns}/share/xml/docbook-xsl-ns \'
     '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     meson
     ninja
@@ -41,13 +43,13 @@ stdenv.mkDerivation (finalAttrs: {
     pkg-config
     docbook-xsl-ns
     docbook_xml_dtd_44
+    libxslt # xsltproc
   ];
   buildInputs = [
     libx11
     libxinerama
     libxrandr
     libxpm
-    libxslt
   ];
   mesonFlags = [
     "-Dtests=disabled"

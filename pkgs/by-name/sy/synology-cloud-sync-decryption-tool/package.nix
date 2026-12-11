@@ -20,6 +20,13 @@ stdenv.mkDerivation rec {
     autoPatchelfHook
     qt5.wrapQtAppsHook
   ];
+  buildInputs = [
+    qt5.qtbase # libQt5Widgets, libQt5Gui and libQt5Core found by autoPatchelfHook
+    (lib.getLib stdenv.cc.cc) # libstdc++ and libgcc_s found by autoPatchelfHook
+    qt5.qtwayland # QML and plugin paths for the Qt wrapper
+  ];
+
+  strictDeps = true;
 
   installPhase = ''
     runHook preInstall

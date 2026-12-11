@@ -4,6 +4,7 @@
   fetchFromGitHub,
   six,
   requests,
+  bashNonInteractive,
 }:
 buildKodiAddon rec {
   pname = "sponsorblock";
@@ -16,6 +17,12 @@ buildKodiAddon rec {
     rev = "v${version}";
     hash = "sha256-9+0gIY12C+bZNsCRzla1IFmtVZiiGnS4TL3srkOBWsQ=";
   };
+
+  strictDeps = true;
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of tools/create-release.sh and tools/quick-install.sh
+  ];
 
   propagatedBuildInputs = [
     six

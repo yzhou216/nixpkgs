@@ -34,6 +34,8 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     wafHook
@@ -51,7 +53,8 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   wafConfigureFlags = [
-    "--saldl-version ${finalAttrs.version}"
+    "--saldl-version"
+    finalAttrs.version
     "--no-werror"
   ];
 

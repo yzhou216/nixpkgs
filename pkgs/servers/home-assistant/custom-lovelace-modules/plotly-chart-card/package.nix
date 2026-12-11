@@ -59,6 +59,7 @@ stdenv.mkDerivation {
     nodejs_22
     bun
   ];
+  strictDeps = true;
 
   configurePhase = ''
     runHook preConfigure

@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchurl,
   fetchpatch,
   autoreconfHook,
@@ -55,9 +56,15 @@ stdenv.mkDerivation (finalAttrs: {
     gnum4
     pkg-config
     texinfo
-  ];
+  ]
+  # Configure probes python3 and guile on the build PATH for the bindings.
+  # The Guile bindings stay off on Darwin, where all 46 of their tests fail.
+  ++ lib.optionals pythonSupport [ python3 ]
+  ++ lib.optionals (guileSupport && !stdenv.hostPlatform.isDarwin) [ guile ];
 
   buildInputs = [
+    # Shebang of bin/mailutils-config
+    bashNonInteractive
     fribidi
     gdbm
     gnutls

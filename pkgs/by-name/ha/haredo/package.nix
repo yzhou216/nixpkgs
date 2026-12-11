@@ -37,6 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
     makeWrapper
     scdoc
   ];
+  strictDeps = true;
 
   enableParallelChecking = true;
 

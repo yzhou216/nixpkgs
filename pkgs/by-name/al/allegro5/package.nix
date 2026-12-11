@@ -60,6 +60,7 @@ stdenv.mkDerivation rec {
   nativeBuildInputs = [
     cmake
     pkg-config
+    texinfo # makeinfo for the info and txt manuals
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     fixDarwinDylibNames
@@ -79,7 +80,6 @@ stdenv.mkDerivation rec {
     libwebp
     openal
     physfs
-    texinfo
     zlib
   ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [

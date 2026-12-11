@@ -3,6 +3,7 @@
   stdenv,
   fetchgit,
   autoreconfHook,
+  bashNonInteractive,
   pkg-config,
   curl,
   gnunet,
@@ -26,12 +27,16 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-bslsC/m75kt8JoIQPp53u64SxghwZloOHehctphpNwI=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     pkg-config
+    curl # libcurl.m4
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of installed scripts
     curl
     gnunet
     jansson
@@ -43,6 +48,8 @@ stdenv.mkDerivation (finalAttrs: {
     taler-exchange
     taler-merchant
   ];
+
+  configureFlags = [ "--with-libcurl=${lib.getDev curl}" ];
 
   doCheck = true;
 

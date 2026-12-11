@@ -1,4 +1,5 @@
 {
+  bashNonInteractive,
   coreutils,
   fetchFromGitHub,
   kernel,
@@ -20,7 +21,13 @@ stdenv.mkDerivation (
     pname = "openrazer";
     version = "${common.version}-${kernel.version}";
 
+    strictDeps = true;
+
     nativeBuildInputs = [ udevCheckHook ] ++ kernel.moduleBuildDependencies;
+
+    buildInputs = [
+      bashNonInteractive # Shebang of razer_mount
+    ];
 
     makeFlags = kernelModuleMakeFlags ++ [
       "KERNELDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"

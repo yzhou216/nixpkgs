@@ -13,6 +13,7 @@ stdenv.mkDerivation {
   sourceRoot = "source/kernel";
 
   nativeBuildInputs = kernel.moduleBuildDependencies;
+  strictDeps = true;
 
   makeFlags = kernel.commonMakeFlags ++ [
     "KDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"

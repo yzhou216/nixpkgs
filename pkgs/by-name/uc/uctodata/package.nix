@@ -30,6 +30,7 @@ stdenv.mkDerivation (finalAttrs: {
     libtool
     autoconf-archive
   ];
+  strictDeps = true;
 
   passthru = {
     updateScript = gitUpdater { rev-prefix = "v"; };

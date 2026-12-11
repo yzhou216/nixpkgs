@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchFromGitHub,
   runCommand,
   cmake,
@@ -74,6 +75,7 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optionals stdenv.hostPlatform.isLinux [ linuxHeaders ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of the bin/trafficserver launcher
     openssl
     pcre2
     yaml-cpp

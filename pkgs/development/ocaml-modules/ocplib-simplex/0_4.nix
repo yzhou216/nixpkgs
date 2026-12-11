@@ -23,6 +23,7 @@ stdenv.mkDerivation (finalAttrs: {
     ocaml
     findlib
   ];
+  strictDeps = true;
 
   preInstall = ''
     mkdir -p $out/lib/ocaml/${ocaml.version}/site-lib/

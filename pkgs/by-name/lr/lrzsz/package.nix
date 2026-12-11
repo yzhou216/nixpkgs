@@ -26,6 +26,7 @@ stdenv.mkDerivation (finalAttrs: {
   makeFlags = [ "AR:=$(AR)" ];
 
   nativeBuildInputs = [ gettext ];
+  strictDeps = true;
 
   hardeningDisable = [ "format" ];
 

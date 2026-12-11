@@ -16,10 +16,14 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-tL9YQB4wgUOCyCWxOkw+6oyinDFO1cSh9DRZt47W+Ys=";
   };
 
+  strictDeps = true;
+
   buildInputs = [
     fltk
     libjpeg
   ];
+
+  makeFlags = [ "CONFIG=${lib.getExe' (lib.getDev fltk) "fltk-config"}" ];
 
   patchPhase = "sed -i 's#PATH=/bin:/usr/bin rm#'${coreutils}/bin/rm'#' seaview.cxx";
   installPhase = "mkdir -p $out/bin; cp seaview $out/bin";

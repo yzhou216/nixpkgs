@@ -26,6 +26,7 @@ buildGo127Module (finalAttrs: {
   ];
 
   buildInputs = [ libpcap ];
+  strictDeps = true;
 
   ldflags = [
     "-s"

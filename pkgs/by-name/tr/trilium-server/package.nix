@@ -2,6 +2,7 @@
   stdenv,
   lib,
   autoPatchelfHook,
+  bashNonInteractive,
   fetchurl,
   makeBinaryWrapper,
   nodejs_24,
@@ -36,7 +37,10 @@ stdenv.mkDerivation {
 
   buildInputs = [
     (lib.getLib stdenv.cc.cc)
+    bashNonInteractive # Shebangs of share/trilium-server/trilium.sh and docker_healthcheck.sh
   ];
+
+  strictDeps = true;
 
   dontConfigure = true;
   dontBuild = true;

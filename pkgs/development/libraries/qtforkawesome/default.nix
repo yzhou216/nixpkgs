@@ -41,6 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
     cpp-utilities
     qtutilities
   ];
+  strictDeps = true;
 
   cmakeFlags = [
     "-DQT_PACKAGE_PREFIX=Qt${lib.versions.major qtbase.version}"

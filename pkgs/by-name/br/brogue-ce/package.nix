@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchFromGitHub,
   makeDesktopItem,
   copyDesktopItems,
@@ -29,6 +30,8 @@ stdenv.mkDerivation (finalAttrs: {
       --replace broguedir= "broguedir=$out/opt/brogue-ce #"
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     copyDesktopItems
   ];
@@ -40,17 +43,22 @@ stdenv.mkDerivation (finalAttrs: {
     ])
     ++ (lib.optionals terminal [
       ncurses
-    ]);
+    ])
+    # Shebang of brogue-ce
+    ++ lib.optional (lib.meta.availableOn stdenv.hostPlatform bashNonInteractive) bashNonInteractive;
 
   makeFlags = [
     "DATADIR=$(out)/opt/brogue-ce"
     "TERMINAL=${if terminal then "YES" else "NO"}"
     "GRAPHICS=${if graphics then "YES" else "NO"}"
     "MAC_APP=${if stdenv.hostPlatform.isDarwin then "YES" else "NO"}"
-  ];
+  ]
+  ++ lib.optional graphics "SDL_CONFIG=${lib.getExe' (lib.getDev SDL2) "sdl2-config"}";
 
   postBuild = lib.optionalString (stdenv.hostPlatform.isDarwin && graphics) ''
-    make Brogue.app $makeFlags
+    local flagsArray=()
+    concatTo flagsArray makeFlags
+    make Brogue.app "''${flagsArray[@]}"
   '';
 
   desktopItems = [

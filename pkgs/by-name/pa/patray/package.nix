@@ -1,5 +1,6 @@
 {
   lib,
+  stdenv,
   python312,
   fetchPypi,
   qt5,
@@ -33,6 +34,9 @@ python312.pkgs.buildPythonApplication (finalAttrs: {
   doCheck = false;
 
   nativeBuildInputs = [ qt5.wrapQtAppsHook ];
+  buildInputs =
+    # Wayland QPA plugin: wrapQtAppsHook does not pick it up from qtbase propagation under strictDeps
+    lib.optional stdenv.hostPlatform.isLinux qt5.qtwayland;
   postFixup = ''
     wrapQtApp $out/bin/patray --prefix QT_PLUGIN_PATH : ${qt5.qtbase}/${qt5.qtbase.qtPluginPrefix}
   '';

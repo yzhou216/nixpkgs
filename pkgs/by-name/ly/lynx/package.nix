@@ -40,6 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
     gzip
   ]
   ++ lib.optional sslSupport openssl;
+  strictDeps = true;
 
   # cfg_defs.h captures lots of references to build-only dependencies, derived
   # from config.cache.

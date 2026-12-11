@@ -58,6 +58,8 @@ stdenv.mkDerivation (finalAttrs: {
     pkg-config
     protobuf
     gitMinimal
+    # msgfmt builds the translations installed as share/locale/*/LC_MESSAGES
+    gettext
   ];
 
   buildInputs = [

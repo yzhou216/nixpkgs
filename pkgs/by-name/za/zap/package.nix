@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   jre,
   makeDesktopItem,
   copyDesktopItems,
@@ -31,7 +32,12 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
-  buildInputs = [ jre ];
+  strictDeps = true;
+
+  buildInputs = [
+    bashNonInteractive # Shebang of share/zap/zap.sh, which bin/zap runs
+    jre
+  ];
 
   nativeBuildInputs = [
     copyDesktopItems

@@ -16,6 +16,8 @@ stdenv.mkDerivation {
     sha256 = "0vajck9q2677gpn9a4flkyz7mw69ql1647cjwqh834nrcr2b5164";
   };
 
+  strictDeps = true;
+
   installPhase = ''
     mkdir -p $out/lib $out/bin
     cp ./libflockit.so $out/lib

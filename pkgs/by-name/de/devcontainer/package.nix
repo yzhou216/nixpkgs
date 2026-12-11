@@ -3,6 +3,7 @@
   stdenv,
   fetchYarnDeps,
   fetchFromGitHub,
+  bashNonInteractive,
   fixup-yarn-lock,
   nodejs,
   node-gyp,
@@ -30,6 +31,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-uShY5UJXgV+07jMulTmngJ5U4cVm7exKtS/79YIhe7A=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     yarn
     fixup-yarn-lock
@@ -37,6 +40,10 @@ stdenv.mkDerivation (finalAttrs: {
     makeBinaryWrapper
     nodejs
     node-gyp
+  ];
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of gitAskPass.sh and the other scripts
   ];
 
   buildPhase = ''

@@ -7,6 +7,7 @@
   php,
   nixosTests,
   nix-update-script,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -18,7 +19,13 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-dpmCFjwWd8/SNJDyDa/7qm0NObMoRDmdv7rLokV/77c=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
+
+  buildInputs = [
+    bashNonInteractive # Shebang of vendor/pear/archive_tar/sync-php4
+  ];
 
   patches = [
     # This changes the default value of the database server field

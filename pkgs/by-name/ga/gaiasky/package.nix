@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromCodeberg,
+  bashNonInteractive,
   gradle_9,
   makeBinaryWrapper,
   jdk25,
@@ -37,6 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-ElVtKGa4qc+Xa1zNb63CP6N0Vf64DczIL9dPB9fHL3s=";
   };
 
+  strictDeps = true;
   nativeBuildInputs = [
     gradle_9
     makeBinaryWrapper
@@ -45,6 +47,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of AppRun
     jre
     libGL
   ];
@@ -57,8 +60,10 @@ stdenv.mkDerivation (finalAttrs: {
   # However, since since /usr/bin/env bash is hardcoded in the binary
   # it errors out. It is generated in postBuild phase instead.
   gradleFlags = [
-    "-x :core:generateManPage"
-    "-x :core:gzipManPage"
+    "-x"
+    ":core:generateManPage"
+    "-x"
+    ":core:gzipManPage"
   ];
 
   mitmCache = gradle_9.fetchDeps {

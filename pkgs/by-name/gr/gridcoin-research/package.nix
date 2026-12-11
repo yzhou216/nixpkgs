@@ -15,6 +15,7 @@
   libzip,
   miniupnpc,
   openssl,
+  python3,
   qrencode,
 
   # options
@@ -50,6 +51,7 @@ stdenv.mkDerivation (finalAttrs: {
     libevent
     libzip
     openssl
+    python3 # Shebangs of bin/gridcoin-service, libexec/gridcoin/gridcoin-autounlock-helper
   ]
   ++ lib.optionals withGui [
     qt6.qt5compat

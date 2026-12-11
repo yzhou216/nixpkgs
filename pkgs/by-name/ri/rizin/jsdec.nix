@@ -47,6 +47,7 @@ stdenv.mkDerivation (finalAttrs: {
     openssl
     rizin
   ];
+  strictDeps = true;
 
   meta = {
     description = "Simple decompiler for Rizin";

@@ -48,6 +48,8 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail '#if defined(MACOS) || defined(TARGET_OS_MAC)' '#if defined(MACOS)'
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [ jam ];
 
   outputs = [
@@ -85,24 +87,25 @@ stdenv.mkDerivation (finalAttrs: {
       # upstream distribution. It comes from the Android/Chromium sources.
       lib.optionals stdenv.hostPlatform.isAarch64 [ "-I${androidZlibContrib}" ]
     );
-
-    "C++FLAGS" = toString (
-      # Avoid a compilation error that only occurs for 4-byte longs.
-      lib.optionals stdenv.hostPlatform.isi686 [ "-Wno-narrowing" ]
-      # See the "Header dependency changes" section of
-      # https://www.gnu.org/software/gcc/gcc-11/porting_to.html for more
-      # information on why we need to include these.
-      ++
-        lib.optionals
-          (stdenv.cc.isClang || (stdenv.cc.isGNU && lib.versionAtLeast stdenv.cc.cc.version "11.0.0"))
-          [
-            "-include"
-            "limits"
-            "-include"
-            "thread"
-          ]
-    );
   };
+
+  # Passed to jam as C++FLAGS in buildPhase.
+  cxxFlags = toString (
+    # Avoid a compilation error that only occurs for 4-byte longs.
+    lib.optionals stdenv.hostPlatform.isi686 [ "-Wno-narrowing" ]
+    # See the "Header dependency changes" section of
+    # https://www.gnu.org/software/gcc/gcc-11/porting_to.html for more
+    # information on why we need to include these.
+    ++
+      lib.optionals
+        (stdenv.cc.isClang || (stdenv.cc.isGNU && lib.versionAtLeast stdenv.cc.cc.version "11.0.0"))
+        [
+          "-include"
+          "limits"
+          "-include"
+          "thread"
+        ]
+  );
 
   preBuild = lib.optionalString stdenv.hostPlatform.isDarwin ''
     export MACOSX_SDK=$SDKROOT
@@ -110,8 +113,10 @@ stdenv.mkDerivation (finalAttrs: {
 
   buildPhase = ''
     runHook preBuild
-    jam $jamFlags -j$NIX_BUILD_CORES p4
-    jam $jamFlags -j$NIX_BUILD_CORES -sPRODUCTION=yes p4api.tar
+    local flagsArray=()
+    concatTo flagsArray jamFlags
+    jam "''${flagsArray[@]}" "-sC++FLAGS=$cxxFlags" -j$NIX_BUILD_CORES p4
+    jam "''${flagsArray[@]}" "-sC++FLAGS=$cxxFlags" -j$NIX_BUILD_CORES -sPRODUCTION=yes p4api.tar
     runHook postBuild
   '';
 

@@ -22,6 +22,7 @@ buildGo127Module (finalAttrs: {
   vendorHash = "sha256-9CPuhBDi8PnYyFYmW5XbutpRrA7ukPDiXCH4+94b9/o=";
 
   nativeBuildInputs = lib.optional stdenv.hostPlatform.isLinux autoAddDriverRunpath;
+  strictDeps = true;
 
   # go-nvml loads the driver at runtime and guards optional symbols before use.
   hardeningDisable = lib.optional stdenv.hostPlatform.isLinux "bindnow";

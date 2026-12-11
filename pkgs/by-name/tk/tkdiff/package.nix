@@ -1,4 +1,5 @@
 {
+  bashNonInteractive,
   diffutils,
   fetchzip,
   lib,
@@ -18,7 +19,12 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-fBPeXL6G9LZZHIapj/lncNrUU02ocnqDOOJfvlKIyRA=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeBinaryWrapper ];
+
+  # Shebang of tkdiff
+  buildInputs = [ bashNonInteractive ];
 
   installPhase = ''
     runHook preInstall

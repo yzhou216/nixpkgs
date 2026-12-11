@@ -52,6 +52,8 @@ stdenv.mkDerivation (finalAttrs: {
     fetchSubmodules = true;
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
@@ -84,6 +86,11 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optionals i3Support [
     jsoncpp
     i3
+  ];
+
+  cmakeFlags = [
+    # Otherwise detected by looking for the i3 binary in PATH
+    (lib.cmakeBool "ENABLE_I3" i3Support)
   ];
 
   patches = [

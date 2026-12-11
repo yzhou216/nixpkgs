@@ -184,6 +184,11 @@ let
           # workaround for https://jira.mariadb.org/browse/MDEV-29925
           "-Dhave_C__Wl___as_needed="
         ]
+        ++ lib.optionals stdenv.hostPlatform.isLinux [
+          # FindGSSAPI.cmake looks for krb5-config with find_program, which only searches the build
+          # platform's PATH under strictDeps, so point it at the host libkrb5 explicitly.
+          "-DKRB5_CONFIG=${lib.getExe' (lib.getDev libkrb5) "krb5-config"}"
+        ]
         ++ lib.optionals isCross [
           # revisit this if nixpkgs supports any architecture whose stack grows upwards
           "-DSTACK_DIRECTION=-1"

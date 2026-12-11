@@ -107,13 +107,10 @@ let
           pcre2
           openssl
           curl
+          libkrb5
         ]
         ++ lib.optionals stdenv.hostPlatform.isLinux (
-          [
-            libkrb5
-            systemd
-          ]
-          ++ (if (lib.versionOlder finalAttrs.version "10.6") then [ libaio ] else [ liburing ])
+          [ systemd ] ++ (if (lib.versionOlder finalAttrs.version "10.6") then [ libaio ] else [ liburing ])
         )
         ++ lib.optionals stdenv.hostPlatform.isDarwin [
           perl
@@ -195,7 +192,7 @@ let
 
         # FindGSSAPI.cmake gets these from krb5-config, which it cannot find under strictDeps and
         # cannot run when cross compiling.  It skips krb5-config when they are set.
-        preConfigure = lib.optionalString stdenv.hostPlatform.isLinux ''
+        preConfigure = ''
           appendToVar cmakeFlags "-DGSSAPI_FLAVOR=MIT" "-DGSSAPI_LIBS=$($PKG_CONFIG --libs krb5-gssapi krb5)"
         '';
 

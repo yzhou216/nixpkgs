@@ -63,8 +63,10 @@ vimUtils.buildVimPlugin {
     EOF
   '';
 
+  strictDeps = true;
+
   doCheck = true;
-  checkInputs = [
+  nativeCheckInputs = [
     jq
     codeium'
   ];

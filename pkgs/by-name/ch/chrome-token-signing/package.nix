@@ -19,6 +19,8 @@ stdenv.mkDerivation rec {
     sha256 = "sha256-wKy/RVR7jx5AkMJgHXsuV+jlzyfH5nDRggcIUgh2ML4=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     qt5.wrapQtAppsHook

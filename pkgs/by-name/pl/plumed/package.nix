@@ -1,6 +1,7 @@
 {
   stdenv,
   lib,
+  bashNonInteractive,
   fetchFromGitHub,
   blas,
 
@@ -29,7 +30,10 @@ stdenv.mkDerivation (finalAttrs: {
     patchShebangs .
   '';
 
-  buildInputs = [ blas ];
+  buildInputs = [
+    bashNonInteractive # Shebangs of bin/plumed-config and bin/plumed-patch
+    blas
+  ];
 
   enableParallelBuilding = true;
 

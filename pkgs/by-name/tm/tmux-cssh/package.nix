@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   makeWrapper,
   tmux,
 }:
@@ -21,6 +22,10 @@ stdenv.mkDerivation {
   __structuredAttrs = true;
 
   nativeBuildInputs = [ makeWrapper ];
+
+  buildInputs = [
+    bashNonInteractive # Shebang of bin/tmux-cssh
+  ];
 
   installPhase = ''
     mkdir -p $out/bin

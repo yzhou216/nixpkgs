@@ -18,6 +18,13 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "1wd71wdnj9izg5d95m81yx3684g4zdi7fsy0j5wwnbd9j34ilz1i";
   };
 
+  postPatch = lib.optionalString withSDL ''
+    substituteInPlace Makefile \
+      --replace-fail "sdl-config" "${lib.getExe' (lib.getDev SDL) "sdl-config"}"
+  '';
+
+  strictDeps = true;
+
   buildInputs = [
     ncurses
     (if withSDL then SDL else null)

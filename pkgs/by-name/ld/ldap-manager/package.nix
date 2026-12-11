@@ -18,6 +18,7 @@ buildGoModule (finalAttrs: {
   };
 
   vendorHash = "sha256-+RjnWUjGSItVgOhEKsDRZ7FsOKqsZw4NXaYFrE03yso=";
+  __structuredAttrs = true;
 
   excludedPackages = [
     "internal/e2e"

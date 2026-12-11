@@ -38,10 +38,13 @@ stdenv.mkDerivation (finalAttrs: {
 
   pythonPath = with python3Packages; [ pygobject3 ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     wrapGAppsHook3
     python3Packages.wrapPython
+    python3Packages.python # AM_PATH_PYTHON
     gobject-introspection
     validatePkgConfig
   ];

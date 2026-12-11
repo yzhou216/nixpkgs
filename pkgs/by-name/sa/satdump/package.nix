@@ -94,6 +94,7 @@ stdenv.mkDerivation (finalAttrs: {
     libiio
   ]
   ++ lib.optionals withSourceBladeRF [ libbladeRF ];
+  strictDeps = true;
 
   cmakeFlags = [ (lib.cmakeBool "BUILD_GUI" withGUI) ];
 

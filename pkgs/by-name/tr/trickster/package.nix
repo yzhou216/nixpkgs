@@ -20,6 +20,7 @@ buildGoModule rec {
   };
 
   vendorHash = null;
+  __structuredAttrs = true;
 
   subPackages = [ "cmd/trickster" ];
 

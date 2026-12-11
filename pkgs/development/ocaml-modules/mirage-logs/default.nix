@@ -18,6 +18,7 @@ buildDunePackage (finalAttrs: {
     url = "https://github.com/mirage/mirage-logs/releases/download/v${finalAttrs.version}/mirage-logs-${finalAttrs.version}.tbz";
     hash = "sha256-ptt9/Dr9h+W3j/9SAHpWvKZnIgeuBn5oxj72kxiSZ1A=";
   };
+  __structuredAttrs = true;
 
   propagatedBuildInputs = [
     logs

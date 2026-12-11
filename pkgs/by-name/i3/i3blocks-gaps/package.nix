@@ -2,6 +2,7 @@
   fetchFromGitHub,
   lib,
   stdenv,
+  bashNonInteractive,
   perl,
   makeWrapper,
   iproute2,
@@ -48,7 +49,11 @@ stdenv.mkDerivation (finalAttrs: {
     "VERSION=${finalAttrs.version}"
   ];
 
-  buildInputs = lib.optional (contains_any scripts perlscripts) perl;
+  strictDeps = true;
+  buildInputs = [
+    bashNonInteractive # Shebangs of the shell scripts
+  ]
+  ++ lib.optional (contains_any scripts perlscripts) perl;
   nativeBuildInputs = [ makeWrapper ];
 
   postFixup =

@@ -26,6 +26,7 @@ buildGoModule (finalAttrs: {
   ];
 
   vendorHash = "sha256-/FMgNw4L+aJlrQcXtStl1M12JBRXib5PihPEzYlY5EY=";
+  __structuredAttrs = true;
 
   postInstall = ''
     mv $out/bin/cli $out/bin/rancher

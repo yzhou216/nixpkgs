@@ -25,10 +25,9 @@ stdenv.mkDerivation (finalAttrs: {
   # otherwise confuses ./configure
   dontDisableStatic = true;
 
-  configureFlags = [
-    (lib.optionalString withTimestamp "--with-timestamp") # to allow the "persist" setting
-    (lib.optionalString (!withPAM) "--without-pam")
-  ];
+  configureFlags =
+    lib.optional withTimestamp "--with-timestamp" # To allow the "persist" setting
+    ++ lib.optional (!withPAM) "--without-pam";
 
   patches = [
     # Allow doas to discover binaries in /run/current-system/sw/{s,}bin and
@@ -45,6 +44,8 @@ stdenv.mkDerivation (finalAttrs: {
   + lib.optionalString (withPAM && stdenv.hostPlatform.isStatic) ''
     sed -i 's/-lpam/-lpam -laudit/' configure
   '';
+
+  strictDeps = true;
 
   nativeBuildInputs = [ bison ];
   buildInputs = [ ] ++ lib.optional withPAM pam ++ lib.optional (!withPAM) libxcrypt;

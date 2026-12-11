@@ -19,6 +19,7 @@ stdenv.mkDerivation (finalAttrs: {
     cmake
     clang
   ];
+  strictDeps = true;
 
   patches = [
     ./patch-alglib-CMakeLists.patch

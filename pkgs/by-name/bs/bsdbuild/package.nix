@@ -19,15 +19,18 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "1zrdjh7a6z4khhfw9zrp490afq306cpl5v8wqz2z55ys7k1n5ifl";
   };
 
+  strictDeps = true;
+
   buildInputs = [
     perl
-    mandoc
-    ed
   ];
   nativeBuildInputs = [
     pkg-config
     libtool
     gettext
+    perl # Runs configure.dep.pl
+    mandoc
+    ed
   ];
 
   prePatch = ''

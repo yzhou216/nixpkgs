@@ -42,6 +42,7 @@ buildGoModule rec {
   '';
 
   vendorHash = "sha256-JB6+sfMB7PgpPg1lmN9/0JFRLi1c7VBUMD/d4XmLIPw=";
+  __structuredAttrs = true;
   subPackages = [ "cmd/zincsearch" ];
 
   ldflags = [

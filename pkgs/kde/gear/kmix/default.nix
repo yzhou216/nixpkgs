@@ -1,4 +1,5 @@
 {
+  bashNonInteractive,
   mkKdeDerivation,
 
   alsa-lib,
@@ -9,6 +10,7 @@ mkKdeDerivation {
   pname = "kmix";
 
   extraBuildInputs = [
+    bashNonInteractive # Shebang of bin/kmixremote
     alsa-lib
     libcanberra
     libpulseaudio

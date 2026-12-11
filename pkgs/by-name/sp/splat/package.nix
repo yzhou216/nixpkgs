@@ -4,6 +4,7 @@
   fetchurl,
   groff,
   ncurses,
+  bashNonInteractive,
   bzip2,
   zlib,
 }:
@@ -17,6 +18,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-ObCzFOLpJ73wDR7aS5hl79EouoUDBfmHrsBJxP1Yopw=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs =
     # configure script needs `clear`
     [
@@ -25,6 +28,7 @@ stdenv.mkDerivation (finalAttrs: {
     ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of postdownload and install
     bzip2
     zlib
   ];

@@ -19,6 +19,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = [ qmake ];
   buildInputs = [ qtbase ];
+  strictDeps = true;
 
   dontWrapQtApps = true;
 

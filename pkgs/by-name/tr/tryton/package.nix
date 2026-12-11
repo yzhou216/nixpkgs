@@ -63,8 +63,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
     makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
   '';
 
-  strictDeps = false;
-
   pythonImportsCheck = [ "tryton" ];
 
   doCheck = false;

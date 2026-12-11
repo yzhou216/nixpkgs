@@ -51,6 +51,7 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optionals stdenv.hostPlatform.isLinux [
     libxv
   ];
+  strictDeps = true;
 
   meta = {
     description = "X Jack Video Monitor";

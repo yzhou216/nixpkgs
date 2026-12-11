@@ -18,6 +18,7 @@ clangStdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [ wrapGNUstepAppsHook ];
 
   buildInputs = [ gnustep-back ];
+  strictDeps = true;
 
   meta = {
     description = "Graphical Object Relationship Modeller is an easy-to-use interface designer for GNUstep";

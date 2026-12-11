@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchFromRepoOrCz,
   autoreconfHook,
   callPackage,
@@ -33,12 +34,15 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-6DS5KztCNWPQL6/qJ5vlkOup2ourxSNf6LLTFYpPWi8=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     pkg-config
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of wmaker.inst and wm-oldmenu2new
     giflib
     imagemagick
     libx11

@@ -17,6 +17,7 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   nativeBuildInputs = [ cmake ];
+  strictDeps = true;
 
   postPatch = ''
     # https://github.com/NixOS/nixpkgs/issues/445447

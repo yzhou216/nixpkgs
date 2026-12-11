@@ -29,6 +29,7 @@ buildGo127Module (finalAttrs: {
     installShellFiles
     versionCheckHook
   ];
+  strictDeps = true;
 
   nativeCheckInputs = [ git ];
 

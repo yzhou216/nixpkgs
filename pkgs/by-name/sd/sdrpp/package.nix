@@ -141,6 +141,7 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optional (audio_source || audio_sink) rtaudio
   ++ lib.optional portaudio_sink portaudio
   ++ lib.optional (dab_decoder || m17_decoder) codec2;
+  strictDeps = true;
 
   cmakeFlags = [
     # Sources

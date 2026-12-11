@@ -39,6 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   env.PYTHON = "python3";
 
+  strictDeps = true;
   nativeBuildInputs = [
     python3
     python3.pkgs.cython
@@ -66,6 +67,11 @@ stdenv.mkDerivation (finalAttrs: {
 
   doInstallCheck = true;
   installCheckTarget = "check";
+
+  # prof2-config runs on the build platform
+  postFixup = ''
+    patchShebangs --build $out/bin/.prof2-config-wrapped
+  '';
 
   meta = {
     description = "Tuning tool for Monte Carlo event generators";

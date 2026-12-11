@@ -14,6 +14,7 @@
 buildGoModule (finalAttrs: {
   pname = "sbctl";
   version = "0.18";
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "Foxboron";

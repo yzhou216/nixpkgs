@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchurl,
   nixosTests,
 
@@ -30,6 +31,10 @@ stdenv.mkDerivation (finalAttrs: {
       or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
 
   nativeBuildInputs = [ makeWrapper ];
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of the libexec/opensearch-dashboards/bin scripts
+  ];
 
   installPhase = ''
     mkdir -p $out/libexec/opensearch-dashboards $out/bin

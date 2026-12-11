@@ -35,6 +35,8 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
@@ -53,7 +55,11 @@ stdenv.mkDerivation (finalAttrs: {
     libx11
   ];
 
-  cmakeFlags = [ "-DUSE_HAMLIB=ON" ] ++ lib.optional enableDigitalLab "-DENABLE_DIGITAL_LAB=ON";
+  cmakeFlags = [
+    "-DUSE_HAMLIB=ON"
+    "-DwxWidgets_CONFIG_EXECUTABLE=${lib.getExe' (lib.getDev wxwidgets_3_2) "wx-config"}"
+  ]
+  ++ lib.optional enableDigitalLab "-DENABLE_DIGITAL_LAB=ON";
 
   postPatch = ''
     substituteInPlace CMakeLists.txt \

@@ -26,6 +26,7 @@
   zip,
 
   acl,
+  bashNonInteractive,
   boost191,
   electron_43,
   fontconfig,
@@ -144,6 +145,8 @@ stdenv.mkDerivation (finalAttrs: {
     outputHashMode = "recursive";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     git
@@ -166,6 +169,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of rstudio-server, r-ldpath and the postback scripts
     boost
     libuuid
     openssl
@@ -192,6 +196,9 @@ stdenv.mkDerivation (finalAttrs: {
 
     (lib.cmakeBool "RSTUDIO_USE_SYSTEM_BOOST" true)
     (lib.cmakeBool "RSTUDIO_USE_SYSTEM_SOCI" true)
+
+    # FindLibR runs the R executable, which is not on PATH as a buildInput
+    (lib.cmakeFeature "LIBR_HOME" "${R}/lib/R")
 
     (lib.cmakeBool "RSTUDIO_DISABLE_CHECK_FOR_UPDATES" true)
     (lib.cmakeBool "QUARTO_ENABLED" true)

@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchFromCodeberg,
   pkg-config,
   libx11,
@@ -24,6 +25,7 @@ stdenv.mkDerivation {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of bin/rvx
     libx11
     libxft
     libxinerama

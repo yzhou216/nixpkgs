@@ -50,6 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
     re2
     spdlog
   ];
+  strictDeps = true;
 
   checkInputs = [ gtest ];
 

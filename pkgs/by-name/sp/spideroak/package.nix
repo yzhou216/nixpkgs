@@ -72,6 +72,8 @@ stdenv.mkDerivation {
     runHook postInstall
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     patchelf
     makeWrapper

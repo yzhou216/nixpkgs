@@ -16,6 +16,8 @@ stdenv.mkDerivation rec {
     sha256 = "0k5bzlhqglskiiq86nmy18mnh5bf2w3mr9cq3pibrwn5pisxnxxc";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoPatchelfHook
     libsForQt5.wrapQtAppsHook
@@ -24,6 +26,9 @@ stdenv.mkDerivation rec {
   buildInputs = [
     libsForQt5.qtbase
     libsForQt5.qtsvg
+    # Wayland QPA plugin: wrapQtAppsHook does not pick it up from qtbase
+    # propagation under strictDeps
+    libsForQt5.qtwayland
     sane-backends
     stdenv.cc.cc
   ];

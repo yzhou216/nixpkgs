@@ -15,6 +15,7 @@ buildGo127Module (finalAttrs: {
     go-mockery
     writableTmpDirAsHomeHook
   ];
+  strictDeps = true;
 
   src = fetchFromGitHub {
     owner = "joshmedeski";

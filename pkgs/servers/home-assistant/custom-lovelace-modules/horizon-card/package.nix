@@ -37,6 +37,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     yarn-berry
     yarn-berry.yarnBerryConfigHook
   ];
+  strictDeps = true;
 
   # nix run nixpkgs#yarn-berry_4.yarn-berry-fetcher missing-hashes yarn.lock
   missingHashes = ./missing-hashes.json;

@@ -50,6 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
     zlib
     zstd
   ];
+  strictDeps = true;
 
   meta = {
     description = "VPN on steroids";

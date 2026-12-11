@@ -3,6 +3,7 @@
   stdenv_32bit,
   fetchFromGitLab,
   fetchpatch,
+  bashNonInteractive,
   libGL,
   libx11,
 }:
@@ -11,7 +12,10 @@ stdenv_32bit.mkDerivation {
   pname = "libstrangle";
   version = "0.1.1-unstable-2022-02-22";
 
+  strictDeps = true;
+
   buildInputs = [
+    bashNonInteractive # Shebangs of strangle and stranglevk
     libGL
     libx11
   ];

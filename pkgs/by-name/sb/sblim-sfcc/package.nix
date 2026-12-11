@@ -18,6 +18,7 @@ stdenv.mkDerivation {
   };
 
   buildInputs = [ curl ];
+  strictDeps = true;
 
   nativeBuildInputs = [ autoreconfHook ];
 

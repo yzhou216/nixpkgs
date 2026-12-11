@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   nix-update-script,
+  bashNonInteractive,
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "rose-pine-hyprcursor";
@@ -14,6 +15,12 @@ stdenv.mkDerivation (finalAttrs: {
     tag = "v${finalAttrs.version}";
     hash = "sha256-ArUX5qlqAXUqcRqHz4QxXy3KgkfasTPA/Qwf6D2kV0U=";
   };
+
+  strictDeps = true;
+
+  buildInputs = [
+    bashNonInteractive # Shebang of hyprcursors_uncompressed/zipup.sh
+  ];
 
   installPhase = ''
     runHook preInstall

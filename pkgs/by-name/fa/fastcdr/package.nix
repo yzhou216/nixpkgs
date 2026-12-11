@@ -39,6 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
     doxygen
     graphviz-nox
   ];
+  strictDeps = true;
 
   doCheck = true;
 

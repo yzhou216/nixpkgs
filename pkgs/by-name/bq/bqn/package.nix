@@ -51,6 +51,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   dontBuild = true;
 
   strictDeps = true;
+  __structuredAttrs = true;
 
   meta = {
     homepage = "https://github.com/mlochbaum/BQN/";

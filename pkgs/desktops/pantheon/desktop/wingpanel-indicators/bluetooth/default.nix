@@ -44,6 +44,7 @@ stdenv.mkDerivation rec {
     libnotify
     wingpanel
   ];
+  strictDeps = true;
 
   passthru = {
     updateScript = nix-update-script { };

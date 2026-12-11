@@ -16,6 +16,7 @@ buildGoModule (finalAttrs: {
   };
 
   vendorHash = "sha256-SvJVf6Q7d8Or7iBL2yU1uZ5nY4HNV1fH8x0R0sN/g0o=";
+  __structuredAttrs = true;
 
   # Only build the main binary, exclude build/lsp/main.go
   subPackages = [ "." ];

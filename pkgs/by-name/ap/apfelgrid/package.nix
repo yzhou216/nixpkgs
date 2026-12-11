@@ -21,7 +21,14 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "0l0cyxd00kmb5aggzwsxg83ah0qiwav0shbxkxwrz3dvw78n89jk";
   };
 
-  nativeBuildInputs = [ autoreconfHook ];
+  strictDeps = true;
+
+  nativeBuildInputs = [
+    autoreconfHook
+    apfel # apfel-config
+    applgrid # applgrid-config
+    lhapdf # lhapdf-config
+  ];
   buildInputs = [
     apfel
     applgrid
@@ -31,6 +38,11 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   enableParallelBuilding = true;
+
+  # apfelgrid-config runs on the build platform
+  postFixup = ''
+    patchShebangs --build $out/bin/apfelgrid-config
+  '';
 
   meta = {
     description = "Ultra-fast theory predictions for collider observables";

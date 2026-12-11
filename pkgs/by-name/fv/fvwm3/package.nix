@@ -1,6 +1,7 @@
 {
   lib,
   asciidoctor,
+  bashNonInteractive,
   cairo,
   fetchFromGitHub,
   fontconfig,
@@ -63,6 +64,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of libexec/fvwm3/1.1.5/FvwmTalk
     cairo
     fontconfig
     freetype

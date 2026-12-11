@@ -50,6 +50,7 @@
   wayland, # ozone/wayland
 
   # Command line programs
+  bashNonInteractive,
   coreutils,
 
   # command line arguments which are always set e.g "--disable-gpu"
@@ -193,9 +194,7 @@ let
       hash = "sha256-z/Uajz+GUVrEBqoP3VnPdL01tOWkl/1A/djfkvo0+Rw=";
     };
 
-    # With strictDeps on, some shebangs were not being patched correctly
-    # ie, $out/share/microsoft/msedge/microsoft-edge
-    strictDeps = false;
+    strictDeps = true;
 
     nativeBuildInputs = [
       makeWrapper
@@ -204,6 +203,8 @@ let
     ];
 
     buildInputs = [
+      # Shebangs of the shipped microsoft-edge script
+      bashNonInteractive
       # needed for XDG_ICON_DIRS
       adwaita-icon-theme
       glib

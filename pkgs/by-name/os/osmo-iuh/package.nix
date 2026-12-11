@@ -49,6 +49,7 @@ stdenv.mkDerivation rec {
     libosmo-sigtran
     libasn1c
   ];
+  strictDeps = true;
 
   enableParallelBuilding = true;
 

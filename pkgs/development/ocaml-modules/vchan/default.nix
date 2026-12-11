@@ -21,6 +21,7 @@ buildDunePackage rec {
     url = "https://github.com/mirage/ocaml-vchan/releases/download/v${version}/vchan-${version}.tbz";
     hash = "sha256-fki12lrWuIweGX/vSD2gbMX9qaM4KthiDZLeJYWcX+U=";
   };
+  __structuredAttrs = true;
 
   propagatedBuildInputs = [
     lwt

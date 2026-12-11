@@ -107,6 +107,7 @@ buildGoModule rec {
   checkFlags = [ "-p 1" ];
 
   vendorHash = "sha256-YURzSakmtgkb02ptcEyhyyxxlQV6EgBKmZ8Bl/MvrrA=";
+  __structuredAttrs = true;
 
   nativeInstallCheckInputs = [
     versionCheckHook

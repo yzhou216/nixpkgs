@@ -19,6 +19,7 @@ buildGo127Module (finalAttrs: {
   nativeBuildInputs = [
     mockgen
   ];
+  strictDeps = true;
 
   proxyVendor = true;
 

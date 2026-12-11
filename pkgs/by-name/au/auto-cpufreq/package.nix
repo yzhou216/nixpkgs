@@ -1,4 +1,5 @@
 {
+  bashNonInteractive,
   lib,
   python3Packages,
   fetchFromGitHub,
@@ -73,7 +74,10 @@ python3Packages.buildPythonPackage rec {
     wrapGAppsHook3
   ];
 
-  buildInputs = [ gtk3 ];
+  buildInputs = [
+    bashNonInteractive # Shebang of bin/cpufreqctl.auto-cpufreq
+    gtk3
+  ];
 
   propagatedBuildInputs = [
     getent

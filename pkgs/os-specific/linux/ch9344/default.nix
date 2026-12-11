@@ -26,6 +26,7 @@ stdenv.mkDerivation rec {
   sourceRoot = "${src.name}/driver";
   hardeningDisable = [ "pic" ];
   nativeBuildInputs = kernel.moduleBuildDependencies;
+  strictDeps = true;
 
   preBuild = ''
     substituteInPlace Makefile --replace "KERNELDIR :=" "KERNELDIR ?="

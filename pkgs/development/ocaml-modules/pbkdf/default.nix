@@ -16,6 +16,7 @@ buildDunePackage (finalAttrs: {
     url = "https://github.com/abeaumont/ocaml-pbkdf/archive/${finalAttrs.version}.tar.gz";
     hash = "sha256-D2dXpf1D/wsJrcajU3If37tuLYjahoA/+QoXZKr1vQs=";
   };
+  __structuredAttrs = true;
 
   minimalOCamlVersion = "4.08";
   propagatedBuildInputs = [

@@ -13,6 +13,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     hash = "sha256-C0skZF7fP7Qx5o+q9bUitgnBB9tBh1J4JdGyn8oQ/Rc=";
   };
   cargoHash = "sha256-/4H4GSER/HBFElu6aNeyHkH1kqBd9DhoTXRkOxPrNSU=";
+  __structuredAttrs = true;
 
   meta = {
     description = "TUI for disk management on Linux";

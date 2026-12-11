@@ -36,6 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
     pnpm
     nodejs
   ];
+  strictDeps = true;
 
   buildPhase = ''
     runHook preBuild

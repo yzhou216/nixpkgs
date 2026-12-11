@@ -20,6 +20,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   cargoHash = "sha256-911ARjYvTNqLVVUWxATbtiKXOC9AqalFvDvp/qAef1Q=";
+  __structuredAttrs = true;
 
   # Do not vendor Oniguruma
   env = {

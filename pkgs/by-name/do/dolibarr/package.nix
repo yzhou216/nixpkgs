@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   nixosTests,
   stateDir ? "/var/lib/dolibarr",
 }:
@@ -16,6 +17,11 @@ stdenv.mkDerivation (finalAttrs: {
     tag = finalAttrs.version;
     hash = "sha256-tFHRiW6usKrR+8HhnX6pX/ooXlqI4mDQ5Y9cGO0myV0=";
   };
+
+  strictDeps = true;
+
+  # Shebangs of the odt2pdf and clicktodial scripts
+  buildInputs = [ bashNonInteractive ];
 
   dontBuild = true;
 

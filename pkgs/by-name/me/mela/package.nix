@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchFromGitHub,
   gfortran,
 }:
@@ -20,6 +21,11 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   nativeBuildInputs = [ gfortran ];
+
+  buildInputs = [
+    # Shebang of bin/mela-config
+    bashNonInteractive
+  ];
 
   enableParallelBuilding = true;
 

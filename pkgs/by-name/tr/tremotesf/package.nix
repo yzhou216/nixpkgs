@@ -3,6 +3,7 @@
   lib,
   cmake,
   pkg-config,
+  gettext,
   fetchFromGitHub,
   fmt,
   libpsl,
@@ -23,9 +24,12 @@ stdenv.mkDerivation (finalAttrs: {
     fetchSubmodules = true;
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
+    gettext
     kdePackages.wrapQtAppsHook
   ];
 

@@ -25,16 +25,20 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-whzJZLgd51kXOVq9YVqcADTOyGmHmwJZWzbrZGZx3Ak=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     zig
     pkg-config
     wayland
     wayland-scanner
+    pandoc # Used for building documentation
   ];
 
   buildInputs = [
+    wayland
     wayland-protocols
-    pandoc # used for building documentation
+    wayland-scanner # pkg-config module for the protocol XML
   ];
 
   deps = callPackage ./build.zig.zon.nix { };

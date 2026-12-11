@@ -79,12 +79,12 @@ stdenv.mkDerivation {
 
   nativeBuildInputs = [
     cmake
-    curl
     pkg-config
     python3
     rake
   ];
   buildInputs = [
+    curl # naett links libcurl on Linux
     kubazip
     libGL
     libGLU
@@ -96,6 +96,8 @@ stdenv.mkDerivation {
     quickjs
     SDL2
   ];
+
+  strictDeps = true;
 
   meta = {
     description = "Free and open source fantasy computer for making, playing and sharing tiny games";

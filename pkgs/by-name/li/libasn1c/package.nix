@@ -30,6 +30,7 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     talloc
   ];
+  strictDeps = true;
 
   enableParallelBuilding = true;
 

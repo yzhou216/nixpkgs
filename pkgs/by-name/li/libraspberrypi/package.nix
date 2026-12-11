@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   cmake,
   pkg-config,
 }:
@@ -17,10 +18,15 @@ stdenv.mkDerivation {
     hash = "sha256-Edca6nkykdXKFF5MGq6LeKirMLHTZBCbFWvHTNHMWJ4=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
   ];
+
+  # Shebangs of dtoverlay-pre and dtoverlay-post
+  buildInputs = [ bashNonInteractive ];
 
   env.NIX_CFLAGS_COMPILE = "-std=gnu17";
 

@@ -38,6 +38,8 @@ stdenv.mkDerivation (finalAttrs: {
     cd platform/qt/
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     libsForQt5.wrapQtAppsHook
     libsForQt5.qmake

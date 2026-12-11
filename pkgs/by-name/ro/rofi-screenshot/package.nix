@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   makeWrapper,
   libnotify,
   slop,
@@ -25,7 +26,11 @@ stdenv.mkDerivation {
     hash = "sha256-3UpYdXAX3LD1ZAQ429JkzWWooiBpuf/uPf0CRh5EXd8=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
+  # Shebang of rofi-screenshot
+  buildInputs = [ bashNonInteractive ];
 
   postFixup = ''
     wrapProgram $out/bin/rofi-screenshot \

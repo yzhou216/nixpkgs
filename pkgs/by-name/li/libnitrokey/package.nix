@@ -40,6 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [ libusb1 ];
+  strictDeps = true;
 
   propagatedBuildInputs = [ hidapi ];
 

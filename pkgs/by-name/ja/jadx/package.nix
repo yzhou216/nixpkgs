@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   gradle_9,
   jdk,
   quark-engine,
@@ -31,6 +32,8 @@ stdenv.mkDerivation (finalAttrs: {
     ./nix-build.patch
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     gradle
     jdk
@@ -39,6 +42,9 @@ stdenv.mkDerivation (finalAttrs: {
     copyDesktopItems
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [ desktopToDarwinBundle ];
+
+  # Shebangs of the jadx and jadx-gui start scripts
+  buildInputs = [ bashNonInteractive ];
 
   # Otherwise, Gradle fails with `java.net.SocketException: Operation not permitted`
   __darwinAllowLocalNetworking = true;

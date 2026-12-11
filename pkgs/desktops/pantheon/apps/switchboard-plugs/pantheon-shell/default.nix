@@ -57,6 +57,7 @@ stdenv.mkDerivation rec {
     wingpanel-indicator-keyboard # gsettings schemas
     wingpanel-quick-settings # gsettings schemas
   ];
+  strictDeps = true;
 
   passthru = {
     updateScript = nix-update-script { };

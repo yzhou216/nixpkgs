@@ -30,6 +30,7 @@ stdenv.mkDerivation rec {
     libsndfile
     libuuid
   ];
+  strictDeps = true;
 
   preConfigure = "make -f Makefile.svn";
 

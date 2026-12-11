@@ -44,6 +44,7 @@ stdenv.mkDerivation {
     sqlite
     boost
   ];
+  strictDeps = true;
 
   meta = {
     description = "Database access library for C++. Belledonne Communications' fork for Linphone";

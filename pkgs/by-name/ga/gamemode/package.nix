@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   pkgsi686Linux,
+  bashNonInteractive,
   makeWrapper,
   meson,
   ninja,
@@ -55,6 +56,8 @@ stdenv.mkDerivation (finalAttrs: {
       }
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     makeWrapper
     meson
@@ -63,6 +66,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of gamemoderun and gamemodelist
     dbus
     inih
     systemdLibs

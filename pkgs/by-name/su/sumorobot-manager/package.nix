@@ -18,7 +18,12 @@ stdenv.mkDerivation rec {
     sha256 = "07snhwmqqp52vdgr66vx50zxx0nmpmns5cdjgh50hzlhji2z1fl9";
   };
 
-  buildInputs = [ python3Packages.python ];
+  strictDeps = true;
+
+  buildInputs = [
+    python3Packages.python
+    qt5.qtbase # Platform plugins in the wrapper QT_PLUGIN_PATH
+  ];
 
   pythonPath = with python3Packages; [
     pyqt5.dev

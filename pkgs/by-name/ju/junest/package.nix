@@ -1,6 +1,7 @@
 {
   lib,
   fetchFromGitHub,
+  bashNonInteractive,
   stdenvNoCC,
   wget,
 }:
@@ -15,6 +16,11 @@ stdenvNoCC.mkDerivation rec {
     tag = version;
     hash = "sha256-Dq4EqmeFI1TEbnc4kQwgqe71eJJpzWm2ywt1y6fD8z4=";
   };
+
+  strictDeps = true;
+
+  # Shebangs of bin/junest, bin/sudoj and the lib/checks scripts
+  buildInputs = [ bashNonInteractive ];
 
   dontBuild = true;
 

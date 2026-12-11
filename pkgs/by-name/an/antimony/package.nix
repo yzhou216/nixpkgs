@@ -54,10 +54,13 @@ stdenv.mkDerivation {
     ncurses
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     flex
     lemon
+    python3 # FindPython interpreter
     libsForQt5.wrapQtAppsHook
     copyDesktopItems
   ];

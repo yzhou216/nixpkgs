@@ -19,6 +19,7 @@ openttd.overrideAttrs (
     };
 
     buildInputs = oldAttrs.buildInputs ++ [ zstd ];
+    strictDeps = true;
 
     buildFlags = [
       "all"

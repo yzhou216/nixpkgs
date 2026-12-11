@@ -21,6 +21,7 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [ autoreconfHook ];
 
   buildInputs = [ nettle ];
+  strictDeps = true;
 
   meta = {
     homepage = "https://rdfind.pauldreik.se/";

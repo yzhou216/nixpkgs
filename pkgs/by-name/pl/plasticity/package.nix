@@ -50,11 +50,12 @@ stdenv.mkDerivation rec {
 
   passthru.updateScript = ./update.sh;
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     wrapGAppsHook3
     autoPatchelfHook
     rpmextract
-    libgbm
   ];
 
   buildInputs = [
@@ -70,6 +71,7 @@ stdenv.mkDerivation rec {
     gvfs
     hicolor-icon-theme
     libdrm
+    libgbm
     libnotify
     libxkbcommon
     nspr

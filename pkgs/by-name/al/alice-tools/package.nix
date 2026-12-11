@@ -52,6 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
     "-Dcpp_std=c++17"
   ];
 
+  strictDeps = true;
   nativeBuildInputs = [
     meson
     ninja

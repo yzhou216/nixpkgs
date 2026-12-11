@@ -49,6 +49,7 @@ stdenv.mkDerivation (finalAttrs: {
     bison
   ];
   buildInputs = [ libtraceevent ];
+  strictDeps = true;
 
   ninjaFlags = [
     "all"

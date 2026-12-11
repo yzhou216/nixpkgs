@@ -18,6 +18,7 @@ buildGoModule (finalAttrs: {
   };
 
   vendorHash = "sha256-TqZi5NZ+4eSzq98/ZM4Gab7Sud7bz1DNHrp5nGaGHDE=";
+  __structuredAttrs = true;
 
   checkFlags = [
     "-skip TestExecutorDir" # assumes /usr/bin to be present

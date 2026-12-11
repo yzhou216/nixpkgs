@@ -3,6 +3,7 @@
   stdenv,
   fetchurl,
   libsForQt5,
+  bashNonInteractive,
   dpkg,
   parted,
   udev,
@@ -22,6 +23,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   enableParallelBuilding = true;
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     dpkg
     libsForQt5.qmake
@@ -29,6 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
     libsForQt5.wrapQtAppsHook
   ];
   buildInputs = [
+    bashNonInteractive # Shebang of guymager-pkexec
     libsForQt5.qtbase
     libewf-legacy
     libbfio

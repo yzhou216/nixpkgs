@@ -21,6 +21,7 @@ stdenv.mkDerivation (finalAttrs: {
     meson
     ninja
   ];
+  strictDeps = true;
 
   meta = {
     description = "Lightweight library designed to parse configuration files";

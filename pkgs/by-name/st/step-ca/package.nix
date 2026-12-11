@@ -29,6 +29,7 @@ buildGoModule rec {
   };
 
   vendorHash = "sha256-FBkQXKNtstQ+F7jvKUj6oCbsri+SjGKy0tG59TtUHPQ=";
+  __structuredAttrs = true;
 
   ldflags = [
     "-w"

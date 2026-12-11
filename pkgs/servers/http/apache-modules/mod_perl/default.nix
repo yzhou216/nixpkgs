@@ -17,6 +17,11 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-reO+McRHuESIaf7N/KziWNbVh7jGx3PF8ic19w2C1to=";
   };
 
+  strictDeps = true;
+
+  # Makefile.PL runs perl; apxs is passed by path below
+  nativeBuildInputs = [ perl ];
+
   buildInputs = [
     apacheHttpd
     perl

@@ -2,6 +2,8 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
+  cups,
   gtk3,
   gtk3-x11,
   pkg-config,
@@ -13,6 +15,7 @@
   groff,
   which,
   ncurses,
+  libpng,
 }:
 
 let
@@ -40,6 +43,8 @@ stdenv.mkDerivation rec {
     hash = "sha256-at99AX3snUISyIhKtPMKi4hmuEpph755PYCRBk9XU6c=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     groff
@@ -47,6 +52,8 @@ stdenv.mkDerivation rec {
     getopt
     gfortran
     which
+    libpng # libpng-config
+    python3Env # Probed by gildas-env.sh
   ];
 
   buildInputs = [
@@ -54,7 +61,10 @@ stdenv.mkDerivation rec {
     cfitsio
     python3Env
     ncurses
-  ];
+    libpng
+  ]
+  # Shebangs of the wrappers in bin
+  ++ lib.optional (lib.meta.availableOn stdenv.hostPlatform bashNonInteractive) bashNonInteractive;
 
   patches = [
     ./wrapper.patch
@@ -79,6 +89,11 @@ stdenv.mkDerivation rec {
     echo "gag_doc:        $out/share/doc/" >> kernel/etc/gag.dico.lcl
 
     runHook postConfigure
+  '';
+
+  # gildas-env.sh looks up the printing command in PATH
+  postConfigure = lib.optionalString stdenv.hostPlatform.isLinux ''
+    export GAG_LPR="${lib.getBin cups}/bin/lpr -P"
   '';
 
   userExec = "astro class cube greg mapping sic";

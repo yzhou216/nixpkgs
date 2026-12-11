@@ -53,6 +53,7 @@ stdenv.mkDerivation (finalAttrs: {
     libGL
     libva
   ];
+  strictDeps = true;
 
   postPatch = ''
     sed -i -e "s,LIBVA_DRIVERS_PATH=.*,LIBVA_DRIVERS_PATH=$out/lib/dri," configure

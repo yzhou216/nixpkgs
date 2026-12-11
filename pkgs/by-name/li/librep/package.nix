@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchFromGitHub,
   fetchpatch,
   autoreconfHook,
@@ -33,6 +34,13 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
+  # bin/rep-xgettext is compiled from src/rep-xgettext.jl and keeps its shebang,
+  # which names the package's own interpreter, so patchShebangs cannot resolve it
+  postPatch = ''
+    substituteInPlace src/rep-xgettext.jl \
+      --replace-fail "#! /usr/bin/rep" "#!$out/bin/rep"
+  '';
+
   nativeBuildInputs = [
     autoreconfHook
     pkg-config
@@ -40,6 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of lib/rep/emulate-gnu-tar and lib/rep/install-aliases
     gdbm
     gmp
     libffi

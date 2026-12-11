@@ -20,6 +20,7 @@ buildGoModule (finalAttrs: {
   '';
 
   vendorHash = null;
+  __structuredAttrs = true;
 
   meta = {
     homepage = "https://github.com/tomnomnom/assetfinder";

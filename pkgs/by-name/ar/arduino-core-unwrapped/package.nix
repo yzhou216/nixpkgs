@@ -145,10 +145,11 @@ stdenv.mkDerivation rec {
     stripJavaArchivesHook
     wrapGAppsHook3
     unzip
+    ant # runs build/build.xml in buildPhase
+    jdk # jar and javac at build time
   ];
   buildInputs = [
-    jdk
-    ant
+    jdk # java at run time, patched into the arduino wrapper
     libusb-compat-0_1
     libusb1
     zlib
@@ -156,13 +157,17 @@ stdenv.mkDerivation rec {
     readline
   ]
   ++ lib.optionals withTeensyduino [ upx ];
+
+  strictDeps = true;
+
   downloadSrcList = builtins.attrValues externalDownloads;
   downloadDstList = builtins.attrNames externalDownloads;
 
   buildPhase = ''
     # Copy pre-downloaded files to proper locations
-    download_src=($downloadSrcList)
-    download_dst=($downloadDstList)
+    local -a download_src=() download_dst=()
+    concatTo download_src downloadSrcList
+    concatTo download_dst downloadDstList
     while [[ "''${#download_src[@]}" -ne 0 ]]; do
       file_src=''${download_src[0]}
       file_dst=''${download_dst[0]}

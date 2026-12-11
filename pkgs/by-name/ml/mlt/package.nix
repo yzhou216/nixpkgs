@@ -126,6 +126,7 @@ stdenv.mkDerivation (finalAttrs: {
     SDL2
     libx11
   ];
+  strictDeps = true;
 
   outputs = [
     "out"

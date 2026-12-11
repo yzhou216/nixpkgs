@@ -4,6 +4,7 @@
   fetchFromGitHub,
   autoconf,
   automake,
+  bashNonInteractive,
   curl,
   iprange,
   iproute2,
@@ -48,11 +49,14 @@ stdenv.mkDerivation rec {
     ./firehol-uname-command.patch
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoconf
     automake
   ];
   buildInputs = [
+    bashNonInteractive # Shebangs of installed scripts
     curl
     iprange
     iproute2
@@ -73,6 +77,31 @@ stdenv.mkDerivation rec {
     "--disable-doc"
     "--disable-man"
     "--disable-update-ipsets"
+    # Runtime tools, which configure otherwise looks up in PATH
+    "BRIDGE=${lib.getExe' iproute2 "bridge"}"
+    "FLOCK=${lib.getExe' util-linux "flock"}"
+    "HOSTNAMECMD=${lib.getExe' net-tools "hostname"}"
+    "IP=${lib.getExe' iproute2 "ip"}"
+    "IP6TABLES=${lib.getExe' iptables "ip6tables"}"
+    "IP6TABLES_RESTORE=${lib.getExe' iptables "ip6tables-restore"}"
+    "IP6TABLES_SAVE=${lib.getExe' iptables "ip6tables-save"}"
+    "IPRANGE=${lib.getExe' iprange "iprange"}"
+    "IPTABLES=${lib.getExe' iptables "iptables"}"
+    "IPTABLES_RESTORE=${lib.getExe' iptables "iptables-restore"}"
+    "IPTABLES_SAVE=${lib.getExe' iptables "iptables-save"}"
+    "LOGGER=${lib.getExe' util-linux "logger"}"
+    "LSMOD=${lib.getExe' kmod "lsmod"}"
+    "MODPROBE=${lib.getExe' kmod "modprobe"}"
+    "MORE=${lib.getExe' util-linux "more"}"
+    "PING=${lib.getExe' iputils "ping"}"
+    "RENICE=${lib.getExe' util-linux "renice"}"
+    "RMMOD=${lib.getExe' kmod "rmmod"}"
+    "SS=${lib.getExe' iproute2 "ss"}"
+    "SYSCTL=${lib.getExe' procps "sysctl"}"
+    "TC=${lib.getExe' iproute2 "tc"}"
+    "TCPDUMP=${lib.getExe' tcpdump "tcpdump"}"
+    "TRACEROUTE=${lib.getExe' traceroute "traceroute"}"
+    "WHOIS=${lib.getExe' whois "whois"}"
   ]
   ++ lib.optionals onlyQOS [ "--disable-firehol" ];
 

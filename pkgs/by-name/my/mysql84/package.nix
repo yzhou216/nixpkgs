@@ -2,9 +2,11 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   bison,
   cmake,
   pkg-config,
+  perl,
   icu,
   libedit,
   libevent,
@@ -45,14 +47,24 @@ let
       substituteInPlace cmake/libutils.cmake --replace /usr/bin/libtool libtool
       substituteInPlace cmake/os/Darwin.cmake --replace /usr/bin/libtool libtool
     '';
+    strictDeps = true;
+
     nativeBuildInputs = [
       bison
       cmake
       pkg-config
     ]
-    ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [ rpcsvc-proto ];
+    ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [ rpcsvc-proto ]
+    # libtool, rpcgen and sw_vers
+    ++ lib.optionals stdenv.hostPlatform.isDarwin [
+      cctools
+      darwin.developer_cmds
+      darwin.DarwinTools
+    ];
 
     buildInputs = [
+      bashNonInteractive # Shebangs of mysqld_safe, mysql.server and mysql_config
+      perl # Shebangs of bin/mysqld_multi and bin/mysqldumpslow
       (curl.override { inherit openssl; })
       icu
       libedit
@@ -70,11 +82,6 @@ let
     ++ lib.optionals stdenv.hostPlatform.isLinux [
       numactl
       libtirpc
-    ]
-    ++ lib.optionals stdenv.hostPlatform.isDarwin [
-      cctools
-      darwin.developer_cmds
-      darwin.DarwinTools
     ];
 
     outputs = [

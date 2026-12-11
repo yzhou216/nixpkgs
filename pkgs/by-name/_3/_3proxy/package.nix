@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   pcre2,
   python3,
   openssl,
@@ -22,6 +23,7 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   buildInputs = [
+    bashNonInteractive # Shebangs of bin/add3proxyuser and etc/init.d/3proxy
     pcre2
     openssl
   ];
@@ -30,6 +32,8 @@ stdenv.mkDerivation (finalAttrs: {
     cmake
     pkg-config
   ];
+
+  strictDeps = true;
 
   nativeCheckInputs = [ python3 ];
 

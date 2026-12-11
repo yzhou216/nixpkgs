@@ -42,7 +42,6 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   nativeBuildInputs = [
-    gtest
     makeWrapper
     meson
     ninja
@@ -50,6 +49,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    gtest # libgmock, linked by the test binaries
     SDL2
     SDL2_net
     fluidsynth
@@ -69,6 +69,8 @@ stdenv.mkDerivation (finalAttrs: {
     zlib-ng
   ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [ alsa-lib ];
+
+  strictDeps = true;
 
   outputs = [
     "out"

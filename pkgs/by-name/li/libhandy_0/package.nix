@@ -54,6 +54,8 @@ stdenv.mkDerivation (finalAttrs: {
     gtk3
     libxml2
   ];
+  strictDeps = true;
+
   nativeCheckInputs = [
     dbus
     xvfb-run

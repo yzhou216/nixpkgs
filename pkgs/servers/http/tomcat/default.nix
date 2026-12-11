@@ -1,4 +1,5 @@
 {
+  bashNonInteractive,
   fetchurl,
   gitUpdater,
   jre,
@@ -17,6 +18,10 @@ let
 
       __structuredAttrs = true;
       strictDeps = true;
+
+      buildInputs = [
+        bashNonInteractive # Shebangs of the bin/*.sh scripts
+      ];
 
       src = fetchurl {
         url = "mirror://apache/tomcat/tomcat-${lib.versions.major version}/v${version}/bin/apache-tomcat-${version}.tar.gz";

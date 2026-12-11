@@ -43,6 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
     qoi.dev
     stb
   ];
+  strictDeps = true;
 
   nativeBuildInputs = [
     cmake

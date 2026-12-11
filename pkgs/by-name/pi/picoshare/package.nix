@@ -19,6 +19,7 @@ buildGoModule (finalAttrs: {
   };
 
   vendorHash = "sha256-X2vrEhgEnKKNXRyLCtT+wBbunFHgkcyWZh6DMpQieQ0=";
+  __structuredAttrs = true;
 
   ldflags = [
     # make sure build time is always set to 0 to make the build reproducible

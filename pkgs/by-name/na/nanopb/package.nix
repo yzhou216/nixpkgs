@@ -69,6 +69,8 @@ stdenvNoCC.mkDerivation (
       rev = self.version;
       hash = "sha256-bMSZZaF8egAegi3enCM+DRyxOrPoWKAKybvWsrKZEDc=";
     };
+    strictDeps = true;
+    __structuredAttrs = true;
 
     dontPatch = true;
     dontUnpack = true;

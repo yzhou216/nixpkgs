@@ -19,6 +19,7 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [
     cmake
   ];
+  strictDeps = true;
 
   meta = {
     description = "C++20-like span for C++98, C++11 and later in a single-file header-only library";

@@ -9,6 +9,7 @@
   qt6Packages,
   fcitx5-gtk,
   librsvg,
+  gdk-pixbuf,
   addons ? [ ],
 }:
 
@@ -29,15 +30,13 @@ symlinkJoin {
   ]
   ++ addons;
 
-  buildInputs = [
-    librsvg
-  ];
+  strictDeps = true;
 
   nativeBuildInputs = [ makeBinaryWrapper ];
 
   postBuild = ''
     wrapProgram $out/bin/fcitx5 \
-      --set GDK_PIXBUF_MODULE_FILE "$GDK_PIXBUF_MODULE_FILE" \
+      --set GDK_PIXBUF_MODULE_FILE "${librsvg}/${gdk-pixbuf.binaryDir}/loaders.cache" \
       --prefix FCITX_ADDON_DIRS : "$out/lib/fcitx5" \
       --suffix XDG_DATA_DIRS : "$out/share" \
       --suffix PATH : "$out/bin" ${

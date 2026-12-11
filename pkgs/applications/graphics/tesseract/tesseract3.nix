@@ -46,6 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
     pango
     opencl-headers
   ];
+  strictDeps = true;
 
   env.LIBLEPT_HEADERSDIR = "${leptonica}/include";
 

@@ -5,6 +5,8 @@
   qmake,
   qtbase,
   qttools,
+  qtwayland,
+  stdenv,
   poppler,
 }:
 
@@ -21,6 +23,8 @@ mkDerivation rec {
 
   sourceRoot = "${src.name}/src-qt5";
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     qmake
     qttools
@@ -29,7 +33,10 @@ mkDerivation rec {
   buildInputs = [
     qtbase
     poppler
-  ];
+  ]
+  # Wayland QPA plugin: wrapQtAppsHook does not pick it up from qtbase
+  # propagation under strictDeps
+  ++ lib.optional stdenv.hostPlatform.isLinux qtwayland;
 
   postPatch = ''
     sed -i '1i\#include <memory>\' Renderer-poppler.cpp

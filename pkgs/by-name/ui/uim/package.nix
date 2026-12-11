@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   shared-mime-info,
   autoconf,
   automake116x,
@@ -54,6 +55,8 @@ stdenv.mkDerivation (finalAttrs: {
     };
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoconf
     automake116x
@@ -70,6 +73,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of uim-m17nlib-relink-icons
     ncurses
     m17n_lib
     m17n_db
@@ -110,6 +114,7 @@ stdenv.mkDerivation (finalAttrs: {
     "--with-x"
     "--with-xft"
     "--with-expat=${expat.dev}"
+    "ac_cv_prog_M17NDB=${lib.getExe m17n_db}"
   ]
   ++ lib.optional withAnthy "--with-anthy-utf8"
   ++ lib.optional withGtk3 "--with-gtk3"

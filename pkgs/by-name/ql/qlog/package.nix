@@ -36,6 +36,8 @@ stdenv.mkDerivation (finalAttrs: {
     cups
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     qt6.qmake

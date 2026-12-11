@@ -36,6 +36,7 @@ buildGoModule (finalAttrs: {
       "sha256-MWliMIMjNR6cgkyi2KYemswtFitM8ypnz4qka/WoO0g="
     else
       "sha256-y9URHMmKm4JnTHb7RkrL5LaCrcp6b7DOMwNnVrO1rvo=";
+  __structuredAttrs = true;
 
   nativeBuildInputs = [ installShellFiles ];
 

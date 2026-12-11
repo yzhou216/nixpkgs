@@ -13,6 +13,8 @@ stdenv.mkDerivation (finalAttrs: {
     url = "https://dl.suckless.org/libgrapheme/libgrapheme-${finalAttrs.version}.tar.gz";
     hash = "sha256-Mlha9z3aYvvMD+0U8ZmqG8mIrQHa0L+9Bs8XXZzz1ow=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   postPatch = ''
     substituteInPlace configure \

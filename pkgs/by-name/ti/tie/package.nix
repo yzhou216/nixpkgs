@@ -12,6 +12,8 @@ stdenv.mkDerivation (finalAttrs: {
     url = "https://mirrors.ctan.org/web/tie/tie-${finalAttrs.version}.tar.gz";
     sha256 = "1m5952kdfffiz33p1jw0wv7dh272mmw28mpxw9v7lkb352zv4xsj";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   buildPhase = ''
     ${stdenv.cc.targetPrefix}cc -std=c89 tie.c -o tie

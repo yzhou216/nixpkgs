@@ -24,6 +24,7 @@ buildGo127Module (finalAttrs: {
   sourceRoot = "${finalAttrs.src.name}/src";
 
   nativeBuildInputs = [ installShellFiles ];
+  strictDeps = true;
 
   ldflags = [
     "-s"

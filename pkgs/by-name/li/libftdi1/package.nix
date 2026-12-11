@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchgit,
   fetchpatch,
   cmake,
@@ -60,7 +61,11 @@ stdenv.mkDerivation {
   ]
   ++ optionals pythonSupport [ swig ];
 
-  buildInputs = [ libconfuse ] ++ optionals cppSupport [ boost ];
+  buildInputs = [
+    bashNonInteractive # for the shebang of bin/libftdi1-config
+    libconfuse
+  ]
+  ++ optionals cppSupport [ boost ];
 
   cmakeFlags = [
     "-DFTDIPP=${onOff cppSupport}"

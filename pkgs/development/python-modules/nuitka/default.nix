@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   buildPythonPackage,
   fetchFromGitHub,
   isPyPy,
@@ -42,6 +43,9 @@ buildPythonPackage rec {
   '';
 
   pythonImportsCheck = [ "nuitka" ];
+
+  # Shebang of bin/compile-python-for-nuitka-linux.sh
+  buildInputs = [ bashNonInteractive ];
 
   # Requires CPython
   disabled = isPyPy;

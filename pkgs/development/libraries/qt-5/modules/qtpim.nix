@@ -13,6 +13,11 @@ qtModule {
     "dev"
   ];
 
+  strictDeps = true;
+  # qmake finds the Qt modules through QMAKEPATH, which the qtbase hook only
+  # fills from nativeBuildInputs
+  nativeBuildInputs = [ qtdeclarative ];
+
   propagatedBuildInputs = [
     qtbase
     qtdeclarative

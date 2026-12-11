@@ -11,6 +11,7 @@
   ibus,
   python3,
   wrapGAppsHook3,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation rec {
@@ -53,7 +54,10 @@ stdenv.mkDerivation rec {
         (toPythonModule ibus)
       ]
     ))
+    bashNonInteractive # Shebangs of the launcher scripts in bin and libexec
   ];
+
+  strictDeps = true;
 
   nativeBuildInputs = [
     autoreconfHook
@@ -61,6 +65,15 @@ stdenv.mkDerivation rec {
     pkg-config
     gobject-introspection
     wrapGAppsHook3
+    # configure writes the Python interpreter it finds on PATH into the
+    # launcher scripts, so it must be the one with the runtime modules
+    (python3.withPackages (
+      pypkgs: with pypkgs; [
+        dbus-python
+        pygobject3
+        (toPythonModule ibus)
+      ]
+    ))
   ];
 
   postUnpack = ''

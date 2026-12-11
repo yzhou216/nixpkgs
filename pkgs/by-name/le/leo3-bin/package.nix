@@ -14,6 +14,8 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-HEUi8Krxv9u9Rq/2Gu0Tts86sseaAZq+pccJ4Q5MRr0=";
   };
 
+  strictDeps = true;
+
   dontUnpack = true;
 
   installPhase = ''

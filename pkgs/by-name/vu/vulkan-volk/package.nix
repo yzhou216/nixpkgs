@@ -19,6 +19,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = [ cmake ];
   buildInputs = [ vulkan-headers ];
+  strictDeps = true;
 
   cmakeFlags = [ "-DVOLK_INSTALL=1" ];
 

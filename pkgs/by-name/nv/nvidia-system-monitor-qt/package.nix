@@ -34,6 +34,8 @@ stdenv.mkDerivation rec {
     sha256 = "sha256-JHK7idyk5UxgDyt+SzvYjTLmlNzx6+Z+OPYsRD4NWPg=";
   };
 
+  strictDeps = true;
+
   buildInputs = [ libsForQt5.qtbase ];
   nativeBuildInputs = [
     cmake

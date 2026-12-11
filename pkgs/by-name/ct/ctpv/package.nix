@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   makeWrapper,
+  bashNonInteractive,
   file,
   openssl,
   atool,
@@ -31,9 +32,12 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-3BQi4m44hBmPkJBFNCg6d9YKRbDZwLxdzBb/NDWTQP4=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of ctpvclear
     file # libmagic
     openssl
   ];

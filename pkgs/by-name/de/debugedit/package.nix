@@ -33,6 +33,8 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     pkg-config
@@ -49,6 +51,7 @@ stdenv.mkDerivation (finalAttrs: {
     cpio
     gdb
     dwz
+    elfutils # find-debuginfo runs eu-strip
   ];
 
   preBuild = ''

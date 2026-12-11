@@ -9,6 +9,7 @@ buildDunePackage {
   pname = "graphql-lwt";
 
   inherit (graphql) version src;
+  __structuredAttrs = true;
 
   propagatedBuildInputs = [
     graphql

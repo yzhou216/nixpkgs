@@ -20,12 +20,14 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-bEifU1PPNOBr6o9D6DGIzTaG4xjygBxkQYnZxd/4SwQ=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     autoreconfHook
+    nasm
   ];
   buildInputs = [
-    nasm
     vapoursynth
     fftwFloat
   ];

@@ -18,6 +18,7 @@ stdenv.mkDerivation {
   };
 
   nativeBuildInputs = kernel.moduleBuildDependencies;
+  strictDeps = true;
 
   hardeningDisable = [ "pic" ];
 

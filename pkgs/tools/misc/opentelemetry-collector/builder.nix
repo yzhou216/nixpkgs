@@ -18,6 +18,7 @@ buildGoModule rec {
 
   sourceRoot = "${src.name}/cmd/builder";
   vendorHash = "sha256-xPv0tM6WexmF/+JqPPlWBOJRhRxo0nE21xv/S4OZlm0=";
+  __structuredAttrs = true;
 
   env.CGO_ENABLED = 0;
   ldflags = [

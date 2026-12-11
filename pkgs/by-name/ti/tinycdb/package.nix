@@ -58,6 +58,8 @@ stdenv.mkDerivation (finalAttrs: {
     url = "https://www.corpit.ru/mjt/tinycdb/tinycdb-${finalAttrs.version}.tar.gz";
     hash = "sha256-Rp3i1EW/VIgPZS9LbclcfN9vVQLDVSSkWyEi1w1H68I=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   meta = {
 

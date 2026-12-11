@@ -14,6 +14,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     tag = "v${finalAttrs.version}";
     hash = "sha256-/+wE3ZgqHWdLMaZZE/j7unrx10nd6sh9+JF5P0HB8i4=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   # We could also properly use CMake, but we would have to heavily patch it
   # to avoid configure-time downloads of many things.

@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchFromGitHub,
   perlPackages,
 }:
@@ -16,9 +17,14 @@ stdenv.mkDerivation {
     hash = "sha256-LxVcYj2WKHbhNu5x/DFkxQPOYrVkNvwiE/qcODq52Lc=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     perlPackages.perl
   ];
+
+  # Shebangs of installed tests
+  buildInputs = [ bashNonInteractive ];
 
   postPatch = ''
     patchShebangs triehash.pl

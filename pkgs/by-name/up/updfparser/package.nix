@@ -16,6 +16,8 @@ stdenv.mkDerivation (finalAttrs: {
     repo = "updfparser";
     hash = "sha256-HD73WGZ4e/3T7vQmwU/lRADtvsInFG62uqvJmF773Rk=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   makeFlags = [
     "BUILD_STATIC=1"

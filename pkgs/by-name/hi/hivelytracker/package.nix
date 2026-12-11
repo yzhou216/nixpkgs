@@ -21,6 +21,8 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "148p320sd8phcpmj4m85ns5zly2dawbp8kgx9ryjfdk24pa88xg6";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     wrapGAppsHook3
@@ -34,8 +36,10 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   makeFlags = [
-    "-C sdl"
-    "-f Makefile.linux"
+    "-C"
+    "sdl"
+    "-f"
+    "Makefile.linux"
     "PREFIX=$(out)"
   ];
 

@@ -1,6 +1,7 @@
 {
   stdenv,
   lib,
+  bashNonInteractive,
   fetchFromGitHub,
   cmake,
   llvmPackages,
@@ -14,20 +15,22 @@
 stdenv.mkDerivation (finalAttrs: {
   pname = "rtags";
   version = "2.46";
+  strictDeps = true;
   nativeBuildInputs = [
     cmake
     pkg-config
     llvmPackages.llvm.dev
+    (emacs.override { withNativeCompilation = false; }) # Byte-compiles the elisp files
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     darwin.DarwinTools
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of gcc-rtags-wrapper.sh
     llvmPackages.llvm
     llvmPackages.libclang
     openssl
-    (emacs.override { withNativeCompilation = false; })
   ]
   ++ lib.optionals stdenv.cc.isGNU [ llvmPackages.clang-unwrapped ];
 

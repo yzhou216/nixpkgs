@@ -40,6 +40,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-yLYHUvZalm4KLAy/fB4WB+47Skkxi1Cxm9rSq3/GcG0=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     blueprint-compiler
     meson

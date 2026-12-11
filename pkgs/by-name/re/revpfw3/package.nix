@@ -17,6 +17,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   cargoHash = "sha256-F9ngyKWAdm3GyN6cSErtHoMN/u6A3ML7OMFP1QIaH9c=";
+  __structuredAttrs = true;
 
   meta = {
     description = "Reverse proxy to bypass the need for port forwarding";

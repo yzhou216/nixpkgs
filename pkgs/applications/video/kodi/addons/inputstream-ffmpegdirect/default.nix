@@ -19,6 +19,8 @@ buildKodiBinaryAddon rec {
     rev = "${version}-${rel}";
     hash = "sha256-IgCSEJzu3a2un7FdiZCEVs/boxvIhSNleTPpOCljCZo=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   extraBuildInputs = [
     bzip2

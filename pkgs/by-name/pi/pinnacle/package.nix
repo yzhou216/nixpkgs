@@ -2,6 +2,7 @@
   rustPlatform,
   stdenv,
   lib,
+  bashNonInteractive,
   pkg-config,
   wayland,
   lua54Packages,
@@ -97,6 +98,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoHash = "sha256-hM19RB2+ejC+OFU4keH+PKWYf5NRUXJ1W33eSUhKR/g=";
 
   buildInputs = [
+    bashNonInteractive # Shebang of bin/pinnacle-session
     wayland
 
     # libs

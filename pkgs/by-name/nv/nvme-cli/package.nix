@@ -45,6 +45,7 @@ stdenv.mkDerivation (finalAttrs: {
     json_c
     zlib
   ];
+  strictDeps = true;
 
   doInstallCheck = true;
 

@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   cacert,
   cmake,
   nasm,
@@ -34,6 +35,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-dwalGEQFNhjuKwUBBskCHDYzmyjuf0r9TYM2ex8wzio=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     nasm
@@ -43,6 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   buildInputs = [
     alsa-lib
+    bashNonInteractive # Shebang of setup.sh
     glew
     glib
     gtk3

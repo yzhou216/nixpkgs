@@ -94,6 +94,8 @@
 
   useDuneifVersion = v: v != null && (v == "dev" || lib.versionAtLeast v "1.3.1+9.0");
 
+  strictDeps = true;
+
   propagatedBuildInputs = [ stdlib ];
 
   useCoqifVersion = v: v != null && v != "dev" && lib.versions.isLe "1.3.2+9.2" v;

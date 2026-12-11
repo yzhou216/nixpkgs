@@ -12,6 +12,8 @@ stdenv.mkDerivation (finalAttrs: {
     url = "https://bues.ch/b43/fwcutter/b43-fwcutter-${finalAttrs.version}.tar.bz2";
     sha256 = "1ki1f5fy3yrw843r697f8mqqdz0pbsbqnvg4yzkhibpn1lqqbsnn";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   patches = [ ./no-root-install.patch ];
 

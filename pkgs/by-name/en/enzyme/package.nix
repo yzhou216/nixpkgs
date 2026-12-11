@@ -23,9 +23,13 @@ llvmPackages.stdenv.mkDerivation rec {
   llvm = llvmPackages.llvm;
   clang = llvmPackages.clang-unwrapped;
 
-  nativeBuildInputs = [ cmake ];
+  strictDeps = true;
+
+  nativeBuildInputs = [
+    cmake
+    git # Required by ExternalProject in BCLoad
+  ];
   buildInputs = [
-    git
     llvm
     clang
   ];

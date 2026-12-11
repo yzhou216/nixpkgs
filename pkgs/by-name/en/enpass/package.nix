@@ -104,8 +104,12 @@ let
       mainProgram = "Enpass";
     };
 
-    nativeBuildInputs = [ makeWrapper ];
-    buildInputs = [ dpkg ];
+    nativeBuildInputs = [
+      makeWrapper
+      dpkg # dpkg -X in unpackPhase
+    ];
+
+    strictDeps = true;
 
     unpackPhase = "dpkg -X $src .";
     installPhase = ''

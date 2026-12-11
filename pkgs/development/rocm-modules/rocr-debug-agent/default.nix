@@ -21,6 +21,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-w2Zg4kpuKy68DkVGsBTUsjRZoV/Y/Z3Q8s0oSIR3Ask=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     clr
@@ -28,6 +30,8 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    # cmake package configs and FindROCR (through the propagated rocm-runtime)
+    clr
     rocdbgapi
     elfutils
   ];

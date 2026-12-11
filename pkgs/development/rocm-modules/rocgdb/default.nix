@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchFromGitHub,
   rocmUpdateScript,
   pkg-config,
@@ -32,6 +33,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-oml/HLExnnjh7+axeWPZRWecpwK2BnzVOaGvXYhrxKs=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     texinfo # For makeinfo
@@ -42,6 +45,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of bin/rocgcore, bin/rocgdb-add-index and bin/rocgstack
     zlib
     zstd
     gmp

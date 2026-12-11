@@ -24,6 +24,7 @@ buildGoModule (finalAttrs: {
   };
 
   vendorHash = "sha256-gkFKt/IoN29lw9laqxHmDK77E9hCkdEv7oIEg83sfgY=";
+  __structuredAttrs = true;
 
   subPackages = [ "cmd/tinyauth" ];
 

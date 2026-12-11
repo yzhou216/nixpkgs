@@ -64,6 +64,7 @@ buildGo127Module (finalAttrs: {
   disallowedRequisites = [ finalAttrs.offlineCache ];
 
   vendorHash = "sha256-LCvahHjznJcC04bT2eyRkpe5z7tIQLGQ+FqUmqjrxJQ=";
+  __structuredAttrs = true;
 
   # Grafana seems to just set it to the latest version available
   # nowadays.

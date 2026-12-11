@@ -2,6 +2,7 @@
   fetchFromGitHub,
   lib,
   wrapGAppsHook3,
+  gobject-introspection,
   python3Packages,
   gtk3,
   poppler_gi,
@@ -22,7 +23,11 @@ python3Packages.buildPythonApplication (finalAttrs: {
     hash = "sha256-vucl04ltyAFUhwGlFfNnLEyvX2SACEt0WCG3t4QLuxc=";
   };
 
-  nativeBuildInputs = [ wrapGAppsHook3 ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ gettext ];
+  nativeBuildInputs = [
+    wrapGAppsHook3
+    gobject-introspection
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [ gettext ];
 
   postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
     LINTL="${lib.getLib gettext}/lib/libintl.8.dylib"
@@ -48,8 +53,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
     python-dateutil
   ];
 
-  # incompatible with wrapGAppsHook3
-  strictDeps = false;
   dontWrapGApps = true;
   preFixup = ''
     makeWrapperArgs+=("''${gappsWrapperArgs[@]}")

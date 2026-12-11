@@ -22,6 +22,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = [ autoreconfHook ];
   buildInputs = [ libpng ];
+  strictDeps = true;
+
   patches =
     map fetchurl (import ./debian-patches.nix)
     # `pic2plot/gram.cc` uses the register storage class specifier, which is not supported in C++17.

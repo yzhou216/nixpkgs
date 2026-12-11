@@ -49,10 +49,17 @@ import ./versions.nix (
 
     enableParallelBuilding = true;
 
+    strictDeps = true;
+
     nativeBuildInputs = [
       autoreconfHook
       pkg-config
     ]
+    # configure runs curl-config, odbc_config, net-snmp-config and mysql_config from PATH
+    ++ [ curl ]
+    ++ optional odbcSupport unixodbc
+    ++ optional snmpSupport net-snmp
+    ++ optional mysqlSupport libmysqlclient
     ++ optional postgresqlSupport libpq.pg_config;
     buildInputs = [
       curl

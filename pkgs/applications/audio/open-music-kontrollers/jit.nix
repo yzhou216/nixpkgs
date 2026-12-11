@@ -20,6 +20,10 @@ callPackage ./generic.nix (
       libvterm-neovim
     ];
 
+    additionalNativeBuildInputs = [
+      fontconfig # fc-list
+    ];
+
     description = "Just-in-Time C/Rust compiler embedded in an LV2 plugin";
   }
 )

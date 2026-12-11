@@ -1,6 +1,7 @@
 {
   stdenv,
   lib,
+  bashNonInteractive,
   nixos-container,
   openssh,
   glibcLocales,
@@ -17,6 +18,11 @@ stdenv.mkDerivation (finalAttrs: {
     tag = "v${finalAttrs.version}";
     hash = "sha256-uzuNW98yVwhG7fFpM0n9kRj38MGb4lgxz70QBcpdQh0=";
   };
+
+  strictDeps = true;
+
+  # Shebang of bin/extra-container
+  buildInputs = [ bashNonInteractive ];
 
   buildCommand = ''
     install -D $src/extra-container $out/bin/extra-container

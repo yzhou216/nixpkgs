@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   nix-update-script,
+  bashNonInteractive,
   pkg-config,
   meson,
   ninja,
@@ -41,6 +42,8 @@ stdenv.mkDerivation rec {
     hash = "sha256-Na5aiIgdAogSRwysz4v6U47tphVYVWleJ6OokXT+HMw=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     desktop-file-utils
     meson
@@ -51,6 +54,7 @@ stdenv.mkDerivation rec {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of io.elementary.files-pkexec
     glib
     granite
     gtk3

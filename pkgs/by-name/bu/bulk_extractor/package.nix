@@ -41,14 +41,16 @@ stdenv.mkDerivation (finalAttrs: {
   # https://github.com/libexpat/libexpat/pull/1323
   env.NIX_CFLAGS_COMPILE = "-Wno-error=deprecated-declarations";
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     python3
     autoreconfHook
+    flex
   ];
   buildInputs = [
     exiv2
-    flex
     libewf
     libxml2
     openssl

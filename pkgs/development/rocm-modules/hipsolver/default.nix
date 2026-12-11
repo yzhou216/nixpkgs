@@ -48,6 +48,8 @@ stdenv.mkDerivation (finalAttrs: {
   };
   sourceRoot = "${finalAttrs.src.name}/projects/hipsolver";
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     rocm-cmake
@@ -56,6 +58,9 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    # cmake package configs, found through CMAKE_PREFIX_PATH
+    rocm-cmake
+    clr
     rocblas
     rocsolver
     rocsparse

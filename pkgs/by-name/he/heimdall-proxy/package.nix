@@ -19,6 +19,7 @@ buildGoModule {
   };
 
   vendorHash = "sha256-85Aty7bCV7sq4CDAk7CCGQuD18P1Uj1AMO191k+YAHY=";
+  __structuredAttrs = true;
 
   tags = [ "sqlite" ];
 

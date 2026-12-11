@@ -25,6 +25,7 @@ buildGo127Module (finalAttrs: {
 
   proxyVendor = true;
   vendorHash = "sha256-8YhkbAh8rHdNzvyiT1rScjOnyAcE5/hgcibCOEm7Cvo=";
+  __structuredAttrs = true;
 
   ldflags = [
     "-s"

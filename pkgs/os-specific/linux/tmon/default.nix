@@ -12,6 +12,7 @@ stdenv.mkDerivation {
   inherit (kernel) src;
 
   buildInputs = [ ncurses ];
+  strictDeps = true;
 
   configurePhase = ''
     cd tools/thermal/tmon

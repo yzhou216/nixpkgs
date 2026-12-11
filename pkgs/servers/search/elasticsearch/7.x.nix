@@ -10,6 +10,7 @@
   coreutils,
   autoPatchelfHook,
   zlib,
+  bashNonInteractive,
 }:
 
 let
@@ -52,7 +53,10 @@ stdenv.mkDerivation rec {
     jre_headless
     util-linux
     zlib
+    bashNonInteractive # Shebangs of the bin scripts
   ];
+
+  strictDeps = true;
 
   runtimeDependencies = [ zlib ];
 

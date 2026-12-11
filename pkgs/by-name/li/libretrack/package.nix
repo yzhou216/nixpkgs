@@ -27,7 +27,8 @@ flutter329.buildFlutterApplication rec {
      --replace-fail 'target_link_libraries(''${BINARY_NAME} PRIVATE ''${APPINDICATOR_LIBRARY})' 'target_link_libraries(''${BINARY_NAME} PRIVATE ${libappindicator}/lib/libappindicator3.so)'
   '';
 
-  nativeBuildInputs = [
+  # Linked into the executable: needs a RUNPATH entry, so it must be a host input
+  buildInputs = [
     libappindicator
   ];
 

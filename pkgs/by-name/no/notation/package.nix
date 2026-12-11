@@ -22,6 +22,7 @@ buildGoModule (finalAttrs: {
   };
 
   vendorHash = "sha256-WFcy7to3bV3V3bBto5F175PEIxrG9Tj7MuLeBXdSvaM=";
+  __structuredAttrs = true;
 
   nativeBuildInputs = [
     installShellFiles

@@ -59,6 +59,7 @@ buildGo127Module (
       installShellFiles
       makeWrapper
     ];
+    strictDeps = true;
 
     preBuild = ''
       chmod -R u+w ../quickshell

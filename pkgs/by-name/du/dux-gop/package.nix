@@ -28,6 +28,7 @@ buildGo127Module (finalAttrs: {
   ];
 
   nativeBuildInputs = [ installShellFiles ];
+  strictDeps = true;
 
   postInstall = ''
     installShellCompletion --cmd dgop \

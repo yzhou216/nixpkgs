@@ -37,6 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
     libxkbcommon
     wayland
   ];
+  strictDeps = true;
 
   passthru = {
     updateScript = gnome.updateScript {

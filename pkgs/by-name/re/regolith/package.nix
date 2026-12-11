@@ -20,6 +20,7 @@ buildGoModule (finalAttrs: {
   doCheck = false;
 
   vendorHash = "sha256-qak4USPwOxPHJ2GriVKhjdGazW4YkM3OaoMlqKPbtag=";
+  __structuredAttrs = true;
 
   ldflags = [
     "-X main.buildSource=nix"

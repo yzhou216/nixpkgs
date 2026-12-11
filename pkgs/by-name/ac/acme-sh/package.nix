@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   coreutils,
   curl,
   dnsutils,
@@ -25,8 +26,14 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-7ipUGuq45M1hnIH70XfjrxvPngFbAn93iSxlWB5Ggds=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     makeWrapper
+  ];
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of acme.sh and its deploy, dnsapi and notify scripts
   ];
 
   installPhase =

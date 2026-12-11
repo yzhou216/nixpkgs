@@ -19,6 +19,7 @@ stdenv.mkDerivation (finalAttrs: {
     cmake
     perl
   ];
+  strictDeps = true;
 
   # https://github.com/shlomif/rinutils/issues/5
   # (variable was unused at time of writing)

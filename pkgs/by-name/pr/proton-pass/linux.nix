@@ -19,6 +19,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     meta
     ;
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     dpkg
     makeWrapper

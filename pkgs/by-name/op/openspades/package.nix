@@ -34,6 +34,8 @@ stdenv.mkDerivation rec {
     sha256 = "1fvmqbif9fbipd0vphp57pk6blb4yp8xvqlc2ppipk5pjv6a3d2h";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     imagemagick
@@ -79,7 +81,7 @@ stdenv.mkDerivation rec {
   };
 
   postPatch = ''
-    sed -i 's,^wget .*,cp $devPak "$PAK_NAME",' Resources/downloadpak.sh
+    sed -i 's,^wget .*,cp ${devPak} "$PAK_NAME",' Resources/downloadpak.sh
     patchShebangs Resources
 
     substituteInPlace CMakeLists.txt \

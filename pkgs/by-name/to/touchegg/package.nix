@@ -74,6 +74,7 @@ stdenv.mkDerivation (finalAttrs: {
     libpthread-stubs
     libxcb
   ];
+  strictDeps = true;
 
   env.PKG_CONFIG_SYSTEMD_SYSTEMDSYSTEMUNITDIR = "${placeholder "out"}/lib/systemd/system";
 

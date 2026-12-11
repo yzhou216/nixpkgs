@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchFromGitHub,
   fzf,
   jq,
@@ -21,6 +22,11 @@ stdenv.mkDerivation (finalAttrs: {
   strictDeps = true;
   dontConfigure = true;
   dontBuild = true;
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of share/jq-zsh-plugin/bin/jq-paths, share/jq-zsh-plugin/bin/jq-repl, share/jq-zsh-plugin/bin/jq-repl-preview
+  ];
+
   installPhase = ''
     mkdir -p $out/share/jq-zsh-plugin/
     cp jq.plugin.zsh $out/share/jq-zsh-plugin

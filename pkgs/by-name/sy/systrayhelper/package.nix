@@ -19,6 +19,7 @@ buildGoModule rec {
   };
 
   vendorHash = null;
+  __structuredAttrs = true;
 
   # re date: https://github.com/NixOS/nixpkgs/pull/45997#issuecomment-418186178
   # > .. keep the derivation deterministic. Otherwise, we would have to rebuild it every time.

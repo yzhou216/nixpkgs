@@ -1,4 +1,5 @@
 {
+  bashNonInteractive,
   lib,
   fetchgit,
   gmp,
@@ -25,7 +26,10 @@ stdenv.mkDerivation {
     mltonBootstrap
   ];
 
-  buildInputs = [ gmp ];
+  buildInputs = [
+    bashNonInteractive # Shebang of bin/mlton
+    gmp
+  ];
 
   strictDeps = true;
 

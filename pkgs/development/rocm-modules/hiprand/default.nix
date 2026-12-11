@@ -35,13 +35,21 @@ stdenv.mkDerivation (finalAttrs: {
   };
   sourceRoot = "${finalAttrs.src.name}/projects/hiprand";
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     rocm-cmake
     clr
   ];
 
-  buildInputs = [ rocrand ] ++ (lib.optionals buildTests [ gtest ]);
+  buildInputs = [
+    # cmake package configs, found through CMAKE_PREFIX_PATH
+    rocm-cmake
+    clr
+    rocrand
+  ]
+  ++ (lib.optionals buildTests [ gtest ]);
 
   cmakeFlags = [
     "-DHIP_ROOT_DIR=${clr}"

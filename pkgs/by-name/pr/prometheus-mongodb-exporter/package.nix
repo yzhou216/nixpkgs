@@ -18,6 +18,7 @@ buildGoModule rec {
   };
 
   vendorHash = "sha256-qao7oQjZ15FzhwQWaqdblsTRbZpzvFlSfJas2MyOXZI=";
+  __structuredAttrs = true;
 
   buildInputs = lib.optionals withGssapi [ krb5 ];
 

@@ -1,5 +1,6 @@
 {
   asciidoctor,
+  bashNonInteractive,
   dbus,
   docbook_xml_dtd_45,
   docbook_xsl,
@@ -59,6 +60,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of bin/picom-trans
     dbus
     libconfig
     libdrm

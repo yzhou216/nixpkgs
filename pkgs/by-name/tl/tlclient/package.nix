@@ -4,6 +4,7 @@
   fetchurl,
   autoPatchelfHook,
   alsa-lib,
+  bashNonInteractive,
   libx11,
   pcsclite,
   testers,
@@ -22,12 +23,15 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-iq1OUFyMZwYWqEI57zSwj1RDh5OZ8qNu8knpe6Hbdeo=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoPatchelfHook
   ];
 
   buildInputs = [
     alsa-lib
+    bashNonInteractive # Shebangs of the bin/ and lib/tlclient/manticore scripts
     libx11
     pcsclite
   ];

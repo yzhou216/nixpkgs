@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   asciidoctor,
   desktop-file-utils,
   dmidecode,
@@ -85,6 +86,10 @@ stdenv.mkDerivation (finalAttrs: {
     pyinotify
     python-linux-procfs
     pyudev
+  ];
+
+  buildInputs = [
+    bashNonInteractive # Shebang of the installed etc/grub.d/00_tuned
   ];
 
   makeFlags = [

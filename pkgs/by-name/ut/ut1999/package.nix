@@ -104,6 +104,8 @@ stdenv.mkDerivation (finalAttrs: {
     libiconv
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs =
     lib.optionals stdenv.hostPlatform.isLinux [
       copyDesktopItems

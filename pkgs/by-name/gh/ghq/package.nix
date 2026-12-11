@@ -23,6 +23,7 @@ buildGoModule (finalAttrs: {
   };
 
   vendorHash = "sha256-FvMqeUfX4c2Vm+L2GIDGoxN3w+7UyNI0VRada0zSvcc=";
+  __structuredAttrs = true;
 
   nativeCheckInputs = [
     gitMinimal

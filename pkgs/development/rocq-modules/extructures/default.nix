@@ -44,6 +44,8 @@
   release."0.3.0".hash = "sha256:14rm0726f1732ldds495qavg26gsn30w6dfdn36xb12g5kzavp38";
   release."0.2.2".hash = "sha256:1clzza73gccy6p6l95n6gs0adkqd3h4wgl4qg5l0qm4q140grvm7";
 
+  strictDeps = true;
+
   propagatedBuildInputs = [ mathcomp-boot ];
 
   meta = {

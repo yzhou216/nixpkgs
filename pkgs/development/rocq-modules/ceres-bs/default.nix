@@ -28,6 +28,8 @@ mkCoqDerivation {
 
   useDune = true;
 
+  strictDeps = true;
+
   propagatedBuildInputs = [
     coq.ocamlPackages.findlib
     stdlib

@@ -30,6 +30,7 @@ stdenv.mkDerivation (finalAttrs: {
     libxmu
     libxpm
   ];
+  strictDeps = true;
 
   meta = {
     description = "System tray for Windowmaker";

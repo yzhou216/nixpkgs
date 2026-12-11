@@ -14,6 +14,8 @@ stdenv.mkDerivation (finalAttrs: {
 
     sha256 = "0xxfcsjmmgbbyl9zwpzdshbx27grj5fnzjfmldmm9apws2yk9gq1";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   meta = {
     description = "Bundle of NPAPI headers by Mozilla";

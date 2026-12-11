@@ -15,6 +15,9 @@ qtModule {
     done
   '';
   nativeBuildInputs = [ (qttools.override { withClang = true; }) ];
+  strictDeps = true;
+  __structuredAttrs = true;
+
   propagatedBuildInputs = [ qtdeclarative ];
 
   ninjaFlags = [ "docs" ];

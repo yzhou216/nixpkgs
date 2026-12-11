@@ -29,6 +29,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   sourceRoot = ".";
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoPatchelfHook
     libsForQt5.wrapQtAppsHook
@@ -38,6 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
     gnustep-libobjc
     libbsd
     libffi_3_3
+    libsForQt5.qtbase # Qt5, X11 and zlib libraries for auto-patchelf, Qt plugins for the wrapper
     ncurses6
   ];
 

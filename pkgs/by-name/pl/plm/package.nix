@@ -20,6 +20,8 @@ stdenv.mkDerivation rec {
     name = "${pname}-${version}.jar";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
   buildInputs = [
     jre
@@ -36,7 +38,13 @@ stdenv.mkDerivation rec {
 
     makeWrapper ${jre}/bin/java $out/bin/plm \
       --add-flags "-jar $src" \
-      --prefix PATH : "$PATH"
+      --prefix PATH : "$PATH" \
+      --prefix PATH : ${
+        lib.makeBinPath [
+          gcc
+          valgrind
+        ]
+      }
 
     runHook postInstall
   '';

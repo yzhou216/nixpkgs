@@ -1,6 +1,7 @@
 {
   lib,
   buildPythonPackage,
+  bashNonInteractive,
   fetchFromGitHub,
   fixtures,
   pbr,
@@ -30,6 +31,10 @@ buildPythonPackage (finalAttrs: {
   '';
 
   nativeBuildInputs = [ pbr ];
+
+  buildInputs = [
+    bashNonInteractive # Shebang of bin/oslo_debug_helper
+  ];
 
   propagatedBuildInputs = [
     fixtures

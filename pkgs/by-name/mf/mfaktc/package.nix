@@ -20,11 +20,15 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   enableParallelBuilding = true;
-  buildInputs = [
-    cudaPackages.cuda_nvcc
-    cudaPackages.cuda_cudart
+  nativeBuildInputs = [
+    cudaPackages.cuda_nvcc # nvcc
     autoAddDriverRunpath
   ];
+  buildInputs = [
+    cudaPackages.cuda_cudart
+  ];
+
+  strictDeps = true;
 
   makeFlags = [
     "-C"

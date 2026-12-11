@@ -32,6 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
     pam
     sblim-sfcc
   ];
+  strictDeps = true;
 
   cmakeFlags = [
     "-DCMAKE_BUILD_RUBY_GEM=no"

@@ -17,6 +17,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   cargoHash = "sha256-ysB1BJbMJ8KSCGSQzs9AnOA4SnnRcukC5R/vU45pbRM=";
+  __structuredAttrs = true;
 
   # integration tests are not run but the macros need this variable to be set
   env.GHC_VERSIONS = "";

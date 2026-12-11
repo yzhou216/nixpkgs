@@ -31,6 +31,9 @@ stdenv.mkDerivation {
     alsa-lib
     libsForQt5.qtbase
     libsForQt5.qtscript
+    # Wayland QPA plugin; wrapQtAppsHook only propagates it as a native input,
+    # which strictDeps keeps out of the wrapper environment
+    libsForQt5.qtwayland
   ];
 
   qmakeFlags = [ "PREFIX=/" ];

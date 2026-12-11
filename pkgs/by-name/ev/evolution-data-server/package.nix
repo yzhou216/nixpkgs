@@ -81,7 +81,7 @@ stdenv.mkDerivation (finalAttrs: {
     substitute ${./hardcode-gsettings.patch} hardcode-gsettings.patch \
       --subst-var-by EDS ${glib.makeSchemaPath "$out" "evolution-data-server-${finalAttrs.version}"} \
       --subst-var-by GDS ${glib.getSchemaPath gsettings-desktop-schemas}
-    patches="$patches $PWD/hardcode-gsettings.patch"
+    appendToVar patches "$PWD/hardcode-gsettings.patch"
   '';
 
   nativeBuildInputs = [
@@ -157,6 +157,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   strictDeps = true;
+  __structuredAttrs = true;
 
   postPatch =
     lib.optionalString stdenv.hostPlatform.isDarwin ''

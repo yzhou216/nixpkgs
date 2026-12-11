@@ -25,6 +25,7 @@ stdenv.mkDerivation (finalAttrs: {
     freetype
     libpng
   ];
+  strictDeps = true;
 
   cmakeFlags = [
     "-DCMAKE_POLICY_VERSION_MINIMUM=3.5"

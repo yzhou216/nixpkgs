@@ -23,6 +23,7 @@
   kmod,
   networkmanager,
   procps,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -36,17 +37,20 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-+WHYWQ4EyAt+Kq0LHEgC7Kk5HpIqThz6W3PIdW8Wojk=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     which
     pkg-config
     makeWrapper
-    qrencode
     hostapd
   ];
 
   buildInputs = [
     glib
     gtk3
+    qrencode
+    bashNonInteractive # Shebangs of create_ap and wihotspot
   ];
 
   outputs = [ "out" ];

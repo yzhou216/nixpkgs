@@ -30,6 +30,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     yarnConfigHook
     yarnBuildHook
   ];
+  strictDeps = true;
 
   # rollup-plugin-typescript2 tries to require tslib/package.json, but the bundled tslib 2.1.0 uses the legacy "./": "./" exports subpath pattern,
   # which newer Node no longer honours. Rewrite it to the supported wildcard form.

@@ -43,17 +43,19 @@ stdenv.mkDerivation (finalAttrs: {
     "USE_SDL_AUDIO=1"
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoPatchelfHook
     pkg-config
     SDL2
-    libx11
     perl
     unzip
   ]; # SDL2 for `sdl2-config`.
   buildInputs = [
     ncurses
     SDL2
+    libx11
   ]
   ++ (lib.optional stdenv.hostPlatform.isLinux alsa-lib);
   runtimeDependencies = [

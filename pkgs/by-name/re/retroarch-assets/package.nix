@@ -3,6 +3,7 @@
   stdenvNoCC,
   fetchFromGitHub,
   unstableGitUpdater,
+  bashNonInteractive,
 }:
 
 stdenvNoCC.mkDerivation {
@@ -15,6 +16,12 @@ stdenvNoCC.mkDerivation {
     rev = "8c918e2872482139273374ef4cc6c7aff34d7585";
     hash = "sha256-QvhaUhBb8kjhd4AqzhQqFEOAksl13IkiPeOlkdKR630=";
   };
+
+  strictDeps = true;
+
+  buildInputs = [
+    bashNonInteractive # Shebang of share/retroarch/assets/scripts/xmb-convert.sh
+  ];
 
   makeFlags = [
     "PREFIX=$(out)"

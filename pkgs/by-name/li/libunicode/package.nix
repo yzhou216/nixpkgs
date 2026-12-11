@@ -38,6 +38,8 @@ stdenv.mkDerivation (finalAttrs: {
     catch2_3
     fmt
   ];
+  strictDeps = true;
+  __structuredAttrs = true;
 
   cmakeFlags = [
     (lib.cmakeFeature "LIBUNICODE_SIMD_IMPLEMENTATION" simdImplementation)

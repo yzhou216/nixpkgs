@@ -31,7 +31,7 @@ buildPythonPackage rec {
                 "\"${tdlib}/lib/libtdjson${stdenv.hostPlatform.extensions.sharedLibrary}\""
   '';
 
-  build-inputs = [ setuptools ];
+  build-system = [ setuptools ];
 
   dependencies = [
     setuptools-scm

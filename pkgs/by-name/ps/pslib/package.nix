@@ -36,6 +36,7 @@ stdenv.mkDerivation rec {
     giflib
     libtiff
   ];
+  strictDeps = true;
 
   doCheck = true;
 

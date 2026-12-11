@@ -32,6 +32,7 @@ let
       "20211230".hash = "sha256-+ntl4ykkqJWEeJJzt6fO5r0X1J+4in2LJIj1N8R175w="; # coq 8.7 - 8.18
       "20200624".hash = "sha256-8lMqwmOsqxU/45Xr+GeyU2aIjrClVdv3VamCCkF76jY="; # coq 8.7 - 8.13
     };
+    strictDeps = true;
     propagatedBuildInputs = [ stdlib ];
     preBuild = "cd coq-menhirlib/src";
     meta = {

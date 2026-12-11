@@ -3,6 +3,7 @@
   stdenvNoCC,
   fetchFromGitHub,
   makeBinaryWrapper,
+  bashNonInteractive,
   bc,
   libnotify,
   feh,
@@ -27,7 +28,12 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     hash = "sha256-vCMuFMGcI4D4EzbSsXeNGKNS6nBFkfTcAmSzb9UMArc=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeBinaryWrapper ];
+
+  # Shebang of farge
+  buildInputs = [ bashNonInteractive ];
 
   # Ensure the following programs are found within $PATH
   wrapperPath = lib.makeBinPath (

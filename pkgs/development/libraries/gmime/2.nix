@@ -28,6 +28,8 @@ stdenv.mkDerivation rec {
     pkg-config
     gobject-introspection
   ];
+  strictDeps = true;
+
   propagatedBuildInputs = [
     glib
     zlib

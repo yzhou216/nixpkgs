@@ -41,6 +41,7 @@ buildGo127Module rec {
     go-task
     npmHooks.npmConfigHook
   ];
+  strictDeps = true;
 
   # Generate templ templates during vendor hash calculation
   # Don't run npm in this phase - filter out npmConfigHook

@@ -27,6 +27,8 @@ stdenv.mkDerivation {
     fontDirectories = [ ];
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     graphviz
     imagemagick

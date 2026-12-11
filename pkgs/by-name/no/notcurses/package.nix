@@ -45,6 +45,8 @@ stdenv.mkDerivation (finalAttrs: {
   ]
   ++ lib.optional qrcodegenSupport qrcodegen
   ++ lib.optional multimediaSupport ffmpeg;
+  strictDeps = true;
+  __structuredAttrs = true;
 
   cmakeFlags =
     lib.optional qrcodegenSupport "-DUSE_QRCODEGEN=ON"

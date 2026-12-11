@@ -23,6 +23,7 @@ buildGo127Module (finalAttrs: {
   vendorHash = "sha256-/3LyaHpchbuNTZ9ukLXAli7psfuqn79TDvw4TsJTqzc=";
 
   nativeBuildInputs = [ installShellFiles ];
+  strictDeps = true;
 
   nativeInstallCheckInputs = [ versionCheckHook ];
 

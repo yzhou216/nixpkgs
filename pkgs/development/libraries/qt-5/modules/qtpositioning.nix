@@ -14,6 +14,13 @@ qtModule {
     qtdeclarative
     qtserialport
   ];
-  nativeBuildInputs = [ pkg-config ];
+  strictDeps = true;
+  nativeBuildInputs = [
+    pkg-config
+    # qmake finds the Qt modules through QMAKEPATH, which the qtbase hook only
+    # fills from nativeBuildInputs
+    qtdeclarative
+    qtserialport
+  ];
   buildInputs = [ openssl ];
 }

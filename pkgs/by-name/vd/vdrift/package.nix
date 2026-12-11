@@ -43,6 +43,7 @@ let
     nativeBuildInputs = [
       pkg-config
       scons
+      gettext # msgfmt, run by SConstruct for translations
     ];
     buildInputs = [
       libGLU
@@ -53,8 +54,10 @@ let
       libx11
       bullet
       curl
-      gettext
+      gettext # libintl
     ];
+
+    strictDeps = true;
 
     patches = [
       ./0001-Ignore-missing-data-for-installation.patch

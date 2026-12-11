@@ -1,6 +1,7 @@
 {
   lib,
   fetchFromGitHub,
+  bashNonInteractive,
   makeWrapper,
   socat,
   stdenv,
@@ -20,7 +21,10 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = [ makeWrapper ];
 
-  buildInputs = [ socat ];
+  buildInputs = [
+    bashNonInteractive # Shebang of bin/mpvc
+    socat
+  ];
 
   outputs = [
     "out"

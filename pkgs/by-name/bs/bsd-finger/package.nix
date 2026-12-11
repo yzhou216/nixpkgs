@@ -29,6 +29,8 @@ stdenv.mkDerivation (finalAttrs: {
     url = "http://ftp.de.debian.org/debian/pool/main/b/bsd-finger/bsd-finger_${finalAttrs.version}.orig.tar.bz2";
     hash = "sha256-KLNNYF0j6mh9eeD8SMA1q+gPiNnBVH56pGeW0QgcA2M=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   patches =
     let

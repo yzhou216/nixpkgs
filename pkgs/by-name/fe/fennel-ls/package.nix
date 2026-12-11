@@ -21,12 +21,17 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-RIkwL/nF0LwQZOXlUidyQVfRWuFBO5TobNTZrUFuJ64=";
   };
   buildInputs = [
-    lua
+    lua # Shebang of the installed fennel-ls script
     luaPackages.fennel
   ];
-  nativeBuildInputs = [ pandoc ];
+  nativeBuildInputs = [
+    pandoc
+    lua # runs the vendored ./fennel in buildPhase
+  ];
   makeFlags = [ "PREFIX=$(out)" ];
   installFlags = [ "PREFIX=$(out)" ];
+
+  strictDeps = true;
 
   meta = {
     description = "Language server for intelligent editing of the Fennel Programming Language";

@@ -28,6 +28,7 @@ buildGoModule (finalAttrs: {
   ];
 
   vendorHash = "sha256-sDGPHvhP2jZKMRtH15PjmmybrIqAATk3T1QMUY1v8ck=";
+  __structuredAttrs = true;
 
   subPackages = [ "cmd/cli/kubectl-kyverno" ];
 

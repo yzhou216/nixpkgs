@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   php,
   which,
   makeWrapper,
@@ -19,7 +20,12 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-HyCS1TbAoxk+/FPkpQ887mXA7xp40x5UBPHGY//3t/Q=";
   };
 
-  buildInputs = [ php ];
+  strictDeps = true;
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of phoronix-test-suite and its bundled scripts
+    php
+  ];
   nativeBuildInputs = [
     which
     makeWrapper

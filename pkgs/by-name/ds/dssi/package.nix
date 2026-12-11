@@ -49,6 +49,7 @@ stdenv.mkDerivation (finalAttrs: {
     xorgproto
     libice
   ];
+  strictDeps = true;
 
   meta = {
     description = "Plugin SDK for virtual instruments";

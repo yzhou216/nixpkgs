@@ -33,6 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
     netsurf-buildsystem
     libparserutils
   ];
+  strictDeps = true;
 
   propagatedBuildInputs = [
     libhubbub

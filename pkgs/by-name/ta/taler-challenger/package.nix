@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchgit,
   autoreconfHook,
   libgcrypt,
@@ -53,6 +54,8 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    # for the shebangs of the bin/challenger-send-*.sh scripts
+    bashNonInteractive
     curl
     gnunet
     jansson

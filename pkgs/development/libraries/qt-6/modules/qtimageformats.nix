@@ -16,4 +16,7 @@ qtModule {
     libmng
     libtiff
   ];
+  strictDeps = true;
+  __structuredAttrs = true;
+
 }

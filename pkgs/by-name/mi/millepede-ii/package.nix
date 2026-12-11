@@ -4,6 +4,7 @@
   fetchFromGitLab,
   gfortran,
   zlib,
+  python3,
   gitUpdater,
 }:
 
@@ -20,7 +21,11 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   nativeBuildInputs = [ gfortran ];
-  buildInputs = [ zlib ];
+  buildInputs = [
+    # Shebang of bin/readMilleBinary
+    python3
+    zlib
+  ];
 
   makeFlags = [ "PREFIX=$(out)" ];
 

@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   callPackage,
   fetchFromGitHub,
   cmake,
@@ -67,6 +68,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of share/xrootd/utils/cms_monPerf and share/xrootd/utils/xrdcp-tpc.sh
     curl
     libkrb5
     libuuid

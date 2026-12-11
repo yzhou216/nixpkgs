@@ -91,11 +91,19 @@ stdenv.mkDerivation (finalAttrs: {
     libmpg123.dev
   ]
   ++ lib.optional stdenv.hostPlatform.isLinux alsa-lib
+  # Wayland QPA plugin: wrapQtAppsHook does not pick it up from qtbase
+  # propagation under strictDeps
+  ++ lib.optional stdenv.hostPlatform.isLinux qt5.qtwayland
+  # find_package(ECM) only searches host inputs under strictDeps; without it
+  # the Wayland pointer and keyboard support is left out
+  ++ lib.optional enableWayland kdePackages.extra-cmake-modules
   ++ lib.optional enableWayland wayland
   ++ lib.optionals enableVncRenderer [
     libvncserver
     libgcrypt
   ];
+
+  strictDeps = true;
 
   cmakeFlags =
     lib.optional stdenv.hostPlatform.isDarwin "-DCMAKE_MACOSX_BUNDLE=OFF"

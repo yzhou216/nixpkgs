@@ -56,6 +56,8 @@ maven.buildMavenPackage rec {
     makeWrapper
     copyDesktopItems
   ];
+  strictDeps = true;
+
   # https://github.com/marvk/vatprism/pull/141
   patches = [ ./0001-Fix-build-on-JDK-21.patch ];
 

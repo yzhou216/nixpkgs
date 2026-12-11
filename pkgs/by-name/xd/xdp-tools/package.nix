@@ -2,6 +2,7 @@
   lib,
   stdenv,
   buildPackages,
+  bashNonInteractive,
   fetchFromGitHub,
   fetchpatch,
   libbpf,
@@ -40,7 +41,10 @@ stdenv.mkDerivation (finalAttrs: {
     "lib"
   ];
 
+  strictDeps = true;
+
   buildInputs = [
+    bashNonInteractive # Shebangs of the test scripts in share/xdp-tools
     libbpf
     elfutils
     libpcap

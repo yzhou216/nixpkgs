@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitLab,
+  bashNonInteractive,
   btrfs-progs,
   cmake,
   coreutils,
@@ -25,6 +26,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-dug56EbUp2Bn84MFSDN3+EWPm+e9CZm//BFNqLA65xE=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     git
@@ -34,6 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of btrfs-assistant and btrfs-assistant-launcher
     btrfs-progs
     coreutils
     qt6.qtbase

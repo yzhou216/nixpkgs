@@ -74,6 +74,7 @@ stdenv.mkDerivation (finalAttrs: {
     xz # liblzma
     zstd
   ];
+  strictDeps = true;
 
   enableParallelBuilding = true;
 

@@ -40,7 +40,6 @@ stdenv.mkDerivation (finalAttrs: {
     flex
     python3
     llvmPackages.libllvm.dev
-    onetbb
   ];
 
   buildInputs = with llvmPackages; [
@@ -48,7 +47,10 @@ stdenv.mkDerivation (finalAttrs: {
     libclang
     openmp
     ncurses
+    onetbb # the CPU runtime library links TBB
   ];
+
+  strictDeps = true;
 
   postPatch =
     # Workaround for LLVM version mismatch: the build uses libcxx 19 (from darwin

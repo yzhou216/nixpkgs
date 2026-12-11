@@ -59,6 +59,8 @@ stdenv.mkDerivation (finalAttrs: {
     NIX_CFLAGS_COMPILE = "-I${lib.getDev SDL2}/include/SDL2";
   };
 
+  strictDeps = true;
+
   preBuild = lib.optionalString (client && stdenv.hostPlatform.isDarwin) ''
     substituteInPlace source/src/Makefile \
       --replace-fail '-lX11' ''' \
@@ -72,7 +74,8 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   makeFlags = [
-    "-C source/src"
+    "-C"
+    "source/src"
     "CXX=${stdenv.cc.targetPrefix}c++"
   ]
   ++ lib.optionals server [ "server" ]

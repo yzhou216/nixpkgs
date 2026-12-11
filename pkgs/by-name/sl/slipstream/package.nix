@@ -23,6 +23,7 @@ maven.buildMavenPackage rec {
   mvnHash = "sha256-JMbmteiSN2vTd+d9l0T47vl8MnHdAk8m08V1WFOGJfA=";
 
   nativeBuildInputs = [ makeWrapper ];
+  strictDeps = true;
 
   installPhase = ''
     runHook preInstall

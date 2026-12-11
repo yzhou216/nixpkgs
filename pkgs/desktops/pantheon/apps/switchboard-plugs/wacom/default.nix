@@ -51,6 +51,7 @@ stdenv.mkDerivation rec {
     libx11
     libxi
   ];
+  strictDeps = true;
 
   passthru = {
     updateScript = nix-update-script { };

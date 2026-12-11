@@ -26,6 +26,7 @@ stdenv.mkDerivation (finalAttrs: {
     "format"
   ];
   nativeBuildInputs = [ kmod ] ++ kernel.moduleBuildDependencies;
+  strictDeps = true;
 
   postPatch = ''
     cp '${./Makefile}' Makefile

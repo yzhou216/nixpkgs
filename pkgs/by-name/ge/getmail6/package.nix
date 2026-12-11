@@ -1,4 +1,5 @@
 {
+  bashNonInteractive,
   lib,
   python3,
   fetchFromGitHub,
@@ -20,6 +21,10 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
 
   build-system = with python3.pkgs; [
     setuptools
+  ];
+
+  buildInputs = [
+    bashNonInteractive # Shebang of bin/getmails
   ];
 
   nativeInstallCheckInputs = [

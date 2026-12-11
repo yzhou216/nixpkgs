@@ -23,7 +23,6 @@ let
     isString
     optional
     optionalAttrs
-    optionals
     optionalString
     pred
     remove
@@ -196,12 +195,15 @@ stdenv.mkDerivation (
 
       nativeBuildInputs =
         args.overrideNativeBuildInputs or (
-          [ which ]
-          ++ optional useDune dune
-          ++ optionals (useDune || mlPlugin) [
-            rocq-core.ocamlPackages.ocaml
+          [
+            which
+            # Compiler on PATH and its setup hook for ROCQPATH (COQPATH for coq)
+            rocq-core
+            # Setup hook for OCAMLPATH, where rocq finds the plugins of dependencies
             rocq-core.ocamlPackages.findlib
           ]
+          ++ optional useDune dune
+          ++ optional (useDune || mlPlugin) rocq-core.ocamlPackages.ocaml
           ++ (args.nativeBuildInputs or [ ])
           ++ extraNativeBuildInputs
         );

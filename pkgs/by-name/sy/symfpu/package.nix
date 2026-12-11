@@ -28,6 +28,7 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   nativeBuildInputs = [ copyPkgconfigItems ];
+  strictDeps = true;
 
   pkgconfigItems = [
     (makePkgconfigItem {

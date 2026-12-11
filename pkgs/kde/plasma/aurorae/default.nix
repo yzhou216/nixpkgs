@@ -1,4 +1,5 @@
 {
+  bashNonInteractive,
   mkKdeDerivation,
   qttools,
 }:
@@ -10,5 +11,8 @@ mkKdeDerivation {
     ./0001-follow-symlinks.patch
   ];
 
-  extraBuildInputs = [ qttools ];
+  extraBuildInputs = [
+    bashNonInteractive # Shebang of libexec/plasma-apply-aurorae
+    qttools
+  ];
 }

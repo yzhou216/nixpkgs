@@ -49,6 +49,9 @@ stdenv.mkDerivation (finalAttrs: {
     ++ [
       libsForQt5.qtbase
       zstd
+      # Wayland QPA plugin: wrapQtAppsHook does not pick it up from qtbase
+      # propagation under strictDeps
+      libsForQt5.qtwayland
     ];
 
   cargoDeps = rustPlatform.fetchCargoVendor {

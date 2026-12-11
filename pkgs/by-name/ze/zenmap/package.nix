@@ -1,4 +1,5 @@
 {
+  bashNonInteractive,
   gobject-introspection,
   gtk3,
   lib,
@@ -25,6 +26,7 @@ python3Packages.buildPythonApplication {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of bin/su-to-zenmap.sh
     nmap
     gtk3
     xterm

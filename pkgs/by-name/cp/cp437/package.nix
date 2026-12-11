@@ -19,6 +19,7 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
     libiconv
   ];
+  strictDeps = true;
 
   makeFlags = [
     "CC=${stdenv.cc.targetPrefix}cc"

@@ -19,6 +19,7 @@ buildGo127Module (finalAttrs: {
   vendorHash = "sha256-eQ2vAUWFPoe6YX+gZ0cs0CJP88b3IQmSZKMZ6A58GWk=";
 
   nativeBuildInputs = [ gitMinimal ];
+  strictDeps = true;
 
   subPackages = [ "bin/memogram" ];
 

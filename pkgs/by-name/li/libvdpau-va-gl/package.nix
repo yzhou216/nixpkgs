@@ -42,6 +42,7 @@ stdenv.mkDerivation {
     libva
     libGLU
   ];
+  strictDeps = true;
 
   doCheck = false; # fails. needs DRI access
 

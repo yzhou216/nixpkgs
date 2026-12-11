@@ -34,6 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     xercesc
   ];
+  strictDeps = true;
 
   meta = {
     description = "XQuery and XPath 2 library and command line utility written in C++, implemented on top of the Xerces-C library";

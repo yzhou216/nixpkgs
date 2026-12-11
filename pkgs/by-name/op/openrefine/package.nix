@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   buildNpmPackage,
+  bashNonInteractive,
   curl,
   jdk,
   jq,
@@ -66,6 +67,10 @@ maven.buildMavenPackage rec {
   };
 
   nativeBuildInputs = [ makeWrapper ];
+
+  buildInputs = [
+    bashNonInteractive # Shebang of bin/refine
+  ];
 
   doCheck = false;
 

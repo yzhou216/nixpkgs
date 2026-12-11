@@ -1,4 +1,5 @@
 {
+  bashNonInteractive,
   coreutils,
   fetchFromGitHub,
   file,
@@ -17,11 +18,15 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "mblaze";
   version = "1.4";
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     installShellFiles
     makeWrapper
   ];
   buildInputs = [
+    bashNonInteractive # Shebangs of mcom, mless and the other sh scripts
+    gawk # Shebang of mcolor
     libiconv
     ruby
   ];

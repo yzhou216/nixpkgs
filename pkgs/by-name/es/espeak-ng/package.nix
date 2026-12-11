@@ -92,6 +92,8 @@ stdenv.mkDerivation rec {
     ln -s ${ucd-tools}/libucd.a src/ucd-tools/libucd.a
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoconf
     automake
@@ -125,6 +127,10 @@ stdenv.mkDerivation rec {
   # Point CMake to the native build’s binary dir when cross compiling
   ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
     "-DNativeBuild_DIR=${buildPackages.espeak-ng}/bin/"
+  ]
+  # Enables mbrola support, find_program does not search buildInputs
+  ++ lib.optionals mbrolaSupport [
+    (lib.cmakeFeature "MBROLA_BIN" (lib.getExe' mbrola "mbrola"))
   ];
 
   postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''

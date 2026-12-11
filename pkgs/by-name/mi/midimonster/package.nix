@@ -18,7 +18,11 @@ stdenv.mkDerivation {
   pname = "midimonster";
   version = "0.6.0";
 
-  nativeBuildInputs = [ pkg-config ];
+  strictDeps = true;
+  nativeBuildInputs = [
+    pkg-config
+    python3 # python3-config
+  ];
   buildInputs = [
     gnumake
     gcc

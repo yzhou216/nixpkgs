@@ -2,6 +2,7 @@
   lib,
   fetchFromGitLab,
   stdenvNoCC,
+  bashNonInteractive,
   nix-update-script,
   installShellFiles,
   makeWrapper,
@@ -28,6 +29,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of bin/.jetring-accept-wrapped, bin/.jetring-build-wrapped, bin/.jetring-explode-wrapped, bin/.jetring-signindex-wrapped
     perl
   ];
 

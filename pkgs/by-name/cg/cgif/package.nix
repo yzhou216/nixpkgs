@@ -21,6 +21,7 @@ stdenv.mkDerivation (finalAttrs: {
     meson
     ninja
   ];
+  strictDeps = true;
 
   meta = {
     homepage = "https://github.com/dloebl/cgif";

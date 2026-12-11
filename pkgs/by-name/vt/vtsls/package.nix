@@ -1,6 +1,7 @@
 {
   stdenv,
   lib,
+  bashNonInteractive,
   fetchFromGitHub,
   nodejs-slim_26,
   gitMinimal,
@@ -27,6 +28,8 @@ stdenv.mkDerivation (finalAttrs: {
     fetchSubmodules = true;
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     nodejs-slim_26
     # patches are applied with git during build
@@ -36,7 +39,10 @@ stdenv.mkDerivation (finalAttrs: {
     pnpm'
   ];
 
-  buildInputs = [ nodejs-slim_26 ];
+  buildInputs = [
+    bashNonInteractive # Shebangs of the node_modules/.bin scripts
+    nodejs-slim_26
+  ];
 
   pnpmWorkspaces = [
     "@vtsls/language-server"

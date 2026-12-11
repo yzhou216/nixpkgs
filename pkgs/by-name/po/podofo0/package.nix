@@ -8,4 +8,6 @@ podofo.overrideAttrs (prevAttrs: {
     hash = "sha256-DlCKQYlsgTfnZACk6yTeoIiaOL5AtICcHjRd8jl0RkI=";
   };
   buildInputs = prevAttrs.buildInputs ++ [ libidn ];
+  strictDeps = true;
+
 })

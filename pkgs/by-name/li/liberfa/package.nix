@@ -10,6 +10,7 @@ stdenv.mkDerivation (finalAttrs: {
   version = "2.0.1";
 
   nativeBuildInputs = [ autoreconfHook ];
+  strictDeps = true;
 
   src = fetchFromGitHub {
     owner = "liberfa";

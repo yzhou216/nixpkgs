@@ -75,6 +75,7 @@ stdenv.mkDerivation (finalAttrs: {
     systemdLibs
     polkit # For polkit-gobject
   ];
+  strictDeps = true;
 
   mesonFlags = [
     "-Dconf_dir=/etc/gnome-remote-desktop"

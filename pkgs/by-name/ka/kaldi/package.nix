@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   openblas,
   blas,
   lapack,
@@ -51,9 +52,12 @@ stdenv.mkDerivation (finalAttrs: {
     "-DCMAKE_POLICY_VERSION_MINIMUM=3.10"
   ];
 
+  strictDeps = true;
+
   buildInputs = [
     openblas
     icu
+    bashNonInteractive # Shebangs of the scripts in share/kaldi/egs
   ];
 
   nativeBuildInputs = [

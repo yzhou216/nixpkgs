@@ -30,6 +30,7 @@ maven.buildMavenPackage {
     jdk
     copyDesktopItems
   ];
+  strictDeps = true;
 
   mvnParameters = "-DskipTests";
 

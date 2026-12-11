@@ -27,6 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     udev
   ];
+  strictDeps = true;
 
   propagatedBuildInputs = [ protobuf_21 ];
 

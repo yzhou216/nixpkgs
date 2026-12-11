@@ -29,6 +29,7 @@ maven.buildMavenPackage (finalAttrs: {
     maven
     makeBinaryWrapper
   ];
+  strictDeps = true;
 
   mvnParameters = lib.escapeShellArgs [ "-Passembly,no-validations" ];
 

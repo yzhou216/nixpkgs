@@ -33,6 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [ openssl ];
+  strictDeps = true;
 
   configureFlags = [ "CFLAGS=-std=gnu17" ];
 

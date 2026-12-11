@@ -24,6 +24,7 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [ luaPackages.fennel ];
 
   buildInputs = [ lua ];
+  strictDeps = true;
 
   makeFlags = [
     "PREFIX=$(out)"

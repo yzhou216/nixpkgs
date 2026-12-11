@@ -16,9 +16,10 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-1NmqG73sP25Uqf7DiSPgt7drONOg9ZkrtCS0tYVjSU0=";
   };
 
-  nativeBuildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
+  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
     argp-standalone
   ];
+  strictDeps = true;
 
   # Don't blow up on warnings; it makes upgrading the compiler difficult.
   postPatch = ''

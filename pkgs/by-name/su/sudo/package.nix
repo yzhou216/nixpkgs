@@ -92,6 +92,7 @@ stdenv.mkDerivation (finalAttrs: {
   depsBuildBuild = [ buildPackages.stdenv.cc ];
   nativeBuildInputs = [ groff ];
   buildInputs = lib.optionals (!stdenv.hostPlatform.isOpenBSD) [ pam ];
+  strictDeps = true;
 
   enableParallelBuilding = true;
 

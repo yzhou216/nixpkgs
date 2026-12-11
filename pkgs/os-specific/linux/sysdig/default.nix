@@ -26,6 +26,7 @@
   clang,
   libbpf,
   bpftools,
+  bashNonInteractive,
 }:
 
 let
@@ -62,12 +63,19 @@ stdenv.mkDerivation {
     hash = "sha256-MPiNfxGePtQvh3l9RA6Vg+glB9RiR3ia1vv06MAw9do=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     perl
     installShellFiles
     pkg-config
-  ];
+    protobuf # protoc
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isLinux [
+    bpftools
+  ]
+  ++ lib.optionals (kernel != null) kernel.moduleBuildDependencies;
   buildInputs = [
     luajit
     ncurses
@@ -85,13 +93,12 @@ stdenv.mkDerivation {
     uthash
   ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [
-    bpftools
+    bashNonInteractive # Shebang of scap-driver-loader
     elfutils
     libbpf
     clang
     gcc
-  ]
-  ++ lib.optionals (kernel != null) kernel.moduleBuildDependencies;
+  ];
 
   hardeningDisable = [
     "pic"
@@ -134,6 +141,8 @@ stdenv.mkDerivation {
     "-DUTHASH_INCLUDE=${uthash}/include"
     (lib.cmakeBool "USE_BUNDLED_FALCOSECURITY_LIBS" true)
   ]
+  # Compiler of the modern BPF probe; clang in nativeBuildInputs would replace gcc as CC
+  ++ lib.optional stdenv.hostPlatform.isLinux "-DMODERN_CLANG_EXE=${lib.getExe' clang "clang"}"
   ++ lib.optional (kernel == null) "-DBUILD_DRIVER=OFF";
 
   env.NIX_CFLAGS_COMPILE =

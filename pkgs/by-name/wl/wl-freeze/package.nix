@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchFromGitHub,
   makeWrapper,
   installShellFiles,
@@ -32,6 +33,10 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [
     makeWrapper
     installShellFiles
+  ];
+
+  buildInputs = [
+    bashNonInteractive # Shebang of bin/wl-freeze
   ];
 
   installPhase = ''

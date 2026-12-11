@@ -117,6 +117,8 @@ stdenv.mkDerivation (finalAttrs: {
     substituteInPlace phobos/std/socket.d --replace-fail "foreach (name; names)" "names = []; foreach (name; names)"
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     makeWrapper
     which
@@ -151,13 +153,16 @@ stdenv.mkDerivation (finalAttrs: {
     export buildJobs=$NIX_BUILD_CORES
     [ -z "$enableParallelBuilding" ] && buildJobs=1
 
-    ${dmdBin}/rdmd dmd/compiler/src/build.d -j$buildJobs $buildFlags \
+    local flagsArray=()
+    concatTo flagsArray buildFlags
+
+    ${dmdBin}/rdmd dmd/compiler/src/build.d -j$buildJobs "''${flagsArray[@]}" \
       HOST_DMD=${dmdBin}/dmd
-    make -C dmd/druntime -j$buildJobs DMD=${pathToDmd} $buildFlags
+    make -C dmd/druntime -j$buildJobs DMD=${pathToDmd} "''${flagsArray[@]}"
     echo ${tzdata}/share/zoneinfo/ > TZDatabaseDirFile
     echo ${lib.getLib curl}/lib/libcurl${stdenv.hostPlatform.extensions.sharedLibrary} \
       > LibcurlPathFile
-    make -C phobos -j$buildJobs $buildFlags \
+    make -C phobos -j$buildJobs "''${flagsArray[@]}" \
       DMD=${pathToDmd} DFLAGS="-version=TZDatabaseDir -version=LibcurlPath -J$PWD"
 
     runHook postBuild

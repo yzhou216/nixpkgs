@@ -1,5 +1,6 @@
 {
   bash,
+  bashNonInteractive,
   coreutils,
   fetchFromGitHub,
   git,
@@ -22,7 +23,12 @@ stdenv.mkDerivation {
 
   dontBuild = false;
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
+
+  # Shebang of ds
+  buildInputs = [ bashNonInteractive ];
 
   installPhase = ''
     install -Dm755 main.sh $out/bin/ds

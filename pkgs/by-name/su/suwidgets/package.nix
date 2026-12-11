@@ -36,6 +36,7 @@ stdenv.mkDerivation {
     sigutils
     fftwSinglePrec
   ];
+  strictDeps = true;
 
   qmakeFlags = [
     "SuWidgetsLib.pro"

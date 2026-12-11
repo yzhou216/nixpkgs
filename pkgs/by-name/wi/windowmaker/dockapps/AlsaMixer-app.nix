@@ -26,6 +26,7 @@ stdenv.mkDerivation (finalAttrs: {
     libxpm
     libxext
   ];
+  strictDeps = true;
 
   hardeningDisable = [ "fortify" ];
 

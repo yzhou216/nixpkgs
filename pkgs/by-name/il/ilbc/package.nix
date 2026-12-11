@@ -18,6 +18,7 @@ stdenv.mkDerivation rec {
   };
 
   nativeBuildInputs = [ cmake ];
+  strictDeps = true;
 
   unpackPhase = ''
     mkdir -v ${pname}

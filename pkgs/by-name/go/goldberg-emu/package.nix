@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitLab,
   cmake,
+  bashNonInteractive,
   protobuf_21,
 }:
 let
@@ -27,8 +28,12 @@ stdenv.mkDerivation (finalAttrs: {
     sed -e '1i #include <string>' -i dll/settings.h
   '';
 
+  strictDeps = true;
   nativeBuildInputs = [ cmake ];
-  buildInputs = [ protobuf ];
+  buildInputs = [
+    bashNonInteractive # Shebang of find_interfaces.sh
+    protobuf
+  ];
 
   cmakeFlags = [
     "-DCMAKE_INSTALL_PREFIX=${placeholder "out"}/share/goldberg"

@@ -61,7 +61,15 @@
       }
     ] null;
 
-  nativeBuildInputs = [ makeWrapper ];
+  strictDeps = true;
+
+  nativeBuildInputs = [
+    makeWrapper
+    coq.ocamlPackages.menhir # run by dune during the build
+  ];
+
+  # dune looks up the findlib library required by rocq-runtime in OCAMLPATH
+  buildInputs = [ coq.ocamlPackages.findlib ];
 
   installPhase = ''
     runHook preInstall

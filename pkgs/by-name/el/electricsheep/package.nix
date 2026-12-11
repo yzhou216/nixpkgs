@@ -4,6 +4,7 @@
   fetchFromGitHub,
   fetchpatch,
   autoreconfHook,
+  bashNonInteractive,
   wxwidgets_3_2,
   ffmpeg_7,
   lua5_1,
@@ -42,12 +43,15 @@ stdenv.mkDerivation {
     })
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     pkg-config
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of electricsheep-saver
     wxwidgets_3_2
     ffmpeg_7
     lua5_1
@@ -71,6 +75,9 @@ stdenv.mkDerivation {
 
   configureFlags = [
     "CPPFLAGS=-I${glee}/include/GL"
+    "ac_cv_path_WX_CONFIG=${lib.getExe' (lib.getDev wxwidgets_3_2) "wx-config"}"
+    # Only checked for existence
+    "ac_cv_path_FLAM3_ANIMATE=${lib.getExe' flam3 "flam3-animate"}"
   ];
 
   makeFlags = [

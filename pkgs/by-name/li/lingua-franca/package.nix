@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchzip,
+  bashNonInteractive,
   jdk17_headless,
 }:
 
@@ -14,7 +15,12 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-LrAm77iPUlqVfRdYy2bZ4mim7DHIr5JxPdbrgxokGvc=";
   };
 
-  buildInputs = [ jdk17_headless ];
+  strictDeps = true;
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of launch.sh and build.sh
+    jdk17_headless
+  ];
 
   env._JAVA_HOME = "${jdk17_headless}/";
 

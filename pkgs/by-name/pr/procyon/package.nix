@@ -54,6 +54,7 @@ stdenv.mkDerivation rec {
     gradle
     makeShellWrapper
   ];
+  strictDeps = true;
 
   installPhase = ''
     mkdir -p $out/bin $out/share/procyon

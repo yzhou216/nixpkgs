@@ -27,6 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
     bluez
     libusb-compat-0_1
   ];
+  strictDeps = true;
 
   doInstallCheck = true;
 

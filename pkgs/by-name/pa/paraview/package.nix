@@ -55,7 +55,11 @@ stdenv.mkDerivation (finalAttrs: {
     ninja
     qt6Packages.wrapQtAppsHook
     vtk-full.vtkPackages.python3Packages.pythonRecompileBytecodeHook
+    # CMake needs the interpreter for PARAVIEW_USE_PYTHON
+    vtk-full.vtkPackages.python3Packages.python
   ];
+
+  strictDeps = true;
 
   # propagation required by paraview-config.cmake
   propagatedBuildInputs = [

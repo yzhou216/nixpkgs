@@ -1,4 +1,5 @@
 {
+  bashNonInteractive,
   fetchzip,
   lib,
   stdenvNoCC,
@@ -51,12 +52,17 @@ stdenvNoCC.mkDerivation {
     hash = hashes.${arch};
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     copyDesktopItems
     imagemagick
   ];
 
-  buildInputs = [ jre ];
+  buildInputs = [
+    jre
+    bashNonInteractive # Shebangs of yourkit-java-profiler and samples/*/run.sh
+  ];
 
   desktopItems = [ desktopItem ];
 

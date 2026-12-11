@@ -2,6 +2,7 @@
   lib,
   python3Packages,
   fetchPypi,
+  bashNonInteractive,
 }:
 
 python3Packages.buildPythonApplication (finalAttrs: {
@@ -25,6 +26,10 @@ python3Packages.buildPythonApplication (finalAttrs: {
     boto3
     jinja2
     distro
+  ];
+
+  buildInputs = [
+    bashNonInteractive # Shebang of bin/alienv
   ];
 
   postPatch = ''

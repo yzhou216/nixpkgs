@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   jre,
   makeWrapper,
 }:
@@ -37,10 +38,15 @@ stdenv.mkDerivation rec {
       sha256 = getHash getArch;
     };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     jre
     makeWrapper
   ];
+
+  # Shebangs of run_konan and the other bin scripts
+  buildInputs = [ bashNonInteractive ];
 
   installPhase = ''
     runHook preInstall

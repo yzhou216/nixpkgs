@@ -79,6 +79,8 @@ mkDerivation (finalAttrs: {
     python.pkgs.numpy
     python.pkgs.pybind11
   ];
+  strictDeps = true;
+
   cmakeFlags = [
     (lib.cmakeBool "ENABLE_PYTHON" (gnuradio.hasFeature "python-support"))
   ]

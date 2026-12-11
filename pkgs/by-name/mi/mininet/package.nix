@@ -59,9 +59,13 @@ stdenv.mkDerivation (finalAttrs: {
   makeFlags = [ "PREFIX=$(out)" ];
 
   pythonPath = [ python3.pkgs.setuptools ];
+
+  strictDeps = true;
+
   nativeBuildInputs = [
     help2man
     makeWrapper
+    pyEnv # Runs bin/mn for the mnexec version and help2man
     python3.pkgs.wrapPython
   ];
 

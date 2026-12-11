@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitLab,
+  bashNonInteractive,
   cmake,
   cryptopp,
   protobuf,
@@ -18,9 +19,12 @@ stdenv.mkDerivation {
     hash = "sha256-JR2Qu4EtTMObM/BvxQS5WwGFqWj9g0bqOpKt4y5UNaM=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ cmake ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of termux_add_backups.sh
     protobuf
     cryptopp
   ];

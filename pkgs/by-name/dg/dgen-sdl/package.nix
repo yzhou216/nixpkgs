@@ -15,12 +15,15 @@ stdenv.mkDerivation rec {
     hash = "sha256-meLAYBfCKHPHf4gYbrzAmGckTrbgQsdjuwlLArje9h4=";
   };
 
+  strictDeps = true;
+
   buildInputs = [
     SDL
     libarchive
   ];
 
   configureFlags = [
+    "SDL_CONFIG=${lib.getExe' (lib.getDev SDL) "sdl-config"}"
     (lib.enableFeature (!stdenv.hostPlatform.isDarwin) "sdltest")
     "--enable-debug-vdp"
     "--enable-debugger"

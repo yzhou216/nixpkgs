@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchFromGitHub,
   autoconf269,
   autoreconfHook,
@@ -17,6 +18,8 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "sysbench";
   version = "1.0.20";
 
+  strictDeps = true;
+
   # Build fails with autoconf 2.73
   nativeBuildInputs = [
     autoconf269
@@ -24,6 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
     pkg-config
   ];
   buildInputs = [
+    bashNonInteractive # Shebang of tests/test_run.sh
     libmysqlclient
     luajit
   ]

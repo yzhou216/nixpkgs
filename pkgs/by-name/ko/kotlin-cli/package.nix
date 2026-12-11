@@ -2,6 +2,7 @@
   lib,
   fetchurl,
   stdenv,
+  bashNonInteractive,
   jre,
   makeWrapper,
   nix-update-script,
@@ -19,6 +20,10 @@ stdenv.mkDerivation (finalAttrs: {
   sourceRoot = ".";
   dontBuild = true;
   nativeBuildInputs = [ makeWrapper ];
+
+  buildInputs = [
+    bashNonInteractive # Shebang of share/kotlin-cli/bin/launcher.sh
+  ];
 
   strictDeps = true;
   __structuredAttrs = true;

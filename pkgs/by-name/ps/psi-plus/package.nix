@@ -57,6 +57,8 @@ stdenv.mkDerivation rec {
     "-DUSE_QT6=ON"
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     qt6.qttools

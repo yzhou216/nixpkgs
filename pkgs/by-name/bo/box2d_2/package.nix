@@ -52,6 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
     libglut
     xorgproto
   ];
+  strictDeps = true;
 
   cmakeFlags = [
     (cmakeBool "BOX2D_BUILD_UNIT_TESTS" finalAttrs.finalPackage.doCheck)

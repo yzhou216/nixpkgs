@@ -39,19 +39,25 @@ stdenv.mkDerivation (finalAttrs: {
   };
   sourceRoot = "${finalAttrs.src.name}/projects/rocprim";
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     rocm-cmake
     clr
   ];
 
-  buildInputs =
-    lib.optionals buildTests [
-      gtest
-    ]
-    ++ lib.optionals buildBenchmarks [
-      gbenchmark
-    ];
+  buildInputs = [
+    # cmake package configs, found through CMAKE_PREFIX_PATH
+    rocm-cmake
+    clr
+  ]
+  ++ lib.optionals buildTests [
+    gtest
+  ]
+  ++ lib.optionals buildBenchmarks [
+    gbenchmark
+  ];
 
   cmakeFlags = [
     "-DHIP_CXX_COMPILER=amdclang++"

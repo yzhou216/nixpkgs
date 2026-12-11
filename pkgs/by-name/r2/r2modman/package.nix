@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   copyDesktopItems,
   dart-sass,
   electron,
@@ -45,6 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   __darwinAllowLocalNetworking = true;
 
+  strictDeps = true;
   nativeBuildInputs = [
     copyDesktopItems
     dart-sass
@@ -52,6 +54,10 @@ stdenv.mkDerivation (finalAttrs: {
     nodejs
     pnpm
     pnpmConfigHook
+  ];
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of the node_modules/.bin shims
   ];
 
   # Required, as the build process won't have network access. Uses the wrapped electron binary instead.

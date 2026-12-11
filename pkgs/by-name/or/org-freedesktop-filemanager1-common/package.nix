@@ -5,6 +5,7 @@
   meson,
   ninja,
   pkg-config,
+  bashNonInteractive,
   dbus,
   systemdLibs,
   nix-update-script,
@@ -21,6 +22,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-FCmNqz8JaP6XUaJOoWw5Lfls3ThdY+Yv2kRdk8XIRic=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     meson
     ninja
@@ -28,6 +31,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of the file manager wrapper scripts
     dbus
     systemdLibs
   ];

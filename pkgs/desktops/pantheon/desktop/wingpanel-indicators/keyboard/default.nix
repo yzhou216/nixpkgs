@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   nix-update-script,
+  gettext,
   pkg-config,
   meson,
   ninja,
@@ -35,7 +36,10 @@ stdenv.mkDerivation rec {
     })
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
+    gettext
     meson
     ninja
     libxml2
@@ -48,6 +52,7 @@ stdenv.mkDerivation rec {
     gtk3
     ibus
     libgee
+    libxml2 # Indicator links libxml2
     wingpanel
     xkeyboard-config
   ];

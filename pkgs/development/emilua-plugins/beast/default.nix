@@ -24,15 +24,17 @@ stdenv.mkDerivation (finalAttrs: {
 
   buildInputs = [
     emilua
-    asciidoctor
-    gperf
   ];
 
   nativeBuildInputs = [
     meson
     pkg-config
     ninja
+    asciidoctor # documentation
+    gperf # perfect hash generator
   ];
+
+  strictDeps = true;
 
   passthru.updateScript = gitUpdater { rev-prefix = "v"; };
 

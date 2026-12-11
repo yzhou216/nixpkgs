@@ -29,6 +29,10 @@ stdenv.mkDerivation rec {
   nativeBuildInputs = [
     pkg-config
     copyDesktopItems
+    python3 # layout.py and the asset generators
+    imagemagick # convert, in ion/src/simulator
+    gcc-arm-embedded
+    python3Packages.lz4
   ];
 
   buildInputs = [
@@ -36,11 +40,9 @@ stdenv.mkDerivation rec {
     libjpeg
     freetype
     libxext
-    python3
-    imagemagick
-    gcc-arm-embedded
-    python3Packages.lz4
   ];
+
+  strictDeps = true;
 
   makeFlags = [
     "PLATFORM=simulator"

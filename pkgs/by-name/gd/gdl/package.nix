@@ -31,6 +31,7 @@ stdenv.mkDerivation (finalAttrs: {
     libxml2
     gtk3
   ];
+  strictDeps = true;
 
   passthru = {
     updateScript = gnome.updateScript {

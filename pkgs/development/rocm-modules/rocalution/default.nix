@@ -44,14 +44,20 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-yPM26e8tGNpPScIriAPRb+6OZfdpX4PgE0E9bmc3FkU=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     rocm-cmake
     clr
     pkg-config
+    openmpi # FindMPI looks up mpicxx on PATH
   ];
 
   buildInputs = [
+    # cmake package configs, found through CMAKE_PREFIX_PATH
+    rocm-cmake
+    clr
     rocblas
     rocsparse
     rocprim

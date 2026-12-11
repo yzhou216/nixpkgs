@@ -18,9 +18,12 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-xosnYd55fUas3p90oWUCT5p5Y37iX2nTxkcgejYWmLE=";
   };
 
-  nativeBuildInputs = [ makeWrapper ];
+  strictDeps = true;
 
-  buildInputs = [ zip ];
+  nativeBuildInputs = [
+    makeWrapper
+    zip
+  ];
 
   buildPhase = ''
     runHook preBuild

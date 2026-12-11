@@ -23,6 +23,7 @@ stdenv.mkDerivation rec {
     pkg-config
   ];
   buildInputs = [ openssl ];
+  strictDeps = true;
 
   enableParallelBuilding = true;
 

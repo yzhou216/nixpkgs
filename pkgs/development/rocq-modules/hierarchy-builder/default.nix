@@ -50,6 +50,8 @@ let
     release."0.10.0".hash = "sha256:1a3vry9nzavrlrdlq3cys3f8kpq3bz447q8c4c7lh2qal61wb32h";
     releaseRev = v: "v${v}";
 
+    strictDeps = true;
+
     propagatedBuildInputs = [ rocq-elpi ];
 
     useCoqifVersion = v: v != null && v != "dev" && lib.versions.isLe "1.9.1" v;

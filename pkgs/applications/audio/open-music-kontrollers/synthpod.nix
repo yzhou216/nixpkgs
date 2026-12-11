@@ -34,8 +34,11 @@ callPackage ./generic.nix (
       sratom
       gtk2
       qt5.qtbase
-      qt5.wrapQtAppsHook
       libvterm-neovim
+    ];
+
+    additionalNativeBuildInputs = [
+      qt5.wrapQtAppsHook
       robodoc
       cmake
     ];

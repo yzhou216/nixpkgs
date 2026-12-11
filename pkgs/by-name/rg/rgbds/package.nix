@@ -23,6 +23,8 @@ stdenv.mkDerivation (finalAttrs: {
     pkg-config
   ];
   buildInputs = [ libpng ];
+  strictDeps = true;
+
   postPatch = ''
     patchShebangs --host src/bison.sh
   '';

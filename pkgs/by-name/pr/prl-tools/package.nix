@@ -1,6 +1,7 @@
 {
   autoPatchelfHook,
   bash,
+  bashNonInteractive,
   bbe,
   coreutils,
   cups,
@@ -53,6 +54,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-3sh18YutPqbpLgLNXIe5pr9gMGx2z6RnWe7/3RJq7Vc=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoPatchelfHook
     bbe
@@ -61,7 +64,10 @@ stdenv.mkDerivation (finalAttrs: {
     undmg
   ];
 
-  buildInputs = [ (lib.getLib stdenv.cc.cc) ];
+  buildInputs = [
+    (lib.getLib stdenv.cc.cc)
+    bashNonInteractive # Shebangs of mount.fuse.prl_fsd, prlfsmountd and prlbinfmtconfig
+  ];
 
   runtimeDependencies = [
     dbus.lib

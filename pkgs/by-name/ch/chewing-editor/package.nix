@@ -34,6 +34,9 @@ stdenv.mkDerivation (finalAttrs: {
     libchewing
     qt5.qtbase
     qt5.qttools
+    # Wayland QPA plugin: wrapQtAppsHook does not pick it up from qtbase
+    # propagation under strictDeps
+    qt5.qtwayland
   ];
 
   meta = {

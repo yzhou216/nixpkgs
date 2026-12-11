@@ -107,6 +107,7 @@ stdenv.mkDerivation rec {
     nspr
     thrift23
   ];
+  strictDeps = true;
 
   src = fetchFromGitHub {
     owner = "jetbrains";

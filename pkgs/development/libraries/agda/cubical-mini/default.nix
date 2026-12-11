@@ -4,6 +4,7 @@
   fetchFromGitHub,
   ghc,
   cabal-install,
+  agda,
 }:
 
 mkDerivation {
@@ -20,7 +21,12 @@ mkDerivation {
   nativeBuildInputs = [
     ghc
     cabal-install
+    # The GNUmakefile runs agda by name; the agda from buildInputs is not on
+    # PATH with strictDeps.
+    agda
   ];
+
+  strictDeps = true;
 
   # Makefile uses `cabal run` which tries to write its default config to $HOME and download package
   # lists. We need to create an empty config file to make cabal work offline.

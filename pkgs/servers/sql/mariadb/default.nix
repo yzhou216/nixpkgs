@@ -107,13 +107,10 @@ let
           pcre2
           openssl
           curl
+          libkrb5
         ]
         ++ lib.optionals stdenv.hostPlatform.isLinux (
-          [
-            libkrb5
-            systemd
-          ]
-          ++ (if (lib.versionOlder finalAttrs.version "10.6") then [ libaio ] else [ liburing ])
+          [ systemd ] ++ (if (lib.versionOlder finalAttrs.version "10.6") then [ libaio ] else [ liburing ])
         )
         ++ lib.optionals stdenv.hostPlatform.isDarwin [
           perl
@@ -175,6 +172,10 @@ let
           "-DWITH_SAFEMALLOC=OFF"
           "-DWITH_UNIT_TESTS=OFF"
           "-DEMBEDDED_LIBRARY=OFF"
+
+          # FindGSSAPI.cmake looks for krb5-config with find_program, which only searches the build
+          # platform's PATH under strictDeps, so point it at the host libkrb5 explicitly.
+          "-DKRB5_CONFIG=${lib.getExe' (lib.getDev libkrb5) "krb5-config"}"
         ]
         ++ lib.optionals stdenv.hostPlatform.isDarwin [
           # On Darwin without sandbox, CMake will find the system java and attempt to build with java support, but
@@ -186,11 +187,6 @@ let
         ++ lib.optionals (stdenv.hostPlatform.isDarwin && lib.versionAtLeast finalAttrs.version "10.6") [
           # workaround for https://jira.mariadb.org/browse/MDEV-29925
           "-Dhave_C__Wl___as_needed="
-        ]
-        ++ lib.optionals stdenv.hostPlatform.isLinux [
-          # FindGSSAPI.cmake looks for krb5-config with find_program, which only searches the build
-          # platform's PATH under strictDeps, so point it at the host libkrb5 explicitly.
-          "-DKRB5_CONFIG=${lib.getExe' (lib.getDev libkrb5) "krb5-config"}"
         ]
         ++ lib.optionals isCross [
           # revisit this if nixpkgs supports any architecture whose stack grows upwards

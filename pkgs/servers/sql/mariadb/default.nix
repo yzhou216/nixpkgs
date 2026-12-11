@@ -93,7 +93,11 @@ let
           cmake
           pkg-config
         ]
-        ++ lib.optional stdenv.hostPlatform.isDarwin fixDarwinDylibNames
+        ++ lib.optionals stdenv.hostPlatform.isDarwin [
+          # libmysqld merges its static archives with `libtool -static` (cmake/libutils.cmake)
+          cctools
+          fixDarwinDylibNames
+        ]
         ++ lib.optional (!stdenv.hostPlatform.isDarwin) makeWrapper;
 
         buildInputs = [
@@ -112,7 +116,6 @@ let
           ++ (if (lib.versionOlder finalAttrs.version "10.6") then [ libaio ] else [ liburing ])
         )
         ++ lib.optionals stdenv.hostPlatform.isDarwin [
-          cctools
           perl
           libedit
         ]

@@ -26,9 +26,10 @@ haskellPackages.mkDerivation {
   ];
   executableHaskellDepends = with haskellPackages; [ base ];
 
-  # Fix build on GHC >=9.8.1, where using partial functions was made an error with `-Werror`
+  # Fix build on GHC >=9.8.1, where using partial functions was made an error with `-Werror`,
+  # and on GHC >=9.12.1, which warns about the redundant `deriving Typeable`
   preBuild = ''
-    substituteInPlace lngen.cabal --replace-fail "-Werror" "-Werror -Wwarn=x-partial"
+    substituteInPlace lngen.cabal --replace-fail "-Werror" "-Werror -Wwarn=x-partial -Wwarn=deriving-typeable"
   '';
 
   homepage = "https://github.com/plclub/lngen";

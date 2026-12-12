@@ -55,6 +55,10 @@ buildPythonPackage (finalAttrs: {
 
   pythonImportsCheck = [ "pex" ];
 
+  # The project is named "pex", which python3Packages.pex already uses, so
+  # the metadata check cannot find it under the pname
+  dontCheckPythonMetadata = true;
+
   # Module has no tests
   doCheck = false;
 

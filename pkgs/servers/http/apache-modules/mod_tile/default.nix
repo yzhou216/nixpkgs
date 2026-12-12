@@ -36,6 +36,16 @@ stdenv.mkDerivation (finalAttrs: {
   strictDeps = true;
   __structuredAttrs = true;
 
+  # render_expired, render_list and render_old wait for as long as the
+  # system's load average is at least --max-load (default 16), which it often
+  # is on a busy builder, making their tests time out. Raise it in the tests.
+  postPatch = ''
+    substituteInPlace tests/CMakeLists.txt \
+      --replace-fail '$<TARGET_FILE:render_expired>' '$<TARGET_FILE:render_expired> --max-load 1000000' \
+      --replace-fail '$<TARGET_FILE:render_list>' '$<TARGET_FILE:render_list> --max-load 1000000' \
+      --replace-fail '$<TARGET_FILE:render_old>' '$<TARGET_FILE:render_old> --max-load 1000000'
+  '';
+
   nativeBuildInputs = [
     cmake
     pkg-config

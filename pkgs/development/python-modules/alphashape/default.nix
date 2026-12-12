@@ -51,7 +51,9 @@ buildPythonPackage (finalAttrs: {
     "test_given_a_four_point_polygon_with_no_alpha_return_input"
     "test_given_a_point_return_a_point"
   ]
-  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+  ++ lib.optionals (stdenv.hostPlatform.isDarwin || stdenv.hostPlatform.isAarch64) [
+    # AssertionError: the triangulation of the 3D point set differs from the
+    # hardcoded faces, due to floating point differences
     "test_3_dimensional_regression"
     "test_3_dimensional_regression_with_dynamic_alpha"
   ];

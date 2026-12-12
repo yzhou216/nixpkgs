@@ -75,7 +75,7 @@ To get the tarballs updated let's use an example `powerpc64le-unknown-linux-gnu`
    ```
 
    To validate cross-targets `binfmt` `NixOS` helper can be useful.
-   For `riscv64-unknown-linux-gnu` the `/etc/nixos/configuration.nix` entry would be `boot.binfmt.emulatedSystems = [ "riscv64-linux" ]`.
+   For `powerpc64le-unknown-linux-gnu` the `/etc/nixos/configuration.nix` entry would be `boot.binfmt.emulatedSystems = [ "powerpc64le-linux" ]`.
 
 3. Propose the commit as a PR to update bootstrap tarballs, tag people who can help you test the updated architecture and once reviewed tag `@NixOS/infra-build` to upload the tarballs.
 
@@ -118,7 +118,7 @@ There are two types of bootstrap files:
   * `mips64el-unknown-linux-gnuabin32.nix`
   * `mipsel-unknown-linux-gnu.nix`
   * `powerpc64le-unknown-linux-gnu.nix`
-  * `riscv64-unknown-linux-gnu.nix`
+  * `s390x-unknown-linux-gnu.nix`
 
   These are usually Tier 2 and lower targets.
 

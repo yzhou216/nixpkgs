@@ -36,6 +36,10 @@ buildPythonPackage.override { inherit (torch) stdenv; } (finalAttrs: {
       --replace-fail \
         '-m pip install .' \
         '-m pip install --no-index --no-build-isolation --no-deps --prefix=$ENV{out} .'
+
+    # The PyTorch headers require C++20
+    substituteInPlace python/setup.py \
+      --replace-fail "'-std=c++17'" "'-std=c++20'"
   '';
 
   cmakeFlags = [

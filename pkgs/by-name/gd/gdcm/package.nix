@@ -28,6 +28,16 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-cRMou+b+kA++ZFEKK1aX6ihfs9HH6iHU0NPbaDzrZoo=";
   };
 
+  # SWIG 4.5 no longer defines the Python 2 compatibility macros used by these
+  # typemaps.  Set the attribute only for the Python build, so that the plain
+  # library and its dependents do not rebuild.
+  ${if enablePython then "postPatch" else null} = ''
+    substituteInPlace Wrapping/Python/gdcmswig.i \
+      --replace-fail PyString_AsString PyBytes_AsString \
+      --replace-fail PyString_Size PyBytes_Size \
+      --replace-fail PyInt_FromLong PyLong_FromLong
+  '';
+
   cmakeFlags = [
     "-DGDCM_BUILD_APPLICATIONS=ON"
     "-DGDCM_BUILD_SHARED_LIBS=ON"

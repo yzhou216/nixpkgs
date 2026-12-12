@@ -3,6 +3,7 @@
   stdenv,
   buildPythonPackage,
   fetchFromGitHub,
+  fetchpatch,
 
   # build-system
   setuptools,
@@ -36,6 +37,21 @@ buildPythonPackage rec {
     tag = version;
     hash = "sha256-tV2i0o6D/Cz0ePYgJN+c4VgMkhVhO/2xhPX8vsasFPs=";
   };
+
+  patches = [
+    # On non-x86_64 Linux, dependencies are found with patchelf, which
+    # resolved symlinks and so lost the DT_NEEDED names: frozen programs
+    # failed to load e.g. libz.so.1 on aarch64-linux.
+    (fetchpatch {
+      name = "fix-dependency-parser-using-patchelf.patch";
+      url = "https://github.com/marcelotduarte/cx_Freeze/commit/1d155969035d6580539fb4e8beed80df1e054151.patch";
+      includes = [
+        "cx_Freeze/dep_parser.py"
+        "cx_Freeze/freezer.py"
+      ];
+      hash = lib.fakeHash;
+    })
+  ];
 
   postPatch = ''
     substituteInPlace pyproject.toml \

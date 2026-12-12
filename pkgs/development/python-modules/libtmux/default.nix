@@ -61,6 +61,20 @@ buildPythonPackage (finalAttrs: {
     "test_capture_pane_end"
     # IndexError: list index out of range
     "test_new_window_with_environment"
+    # Reads the pane back with capture-pane, which comes back empty as above
+    "test_send_keys"
+    # SocketPathTooLong: the socket under the build directory's tmp_path is
+    # longer than the 104 bytes that Darwin allows
+    "test_long_symlinked_tmpdir_is_measured_after_resolving"
+    "test_server_context_manager_spares_the_default_socket"
+    "test_server_sessions_missing_socket_returns_empty"
+    # Expects /tmp/tmux-*, but resolving gives /private/tmp/tmux-*
+    "test_unusable_tmux_tmpdir_falls_back_to_tmp"
+    # The stand-in tmux, a Python script, does not start and write its PID
+    # within the 0.2 s command timeout
+    "test_tmux_cmd_timeout_kills_and_reaps_hanging_binary"
+    "test_wedged_server_raises_command_timeout_instead_of_empty"
+    "test_wedged_server_is_alive_returns_false_quietly"
   ];
 
   pythonImportsCheck = [ "libtmux" ];

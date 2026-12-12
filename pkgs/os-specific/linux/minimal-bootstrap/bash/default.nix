@@ -124,6 +124,13 @@ bootBash.runCommand "${pname}-${version}"
       --disable-dependency-tracking \
       --without-bash-malloc
 
+    # The build probes the pipe capacity with builtins/psize.sh and falls back
+    # to 512 when the probe prints nothing, which depends on timing.  Use the
+    # capacity of a Linux pipe with 4 KiB pages, 16 pages.  The empty psize.aux
+    # keeps make from running the probe, since pipesize.h is newer than it.
+    touch builtins/psize.aux
+    echo '#define PIPESIZE 65536' > builtins/pipesize.h
+
     # Build
     make -j $NIX_BUILD_CORES SHELL=bash
 

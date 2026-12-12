@@ -68,6 +68,13 @@ stdenv.mkDerivation rec {
     done
 
     substituteInPlace $(pwd)/../${usr_prefix}/bin/mlton --replace '/${usr_prefix}/lib/mlton' $(pwd)/../${usr_prefix}/lib/mlton
+
+    # GCC links position-independent executables by default, but MLton 20130715
+    # predates its support for them: the runtime of the binary distribution and
+    # the code it generates are not position independent.
+    for f in bin/mlton-script ../${usr_prefix}/bin/mlton; do
+      substituteInPlace $f --replace-fail "-link-opt '-lm -lgmp'" "-link-opt '-lm -lgmp' -link-opt -no-pie"
+    done
   ''
   + lib.optionalString stdenv.cc.isClang ''
     sed -i "s_	patch -s -p0 <gdtoa.hide-public-fns.patch_	patch -s -p0 <gdtoa.hide-public-fns.patch\n\tsed -i 's|printf(emptyfmt|printf(\"\"|g' ./gdtoa/arithchk.c_" ./runtime/Makefile

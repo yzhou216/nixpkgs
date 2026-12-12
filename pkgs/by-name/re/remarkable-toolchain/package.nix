@@ -28,6 +28,10 @@ stdenv.mkDerivation (finalAttrs: {
   dontUnpack = true;
   dontBuild = true;
 
+  # The target sysroot has symlinks to files of the device that the SDK does
+  # not ship, such as run/lock and etc/environment.
+  dontCheckForBrokenSymlinks = true;
+
   installPhase = ''
     mkdir -p $out
     ENVCLEANED=1 $src -y -d $out

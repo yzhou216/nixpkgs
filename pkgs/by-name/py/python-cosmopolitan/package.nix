@@ -26,9 +26,10 @@ stdenv.mkDerivation {
   dontConfigure = true;
   dontFixup = true;
 
+  # cosmopolitan 4 builds its executables without the .com suffix
   installPhase = ''
     runHook preInstall
-    install o/third_party/python/*.com -Dt $out/bin
+    install -Dt $out/bin o/third_party/python/{python3,pycomp,pyobj,pystone,freeze,hello,repl}
     runHook postInstall
   '';
 
@@ -39,6 +40,6 @@ stdenv.mkDerivation {
     badPlatforms = lib.platforms.darwin;
     license = lib.licenses.isc;
     teams = [ lib.teams.cosmopolitan ];
-    mainProgram = "python.com";
+    mainProgram = "python3";
   };
 }

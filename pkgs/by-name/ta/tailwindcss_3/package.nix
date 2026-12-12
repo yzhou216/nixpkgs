@@ -34,6 +34,8 @@ stdenv.mkDerivation (finalAttrs: {
     url = "https://github.com/tailwindlabs/tailwindcss/releases/download/v${finalAttrs.version}/tailwindcss-${plat}";
     inherit hash;
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   dontUnpack = true;
   dontConfigure = true;

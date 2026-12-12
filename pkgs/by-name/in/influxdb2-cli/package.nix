@@ -26,6 +26,7 @@ buildGoModule {
   nativeBuildInputs = [ installShellFiles ];
 
   vendorHash = "sha256-SH9QYuk5i3n3E2HaukJ6X75vQYQHZag+DeB4aIYHTPI=";
+  __structuredAttrs = true;
   subPackages = [ "cmd/influx" ];
 
   ldflags = [

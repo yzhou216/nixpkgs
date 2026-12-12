@@ -37,6 +37,8 @@ stdenv.mkDerivation (finalAttrs: {
     stripRoot = false;
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     ninja

@@ -52,6 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
     ncurses
     zlib
     bash
+    python3 # Shebangs of bin/mono-heapviz
   ];
 
   configureFlags = [
@@ -62,7 +63,9 @@ stdenv.mkDerivation (finalAttrs: {
 
   configurePhase = ''
     patchShebangs autogen.sh mcs/build/start-compiler-server.sh
-    ./autogen.sh --prefix $out $configureFlags
+    local -a flagsArray=()
+    concatTo flagsArray configureFlags
+    ./autogen.sh --prefix $out "''${flagsArray[@]}"
   '';
 
   # We want pkg-config to take priority over the dlls in the Mono framework and the GAC

@@ -140,6 +140,7 @@ let
       callPackage,
       makeWrapper,
       unzip,
+      bashNonInteractive,
       coreutils,
       findutils,
       ncurses5,
@@ -175,6 +176,7 @@ let
 
       dontBuild = true;
 
+      strictDeps = true;
       nativeBuildInputs = [
         makeWrapper
         unzip
@@ -185,6 +187,7 @@ let
       ];
 
       buildInputs = [
+        bashNonInteractive # Shebang of gradlew
         stdenv.cc.cc
         ncurses5
         ncurses6

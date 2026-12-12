@@ -43,6 +43,12 @@ stdenv.mkDerivation {
 
   sourceRoot = "urbanterror-source";
 
+  postPatch = ''
+    substituteInPlace Makefile \
+      --replace-fail "sdl-config" "${lib.getExe' (lib.getDev SDL) "sdl-config"}"
+  '';
+
+  strictDeps = true;
   nativeBuildInputs = [
     copyDesktopItems
     imagemagick

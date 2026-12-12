@@ -23,6 +23,7 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     cunit
   ];
+  strictDeps = true;
 
   cmakeFlags = [
     "-DLIBDICT_TESTS=${if finalAttrs.finalPackage.doCheck then "ON" else "OFF"}"

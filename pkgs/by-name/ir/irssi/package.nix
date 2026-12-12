@@ -25,6 +25,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-D+KMjkweStMqVhoQoiJPFt/G0vdf7x2FjYCvqGS8UqY=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     meson
     ninja
@@ -39,6 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
     libotr
     ncurses
     openssl
+    perl
   ];
 
   configureFlags = [

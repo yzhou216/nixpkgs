@@ -20,6 +20,7 @@ stdenv.mkDerivation rec {
     ocaml
     findlib
   ];
+  strictDeps = true;
 
   patches = [ ./Makefile.patch ];
 

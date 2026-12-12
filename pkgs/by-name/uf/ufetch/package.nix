@@ -1,6 +1,7 @@
 {
   stdenvNoCC,
   fetchFromGitLab,
+  bashNonInteractive,
   nix-update-script,
   lib,
   full ? true,
@@ -18,6 +19,11 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     rev = "v${finalAttrs.version}";
     hash = "sha256-icrf7OjDageBRSBD40wX2ZzCvB6T5n0jgd5aRROGqCA=";
   };
+
+  strictDeps = true;
+
+  # Shebangs of the bin/ufetch-* scripts
+  buildInputs = [ bashNonInteractive ];
 
   installPhase = ''
     runHook preInstall

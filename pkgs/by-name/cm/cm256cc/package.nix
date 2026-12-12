@@ -19,6 +19,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = [ cmake ];
   buildInputs = [ boost ];
+  strictDeps = true;
 
   # https://github.com/f4exb/cm256cc/issues/16
   postPatch = ''

@@ -2,6 +2,7 @@
   stdenv,
   fetchFromGitHub,
   lib,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -14,6 +15,12 @@ stdenv.mkDerivation (finalAttrs: {
     rev = "90241f182d6a7c96e9de8a25c1eccaf2a2d1b43a";
     hash = "sha256-vZrsMPhuu+xPVAww04nKyoOl7k0upvpIaxeMrCikDio=";
   };
+
+  strictDeps = true;
+
+  buildInputs = [
+    bashNonInteractive # Shebang of share/autoenv/tests/test.sh
+  ];
 
   dontBuild = true;
 

@@ -37,6 +37,8 @@ stdenv.mkDerivation (finalAttrs: {
     ./no-autostart.patch
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     desktop-file-utils
     gettext
@@ -59,6 +61,13 @@ stdenv.mkDerivation (finalAttrs: {
     # https://github.com/elementary/session-settings/issues/91
     "-Dx11=false"
     "--sysconfdir=${placeholder "out"}/etc"
+    # Locates the autostart files of these programs
+    "--native-file=${writeText "nativefile.ini" ''
+      [binaries]
+      gnome-keyring-daemon = '${lib.getExe' gnome-keyring "gnome-keyring-daemon"}'
+      onboard = '${lib.getExe' onboard "onboard"}'
+      orca = '${lib.getExe orca}'
+    ''}"
   ];
 
   postInstall = ''

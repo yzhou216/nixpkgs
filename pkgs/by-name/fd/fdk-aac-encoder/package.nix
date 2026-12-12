@@ -24,6 +24,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [ fdk_aac ];
+  strictDeps = true;
 
   doCheck = true;
 

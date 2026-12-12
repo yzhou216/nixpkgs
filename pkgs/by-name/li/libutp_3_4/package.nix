@@ -19,6 +19,7 @@ stdenv.mkDerivation {
   };
 
   nativeBuildInputs = [ cmake ];
+  strictDeps = true;
 
   passthru = {
     updateScript = unstableGitUpdater {

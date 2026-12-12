@@ -39,6 +39,8 @@ stdenv.mkDerivation (finalAttrs: {
     patchShebangs lib/slepc/bin
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     python3Packages.python
   ]
@@ -74,6 +76,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeInstallCheckInputs = [
     mpiCheckPhaseHook
+    slepcPackages.mpi # mpiCheckPhaseHook looks for ompi_info or mpichversion on PATH
   ]
   ++ lib.optionals pythonSupport [
     python3Packages.pythonImportsCheckHook

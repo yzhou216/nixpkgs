@@ -1,5 +1,6 @@
 {
   lib,
+  bashNonInteractive,
   python3Packages,
   fetchFromGitHub,
   gettext,
@@ -27,6 +28,10 @@ python3Packages.buildPythonApplication {
   nativeBuildInputs = [
     gettext
     installShellFiles
+  ];
+
+  buildInputs = [
+    bashNonInteractive # Shebang of bin/ytccf.sh
   ];
 
   dependencies = with python3Packages; [

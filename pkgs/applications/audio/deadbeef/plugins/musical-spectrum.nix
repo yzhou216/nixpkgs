@@ -27,6 +27,8 @@ stdenv.mkDerivation {
     glib
     gtk3
   ];
+  strictDeps = true;
+
   makeFlags = [ "gtk3" ];
 
   env.NIX_CFLAGS_COMPILE = "-Wno-incompatible-pointer-types";

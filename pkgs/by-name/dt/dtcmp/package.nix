@@ -29,6 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
     pkg-config
   ];
   buildInputs = [ lwgrp ];
+  strictDeps = true;
 
   configureFlags = [ "--with-lwgrp=${lib.getDev lwgrp}" ];
 

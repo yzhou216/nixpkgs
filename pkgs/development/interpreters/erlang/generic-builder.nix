@@ -20,6 +20,7 @@
   odbcSupport ? false,
   parallelBuild ? true,
 
+  bashNonInteractive,
   coreutils,
   fetchFromGitHub,
   gawk,
@@ -95,15 +96,20 @@ stdenv.mkDerivation {
     LANG = "C.UTF-8";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     makeWrapper
     perl
     gnum4
     libxslt
     libxml2
-  ];
+  ]
+  # configure looks up wx-config on PATH
+  ++ optional wxSupport wxwidgets_3_2;
 
   buildInputs = [
+    bashNonInteractive # Shebangs of erts bin/erl and the other installed scripts
     ncurses
     openssl
     zlib

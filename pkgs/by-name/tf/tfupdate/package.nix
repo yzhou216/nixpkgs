@@ -16,6 +16,7 @@ buildGoModule (finalAttrs: {
   };
 
   vendorHash = "sha256-5dz76K1/sBmms1iL7dFHXg2jJwsRmDlgstiHKExBAyU=";
+  __structuredAttrs = true;
 
   # Go 1.27 changed DEFLATE output, breaking the hardcoded hashes of the generated ZIP fixtures.
   # https://go.dev/doc/go1.27#compressflatepkgcompressflate

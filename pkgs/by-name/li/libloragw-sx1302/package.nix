@@ -14,6 +14,8 @@ stdenv.mkDerivation (finalAttrs: {
     tag = "V${finalAttrs.version}";
     hash = "sha256-NYu54UpMn2OZfGihBH9Kbp2kUcEy0epH1Tt5I3r6jTs=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   passthru.updateScript = gitUpdater { rev-prefix = "V"; };
 

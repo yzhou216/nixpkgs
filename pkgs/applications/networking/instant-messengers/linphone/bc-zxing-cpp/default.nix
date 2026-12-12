@@ -26,6 +26,7 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     libzint
   ];
+  strictDeps = true;
 
   cmakeFlags = [
     "-DZXING_BLACKBOX_TESTS=OFF"

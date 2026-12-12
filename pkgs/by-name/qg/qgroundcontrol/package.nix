@@ -7,14 +7,11 @@
   gst_all_1,
   wayland,
   pkg-config,
+  which,
   nix-update-script,
 }:
-
-stdenv.mkDerivation rec {
-  pname = "qgroundcontrol";
-  version = "4.4.5";
-
-  propagatedBuildInputs = with libsForQt5; [
+let
+  qtInputs = with libsForQt5; [
     qtbase
     qtcharts
     qtlocation
@@ -25,6 +22,12 @@ stdenv.mkDerivation rec {
     qtspeech
     qtx11extras
   ];
+in
+stdenv.mkDerivation rec {
+  pname = "qgroundcontrol";
+  version = "4.4.5";
+
+  propagatedBuildInputs = qtInputs;
 
   gstInputs = with gst_all_1; [
     gstreamer
@@ -35,15 +38,21 @@ stdenv.mkDerivation rec {
     wayland
   ];
 
-  buildInputs = [ SDL2 ] ++ gstInputs ++ propagatedBuildInputs;
+  buildInputs = [ SDL2 ] ++ gstInputs ++ qtInputs;
   nativeBuildInputs = [
     pkg-config
+    which # qgroundcontrol.pro probes for tools with which
   ]
   ++ (with libsForQt5; [
     qmake
     qttools
     wrapQtAppsHook
-  ]);
+  ])
+  # qmake reads the QT modules through QMAKEPATH, which is only filled from
+  # envBuildHostHooks, so the modules must also be native inputs
+  ++ qtInputs;
+
+  strictDeps = true;
 
   preConfigure = ''
     mkdir build

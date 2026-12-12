@@ -24,6 +24,7 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     igraph
   ];
+  strictDeps = true;
 
   meta = {
     changelog = "https://github.com/vtraag/libleidenalg/blob/${finalAttrs.src.tag}/CHANGELOG";

@@ -1,6 +1,7 @@
 {
   buildGoModule,
   fetchFromGitHub,
+  bashNonInteractive,
   nix-update-script,
   versionCheckHook,
 
@@ -23,6 +24,9 @@ buildGoModule (finalAttrs: {
   vendorHash = "sha256-QCVjMIaWBwGcceZhU8Qptdd8cWuiSa89puZ1zDg5vKY=";
 
   nativeBuildInputs = [ makeWrapper ];
+
+  # Shebang of bin/assume, generated in postInstall
+  buildInputs = [ bashNonInteractive ];
 
   ldflags = [
     "-s"

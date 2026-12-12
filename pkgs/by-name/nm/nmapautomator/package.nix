@@ -2,6 +2,7 @@
   lib,
   stdenvNoCC,
   fetchFromGitHub,
+  bashNonInteractive,
   makeBinaryWrapper,
   dirb,
   metasploit,
@@ -48,6 +49,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   strictDeps = true;
 
   nativeBuildInputs = [ makeBinaryWrapper ];
+
+  buildInputs = [
+    bashNonInteractive # Shebang of bin/nmapAutomator
+  ];
 
   runtimeDeps = [
     nmap

@@ -29,6 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     glib
   ];
+  strictDeps = true;
 
   passthru.updateScript = nix-update-script { };
 

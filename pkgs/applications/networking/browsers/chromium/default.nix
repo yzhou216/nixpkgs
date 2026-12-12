@@ -12,6 +12,7 @@
   gtk3,
   gtk4,
   adwaita-icon-theme,
+  hicolor-icon-theme,
   gsettings-desktop-schemas,
   gn,
   fetchgit,
@@ -98,9 +99,13 @@ stdenv.mkDerivation {
   pname = lib.optionalString ungoogled "ungoogled-" + "chromium";
   inherit (chromium.browser) version;
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     makeWrapper
     ed
+    glib # Setup hook for GSETTINGS_SCHEMAS_PATH
+    hicolor-icon-theme # Setup hook for XDG_ICON_DIRS
   ];
 
   buildInputs = [

@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchurl,
   cmake,
   pkg-config,
@@ -40,6 +41,8 @@ stdenv.mkDerivation (finalAttrs: {
     export ${platformLdLibraryPath}="$(pwd)/build"
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     cmake
@@ -51,7 +54,9 @@ stdenv.mkDerivation (finalAttrs: {
     openssl
     zlib
   ]
-  ++ lib.optional odbcSupport libiodbc;
+  ++ lib.optional odbcSupport libiodbc
+  # Shebang of compile-sagittarius
+  ++ lib.optional (lib.meta.availableOn stdenv.hostPlatform bashNonInteractive) bashNonInteractive;
 
   env.NIX_CFLAGS_COMPILE = toString (
     lib.optionals stdenv.hostPlatform.isDarwin [

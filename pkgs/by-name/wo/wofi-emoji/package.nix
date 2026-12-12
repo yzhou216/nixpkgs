@@ -3,6 +3,7 @@
   lib,
   fetchurl,
   fetchFromGitHub,
+  bashNonInteractive,
   jq,
   wofi,
   wtype,
@@ -26,9 +27,12 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-NHiAAPRbIz0sC5yh9DTDmIU3zDBFIlUsbpW4HAPr5C8=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ jq ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of wofi-emoji
     wofi
     wtype
     wl-clipboard

@@ -36,6 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optionals stdenv.cc.isClang [
     llvmPackages.openmp
   ];
+  strictDeps = true;
 
   configureFlags =
     let

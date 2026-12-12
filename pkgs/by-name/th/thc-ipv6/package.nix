@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   fetchpatch,
+  bashNonInteractive,
   libpcap,
   openssl,
   libnetfilter_queue,
@@ -29,7 +30,10 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
+  strictDeps = true;
+
   buildInputs = [
+    bashNonInteractive # Shebangs of the bin/*.sh scripts
     libpcap
     openssl
     libnetfilter_queue

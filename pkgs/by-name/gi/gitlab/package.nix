@@ -1,4 +1,5 @@
 {
+  bashNonInteractive,
   bundlerEnv,
   cacert,
   defaultGemConfig,
@@ -383,6 +384,8 @@ stdenv.mkDerivation {
 
   inherit src version;
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
   buildInputs = [
     rubyEnv
@@ -391,6 +394,7 @@ stdenv.mkDerivation {
     tzdata
     git
     net-tools
+    bashNonInteractive # Shebangs of bin/web, bin/background_jobs and other scripts
   ];
 
   patches = [

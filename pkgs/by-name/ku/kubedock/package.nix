@@ -16,6 +16,7 @@ buildGoModule (finalAttrs: {
   };
 
   vendorHash = "sha256-P2s8bKHohZ4CAATdYFoep6NZwHxBJYOc6+fAUyhFR3I=";
+  __structuredAttrs = true;
 
   # config.Build not defined as it would break r-ryantm
   ldflags = [

@@ -12,6 +12,8 @@ stdenv.mkDerivation (finalAttrs: {
     url = "https://developers.yubico.com/yubico-c/Releases/libyubikey-${finalAttrs.version}.tar.gz";
     sha256 = "009l3k2zyn06dbrlja2d4p2vfnzjhlcqxi88v02mlrnb17mx1v84";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   meta = {
     homepage = "http://opensource.yubico.com/yubico-c/";

@@ -20,10 +20,10 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-IGjrLuw3q0J6NXv2+Y3N22+nBu31W63QkmZpuHuvQnc=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
-    blas
-    lapack
     qt6.wrapQtAppsHook
     qt6.qttools
   ];
@@ -31,6 +31,11 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     qt6.qtbase
     qt6.qtserialport
+    qt6.qtsvg # SVG icons
+
+    # Linked by the unit tests, which are always built
+    blas
+    lapack
   ];
 
   doCheck = true;

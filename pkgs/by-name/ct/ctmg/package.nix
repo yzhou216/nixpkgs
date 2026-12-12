@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchzip,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -12,6 +13,11 @@ stdenv.mkDerivation (finalAttrs: {
     url = "https://git.zx2c4.com/ctmg/snapshot/ctmg-${finalAttrs.version}.tar.xz";
     sha256 = "1i4v8sriwjrmj3yizbl1ysckb711yl9qsn9x45jq0ij1apsydhyc";
   };
+
+  strictDeps = true;
+
+  # Shebang of bin/ctmg
+  buildInputs = [ bashNonInteractive ];
 
   installPhase = "install -D ctmg.sh $out/bin/ctmg";
 

@@ -28,6 +28,7 @@ stdenv.mkDerivation (finalAttrs: {
     libxrandr
     linuxPackages.nvidia_x11.settings.libXNVCtrl
   ];
+  strictDeps = true;
 
   meta = {
     description = "Simple library to adjust color saturation of X11 outputs";

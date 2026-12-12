@@ -15,6 +15,7 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   nativeBuildInputs = [ autoreconfHook ];
+  strictDeps = true;
 
   meta = {
     homepage = "https://sourceforge.net/projects/acpid2/";

@@ -18,6 +18,7 @@ buildGo127Module (finalAttrs: {
   };
 
   vendorHash = "sha256-P+qkZYG81wVF09i0h3a2f8Qx90/QUulnkuV9YcQ7JJY=";
+  __structuredAttrs = true;
 
   proxyVendor = true;
 

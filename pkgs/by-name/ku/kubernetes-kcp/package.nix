@@ -19,6 +19,7 @@ buildGoModule (finalAttrs: {
     hash = "sha256-rZLav2JOKzG5vW/wyfk7EIkOawsYOmG32OHXxkyyb3Y=";
   };
   vendorHash = "sha256-IuQzGme+CZqqD1VMO+rumbbc+ziPQaVJCyJNhMdU3jE=";
+  __structuredAttrs = true;
 
   subPackages = [ "cmd/kcp" ];
 

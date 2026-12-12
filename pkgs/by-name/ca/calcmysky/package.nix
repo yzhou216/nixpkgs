@@ -29,6 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
     eigen
     qt6.qtbase
   ];
+  strictDeps = true;
 
   cmakeFlags = [ "-DQT_VERSION=6" ];
 

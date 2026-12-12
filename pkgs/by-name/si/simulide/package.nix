@@ -103,8 +103,11 @@ stdenv.mkDerivation {
     cd build_XX
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     libsForQt5.qmake
+    libsForQt5.qttools # lrelease
     libsForQt5.wrapQtAppsHook
   ];
 

@@ -30,6 +30,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = [ perl ];
   buildInputs = [ zlib ];
+  strictDeps = true;
 
   meta = {
     description = "C library for accessing Japanese CD-ROM books";

@@ -8,6 +8,7 @@
   callPackage,
   pkg-config,
   autoAddDriverRunpath,
+  bashNonInteractive,
   alsa-lib,
   android-tools,
   brotli,
@@ -103,6 +104,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   buildInputs = [
     alsa-lib
     android-tools
+    bashNonInteractive # Shebang of libexec/alvr/alvr_fw_config.sh
     brotli
     bzip2
     celt

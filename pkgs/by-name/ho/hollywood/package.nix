@@ -3,6 +3,7 @@
   fetchFromGitHub,
   makeWrapper,
   lib,
+  bashNonInteractive,
   coreutils,
   apg,
   atop,
@@ -37,7 +38,12 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-8e+XyMZ9xPkMKYt+vgmdPJZqjQDj0yfVmycbdHl6BrA=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
+
+  # Shebangs of hollywood and the lib/hollywood scripts
+  buildInputs = [ bashNonInteractive ];
 
   patches = [ ./nixos-paths.patch ];
   postPatch = ''

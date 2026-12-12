@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitLab,
+  bashNonInteractive,
   unzip,
   zlib,
   python3,
@@ -19,11 +20,14 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-IN9rNrlt3ARmV1WnS4abF9PNRcWkRnREo2HYAAO/IKk=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     unzip
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of fastq-interleave, maf-sort and parallel-*
     zlib
     python3
   ];

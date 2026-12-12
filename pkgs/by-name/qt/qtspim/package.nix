@@ -28,6 +28,8 @@ stdenv.mkDerivation {
       --replace /usr/lib/qtspim/qtspim.png qtspim
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     libsForQt5.wrapQtAppsHook
     libsForQt5.qttools
@@ -35,7 +37,12 @@ stdenv.mkDerivation {
     bison
     flex
   ];
-  buildInputs = [ libsForQt5.qtbase ];
+  buildInputs = [
+    libsForQt5.qtbase
+    # Wayland QPA plugin: wrapQtAppsHook does not pick it up from qtbase
+    # propagation under strictDeps
+    libsForQt5.qtwayland
+  ];
   env.QT_PLUGIN_PATH = "${libsForQt5.qtbase}/${libsForQt5.qtbase.qtPluginPrefix}";
 
   qmakeFlags = [

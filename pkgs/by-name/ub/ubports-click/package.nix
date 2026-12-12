@@ -85,6 +85,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
     glib
     json-glib
     libgee
+    perl # Shebang of bin/dh_click
     properties-cpp
   ];
 

@@ -2,6 +2,7 @@
   lib,
   stdenv,
   atk,
+  bashNonInteractive,
   bison,
   cmake,
   curl,
@@ -44,6 +45,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   buildInputs = [
     atk
+    bashNonInteractive # Shebang of bin/ettercap-pkexec
     curl
     geoip
     glib

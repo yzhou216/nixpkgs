@@ -52,6 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optionals kluSupport [
     suitesparse
   ];
+  strictDeps = true;
 
   cmakeFlags = [
     (lib.cmakeFeature "EXAMPLES_INSTALL_PATH" "${placeholder "examples"}/share/examples")

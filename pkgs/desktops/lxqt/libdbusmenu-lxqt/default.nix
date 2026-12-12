@@ -29,6 +29,7 @@ stdenv.mkDerivation rec {
   buildInputs = [
     qtbase
   ];
+  strictDeps = true;
 
   passthru.updateScript = gitUpdater { };
 

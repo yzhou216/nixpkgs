@@ -75,6 +75,8 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
+  strictDeps = true;
+
   buildInputs = [
     sdl3
     libtheora
@@ -132,6 +134,8 @@ stdenv.mkDerivation (finalAttrs: {
     #
     # Alternatively, we could have set CMAKE_INSTALL_BINDIR to "bin".
     "-DCMAKE_INSTALL_DATAROOTDIR=${placeholder "out"}/share"
+    # Detection of the cURL SSL backends
+    "-DCURL_CONFIG_EXECUTABLE=${lib.getExe' (lib.getDev curl) "curl-config"}"
   ]
   ++ lib.optional stdenv.hostPlatform.isDarwin "-P../configure_mac.cmake";
 

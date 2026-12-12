@@ -1,5 +1,6 @@
 {
   lib,
+  bashNonInteractive,
   coreutils,
   fetchFromGitHub,
   jre,
@@ -28,6 +29,10 @@ maven.buildMavenPackage rec {
     # For bsdtar (name is a misnomer since it handles multiple archive formats) to extract nested directories from .zip files.
     libarchive
     makeWrapper
+  ];
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of bin/sonar-scanner and bin/sonar-scanner-debug
   ];
 
   doCheck = false;

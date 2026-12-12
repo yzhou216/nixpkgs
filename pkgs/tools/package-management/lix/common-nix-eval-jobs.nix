@@ -33,6 +33,9 @@ stdenv.mkDerivation {
   ++ lib.optionals (lib.versionAtLeast version "2.93") [
     capnproto
   ];
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     meson
     pkg-config

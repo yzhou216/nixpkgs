@@ -61,6 +61,8 @@ stdenv.mkDerivation (finalAttrs: {
     vulkan-headers
     glslang
   ];
+  strictDeps = true;
+  __structuredAttrs = true;
 
   installPhase = ''
     runHook preInstall

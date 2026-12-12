@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   pkg-config,
   gtk3,
   vala,
@@ -70,6 +71,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   buildInputs = [
     adwaita-icon-theme
+    bashNonInteractive # for the shebang of geary-attach
     enchant
     folks
     gcr_3

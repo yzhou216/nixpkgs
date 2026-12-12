@@ -42,6 +42,7 @@ buildGoModule rec {
   };
 
   vendorHash = "sha256-FdV69VGyY8uV+beEMOOw2V9eVWRqGulUMg0TbsLSI48=";
+  __structuredAttrs = true;
 
   buildInputs = [ lightning-app ];
   postUnpack = ''

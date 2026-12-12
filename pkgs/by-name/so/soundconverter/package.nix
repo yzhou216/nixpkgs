@@ -58,9 +58,6 @@ python3Packages.buildPythonApplication rec {
       "$out/share/soundconverter/soundconverter.glade"
   '';
 
-  # Necessary to set GDK_PIXBUF_MODULE_FILE.
-  strictDeps = false;
-
   dontWrapGApps = true;
 
   preFixup = ''

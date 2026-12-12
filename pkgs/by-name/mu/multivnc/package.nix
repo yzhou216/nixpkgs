@@ -88,10 +88,18 @@ stdenv.mkDerivation {
     libxtst
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
     wrapGAppsHook3
+  ];
+
+  cmakeFlags = [
+    (lib.cmakeFeature "wxWidgets_CONFIG_EXECUTABLE" (
+      lib.getExe' (lib.getDev wxwidgets_3_2) "wx-config"
+    ))
   ];
 
   meta = {

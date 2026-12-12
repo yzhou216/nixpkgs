@@ -49,6 +49,7 @@ stdenv.mkDerivation (finalAttrs: {
     libxcursor
     xorgproto
   ];
+  strictDeps = true;
 
   meta = {
     homepage = "https://github.com/eworm-de/xcur2png/releases";

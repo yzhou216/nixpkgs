@@ -23,6 +23,7 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   nativeBuildInputs = [ cmake ];
+  strictDeps = true;
 
   cmakeFlags = [
     # Undefined reference to the sc_core::sc_api_version_2_3_4_XXX

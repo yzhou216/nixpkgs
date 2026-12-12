@@ -46,6 +46,7 @@ buildGo127Module (finalAttrs: {
   subPackages = [ "." ];
 
   nativeBuildInputs = [ installShellFiles ];
+  strictDeps = true;
 
   ldflags = [
     "-s"

@@ -27,6 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
     python3
     getopt
   ];
+  strictDeps = true;
 
   configurePhase = ''
     runHook preConfigure

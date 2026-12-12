@@ -22,6 +22,7 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [
     python3Packages.openvino
   ];
+  strictDeps = true;
 
   postPatch = ''
     cp --no-preserve=mode ${frigate.src}/docker/main/build_ov_model.py .

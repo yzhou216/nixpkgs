@@ -24,6 +24,7 @@ stdenv.mkDerivation {
     qt6.qtbase
     qt6.qtwebengine
   ];
+  strictDeps = true;
 
   postInstall = ''
     install -Dm644 "${src}/packaging/metadata/org.coolercontrol.CoolerControl.desktop" -t "$out/share/applications/"

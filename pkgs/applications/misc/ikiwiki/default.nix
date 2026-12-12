@@ -3,6 +3,7 @@
   stdenv,
   fetchurl,
   fetchpatch,
+  bashNonInteractive,
   perlPackages,
   gettext,
   makeWrapper,
@@ -37,9 +38,14 @@ stdenv.mkDerivation rec {
     sha256 = "0skrc8r4wh4mjfgw1c94awr5sacfb9nfsbm4frikanc9xsy16ksr";
   };
 
-  nativeBuildInputs = [ makeWrapper ];
+  strictDeps = true;
+  nativeBuildInputs = [
+    makeWrapper
+    perlPackages.perl
+    gettext
+  ];
   buildInputs = [
-    which
+    bashNonInteractive # Shebang of ikiwiki-makerepo
     highlight
   ]
   ++ (with perlPackages; [
@@ -50,7 +56,6 @@ stdenv.mkDerivation rec {
     HTMLScrubber
     HTMLTemplate
     TimeDate
-    gettext
     DBFile
     CGISession
     CGIFormBuilder
@@ -70,13 +75,19 @@ stdenv.mkDerivation rec {
     (python3.withPackages (pp: with pp; [ pygments ]))
     docutils
   ]
+  ++ lib.optionals cvsSupport [ perlPackages.Filechdir ];
+
+  # Tests look up these tools in PATH and skip themselves without them
+  nativeCheckInputs = [
+    which
+  ]
+  ++ lib.optionals docutilsSupport [ (python3.withPackages (pp: with pp; [ pygments ])) ]
   ++ lib.optionals gitSupport [ git ]
   ++ lib.optionals monotoneSupport [ monotone ]
   ++ lib.optionals bazaarSupport [ breezy ]
   ++ lib.optionals cvsSupport [
     cvs
     cvsps
-    perlPackages.Filechdir
   ]
   ++ lib.optionals subversionSupport [ subversion ]
   ++ lib.optionals mercurialSupport [ mercurial ];

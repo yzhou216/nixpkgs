@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchFromGitLab,
   fetchpatch2,
   autoreconfHook,
@@ -52,6 +53,8 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    # Shebang of bin/xqodem
+    bashNonInteractive
     ncurses
     SDL
     miniupnpc

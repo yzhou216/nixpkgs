@@ -25,6 +25,8 @@ symlinkJoin {
 
   paths = [ qgis-ltr-unwrapped ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     makeWrapper
     qgis-ltr-unwrapped.py.pkgs.wrapPython
@@ -35,7 +37,7 @@ symlinkJoin {
     qgis-ltr-unwrapped.pythonBuildInputs ++ (extraPythonPackages qgis-ltr-unwrapped.py.pkgs);
 
   postBuild = ''
-    buildPythonPath "$pythonInputs"
+    buildPythonPath "''${pythonInputs[*]}"
 
     for program in $out/bin/*; do
       wrapProgram $program \

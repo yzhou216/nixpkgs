@@ -39,6 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
     qt6.qtbase
     qt6.qttools
   ];
+  strictDeps = true;
 
   meta = {
     homepage = "https://invent.kde.org/graphics/kseexpr";

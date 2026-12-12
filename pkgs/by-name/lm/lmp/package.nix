@@ -16,6 +16,7 @@ buildGoModule (finalAttrs: {
   };
 
   vendorHash = "sha256-3NTaJ/Y3Tc6UGLfYTKjZxAAI43GJyZQ5wQVYbnXHSYc=";
+  __structuredAttrs = true;
 
   meta = {
     description = "Scanning and validation toolkit for the Log4J vulnerability";

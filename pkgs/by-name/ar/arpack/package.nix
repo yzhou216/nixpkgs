@@ -31,11 +31,14 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-HCvapLba8oLqx9I5+KDAU0s/dTmdWOEilS75i4gyfC0=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     gfortran
     ninja
-  ];
+  ]
+  ++ lib.optional useMpi mpi; # mpicc and mpif90 for FindMPI
   buildInputs = [
     eigen
   ]

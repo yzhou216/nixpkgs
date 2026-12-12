@@ -64,12 +64,15 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-4m+YUvVCN3VzL4/338qW/o4k0la0IJeAUCefHRkHHJk=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoPatchelfHook
     cmake
     file
     pkg-config
     python3
+    wayland-scanner
   ];
 
   buildInputs = [
@@ -100,7 +103,6 @@ stdenv.mkDerivation (finalAttrs: {
     pulseaudio
     wayland
     wayland-protocols
-    wayland-scanner
     zlib
   ];
 

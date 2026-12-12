@@ -18,6 +18,7 @@
   gdb,
   gnused,
   openssl,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -29,6 +30,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-49s9IWb0TY892Q2wkGP3C1W77M4pWr1/McNNi53XlyE=";
   };
 
+  strictDeps = true;
+
   buildInputs = [
     json_c
     libevent
@@ -36,6 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
     mariadb-connector-c
     pcre2
     openssl
+    bashNonInteractive # Shebangs of kamctl and kamdbctl
   ];
 
   nativeBuildInputs = [

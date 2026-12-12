@@ -20,6 +20,7 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [ cmake ];
 
   buildInputs = [ catch2 ];
+  strictDeps = true;
 
   meta = {
     description = "Boxing primitive types in C++";

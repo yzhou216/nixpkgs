@@ -13,6 +13,7 @@
   intltool,
   itstool,
   libuuid,
+  libxml2,
   libxslt,
   minizip,
   pkg-config,
@@ -36,6 +37,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-yZEdyjFcWchUOXqU94BC6KAcZRbVUkOEqe2umCnuq2E=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     appstream
     cmake
@@ -44,6 +47,7 @@ stdenv.mkDerivation (finalAttrs: {
     docbook_xml_dtd_412
     intltool
     itstool
+    libuuid # For uuidgen when building help epubs
     libxslt
     pkg-config
     wrapGAppsHook3
@@ -56,6 +60,7 @@ stdenv.mkDerivation (finalAttrs: {
     glib
     icu
     libuuid
+    libxml2
     minizip
     speechd-minimal
     sqlite

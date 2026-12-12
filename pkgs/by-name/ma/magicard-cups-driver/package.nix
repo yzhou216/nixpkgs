@@ -21,6 +21,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-6UIL2wyFOjOJeyGjYScfjbpURycN469raye6DnP19jg=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ cmake ];
   buildInputs = [ cups ];
 
@@ -36,6 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
   cmakeFlags = [
     "-DCUPS_SERVER_BIN=lib/cups"
     "-DCUPS_DATA_DIR=share/cups"
+    "-DCUPS_CONFIG=${lib.getExe' (lib.getDev cups) "cups-config"}"
   ];
 
   meta = {

@@ -13,6 +13,8 @@ stdenv.mkDerivation (finalAttrs: {
     # https://www.dyncall.org/r1.4/SHA256
     sha256 = "sha256-FEN9u+87bckkg/ZQfq+CWrl5ZKie7K6Ms0emvsnDKq4=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   # XXX: broken tests, failures masked, lets avoid crashing a bunch for now :)
   doCheck = false;

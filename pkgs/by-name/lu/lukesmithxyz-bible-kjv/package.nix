@@ -1,5 +1,6 @@
 {
   lib,
+  bashNonInteractive,
   gawk,
   stdenv,
   fetchFromGitHub,
@@ -16,7 +17,12 @@ stdenv.mkDerivation {
     hash = "sha256-ii5SGZmO99VYbKdebfEbN3rL7LLSSQ0jm5mGqX2G3o0=";
   };
 
-  buildInputs = [ gawk ];
+  strictDeps = true;
+
+  buildInputs = [
+    bashNonInteractive # Shebang of kjv
+    gawk
+  ];
 
   makeFlags = [ "PREFIX=$(out)" ];
 

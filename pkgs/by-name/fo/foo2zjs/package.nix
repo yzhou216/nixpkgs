@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   foomatic-filters,
   bc,
   ghostscript,
@@ -20,6 +21,8 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "14x3wizvncdy0xgvmcx541qanwb7bg76abygqy17bxycn1zh5r1x";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     bc
     foomatic-filters
@@ -29,6 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of wrapper scripts
     systemd
   ];
 
@@ -70,6 +74,9 @@ stdenv.mkDerivation (finalAttrs: {
     sed -e "s@/etc/hotplug/usb@$out&@" -i *rules*
     sed -e "s@/usr@$out@g" -i hplj1020.desktop
     sed -e "/PRINTERID=/s@=.*@=$out/bin/usb_printerid@" -i hplj1000
+    # The udev version check only looks for udevd in FHS paths, so always
+    # install the rules for udev 148 and later
+    substituteInPlace Makefile --replace-fail '$(RULES).old' '$(RULES)'
   '';
 
   nativeCheckInputs = [ time ];

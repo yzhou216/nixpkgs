@@ -27,6 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
     cmake
     pkg-config
   ];
+  strictDeps = true;
 
   propagatedBuildInputs = [
     udev

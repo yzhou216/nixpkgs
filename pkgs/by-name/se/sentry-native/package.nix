@@ -28,6 +28,7 @@ stdenv.mkDerivation (finalAttrs: {
     curl
     breakpad
   ];
+  strictDeps = true;
 
   cmakeBuildType = "RelWithDebInfo";
 

@@ -24,6 +24,7 @@ tcl.mkTclDerivation (finalAttrs: {
     tclPackages.tcllib
     tk
   ];
+  strictDeps = true;
 
   postPatch = ''
     substituteInPlace nagelfar.tcl --replace-fail "exec tclsh" "exec $TCLSH"

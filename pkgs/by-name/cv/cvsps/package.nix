@@ -53,6 +53,7 @@ stdenv.mkDerivation (finalAttrs: {
     cvs
     zlib
   ];
+  strictDeps = true;
 
   installFlags = [ "prefix=$(out)" ];
 

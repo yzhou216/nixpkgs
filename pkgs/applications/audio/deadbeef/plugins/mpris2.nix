@@ -28,6 +28,7 @@ stdenv.mkDerivation (finalAttrs: {
     deadbeef
     glib
   ];
+  strictDeps = true;
 
   meta = {
     description = "MPRISv2 plugin for the DeaDBeeF music player";

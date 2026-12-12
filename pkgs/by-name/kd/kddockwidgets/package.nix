@@ -26,6 +26,8 @@ stdenv.mkDerivation (finalAttrs: {
     fmt
     nlohmann_json
   ];
+  strictDeps = true;
+
   propagatedBuildInputs = with qt6; [
     qtbase
     qtdeclarative

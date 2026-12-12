@@ -16,6 +16,8 @@ buildKodiAddon rec {
     url = "https://mirrors.kodi.tv/addons/${lib.toLower rel}/${namespace}/${namespace}-${version}.zip";
     hash = "sha256-1Wy+hxB059UoZnQlncytVT3sQ07dYAhNRnW3/QVD4ZE=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   propagatedBuildInputs = [
     six

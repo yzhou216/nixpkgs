@@ -51,6 +51,8 @@ mkCoqDerivation {
   release."1.2.6".hash = "sha256-D7EEiLeCJMgxsYvlAFyL7QZyx/KJAKesVE+vyfzqzkU=";
   release."1.2.7".hash = "sha256-pCal3BPZ85SMAsEFAXRWWV7nuriHGWtyfNocJqsEmLk=";
 
+  strictDeps = true;
+
   propagatedBuildInputs = [
     mathcomp-ssreflect
     mathcomp-algebra

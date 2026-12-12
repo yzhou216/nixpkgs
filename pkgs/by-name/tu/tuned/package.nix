@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   asciidoctor,
   desktop-file-utils,
   dmidecode,
@@ -87,6 +88,10 @@ stdenv.mkDerivation (finalAttrs: {
     pyudev
   ];
 
+  buildInputs = [
+    bashNonInteractive # Shebang of the installed etc/grub.d/00_tuned
+  ];
+
   makeFlags = [
     "DESTDIR=${placeholder "out"}"
     "PREFIX="
@@ -104,7 +109,6 @@ stdenv.mkDerivation (finalAttrs: {
 
   dontWrapGApps = true;
   makeWrapperArgs = [
-    "\${gappsWrapperArgs[@]}"
     "--prefix"
     "PATH"
     ":"
@@ -136,7 +140,11 @@ stdenv.mkDerivation (finalAttrs: {
     rm -rf $out/{run,var}
   '';
 
+  # gappsWrapperArgs is added here rather than as a "${gappsWrapperArgs[@]}"
+  # element of makeWrapperArgs, which wrapPythonPrograms expands only when
+  # makeWrapperArgs is a string and keeps literal under structuredAttrs.
   postFixup = ''
+    prependToVar makeWrapperArgs "''${gappsWrapperArgs[@]}"
     wrapPythonPrograms
   '';
 

@@ -53,6 +53,7 @@ stdenv.mkDerivation (finalAttrs: {
     pam
     systemdLibs
   ];
+  strictDeps = true;
 
   configureFlags = [ "--without-console-kit" ];
 

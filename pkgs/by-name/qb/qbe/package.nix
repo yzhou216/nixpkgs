@@ -12,6 +12,8 @@ stdenv.mkDerivation (finalAttrs: {
     url = "https://c9x.me/compile/release/qbe-${finalAttrs.version}.tar.xz";
     hash = "sha256-UgtJnZF/YtD54OBy9HzGRAEHx5tC9Wo2YcUidGwrv+s=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   makeFlags = [
     "PREFIX=$(out)"

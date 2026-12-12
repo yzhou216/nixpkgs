@@ -45,14 +45,17 @@ let
         nativeBuildInputs = [
           bison
           curl
+          flex
+          getopt # buildgcc parses its options with getopt
           git
           perl
-        ];
-        buildInputs = [
-          flex
-          zlib
           (if withAda then gnat14 else gcc14)
         ];
+        buildInputs = [
+          zlib
+        ];
+
+        strictDeps = true;
 
         enableParallelBuilding = true;
         dontConfigure = true;

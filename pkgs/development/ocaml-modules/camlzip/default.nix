@@ -60,6 +60,7 @@ stdenv.mkDerivation {
   propagatedBuildInputs = [ zlib ];
 
   strictDeps = true;
+  __structuredAttrs = true;
 
   inherit (param) patches;
 

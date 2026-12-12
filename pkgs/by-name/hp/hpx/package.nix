@@ -44,6 +44,7 @@ stdenv.mkDerivation (finalAttrs: {
     asio
     boost
     gperftools
+    python3 # Shebangs of bin/hpx_stat_viewer.py and bin/hpx-top.py
   ];
 
   propagatedBuildInputs = [ hwloc ];

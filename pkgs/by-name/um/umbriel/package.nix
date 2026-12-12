@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchFromGitHub,
   meson,
   ninja,
@@ -55,6 +56,7 @@ stdenv.mkDerivation {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of bin/start-umbriel
     wayland
     wayland-protocols
     wlroots_0_20

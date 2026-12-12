@@ -27,6 +27,8 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "08w98m6wjadraw1pi13igzagly4b2nfa57kdqdnkjfhgkvg1bvv5";
   };
 
+  strictDeps = true;
+
   buildInputs = [
     libpng
     libjpeg
@@ -48,6 +50,11 @@ stdenv.mkDerivation (finalAttrs: {
   enableParallelBuilding = true;
 
   hardeningDisable = [ "format" ];
+
+  # fox-config runs on the build platform
+  postFixup = ''
+    patchShebangs --build $out/bin/fox-config
+  '';
 
   meta = {
     broken = stdenv.hostPlatform.isDarwin;

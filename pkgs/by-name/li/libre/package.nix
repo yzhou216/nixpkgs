@@ -21,6 +21,7 @@ stdenv.mkDerivation (finalAttrs: {
     openssl
     zlib
   ];
+  strictDeps = true;
 
   nativeBuildInputs = [ cmake ];
   makeFlags = [

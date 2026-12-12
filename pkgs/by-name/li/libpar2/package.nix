@@ -17,6 +17,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = [ pkg-config ];
   buildInputs = [ libsigcxx_2_0 ];
+  strictDeps = true;
 
   patches = [ ./libpar2-0.4-external-verification.patch ];
 

@@ -56,6 +56,8 @@ stdenv.mkDerivation (finalAttrs: {
     echo ${finalAttrs.version} > VERSION
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     vala
     meson

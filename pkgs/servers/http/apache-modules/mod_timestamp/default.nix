@@ -25,6 +25,7 @@ stdenv.mkDerivation rec {
     aprutil
     mod_ca
   ];
+  strictDeps = true;
 
   # FIXME: remove after next release after 0.2.3
   patches = [ ./0001-DEFINE_STACK_OF-EVP_MD-seems-to-have-gone-recreate-i.patch ];

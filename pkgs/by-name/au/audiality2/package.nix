@@ -35,6 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
     SDL2
     jack2
   ];
+  strictDeps = true;
 
   meta = {
     description = "Realtime scripted modular audio engine for video games and musical applications";

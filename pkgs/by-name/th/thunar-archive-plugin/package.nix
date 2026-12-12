@@ -1,6 +1,7 @@
 {
   stdenv,
   lib,
+  bashNonInteractive,
   fetchFromGitLab,
   meson,
   ninja,
@@ -35,6 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of libexec/thunar-archive-plugin/*.tap
     thunar
     glib
     gtk3

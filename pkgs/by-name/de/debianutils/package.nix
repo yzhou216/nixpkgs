@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchFromGitLab,
   autoreconfHook,
   perl,
@@ -23,6 +24,12 @@ stdenv.mkDerivation (finalAttrs: {
     autoreconfHook
     perl
     po4a
+  ];
+
+  buildInputs = [
+    # Shebangs of bin/add-shell, bin/installkernel, bin/remove-shell,
+    # bin/savelog and bin/update-shells
+    bashNonInteractive
   ];
 
   strictDeps = true;

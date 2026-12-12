@@ -19,10 +19,15 @@ stdenv.mkDerivation rec {
     sed -i s,/usr/bin/gzip,gzip, Makefile.in
   '';
 
+  nativeBuildInputs = [
+    gettext # msgfmt for the locale catalogs
+  ];
   buildInputs = [
     libtiff
-    gettext
+    gettext # libintl on platforms without glibc
   ];
+
+  strictDeps = true;
 
   preInstall = ''
     mkdir -p $out/lib

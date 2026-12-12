@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   beamMinimalPackages,
   icu,
   openssl,
@@ -27,11 +28,14 @@ stdenv.mkDerivation rec {
     substituteInPlace src/jiffy/rebar.config.script --replace '"-flto"' '""'
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     beamMinimalPackages.erlang
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of couchdb and remsh
     icu
     openssl
     (python3.withPackages (ps: with ps; [ requests ]))

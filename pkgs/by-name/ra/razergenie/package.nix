@@ -55,11 +55,14 @@ stdenv.mkDerivation (finalAttrs: {
 
   postUnpack = "ln -s ${libopenrazer} libopenrazer";
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     meson
     ninja
     cmake
+    qt6.qttools # lrelease
     qt6.wrapQtAppsHook
   ];
 

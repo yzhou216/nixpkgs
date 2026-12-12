@@ -20,6 +20,7 @@ buildGoModule (finalAttrs: {
   };
 
   vendorHash = "sha256-b9Xq7CTEvdwtNtgF9PRKp2HkVNzxm6z+yCmH5ny9Hfc=";
+  __structuredAttrs = true;
   proxyVendor = true;
   subPackages = [ "cmd/app" ];
   ldflags = [

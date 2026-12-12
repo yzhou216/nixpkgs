@@ -111,6 +111,7 @@ stdenv.mkDerivation (finalAttrs: {
     libxcb-cursor
     xwayland
   ];
+  strictDeps = true;
 
   mesonFlags = [
     (lib.mesonBool "backend-pipewire" pipewireSupport)

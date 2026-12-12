@@ -12,6 +12,8 @@ stdenv.mkDerivation (finalAttrs: {
     url = "mirror://sourceforge/mp3val/mp3val-${finalAttrs.version}-src.tar.gz";
     sha256 = "17y3646ghr38r620vkrxin3dksxqig5yb3nn4cfv6arm7kz6x8cm";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   makefile = "Makefile.linux";
 

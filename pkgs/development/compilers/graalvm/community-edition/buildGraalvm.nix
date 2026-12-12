@@ -3,6 +3,7 @@
   stdenv,
   alsa-lib,
   autoPatchelfHook,
+  bashNonInteractive,
   cairo,
   cups,
   fontconfig,
@@ -33,6 +34,7 @@ let
     "stdenv"
     "alsa-lib"
     "autoPatchelfHook"
+    "bashNonInteractive"
     "cairo"
     "cups"
     "darwin"
@@ -127,6 +129,8 @@ let
 
       dontStrip = true;
 
+      strictDeps = true;
+
       nativeBuildInputs = [
         unzip
         makeWrapper
@@ -138,7 +142,10 @@ let
         zlib
       ];
 
-      buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
+      buildInputs = [
+        bashNonInteractive # Shebang of lib/svm/bin/native-image-utils
+      ]
+      ++ lib.optionals stdenv.hostPlatform.isLinux [
         alsa-lib # libasound.so wanted by lib/libjsound.so
         fontconfig
         (lib.getLib stdenv.cc.cc) # libstdc++.so.6

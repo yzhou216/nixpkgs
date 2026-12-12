@@ -1,5 +1,6 @@
 {
   atool,
+  bashNonInteractive,
   bat,
   catdoc,
   chafa,
@@ -34,7 +35,12 @@ stdenv.mkDerivation {
     hash = "sha256-ZjBoTsZ2ymfhmUbMpMWT1MB20kLf0BILnCDu75F6WEQ=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
+
+  # Shebang of fzf-preview
+  buildInputs = [ bashNonInteractive ];
 
   installPhase = ''
     runHook preInstall

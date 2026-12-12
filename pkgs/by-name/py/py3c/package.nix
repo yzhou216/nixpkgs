@@ -15,6 +15,8 @@ stdenv.mkDerivation (finalAttrs: {
     rev = "v${finalAttrs.version}";
     sha256 = "sha256-v8+0J56sZVbGdBlOotObUa10/zFMTvfXdMYRsKhyZaY=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   postPatch = ''
     # clang and gcc-11 complain about 'register' keywords used by

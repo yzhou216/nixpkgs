@@ -17,6 +17,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   cargoHash = "sha256-svHEeCcudQ4fXxAcYkz8Y8NJ8ATQacXIWXF1c5shom0=";
+  __structuredAttrs = true;
 
   meta = {
     description = "Manage secret values in-repo via public key cryptography";

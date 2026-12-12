@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  fetchpatch,
   pcre2,
   pkg-config,
   libsepol,
@@ -32,6 +33,17 @@ stdenv.mkDerivation (finalAttrs: {
     url = "${finalAttrs.se_url}/${finalAttrs.version}/libselinux-${finalAttrs.version}.tar.gz";
     hash = "sha256-c9QZxuIOh0rapAGTcsvQl+7PTSduE/J+xeZ9NcC9IDw=";
   };
+
+  # SWIG 4.5 no longer defines PyString_FromString.  The patch touches only
+  # the Python bindings, so apply it only when building them.
+  patches = lib.optionals enablePython [
+    (fetchpatch {
+      name = "libselinux-swig-4.5.patch";
+      url = "https://github.com/SELinuxProject/selinux/commit/fb518ff492cd6a286f35b415cbd7fd0f6e3faedb.patch";
+      relative = "libselinux";
+      hash = lib.fakeHash;
+    })
+  ];
 
   nativeBuildInputs = [
     pkg-config

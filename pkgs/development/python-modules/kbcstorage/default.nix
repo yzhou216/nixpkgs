@@ -4,6 +4,7 @@
   boto3,
   buildPythonPackage,
   fetchFromGitHub,
+  pyprojectVersionPatchHook,
   python-dotenv,
   requests,
   responses,
@@ -16,7 +17,7 @@
 }:
 
 buildPythonPackage rec {
-  pname = "sapi-python-client";
+  pname = "kbcstorage";
   version = "0.9.5";
   pyproject = true;
 
@@ -33,6 +34,7 @@ buildPythonPackage rec {
   '';
 
   build-system = [
+    pyprojectVersionPatchHook
     setuptools
     setuptools-git-versioning
     setuptools-scm

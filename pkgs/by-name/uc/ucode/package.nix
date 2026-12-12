@@ -33,6 +33,12 @@ stdenv.mkDerivation (finalAttrs: {
       url = "https://github.com/ucode-lang/ucode/commit/beafcff845fcdbb46308ee54422661e80300079d.patch";
       hash = "sha256-JcBk8kJHDlHLRuVR2fmsSfWqVmbFZMPF16+nPp6QFf4=";
     })
+    # fix build on aarch64-linux w/ linux-headers >= 7.3, whose
+    # asm/sigcontext.h uses __u128
+    (fetchpatch {
+      url = "https://github.com/ucode-lang/ucode/commit/e9972df30d142b2d8330f1ccb47e96e9e43bddcc.patch";
+      hash = lib.fakeHash;
+    })
   ];
 
   buildInputs = [

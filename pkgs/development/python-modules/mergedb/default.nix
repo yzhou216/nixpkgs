@@ -6,7 +6,6 @@
   jinja2,
   pytestCheckHook,
   pyyaml,
-  setuptools,
   setuptools-scm,
 }:
 
@@ -20,13 +19,22 @@ buildPythonPackage rec {
     hash = "sha256-IDTBjcojRWxbFmtj2UMAvNjsnzhubNY5wvZuFBwDE/k=";
   };
 
+  # pkg_resources is no longer part of setuptools
+  postPatch = ''
+    substituteInPlace mergedb/__init__.py \
+      --replace-fail \
+        "from pkg_resources import get_distribution, DistributionNotFound" \
+        "from importlib.metadata import version, PackageNotFoundError" \
+      --replace-fail "get_distribution(__name__).version" "version(__name__)" \
+      --replace-fail "except DistributionNotFound:" "except PackageNotFoundError:"
+  '';
+
   nativeBuildInputs = [ setuptools-scm ];
 
   propagatedBuildInputs = [
     pyyaml
     colorama
     jinja2
-    setuptools
   ];
 
   nativeCheckInputs = [ pytestCheckHook ];

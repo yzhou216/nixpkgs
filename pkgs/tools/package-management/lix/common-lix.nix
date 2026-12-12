@@ -362,6 +362,13 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   preConfigure =
+    ''
+      echo "DEBUG: CC=$CC CXX=$CXX CC_FOR_BUILD=''${CC_FOR_BUILD:-} RUSTC=''${RUSTC:-} RUSTFLAGS=''${RUSTFLAGS:-}"
+      type -a cc rustc || true
+      env | grep -E "^(NIX_|CARGO|RUST|CC|CXX|LD|AR)" | cut -c1-300 | sort || true
+      meson() { command meson "$@" || { echo "DEBUG meson-log:"; grep -n -B5 -A60 "Sanity check\|cannot compile" build/meson-logs/meson-log.txt | tail -n 400; return 1; }; }
+    ''
+    +
     # Copy libboost_context so we don't get all of Boost in our closure.
     # https://github.com/NixOS/nixpkgs/issues/45462
     lib.optionalString (lib.versionOlder version "2.91" && !enableStatic) ''

@@ -28,6 +28,14 @@ buildPythonPackage rec {
     hash = "sha256-fIyos73haqTAgp5WVvMwJswQAtXnsnUeXKjPweXLGRM=";
   };
 
+  # pytester's inline runs drop the modules they imported, but the http
+  # package keeps its stale "cookiejar" attribute, so the next run's requests
+  # (>= 2.34) mixes two copies of http.cookiejar and fails with "You can only
+  # merge into CookieJar".  Importing requests up front keeps a single copy.
+  postPatch = ''
+    echo "import requests  # noqa: F401" >> testing/conftest.py
+  '';
+
   build-system = [
     hatch-vcs
     hatchling

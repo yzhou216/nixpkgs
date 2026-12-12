@@ -18,7 +18,7 @@ buildPythonPackage (finalAttrs: {
   version = "0.7.21";
   pyproject = true;
 
-  disabled = pythonOlder "3.12";
+  disabled = pythonOlder "3.14";
 
   src = fetchFromGitHub {
     owner = "G-Two";

@@ -22,6 +22,13 @@ buildPythonPackage rec {
     hash = "sha256-e1wa4Qkn+eAs9NVOLHSoqgDNKcONY33v48lI09jp8zo=";
   };
 
+  # citeproc-py 0.11 renamed its only bundled style, "harvard1", to
+  # "harvard-cite-them-right", so the default style no longer exists
+  postPatch = ''
+    substituteInPlace duecredit/io.py duecredit/cmdline/cmd_summary.py duecredit/tests/test_io.py \
+      --replace-fail '"harvard1"' '"harvard-cite-them-right"'
+  '';
+
   build-system = [
     setuptools
     setuptools-scm

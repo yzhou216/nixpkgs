@@ -34,12 +34,10 @@ lib.mapAttrs (n: make) (
     powerpc64-unknown-linux-gnuabielfv1 = ppc64-elfv1;
     powerpc64-unknown-linux-gnuabielfv2 = ppc64-elfv2;
     powerpc64le-unknown-linux-gnu = powernv;
-    riscv64-unknown-linux-gnu = riscv64;
     s390x-unknown-linux-gnu = s390x;
     loongarch64-unknown-linux-gnu = loongarch64-linux;
 
     # musl
     armv6l-unknown-linux-musleabihf = muslpi;
-    riscv64-unknown-linux-musl = riscv64-musl;
   }
 )

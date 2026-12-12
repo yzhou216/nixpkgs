@@ -32,6 +32,12 @@ buildPythonPackage rec {
     })
   ];
 
+  # The v0.2.0 tag already carries the next development version
+  postPatch = ''
+    substituteInPlace hydrogram/__init__.py \
+      --replace-fail '__version__ = "0.2.1.dev"' '__version__ = "${version}"'
+  '';
+
   build-system = [ hatchling ];
 
   dependencies = [

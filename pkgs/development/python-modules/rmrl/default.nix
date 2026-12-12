@@ -7,7 +7,6 @@
   pdfrw,
   reportlab,
   rmscene,
-  setuptools,
   svglib,
   xdg,
 }:
@@ -25,6 +24,14 @@ buildPythonPackage {
     hash = "sha256-jGWYrw6kcNSb4zhyCjap3l8+YCdOkk5kb5UCiBgW8u0=";
   };
 
+  # pkg_resources is gone from setuptools 82 and later
+  postPatch = ''
+    substituteInPlace rmrl/constants.py \
+      --replace-fail "import pkg_resources" "import importlib.metadata" \
+      --replace-fail "pkg_resources.get_distribution('rmrl').version" "importlib.metadata.version('rmrl')" \
+      --replace-fail "pkg_resources.DistributionNotFound" "importlib.metadata.PackageNotFoundError"
+  '';
+
   nativeBuildInputs = [
     poetry-core
   ];
@@ -32,6 +39,7 @@ buildPythonPackage {
   pythonRelaxDeps = [
     "reportlab"
     "rmscene"
+    "svglib"
     "xdg"
   ];
 
@@ -39,7 +47,6 @@ buildPythonPackage {
     pdfrw
     reportlab
     rmscene
-    setuptools
     svglib
     xdg
   ];
@@ -47,7 +54,10 @@ buildPythonPackage {
   # upstream has no tests
   doCheck = false;
 
-  pythonImportsCheck = [ "rmrl" ];
+  pythonImportsCheck = [
+    "rmrl"
+    "rmrl.render"
+  ];
 
   passthru.updateScript = unstableGitUpdater { };
 

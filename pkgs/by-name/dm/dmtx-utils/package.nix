@@ -28,6 +28,7 @@ stdenv.mkDerivation (finalAttrs: {
     libdmtx
     imagemagick
   ];
+  strictDeps = true;
 
   meta = {
     description = "Data matrix command-line utilities";

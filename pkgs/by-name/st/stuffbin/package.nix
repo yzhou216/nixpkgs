@@ -8,6 +8,7 @@ buildGo126Module (finalAttrs: {
   version = "1.3.0";
 
   vendorHash = null;
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "knadh";

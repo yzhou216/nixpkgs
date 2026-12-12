@@ -15,6 +15,8 @@ stdenv.mkDerivation (finalAttrs: {
     rev = finalAttrs.version;
     sha256 = "03s7jr75pzqj1xd41rkgbszlgf9zx6vzhd0nizc05wyf0fxq5xif";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   patches = [
     # Makefile prefix, otherwise `/usr` prefix is enforced

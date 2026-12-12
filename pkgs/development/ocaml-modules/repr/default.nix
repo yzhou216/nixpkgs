@@ -28,6 +28,7 @@ buildDunePackage {
       }
       ."${version}";
   };
+  __structuredAttrs = true;
 
   propagatedBuildInputs = [
     base64

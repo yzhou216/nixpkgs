@@ -43,6 +43,8 @@ let
     release."3.0.2".hash = "sha256:1rqfbbskgz7b1bcpva8wh3v3456sq2364y804f94sc8y5sij23nl";
     releaseRev = v: "coquelicot-${v}";
 
+    strictDeps = true;
+
     nativeBuildInputs = [ autoconf ];
     propagatedBuildInputs = [
       stdlib

@@ -23,6 +23,7 @@ buildNpmPackage rec {
   dontBuild = true;
 
   nativeBuildInputs = [ installShellFiles ];
+  __structuredAttrs = true;
 
   postInstall = ''
     ln -s ./lib/node_modules/manta/bin $out/bin

@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchurl,
   fetchzip,
   unzip,
@@ -14,7 +15,7 @@ rec {
   buildEclipsePluginBase =
     {
       name ? "eclipse-plugin-${attrs.pname}-${attrs.version}",
-      buildInputs ? [ ],
+      nativeBuildInputs ? [ ],
       passthru ? { },
       ...
     }@attrs:
@@ -23,7 +24,9 @@ rec {
       // {
         inherit name;
 
-        buildInputs = buildInputs ++ [ unzip ];
+        strictDeps = true;
+
+        nativeBuildInputs = nativeBuildInputs ++ [ unzip ];
 
         passthru = {
           isEclipsePlugin = true;
@@ -271,6 +274,9 @@ rec {
       url = "https://www.eclipse.org/downloads/download.php?r=1&nf=1&file=/tools/cdt/releases/${lib.versions.majorMinor version}/${pname}-${version}/${pname}-${version}.zip";
       hash = "sha256-39AoB5cKRQMFpRaOlrTEsyEKZYVqdTp1tMtlaDjjZ84=";
     };
+
+    # Shebangs of the debugger scripts install.sh and cdtdebug.sh
+    buildInputs = [ bashNonInteractive ];
 
     meta = {
       homepage = "https://eclipse.org/cdt/";

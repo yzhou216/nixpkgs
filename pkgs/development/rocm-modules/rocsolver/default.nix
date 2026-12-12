@@ -61,6 +61,8 @@ stdenv.mkDerivation (finalAttrs: {
   };
   sourceRoot = "${finalAttrs.src.name}/projects/rocsolver";
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     # no ninja, it buffers console output and nix times out long periods of no output
@@ -72,6 +74,9 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    # cmake package configs, found through CMAKE_PREFIX_PATH
+    rocm-cmake
+    clr
     # FIXME: rocblas and rocsolver can't build in parallel
     # but rocsolver doesn't need rocblas' offload builds at build time
     # could we build against a rocblas-minimal?

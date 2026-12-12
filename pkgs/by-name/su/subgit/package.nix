@@ -5,6 +5,7 @@
   unzip,
   makeWrapper,
   jre,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation rec {
@@ -19,9 +20,15 @@ stdenv.mkDerivation rec {
     platforms = lib.platforms.all;
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     unzip
     makeWrapper
+  ];
+
+  buildInputs = [
+    bashNonInteractive # Shebang of bin/subgit
   ];
 
   installPhase = ''

@@ -35,6 +35,7 @@
 buildDunePackage {
   pname = "git-unix";
   inherit (git) version src;
+  __structuredAttrs = true;
 
   buildInputs = [
     cmdliner

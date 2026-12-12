@@ -171,10 +171,8 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail "\''${CMAKE_INSTALL_LIBDIR}/qt\''${QT_VERSION_MAJOR}/plugins" "\''${CMAKE_INSTALL_PREFIX}/${qtbase.qtPluginPrefix}"
   '';
 
-  # With strictDeps
-  # - QMake only picks up Qt dependencies from nativeBuildInputs
-  # - Qt6's CMake module seems to struggle with picking up other Qt modules from buildInputs
-  strictDeps = false;
+  # With strictDeps, QMake only picks up Qt dependencies from nativeBuildInputs
+  strictDeps = withQt6;
 
   nativeBuildInputs = [
     perl

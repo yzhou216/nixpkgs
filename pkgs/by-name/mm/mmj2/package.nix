@@ -1,6 +1,7 @@
 {
   lib,
   maven,
+  bashNonInteractive,
   fetchFromGitHub,
   jre,
   makeWrapper,
@@ -28,6 +29,10 @@ maven.buildMavenPackage {
   mvnHash = "sha256-+RgNVTonrxwKlF/qZy1kA+hbcr0ylr8FjpvE0P0VwpM=";
 
   nativeBuildInputs = [ makeWrapper ];
+
+  buildInputs = [
+    bashNonInteractive # Shebang of bin/mmj2
+  ];
 
   installPhase = ''
     runHook preInstall

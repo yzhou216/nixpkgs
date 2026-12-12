@@ -38,6 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
     pnpmBuildHook
     makeWrapper
   ];
+  strictDeps = true;
 
   preInstall = ''
     CI=true pnpm prune --prod --ignore-scripts

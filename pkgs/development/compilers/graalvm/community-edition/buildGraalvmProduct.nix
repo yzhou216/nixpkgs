@@ -2,6 +2,7 @@
   lib,
   stdenv,
   autoPatchelfHook,
+  bashNonInteractive,
   graalvm-ce,
   makeWrapper,
   zlib,
@@ -18,6 +19,7 @@ let
     "lib"
     "stdenv"
     "autoPatchelfHook"
+    "bashNonInteractive"
     "darwin"
     "graalvm-ce"
     "libxcrypt-legacy"
@@ -33,6 +35,8 @@ stdenv.mkDerivation (
   {
     pname = product;
 
+    strictDeps = true;
+
     nativeBuildInputs = [
       makeWrapper
     ]
@@ -43,6 +47,8 @@ stdenv.mkDerivation (
       (lib.getLib stdenv.cc.cc) # libstdc++.so.6
       zlib
       libxcrypt-legacy # libcrypt.so.1 (default is .2 now)
+      # shebang of the installed launcher scripts
+      bashNonInteractive
     ]
     ++ extraBuildInputs;
 

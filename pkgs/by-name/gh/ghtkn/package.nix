@@ -27,6 +27,7 @@ buildGo127Module (finalAttrs: {
   subPackages = [ "cmd/ghtkn" ];
 
   nativeBuildInputs = [ installShellFiles ];
+  strictDeps = true;
 
   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
     installShellCompletion --cmd ghtkn \

@@ -19,6 +19,8 @@ stdenv.mkDerivation (finalAttrs: {
     pkg-config
     autoreconfHook
   ];
+  strictDeps = true;
+
   outputs = [
     "bin"
     "dev"

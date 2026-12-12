@@ -23,6 +23,7 @@ buildGoModule (finalAttrs: {
     installShellFiles
     versionCheckHook
   ];
+  __structuredAttrs = true;
 
   ldflags = [
     "-s"

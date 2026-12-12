@@ -13,6 +13,8 @@ stdenv.mkDerivation (finalAttrs: {
     tag = finalAttrs.version;
     hash = "sha256-eFnCXMrks5V6o+0+vMjR8zaCdkc+hC3trSS+pOh4Y6U=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   enableParallelBuilding = true;
 

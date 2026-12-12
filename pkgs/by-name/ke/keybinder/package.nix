@@ -30,16 +30,18 @@ stdenv.mkDerivation (finalAttrs: {
     pkg-config
     autoconf
     automake
+    gtk-doc # gtkdocize, run by autogen.sh
+    libtool # libtoolize, run by autogen.sh
     gobject-introspection
   ];
 
   buildInputs = [
-    libtool
-    gnome-common
-    gtk-doc
+    gnome-common # autogen.sh m4 macros, found through ACLOCAL_PATH
     gtk2
     lua
   ];
+
+  strictDeps = true;
 
   configureFlags = [ "--disable-python" ];
 

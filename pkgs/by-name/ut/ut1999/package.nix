@@ -86,6 +86,13 @@ in
 stdenv.mkDerivation (finalAttrs: {
   pname = "ut1999";
   inherit version;
+  # Unpack into a subdirectory so that `cp -r ./*` in installPhase does not
+  # copy the env-vars file of the build directory, which holds build-time
+  # store paths, into the output.
+  preUnpack = ''
+    mkdir source
+    cd source
+  '';
   sourceRoot = ".";
   src =
     srcs.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
@@ -103,6 +110,8 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     libiconv
   ];
+
+  strictDeps = true;
 
   nativeBuildInputs =
     lib.optionals stdenv.hostPlatform.isLinux [

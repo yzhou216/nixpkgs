@@ -67,7 +67,10 @@ stdenv.mkDerivation (finalAttrs: {
     p11-kit
     qrencode
     qt5.qtbase
-  ];
+  ]
+  # Wayland QPA plugin: wrapQtAppsHook does not pick it up from qtbase
+  # propagation under strictDeps
+  ++ lib.optional stdenv.hostPlatform.isLinux qt5.qtwayland;
 
   cmakeFlags = [
     "-DCMAKE_BUILD_WITH_INSTALL_RPATH=ON"

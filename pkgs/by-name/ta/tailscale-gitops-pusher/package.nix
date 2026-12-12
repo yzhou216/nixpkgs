@@ -10,6 +10,7 @@ buildGo127Module {
 
   # It's hosted in the `tailscale` monorepo.
   inherit (tailscale) src vendorHash;
+  __structuredAttrs = true;
 
   env = {
     inherit (tailscale) CGO_ENABLED;

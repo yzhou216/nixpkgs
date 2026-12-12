@@ -25,6 +25,7 @@ rustPlatform.buildRustPackage {
 
   nativeBuildInputs = [ pkg-config ];
   buildInputs = [ openssl ];
+  __structuredAttrs = true;
 
   env.OPENSSL_NO_VENDOR = 1;
 

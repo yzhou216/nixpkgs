@@ -22,7 +22,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     hash = "sha256-5PV1Mbg7ZGQsotwnBVz8DI77Y8ULCnoTANqBLlP3YrE=";
   };
 
-  buildInputs = [
+  strictDeps = true;
+
+  nativeBuildInputs = [
     bdfresize
     otf2bdf
     perl

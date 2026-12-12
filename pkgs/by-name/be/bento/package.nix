@@ -19,6 +19,7 @@ buildGoModule (finalAttrs: {
 
   proxyVendor = true;
   vendorHash = "sha256-o8/sv8zpF6Ohbhe/+LUcbXlB8T1lx5zmjaTsiGuPcBM=";
+  __structuredAttrs = true;
 
   subPackages = [
     "cmd/bento"

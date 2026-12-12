@@ -14,6 +14,8 @@ stdenv.mkDerivation (finalAttrs: {
     rev = "f79b9cfad44a9f24aaab69cfad85a9ea14252b79";
     hash = "sha256-CNf3NpTbTfFQDg0G/I7ydH7ML4YNd8TlvPv8+RVa/sI=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   makeFlags = [ "bindir=$(out)/bin" ];
 

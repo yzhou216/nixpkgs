@@ -4,6 +4,7 @@
   perl,
   makeWrapper,
   wrapGAppsHook3,
+  gobject-introspection,
   withGtk3 ? false,
   ffmpeg,
   mpv,
@@ -52,7 +53,15 @@ perlPackages.buildPerlModule rec {
     hash = "sha256-24y/4NfGAyGkn9kUnuEoibkzUPBkgabE/Jp7NUNIHco=";
   };
 
-  nativeBuildInputs = [ makeWrapper ] ++ lib.optionals withGtk3 [ wrapGAppsHook3 ];
+  strictDeps = true;
+
+  nativeBuildInputs = [
+    makeWrapper
+  ]
+  ++ lib.optionals withGtk3 [
+    wrapGAppsHook3
+    gobject-introspection # Setup hook populating GI_TYPELIB_PATH of the wrapper
+  ];
 
   buildInputs = [
     perlEnv

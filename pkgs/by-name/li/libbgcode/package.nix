@@ -30,6 +30,7 @@ stdenv.mkDerivation (finalAttrs: {
     zlib
     boost
   ];
+  strictDeps = true;
 
   checkInputs = [
     catch2_3

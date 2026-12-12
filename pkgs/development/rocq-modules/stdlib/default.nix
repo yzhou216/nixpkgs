@@ -31,6 +31,7 @@ let
     release."9.2.0".sha256 = "sha256-ySNY8XUQOH6B1B2p+39jdJ7UjIMrRDl499JJwpLEHuM=";
 
     mlPlugin = true;
+    strictDeps = true;
 
     meta = {
       description = "Rocq Proof Assistant -- Standard Library";

@@ -11,6 +11,8 @@ stdenv.mkDerivation (finalAttrs: {
     url = "https://www.antlr3.org/download/C/libantlr3c-${finalAttrs.version}.tar.gz";
     sha256 = "0lpbnb4dq4azmsvlhp6khq1gy42kyqyjv8gww74g5lm2y6blm4fa";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   configureFlags =
     lib.optional stdenv.hostPlatform.is64bit "--enable-64bit"

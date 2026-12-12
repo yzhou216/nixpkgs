@@ -27,6 +27,7 @@ buildGoModule (finalAttrs: {
   };
 
   vendorHash = null;
+  __structuredAttrs = true;
 
   postPatch = ''
     substituteInPlace pkg/crc/oc/oc_linux_test.go \

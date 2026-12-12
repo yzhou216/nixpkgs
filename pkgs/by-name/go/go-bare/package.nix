@@ -16,6 +16,7 @@ buildGoModule {
   };
 
   vendorHash = "sha256-OhJb/q1XJ/U/AvCcCXw2Ll86UKlkHGuURHS5J6aXNTs=";
+  __structuredAttrs = true;
 
   subPackages = [ "cmd/gen" ];
 

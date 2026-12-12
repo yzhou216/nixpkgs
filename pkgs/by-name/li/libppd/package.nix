@@ -35,6 +35,8 @@ stdenv.mkDerivation (finalAttrs: {
     mupdf
     libz
   ];
+  strictDeps = true;
+
   configureFlags = [
     "--with-mutool-path=${mupdf}/bin/mutool"
     "--with-pdftops=pdftops"

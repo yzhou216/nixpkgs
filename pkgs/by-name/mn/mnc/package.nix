@@ -9,6 +9,7 @@ buildGoModule (finalAttrs: {
   version = "0.5";
 
   vendorHash = "sha256-H0KmGTWyjZOZLIEWophCwRYPeKLxBC050RI7cMXNbPs=";
+  __structuredAttrs = true;
 
   src = fetchFromSourcehut {
     owner = "~anjan";

@@ -14,6 +14,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   cargoHash = "sha256-in8DObo5QENl1N36lI16DpEXepFU3Y0BYkJOXinmUjE=";
+  __structuredAttrs = true;
 
   cargoBuildFlags = [
     "--bin"

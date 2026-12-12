@@ -18,6 +18,7 @@ buildGoModule rec {
   };
 
   vendorHash = "sha256-RVVUeNfp/HWd3/5uCyaDGw6bXFJvfomhu//829jO+qE=";
+  __structuredAttrs = true;
 
   agents = fetchzip {
     name = "mutagen-agents-${version}";

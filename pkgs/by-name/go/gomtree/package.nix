@@ -16,6 +16,7 @@ buildGoModule (finalAttrs: {
   };
 
   vendorHash = null;
+  __structuredAttrs = true;
 
   # test fails with nix due to ro file system
   checkFlags = [ "-skip=^TestXattr$" ];

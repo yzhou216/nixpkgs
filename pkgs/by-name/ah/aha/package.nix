@@ -14,6 +14,8 @@ stdenv.mkDerivation (finalAttrs: {
     repo = "aha";
     owner = "theZiz";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   makeFlags = [ "PREFIX=$(out)" ];
 

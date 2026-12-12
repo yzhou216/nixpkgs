@@ -35,6 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   nativeBuildInputs = [ cmake ];
+  strictDeps = true;
 
   meta = {
     description = "Library for collision detection between two convex shapes";

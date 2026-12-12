@@ -49,6 +49,8 @@ stdenv.mkDerivation (finalAttrs: {
     # configure only looks in $PATH by default,
     # which does not include buildInputs if strictDeps is true
     "--with-perl=${lib.getExe perl}"
+    # pod2man is probed on PATH too; without it doc/guards.1 is not built
+    "--with-pod2man=${lib.getExe' perl "pod2man"}"
   ];
 
   postInstall = ''

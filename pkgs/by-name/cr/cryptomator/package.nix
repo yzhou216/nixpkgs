@@ -119,6 +119,7 @@ maven.buildMavenPackage rec {
     libayatana-appindicator
     freetype
   ];
+  strictDeps = true;
 
   passthru.updateScript = nix-update-script { };
 

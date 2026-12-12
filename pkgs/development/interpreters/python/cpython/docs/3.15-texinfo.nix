@@ -14,6 +14,9 @@ stdenv.mkDerivation {
     url = "https://www.python.org/ftp/python/doc/3.15.2/python-3.15.2-docs-texinfo.tar.bz2";
     sha256 = "sha256-sh6/1pxeVZXMyUxPCdN/Hw+fAR0ssid5YvUyEb7fUtA=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
+
   installPhase = ''
     mkdir -p $out/share/info
     cp ./python.info $out/share/info

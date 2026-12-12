@@ -13,6 +13,8 @@ stdenvNoCC.mkDerivation rec {
     sha256 = "sha256-Zi6Lp5+sqfjIaHmnaaemaw3i+hXq9mqIsK/81lTkwfM=";
     stripRoot = false;
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   dontPatch = true;
   dontConfigure = true;

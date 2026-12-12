@@ -15,6 +15,8 @@ buildKodiAddon rec {
     url = "https://mirrors.kodi.tv/addons/${lib.toLower rel}/${namespace}/${namespace}-${version}.zip";
     hash = "sha256-BsDgCAZuJBRBpe6EmfSynhrXS3ktQRZsEwf9CdF0VCg=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   passthru = {
     pythonPath = "lib";

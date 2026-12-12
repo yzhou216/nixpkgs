@@ -12,6 +12,7 @@
   coreutils,
   gnugrep,
   which,
+  bashNonInteractive,
 }:
 
 let
@@ -35,12 +36,17 @@ stdenv.mkDerivation rec {
   pname = "cups-brother-hll2350dw";
   version = "4.0.0-1";
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     dpkg
     makeWrapper
     autoPatchelfHook
   ];
-  buildInputs = [ perl ];
+  buildInputs = [
+    perl
+    bashNonInteractive # Shebang of inf/setupPrintcap
+  ];
 
   dontUnpack = true;
 

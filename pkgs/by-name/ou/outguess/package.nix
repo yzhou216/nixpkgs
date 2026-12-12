@@ -2,6 +2,7 @@
   fetchFromGitHub,
   stdenv,
   lib,
+  bashNonInteractive,
   autoreconfHook,
 }:
 
@@ -19,6 +20,11 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [ autoreconfHook ];
 
   strictDeps = true;
+
+  buildInputs = [
+    # Shebang of bin/seek_script
+    bashNonInteractive
+  ];
 
   configureFlags = [ "--with-generic-jconfig" ];
 

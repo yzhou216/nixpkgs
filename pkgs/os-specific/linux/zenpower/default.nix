@@ -24,6 +24,7 @@ stdenv.mkDerivation {
   ];
 
   nativeBuildInputs = kernel.moduleBuildDependencies;
+  strictDeps = true;
 
   makeFlags = kernelModuleMakeFlags ++ [
     "KERNEL_BUILD=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"

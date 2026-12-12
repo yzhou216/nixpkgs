@@ -32,6 +32,7 @@ stdenv.mkDerivation {
     curl
     sqlite
   ];
+  strictDeps = true;
 
   meta = {
     homepage = "https://github.com/scitokens/scitokens-cpp/";

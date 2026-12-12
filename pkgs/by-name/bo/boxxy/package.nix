@@ -27,6 +27,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   buildInputs = [
     oniguruma
   ];
+  __structuredAttrs = true;
 
   env = {
     RUSTONIG_SYSTEM_LIBONIG = true;

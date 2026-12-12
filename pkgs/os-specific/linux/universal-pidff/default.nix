@@ -26,6 +26,7 @@ stdenv.mkDerivation rec {
     "format"
   ];
   nativeBuildInputs = kernel.moduleBuildDependencies;
+  strictDeps = true;
 
   makeFlags = kernelModuleMakeFlags ++ [
     "KVERSION=${kernel.modDirVersion}"

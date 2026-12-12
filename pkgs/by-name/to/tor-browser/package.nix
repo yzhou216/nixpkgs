@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchurl,
   makeDesktopItem,
   copyDesktopItems,
@@ -151,6 +152,8 @@ stdenv.mkDerivation rec {
     sources.${stdenv.hostPlatform.system}
       or (throw "unsupported system: ${stdenv.hostPlatform.system}");
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoPatchelfHook
     patchelfUnstable
@@ -159,6 +162,7 @@ stdenv.mkDerivation rec {
     wrapGAppsHook3
   ];
   buildInputs = [
+    bashNonInteractive # Shebangs of start-tor-browser and execdesktop
     gtk3
     alsa-lib
     dbus-glib

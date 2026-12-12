@@ -12,6 +12,7 @@
   alsa-lib,
   freetype,
   perl,
+  python3,
   pkg-config,
   libsamplerate,
   libbluray,
@@ -60,11 +61,15 @@ stdenv.mkDerivation rec {
     freetype
     libsForQt5.qtbase
     libsForQt5.qtscript
+    # Wayland QPA plugin: wrapQtAppsHook does not pick it up from qtbase
+    # propagation under strictDeps
+    libsForQt5.qtwayland
     lame
     zlib
     libGLU
     libGL
     perl
+    python3 # Shebangs of share/mythtv/metadata/Music/mbutils.py
     libsamplerate
     libbluray
     lzo
@@ -86,7 +91,11 @@ stdenv.mkDerivation rec {
     libzip
     libhdhomerun
   ];
+
+  strictDeps = true;
+
   nativeBuildInputs = [
+    perl # pod2man
     pkg-config
     which
     yasm
@@ -94,6 +103,9 @@ stdenv.mkDerivation rec {
     autoconf
     automake
     file
+    # qmakePathHook only reads native inputs, so the script module's mkspecs
+    # (qt_lib_script.pri) must be here for "QT += script" in the .pro files
+    libsForQt5.qtscript
     libsForQt5.wrapQtAppsHook
   ];
 

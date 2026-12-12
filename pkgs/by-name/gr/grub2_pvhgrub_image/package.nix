@@ -24,7 +24,9 @@ stdenv.mkDerivation {
     GRUB_FORMAT = "${targets.${stdenv.buildPlatform.system}.target}-${grubPlatform}";
   };
 
-  buildInputs =
+  strictDeps = true;
+
+  nativeBuildInputs =
     lib.optional (grubPlatform == "xen") grub2_xen
     ++ lib.optional (grubPlatform == "xen_pvh") grub2_xen_pvh;
 

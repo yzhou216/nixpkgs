@@ -16,6 +16,8 @@ stdenv.mkDerivation (finalAttrs: {
     url = "https://download.silicondust.com/hdhomerun/libhdhomerun_${finalAttrs.version}.tgz";
     hash = "sha256-h5sbxHbJuT537igKhPwRV+fMR9Q+2cg5jYiorF81wDQ=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   patches = [
     ./nixos-darwin-no-fat-dylib.patch

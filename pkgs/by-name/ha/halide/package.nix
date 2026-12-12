@@ -3,6 +3,7 @@
   stdenv,
   llvmPackages,
   fetchFromGitHub,
+  bashNonInteractive,
   cmake,
   flatbuffers,
   libffi,
@@ -110,10 +111,14 @@ stdenv.mkDerivation (finalAttrs: {
     libgbm
     libGL
   ]
+  # Shebangs of the autotune_loop.sh scripts
+  ++ lib.optional (lib.meta.availableOn stdenv.hostPlatform bashNonInteractive) bashNonInteractive
   ++ lib.optionals wasmSupport [
     llvmPackages.lld
     wabt
   ];
+
+  strictDeps = true;
 
   nativeBuildInputs = [
     cmake

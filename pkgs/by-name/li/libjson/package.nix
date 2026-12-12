@@ -14,6 +14,8 @@ stdenv.mkDerivation (finalAttrs: {
   };
   patches = [ ./install-fix.patch ];
   nativeBuildInputs = [ unzip ];
+  strictDeps = true;
+
   makeFlags = [ "prefix=$(out)" ];
   env.NIX_CFLAGS_COMPILE = toString [ "-std=c++11" ];
   preInstall = "mkdir -p $out/lib";

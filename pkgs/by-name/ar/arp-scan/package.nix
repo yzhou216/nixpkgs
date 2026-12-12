@@ -39,6 +39,7 @@ stdenv.mkDerivation rec {
     perlPackages.perl
     libpcap
   ];
+  strictDeps = true;
 
   postInstall = ''
     for binary in get-{oui,iab}; do

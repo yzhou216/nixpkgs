@@ -18,11 +18,16 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-LNc83E+7NFYYILORElNlYC7arQKGUJHv6phu+vM5xpQ=";
   };
 
-  nativeBuildInputs = [ makeWrapper ];
-  buildInputs = [
-    python3
-    texinfo
+  nativeBuildInputs = [
+    makeWrapper
+    python3 # Setups and scripts installed by setup.py
+    texinfo # makeinfo, run by setup.py
   ];
+  buildInputs = [
+    python3 # Shebangs of the installed scripts, and runtime
+  ];
+
+  strictDeps = true;
 
   inherit python3;
 

@@ -26,6 +26,7 @@ stdenv.mkDerivation {
     deadbeef
     gtk3
   ];
+  strictDeps = true;
 
   installPhase = ''
     runHook preInstall

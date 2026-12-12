@@ -82,6 +82,8 @@ stdenv.mkDerivation (finalAttrs: {
     python3Packages.pycairo
   ];
 
+  strictDeps = true;
+
   patches = [
     ./sconstruct-env-fixes.patch
     ./sconstrict-rundir-fixes.patch

@@ -19,6 +19,7 @@ buildGoModule rec {
   };
 
   vendorHash = "sha256-YSWO7Y9qtqCWfAMnzSMOWlXezjnggMLV8xF42vgOS7s=";
+  __structuredAttrs = true;
 
   ldflags = [
     "-X github.com/metal-stack/v.Version=${version}"

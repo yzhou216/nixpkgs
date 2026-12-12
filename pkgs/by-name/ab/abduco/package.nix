@@ -22,6 +22,8 @@ stdenv.mkDerivation {
     ];
     hash = "sha256-o7SPK/G31cW/rrLwV3UJOTq6EBHl6AEE/GdeKGlHdyg=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   configureFlags = lib.optionals stdenv.hostPlatform.isDarwin [ "-D_DARWIN_C_SOURCE" ];
 

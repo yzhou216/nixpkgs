@@ -1,6 +1,7 @@
 {
   lib,
   fetchFromGitHub,
+  bashNonInteractive,
   python3Packages,
   wrapGAppsHook3,
   gobject-introspection,
@@ -36,11 +37,10 @@ python3Packages.buildPythonApplication (finalAttrs: {
   # No tests
   doCheck = false;
 
-  # Because of wrapGAppsHook3
-  strictDeps = false;
   dontWrapGApps = true;
 
   buildInputs = [
+    bashNonInteractive # Shebangs of the shell scripts in nwg_panel/executors
     atk
     gdk-pixbuf
     gtk-layer-shell

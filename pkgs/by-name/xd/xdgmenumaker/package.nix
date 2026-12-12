@@ -4,6 +4,7 @@
   atk,
   gdk-pixbuf,
   gobject-introspection,
+  gtk3,
   pango,
   python3Packages,
   txt2tags,
@@ -24,8 +25,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
 
   pyproject = false;
 
-  strictDeps = false;
-
   dontWrapGApps = true;
 
   nativeBuildInputs = [
@@ -37,6 +36,8 @@ python3Packages.buildPythonApplication (finalAttrs: {
   buildInputs = [
     atk
     gdk-pixbuf
+    # Gtk and Gdk typelibs, imported at run time
+    gtk3
     pango
   ];
 

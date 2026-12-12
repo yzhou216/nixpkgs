@@ -25,6 +25,7 @@ stdenv.mkDerivation (finalAttrs: {
   configureFlags = [ "--enable-libscrypt-kdf" ];
 
   buildInputs = [ openssl ];
+  strictDeps = true;
 
   nativeBuildInputs = [ getconf ];
 

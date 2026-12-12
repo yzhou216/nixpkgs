@@ -47,6 +47,7 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optionals useQt6 [
     qt6.qtwayland
   ];
+  strictDeps = true;
 
   # Qt setup hook complains about missing `wrapQtAppsHook` otherwise.
   dontWrapQtApps = true;

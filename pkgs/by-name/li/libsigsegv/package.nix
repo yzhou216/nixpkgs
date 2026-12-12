@@ -13,6 +13,8 @@ stdenv.mkDerivation (finalAttrs: {
     url = "mirror://gnu/libsigsegv/libsigsegv-${finalAttrs.version}.tar.gz";
     sha256 = "sha256-A2hVZgIlyzgXoZD8AOZ2TOeDYFG6y0jTXiZES4wXKdk=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   patches = if enableSigbusFix then [ ./sigbus_fix.patch ] else null;
 

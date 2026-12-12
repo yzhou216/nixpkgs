@@ -23,6 +23,7 @@ stdenv.mkDerivation rec {
     libbtree
     multitrandata
   ];
+  strictDeps = true;
 
   env.NIX_LDFLAGS = "-lbtree";
 

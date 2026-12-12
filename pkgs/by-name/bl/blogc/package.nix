@@ -20,16 +20,17 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-YAwGgV5Vllz8JlIASbGIkdRzpciQbgPiXl5DjiSEJyE=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     pkg-config
+    ronn
   ];
 
-  buildInputs = [
-    ronn
-    git
-    cmocka
-  ];
+  nativeCheckInputs = [ git ];
+
+  checkInputs = [ cmocka ];
 
   configureFlags = [
     "--enable-git-receiver"

@@ -40,6 +40,8 @@ mkCoqDerivation {
   release."0.1.1".hash = "sha256-Gu8aInLxTXfAFE0/gWRYI046Dx3Gv1j1+gx92v/UnPI=";
   release."0.1.0".hash = "sha256:11crnjm8hyis1qllkks3d7r07s1rfzwvyvpijya3s6iqfh8c7xwh";
 
+  strictDeps = true;
+
   propagatedBuildInputs = [
     ssreflect
     stdlib

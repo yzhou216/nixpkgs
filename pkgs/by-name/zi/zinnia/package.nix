@@ -14,6 +14,8 @@ stdenv.mkDerivation (finalAttrs: {
     rev = "fd74d8c8680bb3df8692279151ea6339ab68e32b";
     sha256 = "1izjy5qw6swg0rs2ym2i72zndb90mwrfbd1iv8xbpwckbm4899lg";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   sourceRoot = "${finalAttrs.src.name}/zinnia";
 

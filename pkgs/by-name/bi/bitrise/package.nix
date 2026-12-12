@@ -24,6 +24,7 @@ buildGoModule (finalAttrs: {
   ];
 
   vendorHash = null;
+  __structuredAttrs = true;
   ldflags = [
     "-X github.com/bitrise-io/bitrise/version.Commit=${finalAttrs.src.rev}"
     "-X github.com/bitrise-io/bitrise/version.BuildNumber=0"

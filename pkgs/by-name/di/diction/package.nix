@@ -12,6 +12,8 @@ stdenv.mkDerivation (finalAttrs: {
     url = "https://www.moria.de/~michael/comp/diction/diction-${finalAttrs.version}.tar.gz";
     hash = "sha256-2gEvs6XLplZtI4zahpsM7NvvBFJ4DE02gQCoQEcv1/w=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   meta = {
     description = "GNU style and diction utilities";

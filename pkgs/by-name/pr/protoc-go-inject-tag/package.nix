@@ -15,6 +15,7 @@ buildGoModule (finalAttrs: {
   };
 
   vendorHash = "sha256-tMpcJ37yGr7i91Kwz57FmJ+u2x0CAus0+yWOR10fJLo=";
+  __structuredAttrs = true;
 
   meta = {
     description = "Inject custom tags to protobuf golang struct";

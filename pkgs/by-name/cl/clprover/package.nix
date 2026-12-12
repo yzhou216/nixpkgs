@@ -14,6 +14,8 @@ stdenv.mkDerivation (finalAttrs: {
     rev = "66bf6dc19d77094cc06eac3f30a3630ba830ac86";
     sha256 = "sha256-UZ5e11wGuKyVrG+7hZJY6OmN6Y1mg43xPuvXPRVNKNw=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   postPatch = ''
     sed -i 's/\(TARGET_OS *:= *\)[^ ]+/\1${

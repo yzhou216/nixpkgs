@@ -27,6 +27,7 @@ buildGoModule (finalAttrs: {
   ];
 
   nativeBuildInputs = [ installShellFiles ];
+  __structuredAttrs = true;
 
   postInstall = ''
     mv $out/bin/cli $out/bin/doppler

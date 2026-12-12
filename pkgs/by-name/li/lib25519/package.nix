@@ -51,6 +51,7 @@ stdenv.mkDerivation (finalAttrs: {
     valgrind
   ];
   buildInputs = [
+    python3 # Shebangs of bin/lib25519-fulltest
     librandombytes
     libcpucycles
   ]

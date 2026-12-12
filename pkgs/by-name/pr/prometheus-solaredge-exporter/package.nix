@@ -27,6 +27,7 @@ buildGoModule (finalAttrs: {
   ];
 
   vendorHash = "sha256-ZTTVzkD+c1SXkKzPHQRq7ZYsJL2k7+K0hAb4kBp6eb8=";
+  __structuredAttrs = true;
 
   passthru.updateScript = nix-update-script { };
 

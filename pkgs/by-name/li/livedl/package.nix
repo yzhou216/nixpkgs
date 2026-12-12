@@ -19,6 +19,7 @@ buildGoModule {
 
   proxyVendor = true;
   vendorHash = "sha256-C7lUusq/cWBCnA2wP9fzQglJCXvQyvFG4JY13H0cP6g=";
+  __structuredAttrs = true;
 
   meta = {
     description = "Command-line tool to download nicovideo.jp livestreams";

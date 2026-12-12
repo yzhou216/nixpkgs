@@ -16,6 +16,7 @@ buildNpmPackage rec {
     rev = version;
     hash = "sha256-GtBl7LNg/f2vSLsVW8/eyvmktyCunt/xq/AIk69XOmw=";
   };
+  __structuredAttrs = true;
 
   npmDepsHash = "sha256-q6F7W8BUAdiagPNiwrZjj48WALuZLItd5TEV6OOCj4s=";
 

@@ -24,6 +24,7 @@ stdenv.mkDerivation {
 
   # bat needs to be in the PATH during building so EXECUTABLE_BAT picks it up
   nativeBuildInputs = [ bat ];
+  strictDeps = true;
 
   dontConfigure = true;
 

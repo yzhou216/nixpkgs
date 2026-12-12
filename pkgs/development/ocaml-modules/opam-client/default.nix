@@ -14,6 +14,7 @@ buildDunePackage {
   pname = "opam-client";
 
   inherit (opam) src version;
+  __structuredAttrs = true;
 
   configureFlags = [ "--disable-checks" ];
 

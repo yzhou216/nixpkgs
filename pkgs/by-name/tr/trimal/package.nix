@@ -14,6 +14,8 @@ stdenv.mkDerivation (finalAttrs: {
     rev = "v${finalAttrs.version}";
     sha256 = "sha256-ONSkYceCgYGSpABj0iOx6yj2hMyFHqCHflYRW+Q6RVc=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   postUnpack = ''
     sourceRoot=''${sourceRoot}/source

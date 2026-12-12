@@ -7,6 +7,7 @@
 buildDunePackage {
   pname = "mparser-re";
   inherit (mparser) src version;
+  __structuredAttrs = true;
 
   propagatedBuildInputs = [
     mparser

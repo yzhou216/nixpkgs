@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   unzip,
   makeWrapper,
   jdk8,
@@ -16,10 +17,15 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-+XS6Vx97wBxz//4Rut4l+8H0OGmPnpwA5Bbo1l6fusI=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     unzip
     makeWrapper
   ];
+
+  # Shebang of pmd
+  buildInputs = [ bashNonInteractive ];
 
   dontConfigure = true;
   dontBuild = true;

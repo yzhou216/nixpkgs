@@ -31,6 +31,7 @@ stdenv.mkDerivation (finalAttrs: {
     maplibre-native-qt
     qtpositioning
   ];
+  strictDeps = true;
 
   dontWrapQtApps = true; # library only
 

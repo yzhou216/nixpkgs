@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   gccStdenv,
   callPackage,
   fetchurl,
@@ -22,7 +23,11 @@ gccStdenv.mkDerivation (finalAttrs: {
 
   propagatedBuildInputs = [ cln ];
 
-  buildInputs = [ readline ] ++ lib.optional stdenv.hostPlatform.isDarwin gmp;
+  buildInputs = [
+    bashNonInteractive # Shebangs of libexec/ginac-excompiler
+    readline
+  ]
+  ++ lib.optional stdenv.hostPlatform.isDarwin gmp;
 
   nativeBuildInputs = [
     pkg-config

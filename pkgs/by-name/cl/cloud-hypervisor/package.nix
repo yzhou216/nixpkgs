@@ -31,6 +31,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     zstd
   ]
   ++ lib.optional stdenv.hostPlatform.isAarch64 dtc;
+  __structuredAttrs = true;
 
   env.OPENSSL_NO_VENDOR = true;
   env.ZSTD_SYS_USE_PKG_CONFIG = true;

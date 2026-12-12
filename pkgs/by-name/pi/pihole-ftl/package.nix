@@ -41,6 +41,8 @@ stdenv.mkDerivation (finalAttrs: {
     nettle
     readline
   ];
+  strictDeps = true;
+  __structuredAttrs = true;
 
   cmakeFlags = [
     (lib.cmakeBool "STATIC" stdenv.hostPlatform.isStatic)

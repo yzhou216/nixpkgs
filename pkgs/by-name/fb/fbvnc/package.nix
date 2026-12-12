@@ -14,6 +14,8 @@ stdenv.mkDerivation {
     rev = "783204ff6c92afec33d6d36f7e74f1fcf2b1b601";
     hash = "sha256-oT7+6kIeFDgU6GbcHYQ6k0jCU84p8fTEVgUozYMkeVI=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   patches = [
     # GCC 14 errors on missing function definitions

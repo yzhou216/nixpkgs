@@ -58,6 +58,8 @@ stdenv.mkDerivation (finalAttrs: {
     "fortify"
   ];
 
+  strictDeps = true;
+
   __darwinAllowLocalNetworking = true;
 
   configureScript = "../configure";

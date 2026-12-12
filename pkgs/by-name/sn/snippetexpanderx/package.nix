@@ -41,6 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
     libx11
     snippetexpanderd
   ];
+  strictDeps = true;
 
   makeFlags = [ "VERSION=${finalAttrs.src.rev}" ];
 

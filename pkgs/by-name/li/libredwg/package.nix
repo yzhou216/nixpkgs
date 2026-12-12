@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   autoreconfHook,
+  bashNonInteractive,
   writeShellScript,
   pkg-config,
   texinfo,
@@ -44,14 +45,20 @@ stdenv.mkDerivation (finalAttrs: {
     export PYTHON_EXTRA_LDFLAGS=" "
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     pkg-config
     texinfo
   ]
-  ++ lib.optional enablePython swig;
+  ++ lib.optionals enablePython [
+    python.pythonOnBuildForHost # Found by AM_PATH_PYTHON
+    swig
+  ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of dwgfilter
     pcre2
   ]
   ++ lib.optionals enablePython [ python ]

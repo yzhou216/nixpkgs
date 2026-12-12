@@ -28,6 +28,7 @@ buildGoModule (finalAttrs: {
   };
 
   vendorHash = "sha256-tHcO0+ZlXxZfqygsoDqORuYRyGsvvqQFNfRfmH23Gx4=";
+  __structuredAttrs = true;
 
   excludedPackages = [
     "cmd/autobrr-desktop"

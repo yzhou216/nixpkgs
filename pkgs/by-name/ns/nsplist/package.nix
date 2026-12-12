@@ -21,6 +21,7 @@ stdenv.mkDerivation {
     cmake
     flex
   ];
+  strictDeps = true;
 
   preConfigure = ''
     # Regenerate the lexer for improved compatibility with clang 16.

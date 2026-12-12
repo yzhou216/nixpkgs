@@ -12,6 +12,8 @@ stdenvNoCC.mkDerivation rec {
     url = "https://github.com/oppiliappan/curie/releases/download/v${version}/curie-v${version}.tar.gz";
     hash = "sha256-B89GNbOmm3lY/cRWQJEFu/5morCM/WrRQb/m6covbt8=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   sourceRoot = ".";
 

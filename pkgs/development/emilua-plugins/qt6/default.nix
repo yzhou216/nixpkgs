@@ -48,6 +48,9 @@ stdenv.mkDerivation rec {
     liburing
   ];
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = with qt6Packages; [
     qttools
     wrapQtAppsHook

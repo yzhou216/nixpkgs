@@ -38,6 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   strictDeps = true;
+  __structuredAttrs = true;
 
   meta = {
     homepage = "https://github.com/markuskimius/SDL2_Pango";

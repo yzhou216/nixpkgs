@@ -23,6 +23,7 @@ rustPlatform.buildRustPackage rec {
   };
 
   cargoHash = "sha256-P8slOt07Fu6NNzYLEso3UQtfx7Yj+C4w98lq/Wr8oTk=";
+  __structuredAttrs = true;
 
   nativeBuildInputs = [
     # Needed for librocksdb-sys

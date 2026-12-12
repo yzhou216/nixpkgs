@@ -15,6 +15,8 @@ stdenvNoCC.mkDerivation rec {
     rev = version;
     hash = "sha256-vZxjq5icaVdlQUn5saJhJskW59xxr8IBO9iRULO6ppg=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   installPhase = ''
     mkdir -p $out/share/raspberrypi/

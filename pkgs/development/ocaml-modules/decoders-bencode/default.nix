@@ -12,6 +12,7 @@ buildDunePackage (finalAttrs: {
 
   # sub-package built separately from the same source
   inherit (decoders) src version;
+  __structuredAttrs = true;
 
   minimalOCamlVersion = "4.03.0";
 

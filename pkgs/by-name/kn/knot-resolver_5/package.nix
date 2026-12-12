@@ -79,10 +79,13 @@ let
       patchShebangs scripts/
     '';
 
+    strictDeps = true;
+
     nativeBuildInputs = [
       pkg-config
       meson
       ninja
+      protobufc # protoc-c for dnstap
     ];
 
     # http://knot-resolver.readthedocs.io/en/latest/build.html#requirements
@@ -132,8 +135,8 @@ let
 
     __darwinAllowLocalNetworking = true;
     doInstallCheck = with stdenv; hostPlatform == buildPlatform;
+    installCheckInputs = [ cmocka ];
     nativeInstallCheckInputs = [
-      cmocka
       which
       cacert
       lua.cqueues

@@ -76,6 +76,7 @@
   speex,
   srt,
   stdenv,
+  bashNonInteractive,
   systemdLibs,
   taglib_1,
   unzip,
@@ -135,6 +136,7 @@ stdenv.mkDerivation (finalAttrs: {
   # which are not included here for no other reason that nobody has mentioned
   # needing them
   buildInputs = [
+    bashNonInteractive # Shebangs of bin/cvlc, bin/nvlc, bin/qvlc, bin/rvlc and bin/svlc
     alsa-lib
     avahi
     cairo

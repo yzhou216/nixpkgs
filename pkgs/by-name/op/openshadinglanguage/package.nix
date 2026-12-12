@@ -33,6 +33,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   patches = [ ./libclang-no-shared.patch ];
 
+  strictDeps = true;
+
   cmakeFlags = [
     (lib.cmakeBool "LLVM_STATIC" true)
     (lib.cmakeBool "USE_QT" false)
@@ -41,6 +43,9 @@ stdenv.mkDerivation (finalAttrs: {
     # Override defaults.
     (lib.cmakeFeature "LLVM_BC_GENERATOR" "${clang}/bin/clang++")
     (lib.cmakeFeature "LLVM_DIRECTORY" "${llvm}")
+    # FindLLVM discovers llvm-config on PATH, which strictDeps limits to
+    # nativeBuildInputs; llvm-config is installed in llvm's dev output.
+    (lib.cmakeFeature "LLVM_CONFIG" "${llvm.dev}/bin/llvm-config")
   ];
 
   postPatch = ''
@@ -56,6 +61,8 @@ stdenv.mkDerivation (finalAttrs: {
     bison
     cmake
     flex
+    # FindPython3 needs the interpreter, which runs build-scripts/serialize-bc.py
+    python3Packages.python
   ];
 
   buildInputs = [

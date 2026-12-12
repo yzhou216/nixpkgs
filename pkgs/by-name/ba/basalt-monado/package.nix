@@ -19,6 +19,7 @@
   nix-update-script,
   opencv,
   pkg-config,
+  python3,
   stdenv,
   onetbb,
   libx11,
@@ -69,6 +70,7 @@ stdenv.mkDerivation {
     magic-enum
     opencv'.cxxdev
     onetbb
+    python3 # Shebangs of the bin/basalt_*.py helper scripts
     libx11
   ];
 

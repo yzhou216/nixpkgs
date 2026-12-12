@@ -1,4 +1,5 @@
 {
+  bashNonInteractive,
   lib,
   mkKdeDerivation,
   replaceVars,
@@ -64,6 +65,7 @@ mkKdeDerivation {
   ];
 
   extraBuildInputs = [
+    bashNonInteractive # Shebangs of libexec/fontinst_x11 and libexec/plasma-dbus-run-session-if-needed
     qtlocation
     qtpositioning
     qtsvg

@@ -2,6 +2,7 @@
   stdenv,
   lib,
   fetchFromGitHub,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation {
@@ -13,6 +14,9 @@ stdenv.mkDerivation {
     rev = "a365f56d435c8ef84c4dd2ab935ede4992359e31";
     sha256 = "1jnh43nijkqd83h7piq7225ixziggyzaalabgissyxdyz6szcn0r";
   };
+  strictDeps = true;
+  # Shebang of bin/gpu-switch
+  buildInputs = [ bashNonInteractive ];
   installPhase = ''
     mkdir -p $out/bin
     cp gpu-switch $out/bin/

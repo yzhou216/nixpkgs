@@ -21,6 +21,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoHash = "sha256-ZyTrxGX0mRdskxp4o5ssDCyZzNn36rIgP9fDaA1fDws=";
 
   nativeBuildInputs = [ nix ];
+  __structuredAttrs = true;
 
   env = {
     CFG_RELEASE = finalAttrs.version;

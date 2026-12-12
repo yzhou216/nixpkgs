@@ -3,6 +3,7 @@
   stdenv,
   fetchurl,
   removeReferencesTo,
+  bashNonInteractive,
   fstrm,
   libevent,
   openssl,
@@ -40,13 +41,19 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-dKCV/bd0oVfIrskAnkQPw9K6lMQ3KunthliMFxnR3y8=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     removeReferencesTo
   ]
-  ++ lib.optionals withDnstap [ protobuf ];
+  ++ lib.optionals withDnstap [
+    protobuf
+    protobufc # protoc-gen-c
+  ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of nsd-control-setup
     libevent
     openssl
   ]

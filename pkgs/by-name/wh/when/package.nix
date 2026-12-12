@@ -17,9 +17,14 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     hash = "sha256-+ggYjY6/aTUrdvREn0TTQ4Pu/VR4QTjflDaicRXuOMs=";
   };
 
+  strictDeps = true;
+
   buildInputs = [ perl ];
 
-  nativeBuildInputs = [ installShellFiles ];
+  nativeBuildInputs = [
+    installShellFiles
+    perl # pod2man
+  ];
 
   postBuild = ''
     pod2man $src/when when.1

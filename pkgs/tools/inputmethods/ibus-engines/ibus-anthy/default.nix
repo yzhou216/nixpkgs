@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   gettext,
   pkg-config,
   wrapGAppsHook3,
@@ -13,6 +14,12 @@
   python3,
 }:
 
+let
+  python = python3.withPackages (ps: [
+    ps.pygobject3
+    (ps.toPythonModule ibus)
+  ]);
+in
 stdenv.mkDerivation (finalAttrs: {
   pname = "ibus-anthy";
   version = "1.5.17";
@@ -23,14 +30,12 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   buildInputs = [
+    bashNonInteractive # Shebangs of libexec/ibus-engine-anthy and ibus-setup-anthy
     anthy
     glib
     gtk3
     ibus
-    (python3.withPackages (ps: [
-      ps.pygobject3
-      (ps.toPythonModule ibus)
-    ]))
+    python
   ];
 
   nativeBuildInputs = [
@@ -38,7 +43,10 @@ stdenv.mkDerivation (finalAttrs: {
     gobject-introspection
     pkg-config
     wrapGAppsHook3
+    python # Configure imports IBus from gi
   ];
+
+  strictDeps = true;
 
   configureFlags = [
     "--with-anthy-zipcode=${anthy}/share/anthy/zipcode.t"

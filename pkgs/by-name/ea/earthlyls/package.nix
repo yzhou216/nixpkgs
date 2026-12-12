@@ -20,6 +20,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   cargoHash = "sha256-sWbYN92Jfr/Pr3qoHWkew/ASIdq8DQg0WHpdyklGBLo=";
+  __structuredAttrs = true;
 
   passthru = {
     updateScript = nix-update-script { };

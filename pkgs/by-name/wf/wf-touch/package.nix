@@ -31,6 +31,7 @@ stdenv.mkDerivation {
   ];
 
   buildInputs = [ doctest ];
+  strictDeps = true;
 
   propagatedBuildInputs = [ glm ];
 

@@ -52,6 +52,7 @@
   src,
   passthru,
   meta,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation {
@@ -67,6 +68,11 @@ stdenv.mkDerivation {
     copyDesktopItems
     makeWrapper
   ];
+  buildInputs = [
+    bashNonInteractive # Shebang of resources/app/node_modules/native_modules/swap_and_relaunch.sh
+  ];
+
+  strictDeps = true;
 
   desktopItems = [
     (makeDesktopItem {

@@ -43,6 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
     uhttpmock
     libxml2
   ];
+  strictDeps = true;
 
   propagatedBuildInputs = [
     glib

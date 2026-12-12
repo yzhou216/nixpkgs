@@ -36,6 +36,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     sqlite
     zstd
   ];
+  __structuredAttrs = true;
 
   env = {
     ZSTD_SYS_USE_PKG_CONFIG = true;

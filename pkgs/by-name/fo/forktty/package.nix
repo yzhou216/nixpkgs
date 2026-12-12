@@ -12,6 +12,8 @@ stdenv.mkDerivation (finalAttrs: {
     url = "mirror://ibiblioPubLinux/utils/terminal/forktty-${finalAttrs.version}.tgz";
     hash = "sha256-6xc5eshCuCIOsDh0r2DizKAeypGH0TRRotZ4itsvpVk=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   preBuild = ''
     sed -e s@/usr/bin/ginstall@install@g -i Makefile

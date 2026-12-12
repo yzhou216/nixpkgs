@@ -29,6 +29,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   buildInputs = [
     oniguruma
   ];
+  __structuredAttrs = true;
 
   # requires internet access
   checkFlags = [

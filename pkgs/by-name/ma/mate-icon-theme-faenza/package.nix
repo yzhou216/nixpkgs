@@ -18,9 +18,12 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "000vr9cnbl2qlysf2gyg1lsjirqdzmwrnh6d3hyrsfc0r2vh4wna";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     gtk3
+    hicolor-icon-theme # Setup hook symlinks inherited parent icon themes
   ];
 
   propagatedBuildInputs = [

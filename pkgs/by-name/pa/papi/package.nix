@@ -12,6 +12,8 @@ stdenv.mkDerivation (finalAttrs: {
     url = "https://icl.utk.edu/projects/papi/downloads/papi-${finalAttrs.version}.tar.gz";
     sha256 = "sha256-qb/4nM85kV1yngiuCgxqcc4Ou+mEEemi6zyDyNsK85w=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   # Fix build w/ glibc-2.44
   env.NIX_CFLAGS_COMPILE = "-Wno-error=discarded-qualifiers";

@@ -43,6 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
     glib
     readline
   ];
+  strictDeps = true;
 
   postUnpack = ''
     cp -v ${gettext}/share/gettext/m4/lib-{link,prefix,ld}.m4 source/m4

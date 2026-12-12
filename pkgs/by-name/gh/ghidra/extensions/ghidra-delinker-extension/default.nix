@@ -18,6 +18,8 @@ ghidra.buildGhidraExtension (finalAttrs: {
     rev = "v${finalAttrs.version}";
     hash = "sha256-7C8hVqYx8Q10SqMoZWicqi5SVNP1BQh33ENxaigDjzM=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   patches = [
     # The GitHub Maven repository is not available unauthenticated,

@@ -18,6 +18,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     rev = "d77d956b9551227d8be2ee488b08f14aa3a341e5"; # Upstream tagged the wrong commit for 0.9.1.4
     hash = "sha256-f0qGURiegUypD0XKZi43vJbA4KQ8OjZ6kWYg8fh1rPU=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   backend = buildDotnetModule {
     pname = "kavita-backend";

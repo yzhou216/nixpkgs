@@ -14,6 +14,8 @@ stdenv.mkDerivation (finalAttrs: {
     rev = "v" + finalAttrs.version;
     sha256 = "07nd0ajizrp1w02bsyfcv18431r8m8rq8gjfmz9wmckpg7cxj2hs";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   installPhase = "make PREFIX=/ DESTDIR=$out install";
 

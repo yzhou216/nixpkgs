@@ -52,6 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
     glib
     lcms2
   ];
+  strictDeps = true;
 
   propagatedBuildInputs = [
     colord

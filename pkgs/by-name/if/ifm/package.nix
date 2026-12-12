@@ -22,6 +22,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-RA0F8hccVJTq/F4l27CwhxynTqVuLJaYBiUfd/UfvPc=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     bison
@@ -34,6 +36,11 @@ stdenv.mkDerivation (finalAttrs: {
     perl
     tk
   ]; # perl and wish are not run but written as shebangs.
+
+  configureFlags = [
+    "ac_cv_path_PERL=${lib.getExe perl}"
+    "ac_cv_path_WISH=${lib.getExe' tk "wish"}"
+  ];
 
   # Workaround build failure on -fno-common toolchains:
   #   ld: libvars.a(vars-freeze-lex.o):src/libvars/vars-freeze-lex.l:23:

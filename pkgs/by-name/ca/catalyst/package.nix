@@ -29,6 +29,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-8pBQQE5/h9LKRgFJi/KHtQPQ9rm7JyxBRVgh6Uf0Q98=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
   ]
@@ -38,7 +40,8 @@ stdenv.mkDerivation (finalAttrs: {
   ]
   ++ lib.optionals fortranSupport [
     gfortran
-  ];
+  ]
+  ++ lib.optional mpiSupport mpi;
 
   propagatedBuildInputs =
     # create meta package providing dist-info for python3Packages.catalyst that common cmake build does not do

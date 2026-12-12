@@ -16,6 +16,8 @@ stdenv.mkDerivation (finalAttrs: {
     tag = finalAttrs.version;
     hash = "sha256-5jLOSknAubZXadaf7IPFVXRLfsLrYrB6vgAtjhy0PE8=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   postPatch = ''
     substituteInPlace pipewire.conf.d/sink-gpd-pocket-4.conf \

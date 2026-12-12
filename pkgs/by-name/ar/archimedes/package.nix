@@ -13,6 +13,8 @@ stdenv.mkDerivation (finalAttrs: {
     url = "mirror://gnu/archimedes/archimedes-${finalAttrs.version}.tar.gz";
     sha256 = "0jfpnd3pns5wxcxbiw49v5sgpmm5b4v8s4q1a5292hxxk2hzmb3z";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   patches = [
     # Pull patch pending upstream inclusion to support c99 toolchains:

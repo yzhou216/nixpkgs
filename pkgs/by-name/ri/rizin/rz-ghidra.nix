@@ -39,6 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
     qt6.qtbase
     qt6.qtsvg
   ];
+  strictDeps = true;
 
   dontWrapQtApps = true;
 

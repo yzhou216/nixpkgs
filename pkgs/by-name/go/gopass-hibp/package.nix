@@ -24,6 +24,7 @@ buildGoModule (finalAttrs: {
   subPackages = [ "." ];
 
   nativeBuildInputs = [ makeWrapper ];
+  __structuredAttrs = true;
 
   ldflags = [
     "-s"

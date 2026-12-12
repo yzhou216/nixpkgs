@@ -114,6 +114,8 @@ stdenv.mkDerivation (finalAttrs: {
   ]
   ++ lib.optional (!withSvmLight) ./svmlight-scrubber.patch;
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     swig

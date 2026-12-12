@@ -36,6 +36,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     yarn-berry
     yarn-berry.yarnBerryConfigHook
   ];
+  strictDeps = true;
 
   buildPhase = ''
     runHook preBuild

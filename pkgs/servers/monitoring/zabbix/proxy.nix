@@ -54,9 +54,15 @@ import ./versions.nix (
 
     enableParallelBuilding = true;
 
+    strictDeps = true;
+
     nativeBuildInputs = [
       pkg-config
     ]
+    # configure runs curl-config, odbc_config and net-snmp-config from PATH
+    ++ [ curl ]
+    ++ optional odbcSupport unixodbc
+    ++ optional snmpSupport net-snmp
     ++ optional postgresqlSupport libpq.pg_config;
     buildInputs = [
       curl

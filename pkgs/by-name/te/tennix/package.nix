@@ -23,6 +23,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-siGfnpZPMYMTgYzaPVhNXEuA/OSWmEl891cLhvgGr7o=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ which ];
 
   buildInputs = [
@@ -34,6 +36,12 @@ stdenv.mkDerivation (finalAttrs: {
     SDL2_ttf
     SDL2_net
   ];
+
+  # Configure looks up these scripts in PATH by default
+  env = {
+    SDL_CONFIG = lib.getExe' (lib.getDev SDL2) "sdl2-config";
+    PYTHON3_CONFIG = lib.getExe' python3 "python3-config";
+  };
 
   configurePhase = ''
     runHook preConfigure

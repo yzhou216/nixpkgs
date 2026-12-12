@@ -19,6 +19,7 @@ mkDerivation rec {
   };
 
   buildInputs = [ standard-library ];
+  strictDeps = true;
 
   meta = {
     homepage = "https://github.com/agda/agda-stdlib-classes";

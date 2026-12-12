@@ -25,6 +25,7 @@ stdenv.mkDerivation (finalAttrs: {
     hexdump
   ];
   buildInputs = [ glib ];
+  strictDeps = true;
 
   makeFlags = [ "CC=${stdenv.cc.targetPrefix}cc" ];
 

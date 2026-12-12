@@ -48,6 +48,8 @@ lib.checkListOfEnum "${pname}: color variants" colorVariantList colorVariants
       rev = "3864d851aac7f4e76cf23717aee104de234aef74";
       hash = "sha256-BUJMd6Ltq16/HqqDbB5VDGIRSzLivXxNYZPT9sd6oTI=";
     };
+    strictDeps = true;
+    __structuredAttrs = true;
 
     installPhase = ''
       runHook preInstall

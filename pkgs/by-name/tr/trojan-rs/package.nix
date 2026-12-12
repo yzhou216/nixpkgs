@@ -20,6 +20,7 @@ rustPlatform.buildRustPackage {
 
   nativeBuildInputs = [ rustPlatform.bindgenHook ];
   buildInputs = [ ipset ];
+  __structuredAttrs = true;
 
   env = {
     RUSTC_BOOTSTRAP = true;

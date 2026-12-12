@@ -29,6 +29,7 @@ stdenv.mkDerivation {
   inherit (ethercat) src;
 
   nativeBuildInputs = kernel.moduleBuildDependencies ++ ethercat.nativeBuildInputs;
+  strictDeps = true;
 
   configureFlags = [
     "--with-linux-dir=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"

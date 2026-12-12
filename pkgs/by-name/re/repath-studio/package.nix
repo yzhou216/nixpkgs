@@ -83,6 +83,7 @@ buildNpmPackage (finalAttrs: {
   makeCacheWritable = true;
 
   npmDepsHash = "sha256-BSM/iQH70EVBk1N4824yZEVT9gAxH0W0HKYMQjl7KdI=";
+  __structuredAttrs = true;
 
   nativeBuildInputs = [
     finalAttrs.passthru.clojureWithHome

@@ -10,6 +10,7 @@
   tk,
   libx11,
   makeWrapper,
+  bashNonInteractive,
 }:
 let
   debPlatform =
@@ -55,7 +56,10 @@ stdenv.mkDerivation rec {
     cups
     tcl
     tk
+    bashNonInteractive # Shebang of bin/fxlputil
   ];
+
+  strictDeps = true;
 
   sourceRoot = ".";
   unpackCmd = "dpkg-deb -x $curSrc/fxlinuxprintutil_${version}_${debPlatform}.deb .";

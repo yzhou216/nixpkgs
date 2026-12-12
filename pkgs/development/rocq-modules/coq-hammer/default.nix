@@ -22,6 +22,8 @@ mkCoqDerivation {
 
   mlPlugin = true;
 
+  strictDeps = true;
+
   propagatedBuildInputs = [
     coq.ocamlPackages.findlib
     coq-hammer-tactics

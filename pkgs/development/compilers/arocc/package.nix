@@ -12,6 +12,7 @@ stdenv.mkDerivation (finalAttrs: {
   inherit version src;
 
   nativeBuildInputs = [ zig ];
+  strictDeps = true;
 
   passthru = {
     inherit zig;

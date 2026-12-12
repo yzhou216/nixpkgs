@@ -19,6 +19,7 @@ buildGoModule (finalAttrs: {
   vendorHash = "sha256-/aflGVI3M1dy6/5/CkQo1wPA59cb7m1XJcoF8nTm35Y=";
 
   nativeBuildInputs = [ tailwindcss_4 ];
+  __structuredAttrs = true;
 
   preBuild = ''
     tailwindcss -i static/tailwind.css -o static/app.css -m

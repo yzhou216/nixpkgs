@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchzip,
+  gettext,
   makeWrapper,
   moreutils,
   perlPackages,
@@ -20,9 +21,13 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-Du9OO2qeB1jUEJFcVYmLbJAGi2p/IVe3sqladq09AyY=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
+    gettext # msgfmt
     makeWrapper
     moreutils
+    perlPackages.perl
   ];
 
   postPatch = ''

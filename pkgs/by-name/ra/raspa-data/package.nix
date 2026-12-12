@@ -7,6 +7,8 @@
 stdenvNoCC.mkDerivation {
   pname = "raspa-data";
   inherit (raspa) version src;
+  strictDeps = true;
+  __structuredAttrs = true;
 
   outputs = [
     "out"

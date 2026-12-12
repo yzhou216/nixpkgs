@@ -50,6 +50,7 @@ stdenv.mkDerivation {
     gst-plugins-good
     gst-plugins-bad
   ]);
+  strictDeps = true;
 
   inherit patches;
 

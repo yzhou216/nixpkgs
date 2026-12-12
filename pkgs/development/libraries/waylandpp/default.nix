@@ -54,6 +54,7 @@ stdenv.mkDerivation (finalAttrs: {
     libGL
     libffi
   ];
+  strictDeps = true;
 
   outputs = [
     "bin"

@@ -12,6 +12,8 @@ stdenv.mkDerivation (finalAttrs: {
     url = "mirror://savannah/getfem/stable/gmm-${finalAttrs.version}.tar.gz";
     sha256 = "sha256-FesZQwEbkmZaqzsC7PPO3hz4nqFakAb4HyuizWYqoCs=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   meta = {
     description = "Generic C++ template library for sparse, dense and skyline matrices";

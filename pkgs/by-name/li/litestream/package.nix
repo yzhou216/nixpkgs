@@ -23,6 +23,7 @@ buildGoModule (finalAttrs: {
   ];
 
   vendorHash = "sha256-1ca9kPr7CWOKJGUn0Xq5dYMCgSfroGPIZJSTkpPEl0U=";
+  __structuredAttrs = true;
 
   # httptest servers in tests
   __darwinAllowLocalNetworking = true;

@@ -28,6 +28,7 @@ buildGoModule (finalAttrs: {
     installShellFiles
   ];
   buildInputs = [ lvm2 ];
+  __structuredAttrs = true;
 
   # Flags are derived from
   # https://github.com/containers/fetchit/blob/v0.0.1/Makefile#L20-L29

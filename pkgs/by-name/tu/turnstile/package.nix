@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchFromGitHub,
   pkg-config,
   scdoc,
@@ -35,6 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of bin/turnstile-update-runit-env and libexec/turnstile/{dinit,runit}
     scdoc
     pam
   ];

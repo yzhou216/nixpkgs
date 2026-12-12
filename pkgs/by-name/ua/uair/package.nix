@@ -23,6 +23,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     installShellFiles
     scdoc
   ];
+  __structuredAttrs = true;
 
   preFixup = ''
     scdoc < docs/uair.1.scd > docs/uair.1

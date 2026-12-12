@@ -25,6 +25,7 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     perl
   ];
+  strictDeps = true;
 
   installPhase = ''
     runHook preInstall

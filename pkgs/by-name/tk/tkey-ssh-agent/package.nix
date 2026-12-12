@@ -18,6 +18,7 @@ buildGoModule (finalAttrs: {
   };
 
   vendorHash = "sha256-+JTGgiCLvJsju3gbqbid6TZCfSgjPySfeaEtiyuTlWM=";
+  __structuredAttrs = true;
 
   subPackages = [
     "cmd/tkey-ssh-agent"

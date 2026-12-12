@@ -29,6 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-YCCcFA7Mq7SjK6yHldT0rpS1FwXc5C8mgzcJD/imbEw=";
   };
   enableParallelBuilding = true;
+  strictDeps = true;
   buildInputs = [
     perl
     systemc
@@ -46,6 +47,8 @@ stdenv.mkDerivation (finalAttrs: {
     autoconf
     help2man
     git
+    perl # installbin rewrites bin/verilator
+    python3
   ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [
     gdb
@@ -55,7 +58,7 @@ stdenv.mkDerivation (finalAttrs: {
     which
     coreutils
     # cmake
-    python3
+    python3.pkgs.distro # Imported by test_regress/driver.py
   ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [
     numactl

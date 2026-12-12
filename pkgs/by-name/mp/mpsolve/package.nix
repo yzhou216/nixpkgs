@@ -59,7 +59,10 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optionals withGUI [
     gtk3
     libsForQt5.qtbase
-  ];
+  ]
+  # Wayland QPA plugin: wrapQtAppsHook only sees it as a native input
+  # without strictDeps, so it would be missing from QT_PLUGIN_PATH
+  ++ lib.optional stdenv.hostPlatform.isLinux libsForQt5.qtwayland;
 
   configureFlags = [
     (lib.enableFeature withGUI "graphical-debugger")

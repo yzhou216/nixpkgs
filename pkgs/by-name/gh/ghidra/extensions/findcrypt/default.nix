@@ -13,6 +13,8 @@ buildGhidraExtension (finalAttrs: {
     rev = "v${finalAttrs.version}";
     hash = "sha256-3bg/2UkSS2wCcC9GRDBKfAUNn9jcQIcNHxKsIyFGZQo=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   meta = {
     description = "Ghidra analysis plugin to locate cryptographic constants";

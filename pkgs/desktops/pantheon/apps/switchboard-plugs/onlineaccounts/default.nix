@@ -43,6 +43,7 @@ stdenv.mkDerivation rec {
     libadwaita
     switchboard
   ];
+  strictDeps = true;
 
   passthru = {
     updateScript = nix-update-script { };

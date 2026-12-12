@@ -18,6 +18,7 @@ mkOpenbaoPlugin (finalAttrs: {
   };
 
   vendorHash = "sha256-fY20ZgdqLkA+myIDTHKvaBzTqfu2jwu4+FJR0/yNtKU=";
+  __structuredAttrs = true;
 
   meta = {
     description = "OpenBao auth plugin to authenticate using GitHub credentials";

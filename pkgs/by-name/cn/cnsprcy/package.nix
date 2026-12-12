@@ -24,6 +24,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   env.RUSTC_BOOTSTRAP = true;
   buildInputs = [ sqlite ];
+  __structuredAttrs = true;
 
   meta = {
     description = "End to end encrypted connections between trusted devices";

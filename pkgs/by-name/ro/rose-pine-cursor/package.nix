@@ -18,6 +18,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
       hash = "sha256-hanfwx9ooT1TbmcgCr63KVYwC1OIzTwjmxzi4Zjcrdg=";
     })
   ];
+  strictDeps = true;
+  __structuredAttrs = true;
 
   sourceRoot = ".";
 

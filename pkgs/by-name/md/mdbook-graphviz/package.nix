@@ -21,6 +21,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   cargoHash = "sha256-OBCECv9ZN9xjkOestZbjCXNAA/hAl2u0AtfqxA+cV78=";
+  __structuredAttrs = true;
 
   nativeCheckInputs = [ graphviz ];
   nativeInstallCheckInputs = [ versionCheckHook ];

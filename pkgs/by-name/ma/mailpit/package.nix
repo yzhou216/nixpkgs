@@ -69,6 +69,7 @@ in
 buildGoModule (finalAttrs: {
   pname = "mailpit";
   inherit src version vendorHash;
+  __structuredAttrs = true;
 
   env.CGO_ENABLED = 0;
 

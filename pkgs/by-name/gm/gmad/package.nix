@@ -25,10 +25,13 @@ stdenv.mkDerivation rec {
     sha256 = "04an17nvnj38mpi0w005v41ib8ynb5qhgrdkmsda4hq7l1gn276s";
   };
 
+  nativeBuildInputs = [ premake4 ];
+
   buildInputs = [
-    premake4
     bootil
   ];
+
+  strictDeps = true;
 
   targetName =
     if stdenv.hostPlatform.isLinux then

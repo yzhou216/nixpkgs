@@ -2,6 +2,7 @@
   stdenv,
   lib,
   fetchFromGitHub,
+  bashNonInteractive,
   libsForQt5,
 }:
 
@@ -16,6 +17,8 @@ stdenv.mkDerivation {
     hash = "sha256-paTas3KbV4yZ0ePnrOH1S3bLLHDddFml1h6b6azK4RQ=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     libsForQt5.qmake
     libsForQt5.wrapQtAppsHook
@@ -23,6 +26,7 @@ stdenv.mkDerivation {
 
   buildInputs = [
     libsForQt5.qtbase
+    bashNonInteractive # Shebangs of demos
   ];
 
   installPhase = ''

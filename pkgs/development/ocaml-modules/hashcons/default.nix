@@ -14,6 +14,7 @@ buildDunePackage (finalAttrs: {
     rev = "d733325eeb55878bed285120c2c088daf78f0e2b";
     hash = "sha256-+KMmPj+DzuoofTXimxi0kXMPwqFwSnUHV81eMiTfl0A=";
   };
+  __structuredAttrs = true;
 
   doCheck = true;
 

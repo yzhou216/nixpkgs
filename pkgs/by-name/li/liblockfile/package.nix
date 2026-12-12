@@ -12,6 +12,8 @@ stdenv.mkDerivation (finalAttrs: {
     url = "mirror://debian/pool/main/libl/liblockfile/liblockfile_${finalAttrs.version}.orig.tar.gz";
     sha256 = "sha256-bpN/NlCvq0qsGY80i4mxykLtzrF/trsJGPZCFDzP0V4=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   preConfigure = ''
     sed -i -e 's/ -g [^ ]* / /' Makefile.in

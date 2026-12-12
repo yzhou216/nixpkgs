@@ -2,6 +2,7 @@
   stdenv,
   lib,
   fetchFromGitHub,
+  bashNonInteractive,
   python3,
   makeWrapper,
   eigen_3_4_0,
@@ -32,6 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
     fetchSubmodules = true;
   };
 
+  strictDeps = true;
   nativeBuildInputs = [
     makeWrapper
     less
@@ -41,6 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   buildInputs = [
     ants
+    bashNonInteractive # Shebangs of gen_scheme and notfound
     eigen_3_4_0
     python3
     fftw

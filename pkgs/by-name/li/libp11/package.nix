@@ -40,6 +40,8 @@ stdenv.mkDerivation rec {
   ];
 
   buildInputs = [ openssl ];
+  strictDeps = true;
+  __structuredAttrs = true;
 
   enableParallelBuilding = true;
 

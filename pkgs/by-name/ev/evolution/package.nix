@@ -61,6 +61,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-f8LMQOFpm/cGtc/PAlVlD8RiO5ntvHLFrQJs6iWHo9Y=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     intltool
@@ -117,6 +119,7 @@ stdenv.mkDerivation (finalAttrs: {
     "-DWITH_SA_LEARN=${spamassassin}/bin/sa-learn"
     "-DWITH_BOGOFILTER=${bogofilter}/bin/bogofilter"
     "-DWITH_OPENLDAP=${openldap}"
+    "-DHIGHLIGHT_COMMAND=${lib.getExe highlight}"
   ];
 
   preFixup = ''

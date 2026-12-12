@@ -12,6 +12,9 @@ stdenv.mkDerivation (finalAttrs: {
     url = "mirror://gnu/barcode/barcode-${finalAttrs.version}.tar.xz";
     hash = "sha256-6H7PZCFXPhfONYeduDKGF3lSWGUIMa/9Al+6QvFVzcY=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
+
   patches = [
     # Pull upstream patch for -fno-common toolchains.
     (fetchpatch {

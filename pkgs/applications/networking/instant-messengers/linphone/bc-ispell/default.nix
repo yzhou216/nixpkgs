@@ -40,6 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   nativeBuildInputs = [ cmake ];
+  strictDeps = true;
 
   passthru.tests = {
     cmake-config = testers.hasCmakeConfigModules {

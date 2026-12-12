@@ -33,6 +33,7 @@ buildGoModule (finalAttrs: {
     scdoc
     installShellFiles
   ];
+  __structuredAttrs = true;
 
   postInstall = ''
     scdoc < doc/senpai.1.scd > doc/senpai.1

@@ -24,6 +24,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   nativeBuildInputs = [ python3 ];
+  strictDeps = true;
 
   makeFlags = [ "PREFIX=${placeholder "out"}" ];
 

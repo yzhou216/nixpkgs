@@ -19,6 +19,8 @@ stdenv.mkDerivation {
     sha256 = "0ba99pgv54pj1xvhrwn9db2w0v4h07vsjajcnhpa2smy88ypg32h";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     qt5.qmake
     qt5.qttools
@@ -28,6 +30,7 @@ stdenv.mkDerivation {
   ];
   buildInputs = [
     qt5.qtbase
+    qt5.qtsvg # Plugin for the SVG icons
     libsForQt5.poppler
   ];
 

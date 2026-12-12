@@ -19,6 +19,7 @@ buildGoModule (finalAttrs: {
   vendorHash = "sha256-F5vu40g4KCmFIsU0zA6/4bBtTKtZ5oXWwQjTtoD62K0=";
 
   buildInputs = [ systemdLibs ];
+  __structuredAttrs = true;
 
   env.CGO_CFLAGS = "-I ${systemdLibs}/include";
 

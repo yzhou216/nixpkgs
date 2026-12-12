@@ -16,6 +16,7 @@ rustPlatform.buildRustPackage {
   };
 
   cargoHash = "sha256-GxUBhFWoAq6zCDHWTiZ/pC6BWu4JcW71Sh9Du2H36wg=";
+  __structuredAttrs = true;
 
   meta = {
     description = "Experimental safe Rust-native multimedia toolkit for decoding, transforming, and encoding audio and video";

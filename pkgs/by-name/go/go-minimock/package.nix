@@ -22,6 +22,7 @@ buildGoModule (finalAttrs: {
   ];
 
   vendorHash = "sha256-74bmsixBO5VwLZYRXN9Fx3Mu9BbL4bSF6o0h9QaET1Y=";
+  __structuredAttrs = true;
 
   doCheck = true;
 

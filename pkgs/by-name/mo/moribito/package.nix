@@ -25,6 +25,7 @@ buildGoModule (finalAttrs: {
   # Clipboard support
   env.CGO_ENABLED = 1;
   buildInputs = lib.optionals stdenv.hostPlatform.isLinux [ libx11 ];
+  __structuredAttrs = true;
 
   passthru.updateScript = nix-update-script { };
 

@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   coreutils,
+  gawk,
   openssh,
   gnutar,
 }:
@@ -17,6 +18,11 @@ stdenv.mkDerivation (finalAttrs: {
     tag = finalAttrs.version;
     hash = "sha256-b797R79aMopiPApTJ4Q3SP2MRjqCcNNO9BIxtuiNZks=";
   };
+
+  strictDeps = true;
+
+  # Shebangs of labelgrep, renv and rexec-summary
+  buildInputs = [ gawk ];
 
   patches = [ ./paths.patch ];
 

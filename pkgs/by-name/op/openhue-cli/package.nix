@@ -24,6 +24,7 @@ buildGoModule (finalAttrs: {
   };
 
   vendorHash = "sha256-Ha55ZFEmUSgyb3EPQV0hHKRdYdr3JUA8gKicSYlmVYo=";
+  __structuredAttrs = true;
 
   env.CGO_ENABLED = 0;
 

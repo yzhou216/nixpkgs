@@ -27,6 +27,14 @@ buildPythonPackage rec {
     hash = "sha256-HhW4Gbn4raPlIeWH0kzDdUVzIDzJnuXYAc7yjZkoZaU=";
   };
 
+  # 4.0.1 announces version 4.0 of the frontend but still ships the 3.1.5 one,
+  # which JupyterLab then refuses to load the widgets from.
+  # https://github.com/nglviewer/nglview/issues/1181
+  postPatch = ''
+    substituteInPlace nglview/_frontend.py \
+      --replace-fail "__frontend_version__ = '4.0'" "__frontend_version__ = '3.1.5'"
+  '';
+
   nativeBuildInputs = [
     pythonRelaxDepsHook
   ];

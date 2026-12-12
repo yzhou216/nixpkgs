@@ -30,6 +30,18 @@ rustPlatform.buildRustPackage rec {
     texliveSmall
   ];
 
+  checkFlags = [
+    # Snapshots of pandoc's output, recorded with pandoc 3.7 and out of date
+    # with newer releases; upstream re-recorded them for pandoc 3.14 in
+    # https://github.com/max-heller/mdbook-pandoc/commit/a3cfec9f6e721a15bff82fd1161729f6ba01b14a
+    "--skip=pandoc::tests::five_item_deep_list"
+    "--skip=tests::alerts::alerts"
+    "--skip=tests::footnotes::footnotes"
+    "--skip=tests::tables::basic"
+    "--skip=tests::tables::empty"
+    "--skip=tests::tables::wide"
+  ];
+
   passthru = {
     wrapper = callPackage ./wrapper.nix { };
   };

@@ -26,6 +26,13 @@ buildPythonPackage (finalAttrs: {
     pytest-cov-stub
   ];
 
+  disabledTests = [
+    # Asserts CPython's own t-string parsing, which keeps the whitespace before
+    # "=" in Interpolation.expression since 3.14.8:
+    # https://github.com/python/cpython/issues/154719
+    "test_debug_specifier"
+  ];
+
   pythonImportsCheck = [ "tstr" ];
 
   meta = {

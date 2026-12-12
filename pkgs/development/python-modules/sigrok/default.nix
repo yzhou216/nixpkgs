@@ -31,6 +31,11 @@ toPythonModule (
       # %init block lands in SWIG_mod_exec (returns int) under swig >= 4.4.
       substituteInPlace bindings/python/sigrok/core/classes.i \
         --replace-fail 'return nullptr;' 'return -1;'
+
+      # swig 4.5 dropped the Python 2 PyInt_* aliases
+      substituteInPlace bindings/python/sigrok/core/classes.i \
+        --replace-fail 'PyInt_Check' 'PyLong_Check' \
+        --replace-fail 'PyInt_AsLong' 'PyLong_AsLong'
     '';
 
     nativeBuildInputs =

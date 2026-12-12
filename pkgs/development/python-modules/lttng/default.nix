@@ -1,5 +1,6 @@
 {
   toPythonModule,
+  fetchpatch,
   python,
   lttng-tools,
   swig,
@@ -8,6 +9,7 @@
 toPythonModule (
   lttng-tools.overrideAttrs (
     {
+      patches ? [ ],
       nativeBuildInputs ? [ ],
       configureFlags ? [ ],
       env ? { },
@@ -15,6 +17,16 @@ toPythonModule (
     }:
     {
       pname = "lttng";
+
+      patches = patches ++ [
+        # SWIG 4.5 no longer defines the Python 2 compatibility macros used by
+        # the bindings
+        (fetchpatch {
+          name = "lttng-swig-4.5.patch";
+          url = "https://github.com/lttng/lttng-tools/commit/ad0db2cb3e7b1b0e5106de5c2ba1947f2264f908.patch";
+          hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+        })
+      ];
 
       nativeBuildInputs = nativeBuildInputs ++ [ swig ];
 

@@ -52,6 +52,14 @@ stdenv.mkDerivation {
   #     libYap.a(pl-buffer.o):/build/yap-6.3.3/H/pl-yap.h:230: first defined here
   env.NIX_CFLAGS_COMPILE = "-fpermissive -fcommon";
 
+  # DEBUG (temporary): show why the readline checks fail
+  postConfigure = ''
+    grep -n -A150 "Looking for include files stdio.h, readline/readline.h" CMakeFiles/CMakeConfigureLog.yaml | head -300 || true
+    grep -n -A100 "Looking for sys/types.h" CMakeFiles/CMakeConfigureLog.yaml | head -200 || true
+    grep -n "Readline\|READLINE" CMakeCache.txt | head -40 || true
+    exit 1
+  '';
+
   passthru.updateScript = writeShellScript "update-yap" ''
     ${lib.getExe nix-update} yap --version=branch
     version=$(nix eval --raw --file . yap.version)

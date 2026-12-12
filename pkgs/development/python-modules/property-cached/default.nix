@@ -19,6 +19,14 @@ buildPythonPackage rec {
     hash = "sha256-8kityZ++1TS22Ff7a5x5bQi0QBaHsNaP4E/Man8A28A=";
   };
 
+  # pkg_resources is gone from setuptools 82 and later
+  postPatch = ''
+    substituteInPlace property_cached/__init__.py \
+      --replace-fail "import pkg_resources" "import importlib.resources" \
+      --replace-fail 'pkg_resources.resource_string(__name__, "_version.txt")' \
+        'importlib.resources.files(__name__).joinpath("_version.txt").read_bytes()'
+  '';
+
   build-system = [ setuptools ];
 
   nativeCheckInputs = [

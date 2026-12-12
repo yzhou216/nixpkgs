@@ -1,5 +1,6 @@
 {
   lib,
+  stdenv,
   buildPythonPackage,
   fetchPypi,
 
@@ -31,7 +32,10 @@ buildPythonPackage rec {
     setuptools
   ];
 
-  buildInputs = [ openmp ];
+  # GCC links -lgomp against its own libgomp; LLVM's openmp would shadow it
+  # with its libgomp compatibility symlink, which aborts in GOMP_parallel on
+  # aarch64-linux.
+  buildInputs = lib.optionals stdenv.cc.isClang [ openmp ];
 
   propagatedBuildInputs = [ numpy ];
 

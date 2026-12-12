@@ -81,6 +81,9 @@ stdenv.mkDerivation (finalAttrs: {
   cmakeFlags = [
     "-DAMBER_SKIP_TESTS=ON"
     "-DAMBER_DISABLE_WERROR=ON"
+    # The bundled SPIRV-Tools has its own -Werror switch, which trips over
+    # -Warray-bounds warnings from GCC 16
+    "-DSPIRV_WERROR=OFF"
   ];
 
   prePatch = ''

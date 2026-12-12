@@ -38,6 +38,12 @@ stdenv.mkDerivation (finalAttrs: {
   postPatch = ''
     # get rid of bundled CMake toolchain files
     rm cmake/toolchain_*
+
+    # jerry-math reads the words of doubles through int pointers (__HI/__LO),
+    # which breaks strict aliasing; GCC 16 miscompiles the argument reduction
+    # of the trigonometric functions, failing unit-test-math on x86_64.
+    substituteInPlace jerry-math/CMakeLists.txt \
+      --replace-fail "-Wno-strict-aliasing" "-Wno-strict-aliasing -fno-strict-aliasing"
   '';
 
   nativeBuildInputs = [

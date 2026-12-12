@@ -97,6 +97,15 @@ buildPythonPackage (finalAttrs: {
     # MockClassifier predates sklearn 1.6 __sklearn_tags__
     "tests/model_selection/dask_searchcv/test_model_selection.py"
     "tests/model_selection/dask_searchcv/test_model_selection_sklearn.py"
+
+    # sklearn 1.9: inverse_transform passes a NumPy array to dask-ml's _transform
+    # AttributeError: 'numpy.ndarray' object has no attribute 'map_blocks'
+    "tests/preprocessing/test_data.py::TestQuantileTransformer::test_basic"
+
+    # pandas 3 infers the str dtype instead of object for string columns
+    "tests/preprocessing/test_data.py::TestCategorizer::test_columns"
+    # TypeError: Cannot interpret '<StringDtype(na_value=nan)>' as a data type
+    "tests/preprocessing/test_label.py::TestLabelEncoder::test_input_types"
   ];
 
   disabledTests = [

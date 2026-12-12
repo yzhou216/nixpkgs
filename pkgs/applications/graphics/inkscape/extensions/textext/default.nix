@@ -62,10 +62,6 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
     python3.pkgs.tinycss2
   ];
 
-  # strictDeps do not play nicely with introspection setup hooks.
-  # https://github.com/NixOS/nixpkgs/issues/56943
-  strictDeps = false;
-
   # TexText doesn’t have a 'bdist_wheel' target.
   dontUseSetuptoolsBuild = true;
 

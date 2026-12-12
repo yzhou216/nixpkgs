@@ -14,6 +14,8 @@ stdenv.mkDerivation {
     rev = "7b05e204264183532e8592ad132f74ddf05bc428";
     hash = "sha256-762vgCn2d6QoXRBjpe/SyHKgyQJAV0sEl1prcyf/ClE=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   installPhase = ''
     mkdir -p $out/bin

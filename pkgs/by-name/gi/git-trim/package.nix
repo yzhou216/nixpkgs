@@ -39,6 +39,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     libgit2
     zlib
   ];
+  __structuredAttrs = true;
 
   postInstall = ''
     install -Dm644 -t $out/share/man/man1/ docs/git-trim.1

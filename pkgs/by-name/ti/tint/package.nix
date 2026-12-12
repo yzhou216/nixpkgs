@@ -18,6 +18,7 @@ buildGoModule (finalAttrs: {
   };
 
   vendorHash = null;
+  __structuredAttrs = true;
 
   ldflags = [
     "-s"

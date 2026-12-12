@@ -38,6 +38,7 @@ buildGoModule (finalAttrs: {
   ];
 
   vendorHash = null;
+  __structuredAttrs = true;
 
   passthru.tests.ergochat = nixosTests.ergochat;
 

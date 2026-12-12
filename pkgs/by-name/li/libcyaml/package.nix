@@ -17,6 +17,7 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   buildInputs = [ libyaml ];
+  strictDeps = true;
 
   makeFlags = [
     "VARIANT=release"

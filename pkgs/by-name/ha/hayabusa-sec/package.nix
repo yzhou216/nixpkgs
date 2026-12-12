@@ -35,6 +35,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     openssl
     rust-jemalloc-sys # transitive dependency via the hayabusa-evtx crate
   ];
+  __structuredAttrs = true;
 
   env.OPENSSL_NO_VENDOR = true;
 

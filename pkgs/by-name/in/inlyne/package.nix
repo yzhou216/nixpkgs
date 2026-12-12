@@ -50,6 +50,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     libxkbcommon
     openssl
   ];
+  __structuredAttrs = true;
 
   # use system oniguruma since the bundled one fails to build with gcc15
   env.RUSTONIG_SYSTEM_LIBONIG = 1;

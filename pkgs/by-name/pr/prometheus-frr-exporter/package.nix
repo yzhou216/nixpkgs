@@ -16,6 +16,8 @@ in
 buildGoModule {
   pname = "prometheus-frr-exporter";
   vendorHash = "sha256-Z4miOR9gmZlYR/VAbMY6SLZJrzBEpuJbnrIJ3ObaZ/Y=";
+  __structuredAttrs = true;
+
   inherit src version;
 
   ldflags = [

@@ -1,4 +1,5 @@
 {
+  bashNonInteractive,
   fetchFromGitHub,
   lib,
   php84,
@@ -22,6 +23,10 @@ php.buildComposerProject2 (finalAttrs: {
   # https://github.com/postfixadmin/postfixadmin/issues/948
   composerLock = ./composer.lock;
   vendorHash = "sha256-r0iw687ymJHxGhxuZmUef747sB9pFc6FUDv0CjmOJ8Y=";
+
+  buildInputs = [
+    bashNonInteractive # Shebang of the scripts/postfixadmin-cli administration script
+  ];
 
   postInstall = ''
     out_dir="$out"/share/php/postfixadmin/

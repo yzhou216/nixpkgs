@@ -40,6 +40,8 @@ stdenv.mkDerivation (finalAttrs: {
     "man"
   ];
 
+  strictDeps = true;
+
   buildInputs = [
     bzip2
     freetype
@@ -68,6 +70,8 @@ stdenv.mkDerivation (finalAttrs: {
     # specify delegates explicitly otherwise `gm` will invoke the build
     # coreutils for filetypes it doesn't natively support.
     "MVDelegate=${lib.getExe' coreutils "mv"}"
+    "DOTDecodeDelegate=${lib.getExe' graphviz "dot"}"
+    "PSDelegate=${lib.getExe' ghostscript "gs"}"
     (lib.enableFeature true "shared")
     (lib.withFeature true "frozenpaths")
     (lib.withFeatureAs true "quantum-depth" (toString quantumdepth))
@@ -83,6 +87,11 @@ stdenv.mkDerivation (finalAttrs: {
 
   postInstall = ''
     sed -i 's/-ltiff.*'\'/\'/ $out/bin/*
+  '';
+
+  # GraphicsMagick-config and the other *-config scripts run on the build platform
+  postFixup = ''
+    patchShebangs --build $out/bin/*-config
   '';
 
   passthru = {

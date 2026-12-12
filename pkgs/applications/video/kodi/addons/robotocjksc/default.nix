@@ -15,6 +15,8 @@ buildKodiAddon rec {
     rev = "v${version}";
     hash = "sha256-s/h/KKlGYGMvf7RdI9ONk4S+NCzlaDX5w3CdNfbC2KE=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   meta = {
     homepage = "https://github.com/jurialmunkey/resource.font.robotocjksc";

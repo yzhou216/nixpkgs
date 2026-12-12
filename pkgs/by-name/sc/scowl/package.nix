@@ -33,8 +33,11 @@ stdenv.mkDerivation (finalAttrs: {
     perl
     aspell
     dos2unix
-  ];
+  ]
+  # iconv program, run by make-hunspell-dict
+  ++ lib.optional (!stdenv.hostPlatform.isLinux) libiconv;
   buildInputs = lib.optional (!stdenv.hostPlatform.isLinux) libiconv;
+  strictDeps = true;
 
   env.NIX_CFLAGS_COMPILE = "-Wno-narrowing";
 

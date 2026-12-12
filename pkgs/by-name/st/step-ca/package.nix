@@ -29,6 +29,7 @@ buildGoModule rec {
   };
 
   vendorHash = "sha256-FBkQXKNtstQ+F7jvKUj6oCbsri+SjGKy0tG59TtUHPQ=";
+  __structuredAttrs = true;
 
   ldflags = [
     "-w"
@@ -59,7 +60,7 @@ buildGoModule rec {
 
   # Tests need to run in a reproducible order, otherwise they run unreliably on
   # (at least) x86_64-linux.
-  checkFlags = [ "-p 1" ];
+  checkFlags = [ "-p=1" ];
 
   passthru.tests.step-ca = nixosTests.step-ca;
 

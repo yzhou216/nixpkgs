@@ -30,6 +30,7 @@ buildGoModule (finalAttrs: {
     hash = "sha256-Rf1pa9e6t002ltg40xZZVpE5OL9Vl02Xcn2Ux0To408=";
   };
   vendorHash = "sha256-2+4UN9WB6eGzedogy5dMvhHj1x5VeUUkDM0Z28wKQgM=";
+  __structuredAttrs = true;
 
   patches = [
     ./0001-fix-do-not-build-libbpf.patch
@@ -63,7 +64,7 @@ buildGoModule (finalAttrs: {
   buildPhase = ''
     runHook preBuild
     mkdir -p ./dist
-    make $makeFlags ''${enableParallelBuilding:+-j$NIX_BUILD_CORES} bpf all
+    make "''${makeFlags[@]}" ''${enableParallelBuilding:+-j$NIX_BUILD_CORES} bpf all
     runHook postBuild
   '';
 

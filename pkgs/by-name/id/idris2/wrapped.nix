@@ -33,6 +33,8 @@ symlinkJoin {
   paths = [ idris2-unwrapped ];
 
   nativeBuildInputs = [ makeBinaryWrapper ];
+  strictDeps = true;
+  __structuredAttrs = true;
 
   postBuild = ''
     wrapProgram "$out/bin/idris2" \

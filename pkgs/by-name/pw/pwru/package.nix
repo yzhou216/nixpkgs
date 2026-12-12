@@ -24,6 +24,7 @@ buildGoModule (finalAttrs: {
   nativeBuildInputs = [ clang ];
 
   buildInputs = [ libpcap ];
+  __structuredAttrs = true;
 
   ldflags = [
     "-X github.com/cilium/pwru/internal/pwru.Version=v${finalAttrs.version}"

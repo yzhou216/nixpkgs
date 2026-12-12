@@ -22,6 +22,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
 
   cargoHash = "sha256-LG5UaSUTF6pVx7BBLiZ/OmAZNCKswFlTqHymg3bDkuc=";
+  __structuredAttrs = true;
 
   nativeBuildInputs = [
     docutils

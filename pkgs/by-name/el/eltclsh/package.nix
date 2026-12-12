@@ -28,6 +28,7 @@ tcl.mkTclDerivation (finalAttrs: {
     libedit
     tk
   ];
+  strictDeps = true;
 
   preConfigure = "NOCONFIGURE=1 ./autogen.sh";
 

@@ -10,6 +10,8 @@ stdenv.mkDerivation {
   inherit (kernel) src version;
 
   buildInputs = [ libcap ];
+  strictDeps = true;
+
   makeFlags = [ "PREFIX=${placeholder "out"}" ];
 
   postPatch = ''

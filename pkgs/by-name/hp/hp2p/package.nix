@@ -21,9 +21,11 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   enableParallelBuilding = true;
+  strictDeps = true;
   nativeBuildInputs = [
     autoconf
     automake
+    mpi # mpicc and mpic++
     python3Packages.wrapPython
   ];
   buildInputs = [

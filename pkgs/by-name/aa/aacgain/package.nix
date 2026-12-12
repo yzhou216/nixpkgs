@@ -27,6 +27,7 @@ stdenv.mkDerivation {
     automake
     libtool
   ];
+  strictDeps = true;
 
   env.NIX_CFLAGS_COMPILE = "-Wno-error=narrowing -DHAVE_GETOPT_H=1";
 

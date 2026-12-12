@@ -16,6 +16,7 @@ ocamlPackages.buildDunePackage rec {
     tag = "v${version}";
     sha256 = "sha256-leP02141kZSUmCDXOfV0TsEn+OQ6WoyM7+9NutLX1qk=";
   };
+  __structuredAttrs = true;
 
   nativeBuildInputs = [ ocamlPackages.menhir ];
   propagatedBuildInputs = [ ocamlPackages.ocamlgraph ];

@@ -59,6 +59,8 @@ let
     mlPlugin = true;
     useDune = true;
 
+    strictDeps = true;
+
     propagatedBuildInputs = propagatedBuildInputs_wo_elpi ++ [ elpi ];
 
     configurePhase = ''

@@ -35,6 +35,8 @@ stdenv.mkDerivation (
       hash = "sha256-QkCc894vrxEIUj4sWsB0XSH57SpceO2HjuncwwNCa4o=";
     };
 
+    strictDeps = true;
+
     nativeBuildInputs = [
       pkg-config
     ]
@@ -88,8 +90,12 @@ stdenv.mkDerivation (
     env = {
       # When placed in nativeBuildInputs, icu.dev is finding the native ICU libs, but setting it
       # explicitly here has it finding the platform appropriate version
-      ICU_CONFIG = lib.optionalString stdenv.hostPlatform.isWindows "${icu.dev}/bin/icu-config --noverify";
-      CURL_CONFIG = lib.optionalString stdenv.hostPlatform.isWindows "${lib.getDev curlDep}/bin/curl-config";
+      ICU_CONFIG = "${icu.dev}/bin/icu-config --noverify";
+      CURL_CONFIG =
+        if stdenv.hostPlatform.isWindows then
+          "${lib.getDev curlDep}/bin/curl-config"
+        else
+          lib.optionalString stdenv.hostPlatform.isUnix "${lib.getDev curl}/bin/curl-config";
 
       CXXFLAGS = (
         builtins.concatStringsSep " " (

@@ -26,6 +26,7 @@ buildGoModule (finalAttrs: {
   };
 
   vendorHash = null;
+  __structuredAttrs = true;
 
   postPatch = ''
     # We already built the application with custom settings. This fails, so we have to disable it.
@@ -329,7 +330,7 @@ buildGoModule (finalAttrs: {
   ];
 
   checkFlags = [
-    "-skip ${lib.strings.concatStringsSep "|" finalAttrs.disabledTests}"
+    "-skip=${lib.strings.concatStringsSep "|" finalAttrs.disabledTests}"
   ];
 
   postInstall = ''

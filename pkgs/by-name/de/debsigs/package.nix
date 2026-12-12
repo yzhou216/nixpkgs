@@ -15,6 +15,8 @@ perlPackages.buildPerlPackage rec {
     tag = "release/${version}";
     hash = "sha256-gCc5JmmdhTAUQqkMOK/0YmlCRD0JcpemCpqusYmpoKU=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   sourceRoot = "${src.name}/perl";
 

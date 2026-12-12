@@ -12,6 +12,7 @@
   a2ps,
   coreutils,
   gawk,
+  bashNonInteractive,
 }:
 
 let
@@ -34,15 +35,18 @@ stdenvNoCC.mkDerivation {
     lprdeb
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     makeWrapper
+    dpkg # dpkg-deb in unpackPhase
   ];
 
   buildInputs = [
     cups
     ghostscript
-    dpkg
     a2ps
+    bashNonInteractive # Shebangs of the filter and wrapper scripts and setupPrintcap
   ];
 
   unpackPhase = ''

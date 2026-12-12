@@ -22,6 +22,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   nativeBuildInputs = [ pkg-config ];
 
   buildInputs = [ libgit2 ];
+  __structuredAttrs = true;
 
   passthru.updateScript = nix-update-script { };
 

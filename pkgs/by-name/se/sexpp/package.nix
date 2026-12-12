@@ -23,6 +23,7 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     zlib
     bzip2
+    gtest # Needed at configure time by WITH_SEXP_TESTS
   ];
 
   cmakeFlags = [
@@ -34,9 +35,10 @@ stdenv.mkDerivation (finalAttrs: {
     "-DWITH_SANITIZERS=off"
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
-    gtest
     pkg-config
   ];
 

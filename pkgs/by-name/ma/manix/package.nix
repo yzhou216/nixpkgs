@@ -20,6 +20,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoHash = "sha256-FTrKdOuXTOqr7on4RzYl/UxgUJqh+Rk3KJXqsW0fuo0=";
 
   nativeBuildInputs = [ installShellFiles ];
+  __structuredAttrs = true;
 
   # --generate and --print-man still require the positional QUERY argument
   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''

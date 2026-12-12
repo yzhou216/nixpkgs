@@ -23,6 +23,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     url = "https://github.com/tigerbeetle/tigerbeetle/releases/download/${finalAttrs.version}/tigerbeetle-${platform}.zip";
     inherit hash;
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   dontUnpack = true;
   dontConfigure = true;

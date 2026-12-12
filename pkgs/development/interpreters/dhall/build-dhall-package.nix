@@ -72,12 +72,12 @@ let
   sourceFile = "source.dhall";
 
 in
-runCommand name { inherit dependencies; } ''
+runCommand name { } ''
   set -eu
 
   mkdir -p ${cacheDhall}
 
-  for dependency in $dependencies; do
+  for dependency in ${lib.escapeShellArgs dependencies}; do
     ${lndir}/bin/lndir -silent $dependency/${cacheDhall} ${cacheDhall}
   done
 

@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchzip,
+  bashNonInteractive,
   libx11,
   libxrandr,
   xorgproto,
@@ -16,7 +17,10 @@ stdenv.mkDerivation {
     sha256 = "sha256-nyYcdnCq8KcSUpc0HPCGzJI6NNrrTJLAHqPawfwPR/Q=";
   };
 
+  strictDeps = true;
+
   buildInputs = [
+    bashNonInteractive # Shebang of sctd
     libx11
     libxrandr
     xorgproto

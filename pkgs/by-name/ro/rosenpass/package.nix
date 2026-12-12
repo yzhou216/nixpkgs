@@ -22,6 +22,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   cargoHash = "sha256-YzPile/lvNMSEgBsKuKhxgv+JnKT3CtuTpfNM8gJctI=";
+  __structuredAttrs = true;
 
   nativeBuildInputs = [
     cmake # for oqs build in the oqs-sys crate

@@ -55,6 +55,7 @@ stdenv.mkDerivation rec {
     udev
     wingpanel
   ];
+  strictDeps = true;
 
   passthru = {
     updateScript = nix-update-script { };

@@ -16,6 +16,7 @@ buildGoModule (finalAttrs: {
   };
 
   vendorHash = "sha256-LWNn5qp+Z/M9xTtOZ5RDHq1QEFK/Y2XgBi7H5S7Z7XE=";
+  __structuredAttrs = true;
 
   meta = {
     description = "HTTP proxy injecting credentials from a .netrc file";

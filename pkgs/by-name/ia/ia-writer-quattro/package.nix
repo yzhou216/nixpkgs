@@ -14,6 +14,8 @@ stdenvNoCC.mkDerivation {
     repo = "iA-fonts";
     hash = "sha256-2T165nFfCzO65/PIHauJA//S+zug5nUwPcg8NUEydfc=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   dontConfigure = true;
   installPhase = ''

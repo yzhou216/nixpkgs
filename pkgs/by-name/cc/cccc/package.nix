@@ -14,6 +14,8 @@ stdenv.mkDerivation (finalAttrs: {
     tag = finalAttrs.version;
     sha256 = "sha256-5UgCz9zURD+LsMB3kLSdkS1zFOTCuU16hK253GFu9HU";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   hardeningDisable = [ "format" ];
 

@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   makeWrapper,
   bc,
   bluez,
@@ -24,6 +25,10 @@ stdenv.mkDerivation {
   };
 
   nativeBuildInputs = [ makeWrapper ];
+
+  buildInputs = [
+    bashNonInteractive # Shebang of bin/rofi-bluetooth
+  ];
 
   installPhase = ''
     runHook preInstall

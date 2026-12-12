@@ -16,6 +16,7 @@ buildGoModule (finalAttrs: {
   };
 
   vendorHash = "sha256-3H2n/VsJHZ/69YR6P38B36mFz85cNHaTtT9N0YQOVew=";
+  __structuredAttrs = true;
 
   env.TEST_OFFLINE_ONLY = 1;
 

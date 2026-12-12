@@ -1,4 +1,5 @@
 {
+  bashNonInteractive,
   lib,
   mkKdeDerivation,
   replaceVars,
@@ -24,7 +25,10 @@ mkKdeDerivation {
     qttools
   ];
 
-  extraBuildInputs = [ pam ];
+  extraBuildInputs = [
+    bashNonInteractive # Shebangs of share/plasmalogin/scripts/{wayland-session,Xsession,Xsetup,Xstop}
+    pam
+  ];
 
   extraCmakeFlags = [
     "-DUID_MIN=1000"

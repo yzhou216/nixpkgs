@@ -13,6 +13,8 @@ stdenvNoCC.mkDerivation rec {
     stripRoot = false;
     hash = "sha256-L3aFZmaA94B9APxsp8bSBpocIlK3Ehvj/RFXVcW2nso=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   installPhase = ''
     runHook preInstall

@@ -22,17 +22,19 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-g4fiXl+wtMvnAeXcCS1mbWUQuDP9Pn5GLpFw027DwV8=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     python3
     makeWrapper
+    libxslt
   ];
   buildInputs = [
     glib
     glib-networking
     telepathy-glib
     dbus-glib
-    libxslt
     (lib.getLib dconf)
   ];
 

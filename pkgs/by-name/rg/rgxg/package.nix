@@ -12,6 +12,8 @@ stdenv.mkDerivation (finalAttrs: {
     url = "https://github.com/rgxg/rgxg/releases/download/v${finalAttrs.version}/rgxg-${finalAttrs.version}.tar.gz";
     sha256 = "050jxc3qhfrm9fdbzd67hlsqlp4qk1fa20q1g2v919sh7s6v77si";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   meta = {
     description = "C library and a command-line tool to generate (extended) regular expressions";

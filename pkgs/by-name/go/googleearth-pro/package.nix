@@ -30,6 +30,7 @@
   xkeyboard-config,
   autoPatchelfHook,
   libsForQt5,
+  bashNonInteractive,
 }:
 let
   arch =
@@ -75,7 +76,12 @@ stdenv.mkDerivation rec {
     sqlite
     zlib
     alsa-lib
+    bashNonInteractive # Shebangs of google-earth-pro, xdg-mime and xdg-settings
+    libsForQt5.qtbase # Qt plugin paths of the wrapper
+    libsForQt5.qtwayland # QML and plugin paths: qtquickcontrols, qtdeclarative, qtsvg
   ];
+
+  strictDeps = true;
 
   doInstallCheck = true;
 

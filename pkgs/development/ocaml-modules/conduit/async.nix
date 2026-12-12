@@ -18,6 +18,7 @@ buildDunePackage {
     version
     src
     ;
+  __structuredAttrs = true;
 
   buildInputs = [
     ppx_sexp_conv

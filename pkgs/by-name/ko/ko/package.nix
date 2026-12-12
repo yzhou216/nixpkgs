@@ -21,6 +21,7 @@ buildGoModule (finalAttrs: {
   vendorHash = "sha256-f9eSrBhevZ+eS/ct28GoDfoGu1NT+hVLvZwi2euqBe0=";
 
   nativeBuildInputs = [ installShellFiles ];
+  __structuredAttrs = true;
 
   # Pin so that we don't build the several other development tools
   subPackages = ".";

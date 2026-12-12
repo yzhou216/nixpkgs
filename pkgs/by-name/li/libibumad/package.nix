@@ -12,6 +12,8 @@ stdenv.mkDerivation (finalAttrs: {
     url = "https://www.openfabrics.org/downloads/management/libibumad-${finalAttrs.version}.tar.gz";
     sha256 = "0bkygb3lbpaj6s4vsyixybrrkcnilbijv4ga5p1xdwyr3gip83sh";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   meta = {
     homepage = "https://www.openfabrics.org/";

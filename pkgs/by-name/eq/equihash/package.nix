@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchFromGitHub,
   libsodium,
   nix-update-script,
@@ -19,7 +20,10 @@ stdenv.mkDerivation (finalAttrs: {
 
   strictDeps = true;
 
-  buildInputs = [ libsodium ];
+  buildInputs = [
+    bashNonInteractive # Shebangs of bin/ehpuzzle and bin/ehwait
+    libsodium
+  ];
 
   makeFlags = [ "PREFIX=$(out)" ];
 

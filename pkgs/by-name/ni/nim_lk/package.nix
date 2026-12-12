@@ -21,6 +21,8 @@ buildNimSbom (finalAttrs: {
   };
 
   buildInputs = [ openssl ];
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
 
   patches = [

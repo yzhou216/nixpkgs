@@ -39,6 +39,7 @@ buildDunePackage (finalAttrs: {
     ppx_optcomp
     ppx_sexp_value
   ];
+  __structuredAttrs = true;
 
   propagatedBuildInputs = [
     ppx_assert

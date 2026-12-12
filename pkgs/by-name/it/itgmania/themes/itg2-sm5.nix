@@ -14,6 +14,8 @@ stdenv.mkDerivation (finalAttrs: {
     rev = "07a71151b7170080902c3bf8118950ee4f410c01";
     hash = "sha256-SpYR6U/ujQ7toHIgCp+ogF1LdnH41ikshEdEjhMxlj4=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   postInstall = ''
     mkdir -p "$out/itgmania/Themes/ITG2-SM5"

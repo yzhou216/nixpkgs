@@ -3,6 +3,7 @@
   stdenvNoCC,
   fetchFromGitHub,
   gtk3,
+  bashNonInteractive,
 }:
 
 stdenvNoCC.mkDerivation (finalAttrs: {
@@ -16,7 +17,13 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     hash = "sha256-EHcDIct2VeTsjbQWnKB2kwSFNb97dxuydAu+i/VquBA=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ gtk3 ];
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of icons/Chicago95/apps/scalable/links.sh and the GNOME Shell render-assets.sh
+  ];
 
   buildPhase = ''
     runHook preBuild

@@ -41,6 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
     libevent
     openssl
   ];
+  strictDeps = true;
 
   # Invokes pod2man to create man pages required by Makefile.
   preConfigure = ''

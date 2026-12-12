@@ -39,6 +39,8 @@ mkCoqDerivation {
 
   mlPlugin = true; # uses coq-bignums.plugin
 
+  strictDeps = true;
+
   propagatedBuildInputs = [ bignums ];
   enableParallelBuilding = false;
 

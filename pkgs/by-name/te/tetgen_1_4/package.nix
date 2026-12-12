@@ -12,6 +12,8 @@ stdenv.mkDerivation (finalAttrs: {
     url = "http://tetgen.org/files/tetgen${finalAttrs.version}.tar.gz";
     sha256 = "0d70vjqdapmy1ghlsxjlvl5z9yp310zw697bapc4zxmp0sxi29wm";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   installPhase = ''
     mkdir -p $out/bin

@@ -18,6 +18,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoHash = "sha256-z5Y/dhDEAd6JcWItlGyH+kDxHxIiyJw0KrjiTDT+Fwc=";
 
   nativeBuildInputs = [ openssl ];
+  __structuredAttrs = true;
 
   env = {
     # Needed to get openssl-sys to use pkg-config.

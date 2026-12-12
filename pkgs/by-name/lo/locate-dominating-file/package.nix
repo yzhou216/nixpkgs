@@ -30,8 +30,11 @@ resholve.mkDerivation {
     getopt
     coreutils
   ];
+  strictDeps = true;
 
-  checkInputs = [
+  # bats runs in checkPhase, the tested script calls getopt
+  nativeCheckInputs = [
+    getopt
     (bats.withLibraries (p: [
       p.bats-support
       p.bats-assert

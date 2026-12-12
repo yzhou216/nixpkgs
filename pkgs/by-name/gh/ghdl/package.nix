@@ -2,6 +2,7 @@
   stdenv,
   fetchFromGitHub,
   callPackage,
+  bashNonInteractive,
   gnat,
   zlib,
   llvm,
@@ -58,6 +59,7 @@ stdenv.mkDerivation (finalAttrs: {
     zlib
   ]
   ++ lib.optionals backendIsGCC [
+    bashNonInteractive # Shebangs of the GCC install-tools scripts in libexec/gcc
     gmp
     mpfr
     libmpc

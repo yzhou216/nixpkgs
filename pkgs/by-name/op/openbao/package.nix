@@ -43,6 +43,7 @@ buildGo127Module (finalAttrs: {
   nativeBuildInputs = [
     installShellFiles
   ];
+  strictDeps = true;
 
   postInstall = ''
     mv $out/bin/openbao $out/bin/bao

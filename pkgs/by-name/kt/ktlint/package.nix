@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   makeWrapper,
   jre_headless,
   gnused,
@@ -16,7 +17,11 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-o/1iAgfVxA2myniblef4I8VOhUt/ref2E+kQlqNwbXU=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
+  # Shebang of ktlint
+  buildInputs = [ bashNonInteractive ];
 
   dontUnpack = true;
 

@@ -10,6 +10,8 @@ stdenvNoCC.mkDerivation {
     url = "https://github.com/felixonmars/fcitx5-pinyin-zhwiki/releases/download/0.3.0/zhwiki-20260416.dict.yaml";
     hash = "sha256-XBQORi+cAKEZUAt/7A07kn8Pg5IAAafqQI4mdI0J6gc=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   dontUnpack = true;
   installPhase = ''

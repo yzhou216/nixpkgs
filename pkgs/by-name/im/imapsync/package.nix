@@ -74,6 +74,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   strictDeps = true;
+  __structuredAttrs = true;
 
   doInstallCheck = true;
   nativeInstallCheckInputs = [ versionCheckHook ];

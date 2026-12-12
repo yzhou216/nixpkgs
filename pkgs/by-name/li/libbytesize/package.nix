@@ -50,6 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    python3Packages.python # Shebangs of bin/bscalc
     gmp
     mpfr
     pcre2

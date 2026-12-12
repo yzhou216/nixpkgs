@@ -27,7 +27,10 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [
     autoreconfHook
     pkg-config
+    xapian # xapian-config for the XO_LIB_XAPIAN macro
   ];
+
+  strictDeps = true;
 
   configureFlags = [
     "--with-dovecot=${lib.getLib dovecot_2_3}/lib/dovecot"

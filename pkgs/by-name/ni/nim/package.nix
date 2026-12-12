@@ -20,6 +20,7 @@ let
       inherit (nimUnwrapped) version;
       preferLocalBuild = true;
       strictDeps = true;
+      __structuredAttrs = true;
 
       nativeBuildInputs = [ makeWrapper ];
 
@@ -85,24 +86,33 @@ let
         '';
 
       wrapperArgs = [
-        "--prefix PATH : ${lib.makeBinPath [ buildPackages.gdb ]}:${placeholder "out"}/bin"
+        "--prefix"
+        "PATH"
+        ":"
+        "${lib.makeBinPath [ buildPackages.gdb ]}:${placeholder "out"}/bin"
         # Used by nim-gdb
 
-        "--prefix LD_LIBRARY_PATH : ${
-          lib.makeLibraryPath [
-            openssl
-          ]
-        }"
+        "--prefix"
+        "LD_LIBRARY_PATH"
+        ":"
+        (lib.makeLibraryPath [
+          openssl
+        ])
         # These libraries may be referred to by the standard library.
         # This is broken for cross-compilation because the package
         # set will be shifted back by nativeBuildInputs.
 
-        "--set NIM_CONFIG_PATH ${placeholder "out"}/etc/nim"
+        "--set"
+        "NIM_CONFIG_PATH"
+        "${placeholder "out"}/etc/nim"
         # Use the custom configuration
       ];
 
       installPhase = ''
         runHook preInstall
+
+        local -a wrapperArgsArray=()
+        concatTo wrapperArgsArray wrapperArgs
 
         mkdir -p $out/bin $out/etc
 
@@ -112,7 +122,7 @@ let
           local binname=`basename $binpath`
           makeWrapper \
             $binpath $out/bin/${targetPlatformConfig}-$binname \
-            $wrapperArgs
+            "''${wrapperArgsArray[@]}"
           ln -s $out/bin/${targetPlatformConfig}-$binname $out/bin/$binname
         done
 
@@ -120,12 +130,12 @@ let
           ${nimUnwrapped}/nim/bin/nim $out/bin/${targetPlatformConfig}-nim \
           --set-default CC $(command -v $CC) \
           --set-default CXX $(command -v $CXX) \
-          $wrapperArgs
+          "''${wrapperArgsArray[@]}"
         ln -s $out/bin/${targetPlatformConfig}-nim $out/bin/nim
 
         makeWrapper \
           ${nimUnwrapped}/bin/testament $out/bin/${targetPlatformConfig}-testament \
-          $wrapperArgs
+          "''${wrapperArgsArray[@]}"
         ln -s $out/bin/${targetPlatformConfig}-testament $out/bin/testament
 
       ''

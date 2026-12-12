@@ -20,6 +20,7 @@ buildDunePackage rec {
     url = "https://github.com/CraigFe/progress/releases/download/${version}/progress-${version}.tbz";
     hash = "sha256-f4fwWXNjkoxFuoWa5aFDD2qjwp4lH/GlPPeG7Q4EWWE=";
   };
+  __structuredAttrs = true;
 
   propagatedBuildInputs = [
     stdlib-shims

@@ -47,6 +47,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     libiconv
   ];
+  __structuredAttrs = true;
 
   nativeBuildInputs = [
     cmake

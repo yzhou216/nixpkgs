@@ -26,8 +26,11 @@ stdenvNoCC.mkDerivation {
     mint-y-icons
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     gtk3
+    hicolor-icon-theme # Setup hook symlinks inherited parent icon themes
   ];
 
   dontDropIconThemeCache = true;

@@ -11,6 +11,7 @@ buildGoModule rec {
   rev = "v${version}";
 
   vendorHash = "sha256-Ub1U73XxeONadVJwKJ0lDWY1EJfArVpOfCPKxT8Gpsc=";
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     inherit rev;

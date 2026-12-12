@@ -59,6 +59,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     gtk3
     xdotool
   ];
+  __structuredAttrs = true;
 
   env = {
     # https://github.com/messense/mupdf-rs/blob/d03a17106e0164fe84c6e7fbe415cda20297825f/mupdf-sys/make.rs#L93

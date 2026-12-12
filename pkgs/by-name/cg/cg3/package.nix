@@ -33,6 +33,8 @@ stdenv.mkDerivation (finalAttrs: {
     boost
     sqlite
   ];
+  strictDeps = true;
+  __structuredAttrs = true;
 
   doCheck = true;
 

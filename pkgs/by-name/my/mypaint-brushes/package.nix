@@ -23,6 +23,7 @@ stdenv.mkDerivation rec {
     automake
     pkg-config
   ];
+  strictDeps = true;
 
   preConfigure = "./autogen.sh";
 

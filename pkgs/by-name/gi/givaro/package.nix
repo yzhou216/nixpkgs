@@ -32,6 +32,8 @@ stdenv.mkDerivation rec {
 
   enableParallelBuilding = true;
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     autoconf
@@ -61,6 +63,11 @@ stdenv.mkDerivation rec {
   doInstallCheck = true;
   installCheckTarget = "check";
   doCheck = false;
+
+  # givaro-config runs on the build platform
+  postFixup = ''
+    patchShebangs --build $out/bin/givaro-config
+  '';
 
   meta = {
     description = "C++ library for arithmetic and algebraic computations";

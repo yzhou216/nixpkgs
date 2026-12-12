@@ -18,6 +18,7 @@ rustPlatform.buildRustPackage {
   };
 
   cargoHash = "sha256-p2bUiRLI0vfOAAi4Cb8B9E8kMVS6aX4ksbF+H9gMsDs=";
+  __structuredAttrs = true;
 
   meta = {
     description = "Disk analyser and cleanup tool";

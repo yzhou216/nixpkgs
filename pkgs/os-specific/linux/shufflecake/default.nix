@@ -19,6 +19,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-Hrejg+9CwTWlcRnJ0fBAsiaQoxBuOSvlC+gFEFw2rVA=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = kernel.moduleBuildDependencies;
   buildInputs = [
     libgcrypt

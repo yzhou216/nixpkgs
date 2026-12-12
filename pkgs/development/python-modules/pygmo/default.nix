@@ -43,6 +43,8 @@ toPythonModule (
       pagmo2
       pybind11
     ];
+    strictDeps = true;
+    __structuredAttrs = true;
 
     doCheck = true;
 

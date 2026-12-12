@@ -18,6 +18,7 @@ buildGoModule (finalAttrs: {
   };
 
   vendorHash = "sha256-pZjyeDNZFpXhFUs50JzBmo46jQv66YghT6OzuOh6eDg=";
+  __structuredAttrs = true;
 
   # These tests require root, but look up the build user before skipping.
   # Sandboxed Darwin build UIDs may have no account database entry.

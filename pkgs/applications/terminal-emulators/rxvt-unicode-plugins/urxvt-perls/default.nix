@@ -14,6 +14,8 @@ stdenv.mkDerivation rec {
     rev = version;
     hash = "sha256-4QJm4LpeugzeoxXLbAglhLT7nPGGZvNSg/AVkw53fHc=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   installPhase = ''
     mkdir -p $out/lib/urxvt/perl

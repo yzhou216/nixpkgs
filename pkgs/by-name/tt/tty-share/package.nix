@@ -17,6 +17,7 @@ buildGoModule (finalAttrs: {
 
   # Upstream has a `./vendor` directory with all deps which we rely upon.
   vendorHash = null;
+  __structuredAttrs = true;
 
   ldflags = [
     "-s"

@@ -34,6 +34,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   cargoHash = "sha256-7NvkXWG8sa7zDveU1jWJ5C+KMpoSg/zSoP44UXNyjUw=";
+  __structuredAttrs = true;
 
   nativeBuildInputs = [
     makeBinaryWrapper

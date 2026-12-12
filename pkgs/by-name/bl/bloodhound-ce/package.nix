@@ -150,6 +150,7 @@ buildGo127Module {
   nativeBuildInputs = [
     makeWrapper
   ];
+  strictDeps = true;
 
   ldflags = [
     "-s"

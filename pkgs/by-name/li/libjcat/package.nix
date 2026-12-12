@@ -62,6 +62,7 @@ stdenv.mkDerivation (finalAttrs: {
     gnutls
     gpgme
   ];
+  strictDeps = true;
 
   mesonFlags = [
     "-Dgtkdoc=true"

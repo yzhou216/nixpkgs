@@ -109,6 +109,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
   depsHostHost = [ libuuid ];
   strictDeps = true;
+  __structuredAttrs = true;
 
   makeFlags = [ "--directory=BaseTools" ];
 

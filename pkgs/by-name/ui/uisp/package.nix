@@ -12,6 +12,8 @@ stdenv.mkDerivation (finalAttrs: {
     url = "https://savannah.nongnu.org/download/uisp/uisp-${finalAttrs.version}.tar.gz";
     sha256 = "1bncxp5yxh9r1yrp04vvhfiva8livi1pwic7v8xj99q09zrwahvw";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   env.NIX_CFLAGS_COMPILE = "-Wno-error";
 

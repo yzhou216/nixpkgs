@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchzip,
+  bashNonInteractive,
   openjdk,
   gradle,
   makeWrapper,
@@ -25,11 +26,14 @@ stdenv.mkDerivation (finalAttrs: {
     cp -r bin/* $out/bin
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     gradle
     makeWrapper
   ];
   buildInputs = [
+    bashNonInteractive # Shebang of kotlin-language-server
     openjdk
     gradle
   ];

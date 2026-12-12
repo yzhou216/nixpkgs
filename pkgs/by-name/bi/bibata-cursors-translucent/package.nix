@@ -14,6 +14,8 @@ stdenvNoCC.mkDerivation rec {
     rev = "v${version}";
     sha256 = "sha256-RroynJfdFpu+Wl9iw9NrAc9wNZsSxWI+heJXUTwEe7s=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   patches = [
     ./0001-fix-broken-symlinks.patch

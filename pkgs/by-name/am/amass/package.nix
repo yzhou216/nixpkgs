@@ -12,6 +12,7 @@ buildGo127Module (finalAttrs: {
 
   nativeBuildInputs = [ pkg-config ];
   buildInputs = [ libpostalWithData ];
+  strictDeps = true;
 
   src = fetchFromGitHub {
     owner = "owasp-amass";

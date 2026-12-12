@@ -32,7 +32,10 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [
     bison
     flex
+    libgcrypt # libgcrypt-config is run by configure
   ];
+
+  strictDeps = true;
 
   meta = {
     homepage = "https://www.videolan.org/developers/libaacs.html";

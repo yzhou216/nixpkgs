@@ -4,6 +4,7 @@
   fetchFromGitHub,
   makeWrapper,
   bash,
+  bashNonInteractive,
   subversion,
 }:
 stdenv.mkDerivation {
@@ -17,7 +18,12 @@ stdenv.mkDerivation {
     hash = "sha256-4RTVfcwlYW+KPyPIon0X1d4SPsF6cFkRSXBfe4yzAyQ=";
   };
 
-  buildInputs = [ subversion ];
+  strictDeps = true;
+
+  buildInputs = [
+    bashNonInteractive # Shebang of thcrap_proton
+    subversion
+  ];
 
   nativeBuildInputs = [ makeWrapper ];
 

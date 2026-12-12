@@ -10,6 +10,8 @@ stdenvNoCC.mkDerivation {
   version = "0-unstable-2016-01-16";
 
   src = ./root-ca.crt;
+  strictDeps = true;
+  __structuredAttrs = true;
 
   dontUnpack = true;
 

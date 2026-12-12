@@ -12,6 +12,8 @@ stdenv.mkDerivation {
     url = "https://freepats.zenvoid.org/Piano/YDP-GrandPiano/YDP-GrandPiano-SF2-20160804.tar.bz2";
     sha256 = "sha256-0kPcPhgqYN8qFukoKMGCHPPrV0i0Xi4r3Pqc968FYCY=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   installPhase = ''
     install -Dm644 YDP-GrandPiano-*.sf2 $out/share/soundfonts/YDP-GrandPiano.sf2

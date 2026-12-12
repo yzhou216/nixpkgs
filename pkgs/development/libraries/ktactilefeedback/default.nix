@@ -36,6 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
     qtbase
     qtmultimedia
   ];
+  strictDeps = true;
 
   # Library
   dontWrapQtApps = true;

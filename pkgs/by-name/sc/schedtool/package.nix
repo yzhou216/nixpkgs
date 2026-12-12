@@ -14,6 +14,8 @@ stdenv.mkDerivation (finalAttrs: {
     rev = "schedtool-${finalAttrs.version}";
     hash = "sha256-1987n2JilQlNJAc7KhxUe4W7kK0Dqgal6wGo5KwzvPE=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   # Fix build with GCC 13
   postPatch = ''

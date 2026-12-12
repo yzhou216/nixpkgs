@@ -18,6 +18,8 @@ buildDunePackage (finalAttrs: {
   };
 
   buildInputs = [ dune-configurator ];
+  __structuredAttrs = true;
+
   propagatedBuildInputs = [ xmlm ];
 
   meta = {

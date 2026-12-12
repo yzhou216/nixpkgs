@@ -64,6 +64,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     openssl
     zlib
   ];
+  __structuredAttrs = true;
 
   env = {
     OPENSSL_NO_VENDOR = true;

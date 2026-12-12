@@ -22,11 +22,15 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-V3cy+JlpBjCYr4eyrr9fTuaA7bmi8A2SP5KA4o1qQDU=";
   };
 
-  nativeBuildInputs = [ pkg-config ];
+  strictDeps = true;
+
+  nativeBuildInputs = [
+    cpio
+    pkg-config
+  ];
   buildInputs = [
     libx11
     cairo
-    cpio
     lv2
     libsndfile
   ];

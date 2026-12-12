@@ -17,6 +17,7 @@ buildGoModule (finalAttrs: {
   };
 
   vendorHash = "sha256-xvDgEN3FeSDmKtO66+8MLVW0cL9zHijk6XugeWGJxCA=";
+  __structuredAttrs = true;
 
   # From v1.23.0, a separate Go module (GUI) was introduced into the repo. Build only the cli tool.
   subPackages = [ "." ];

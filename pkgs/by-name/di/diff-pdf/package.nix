@@ -21,6 +21,8 @@ stdenv.mkDerivation rec {
     sha256 = "sha256-Cx1gp7wazaXB/LcUTe7Pas8iLl4TU1Jyt/1AeTu6YEA=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoconf
     automake
@@ -33,6 +35,10 @@ stdenv.mkDerivation rec {
   ];
 
   preConfigure = "./bootstrap";
+
+  configureFlags = [
+    "--with-wx-config=${lib.getExe' (lib.getDev wxwidgets_3_2) "wx-config"}"
+  ];
 
   meta = {
     homepage = "https://vslavik.github.io/diff-pdf/";

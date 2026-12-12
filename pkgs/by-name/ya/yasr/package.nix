@@ -14,6 +14,8 @@ stdenv.mkDerivation (finalAttrs: {
     url = "https://sourceforge.net/projects/yasr/files/yasr/${finalAttrs.version}/yasr-${finalAttrs.version}.tar.gz";
     sha256 = "1prv9r9y6jb5ga5578ldiw507fa414m60xhlvjl29278p3x7rwa1";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   patches = [
     ./10_fix_openpty_forkpty_declarations.patch

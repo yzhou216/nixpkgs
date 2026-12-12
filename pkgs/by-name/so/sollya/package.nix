@@ -25,6 +25,7 @@ stdenv.mkDerivation (finalAttrs: {
     libxml2
     fplll
   ];
+  strictDeps = true;
 
   configureFlags = [
     "--with-xml2-config=${lib.getExe' (lib.getDev libxml2) "xml2-config"}"

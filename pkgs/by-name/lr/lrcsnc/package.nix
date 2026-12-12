@@ -17,6 +17,7 @@ buildGoModule (finalAttrs: {
   };
 
   vendorHash = "sha256-33BiLjmMcPAyd0SEGA24MnaW74L764bcU1A6s1pl3+8=";
+  __structuredAttrs = true;
 
   ldflags = [ "-X lrcsnc/internal/setup.version=${finalAttrs.version}" ];
 

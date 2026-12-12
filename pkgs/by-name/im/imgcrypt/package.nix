@@ -18,6 +18,7 @@ buildGoModule (finalAttrs: {
   modRoot = "cmd";
 
   vendorHash = "sha256-PuubaNqPHSVWqavV5oTNDn6ZiQDGoGnkAN9HS3JAcdA=";
+  __structuredAttrs = true;
 
   ldflags = [
     "-X github.com/containerd/containerd/version.Version=${finalAttrs.version}"

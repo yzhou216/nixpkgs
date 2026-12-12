@@ -27,6 +27,7 @@ buildGoModule (finalAttrs: {
     brotli
     libsodium
   ];
+  __structuredAttrs = true;
 
   subPackages = [ "main/pg" ];
 

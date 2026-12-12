@@ -49,6 +49,8 @@ mkRocqDerivation {
 
   useCoqifVersion = v: v != null && v != "dev" && lib.versions.isLe "1.4.3" v;
 
+  strictDeps = true;
+
   propagatedBuildInputs = [
     mathcomp.boot
     mathcomp.finite-group

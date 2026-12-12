@@ -19,6 +19,7 @@ buildGoModule (finalAttrs: {
   };
 
   vendorHash = "sha256-F16qjdsdHbPMhdeTK1gDboLLwz729PzmNt0D6VsmFfU=";
+  __structuredAttrs = true;
 
   postPatch = ''
     substituteInPlace src/preprocess/preprocess.go \

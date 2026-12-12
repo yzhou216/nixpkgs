@@ -1,5 +1,6 @@
 {
   lib,
+  bashNonInteractive,
   autoreconfHook,
   curl,
   fetchhg,
@@ -48,6 +49,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of bin/xine-bugreport and bin/xine-check
     curl
     libxext
     libxft

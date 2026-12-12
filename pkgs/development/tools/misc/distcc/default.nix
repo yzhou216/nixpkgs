@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchFromGitHub,
   popt,
   avahi,
@@ -33,6 +34,8 @@ let
       hash = "sha256-S3EHJ8s+bYWBmOfKP5ErNSa+UIalIK82MgKhWvPnwFo=";
     };
 
+    strictDeps = true;
+
     nativeBuildInputs = [
       pkg-config
       autoconf
@@ -41,6 +44,7 @@ let
       (python3.withPackages (p: [ p.setuptools ]))
     ];
     buildInputs = [
+      bashNonInteractive # Shebang of pump
       popt
       avahi
       gtk3

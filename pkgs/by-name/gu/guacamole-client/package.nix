@@ -12,6 +12,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     url = "mirror://apache/guacamole/${finalAttrs.version}/binary/guacamole-${finalAttrs.version}.war";
     hash = "sha256-tBzrHi3wELVNtWPgsA7bjV/p8HPGFoRi5Ml43w/G5xY=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   dontUnpack = true;
   dontBuild = true;

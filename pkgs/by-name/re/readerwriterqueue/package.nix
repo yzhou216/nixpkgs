@@ -21,6 +21,7 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [
     cmake
   ];
+  strictDeps = true;
 
   meta = {
     description = "Fast single-producer, single-consumer lock-free queue for C";

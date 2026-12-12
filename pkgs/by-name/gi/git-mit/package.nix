@@ -31,6 +31,7 @@ rustPlatform.buildRustPackage {
     openssl
     zlib
   ];
+  __structuredAttrs = true;
 
   env = {
     LIBGIT2_NO_VENDOR = 1;

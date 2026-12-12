@@ -27,6 +27,7 @@ mkCoqDerivation {
     "0.5.0".hash = "sha256-Jq0LnR7TgRVcPqh8Ha6tIIK3KfRUgmzA9EhxeySgPnM=";
   };
   releaseRev = v: "v${v}";
+  strictDeps = true;
   propagatedBuildInputs = [ stdlib ];
   installPhase = ''
     make -f Makefile.coq COQMF_COQLIB=$out/lib/coq/${coq.coq-version}/ install

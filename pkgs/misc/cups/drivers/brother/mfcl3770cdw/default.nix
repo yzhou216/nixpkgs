@@ -11,6 +11,7 @@
   which,
   perl,
   lib,
+  bashNonInteractive,
 }:
 
 let
@@ -28,9 +29,15 @@ rec {
     inherit src version;
     pname = "${model}drv";
 
+    strictDeps = true;
+
     nativeBuildInputs = [
       dpkg
       makeWrapper
+    ];
+
+    buildInputs = [
+      bashNonInteractive # Shebangs of cupswrappermfcl3770cdw and setupPrintcapij
     ];
 
     unpackPhase = "dpkg-deb -x $src $out";

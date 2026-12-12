@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchurl,
   fetchpatch,
   autoreconfHook,
@@ -55,9 +56,15 @@ stdenv.mkDerivation (finalAttrs: {
     gnum4
     pkg-config
     texinfo
-  ];
+  ]
+  # Configure probes python3 and guile on the build PATH for the bindings.
+  # The Guile bindings are disabled on Darwin, where all 46 of their tests fail.
+  ++ lib.optionals pythonSupport [ python3 ]
+  ++ lib.optionals (guileSupport && !stdenv.hostPlatform.isDarwin) [ guile ];
 
   buildInputs = [
+    # Shebang of bin/mailutils-config
+    bashNonInteractive
     fribidi
     gdbm
     gnutls
@@ -72,7 +79,7 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optionals pamSupport [ pam ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [ net-tools ]
   ++ lib.optionals pythonSupport [ python3 ]
-  ++ lib.optionals guileSupport [ guile ];
+  ++ lib.optionals (guileSupport && !stdenv.hostPlatform.isDarwin) [ guile ];
 
   patches = [
     ./fix-build-mb-len-max.patch
@@ -117,7 +124,7 @@ stdenv.mkDerivation (finalAttrs: {
     "DEFAULT_CUPS_CONFDIR=${mailcap}/etc" # provides mime.types to mimeview
   ]
   ++ lib.optional (!pythonSupport) "--without-python"
-  ++ lib.optional (!guileSupport) "--without-guile";
+  ++ lib.optional (!guileSupport || stdenv.hostPlatform.isDarwin) "--without-guile";
 
   nativeCheckInputs = [
     dejagnu

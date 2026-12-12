@@ -12,6 +12,8 @@ buildOctavePackage rec {
     url = "mirror://sourceforge/octave/${pname}-${version}.tar.gz";
     hash = "sha256-XTaylrOFTz18y4xZA3yplSwk7z8bp913aWfNRxBQWYE=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   meta = {
     homepage = "https://gnu-octave.github.io/packages/dataframe/";

@@ -16,6 +16,7 @@ buildGoModule rec {
   };
 
   vendorHash = "sha256-mZph3zL/07xns7eRoRB/G2j0RRrRSmttVlJqp9hUhXw=";
+  __structuredAttrs = true;
 
   # Tests require network access
   doCheck = false;

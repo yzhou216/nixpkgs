@@ -12,6 +12,8 @@ stdenvNoCC.mkDerivation rec {
     url = "https://software.sil.org/downloads/r/ruwudu/Ruwudu-${version}.zip";
     hash = "sha256-HuuH6AWD5gym73zSsuQdQD901J6r3PkUmUTtnRxYRyg=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   installPhase = ''
     runHook preInstall

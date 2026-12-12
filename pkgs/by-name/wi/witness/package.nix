@@ -23,6 +23,7 @@ buildGoModule (finalAttrs: {
   vendorHash = "sha256-TFklnNeXRQBWegKxbAMJnxWn5FTgsJSiwAShOn9co/s=";
 
   nativeBuildInputs = [ installShellFiles ];
+  __structuredAttrs = true;
 
   # We only want the witness binary, not the helper utilities for generating docs.
   subPackages = [ "." ];

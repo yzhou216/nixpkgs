@@ -12,6 +12,8 @@ stdenv.mkDerivation (finalAttrs: {
     url = "mirror://sourceforge/rankwidth/rw-${finalAttrs.version}.tar.gz";
     hash = "sha256-iajtNkiTrBtwq3ChUuPn2zzzSLtpCYqm27lpY535J9s=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   configureFlags = [
     "--enable-executable=no" # no igraph dependency

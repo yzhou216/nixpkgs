@@ -16,6 +16,7 @@ buildGoModule (finalAttrs: {
   };
 
   vendorHash = "sha256-9ZljfwdeM9Ym068P+cJUGh+XOptBOkEOGYK4VpTjccU=";
+  __structuredAttrs = true;
 
   subPackages = [ "protoc-gen-twirp_php" ];
 

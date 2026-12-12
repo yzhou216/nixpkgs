@@ -27,8 +27,8 @@ buildDunePackage {
   ];
 
   doCheck = true;
+  nativeCheckInputs = [ nodejs ];
   checkInputs = [
-    nodejs
     lwt_ppx
     ppx_expect
   ];

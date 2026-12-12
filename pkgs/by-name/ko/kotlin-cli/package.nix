@@ -2,6 +2,7 @@
   lib,
   fetchurl,
   stdenv,
+  bashNonInteractive,
   jre,
   makeWrapper,
   nix-update-script,
@@ -16,9 +17,20 @@ stdenv.mkDerivation (finalAttrs: {
     url = "https://packages.jetbrains.team/maven/p/amper/amper/org/jetbrains/kotlin/kotlin-cli/${finalAttrs.version}/kotlin-cli-${finalAttrs.version}-dist.tgz";
     hash = "sha256-OftffgvVFIoC9VGeiNeHUvsE5xndsIYlj/V+lNg8D8s=";
   };
+  # Unpack into a subdirectory so that `cp -r *` in installPhase does not copy
+  # the env-vars file of the build directory, which holds build-time store
+  # paths, into the output.
+  preUnpack = ''
+    mkdir source
+    cd source
+  '';
   sourceRoot = ".";
   dontBuild = true;
   nativeBuildInputs = [ makeWrapper ];
+
+  buildInputs = [
+    bashNonInteractive # Shebang of share/kotlin-cli/bin/launcher.sh
+  ];
 
   strictDeps = true;
   __structuredAttrs = true;

@@ -17,6 +17,8 @@ stdenv.mkDerivation (finalAttrs: {
       "RELEASE_${dot2Underscore finalAttrs.version}";
     sha256 = "0r8aj0nh5mkf8cvnzl8bdy4nm7i74vs83axxfimcd74kjfn0irys";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   makeFlags = [ "prefix=${placeholder "out"}" ];
   dontBuild = true;

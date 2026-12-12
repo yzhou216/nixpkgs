@@ -3,6 +3,7 @@
   lib,
   fetchzip,
   fetchpatch,
+  bashNonInteractive,
 }:
 
 gcc14Stdenv.mkDerivation (finalAttrs: {
@@ -24,6 +25,11 @@ gcc14Stdenv.mkDerivation (finalAttrs: {
     }-src.tgz";
     sha256 = "KE/FTL9YW9l7VBAgkFZlqgSM1Bt/BXT6GkkONtyKJjQ=";
   };
+
+  strictDeps = true;
+
+  # Shebangs of menudriver.sh and the manual scripts in lib/miralib
+  buildInputs = [ bashNonInteractive ];
 
   patches = [
     # Allow passing `PREFIX` to makeFlags.

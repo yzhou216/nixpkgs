@@ -5,6 +5,7 @@
   installShellFiles,
   scdoc,
   makeWrapper,
+  bashNonInteractive,
   nix-update-script,
 
   # Script dependencies.
@@ -29,6 +30,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
   nativeBuildInputs = [
     installShellFiles
     makeWrapper
+  ];
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of bin/copy-header and bin/set-license
   ];
 
   preInstall = ''

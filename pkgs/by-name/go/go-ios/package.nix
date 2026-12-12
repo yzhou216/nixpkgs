@@ -22,6 +22,7 @@ buildGoModule (finalAttrs: {
 
   proxyVendor = true;
   vendorHash = "sha256-u5wuM4DR3zy6bawbflikjsW/8t4CG6776A/q0g4x8mQ=";
+  __structuredAttrs = true;
 
   excludedPackages = [
     "restapi"

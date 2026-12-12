@@ -22,6 +22,7 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   nativeBuildInputs = [ cmake ];
+  strictDeps = true;
 
   meta = {
     description = "Lightweight GTF/GFF parsers exposing a C++ interface";

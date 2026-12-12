@@ -25,6 +25,8 @@ stdenv.mkDerivation (finalAttrs: {
     else
       throw "Architecture not supported";
 
+  strictDeps = true;
+
   hardeningDisable = [ "pic" ];
 
   patches = [
@@ -42,7 +44,10 @@ stdenv.mkDerivation (finalAttrs: {
 
   env.NIX_CFLAGS_COMPILE = "-std=gnu17";
 
-  buildFlags = [ "-C src/" ];
+  buildFlags = [
+    "-C"
+    "src/"
+  ];
 
   # do not strip libraries and executables since all symbols since they are
   # required as is for compilation. Especially the labels of unused section need

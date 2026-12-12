@@ -23,6 +23,7 @@ maven.buildMavenPackage rec {
   mvnParameters = "-Dmaven.gitcommitid.skip=true";
 
   nativeBuildInputs = [ makeWrapper ];
+  strictDeps = true;
 
   installPhase = ''
     runHook preInstall

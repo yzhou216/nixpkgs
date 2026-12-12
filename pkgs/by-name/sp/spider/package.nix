@@ -36,6 +36,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     sqlite
     zstd
   ];
+  __structuredAttrs = true;
 
   env = {
     OPENSSL_NO_VENDOR = true;

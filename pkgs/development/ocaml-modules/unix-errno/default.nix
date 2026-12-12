@@ -17,6 +17,7 @@ buildDunePackage rec {
     url = "https://github.com/xapi-project/ocaml-unix-errno/releases/download/${version}/unix-errno-${version}.tbz";
     hash = "sha256-LWqbyGcxs6f/FcOPo3JYR3U+AL0JHeWCiGjuYhxxrWU=";
   };
+  __structuredAttrs = true;
 
   propagatedBuildInputs = [
     ctypes

@@ -16,6 +16,7 @@ buildGoModule (finalAttrs: {
   };
 
   vendorHash = "sha256-kcD4YuI9bh2ipRKRTULOvjqaVZnc4OLpVHX5PtpgO0g=";
+  __structuredAttrs = true;
 
   # pings websites during testing
   doCheck = false;

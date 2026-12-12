@@ -18,6 +18,7 @@ buildGoModule (finalAttrs: {
   };
 
   vendorHash = "sha256-LARf6NheOtq/omqK4t8j2IpPwQrIFG6QHOGsAmJGy5w=";
+  __structuredAttrs = true;
 
   ldflags = [
     "-s"
@@ -31,7 +32,7 @@ buildGoModule (finalAttrs: {
 
   __darwinAllowLocalNetworking = true;
 
-  checkFlags = [ "--tags json1,sqleanal" ];
+  checkFlags = [ "-tags=json1,sqleanal" ];
 
   passthru.tests.version = testers.testVersion {
     package = stackql;

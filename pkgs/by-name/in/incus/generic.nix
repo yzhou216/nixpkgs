@@ -16,6 +16,7 @@
   fetchFromGitHub,
   fetchpatch,
   acl,
+  bashNonInteractive,
   buildPackages,
   cowsql,
   incus-ui-canonical,
@@ -96,6 +97,7 @@ buildGoModule (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of the agent_loader scripts incus-agent and incus-agent-setup
     lxc
     acl
     libcap

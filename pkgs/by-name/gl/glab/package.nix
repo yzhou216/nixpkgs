@@ -37,6 +37,7 @@ buildGo127Module (finalAttrs: {
     installShellFiles
     makeBinaryWrapper
   ];
+  strictDeps = true;
 
   subPackages = [ "cmd/glab" ];
 

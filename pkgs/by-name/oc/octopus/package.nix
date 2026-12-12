@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchFromGitLab,
   cmake,
   pkg-config,
@@ -80,6 +81,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of bin/oct-run_testsuite.sh
     libyaml
     libxc
     blas

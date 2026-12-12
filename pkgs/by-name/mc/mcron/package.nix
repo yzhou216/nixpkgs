@@ -27,7 +27,12 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail 'bin_crontab_access_LDFLAGS = -static' 'bin_crontab_access_LDFLAGS ='
   '';
 
-  nativeBuildInputs = [ pkg-config ];
+  strictDeps = true;
+
+  nativeBuildInputs = [
+    guile # GUILE_PROGS in configure
+    pkg-config
+  ];
   buildInputs = [ guile ];
 
   doCheck = true;

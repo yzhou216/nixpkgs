@@ -60,6 +60,8 @@ mkCoqDerivation {
       ;
   };
 
+  strictDeps = true;
+
   propagatedBuildInputs = [ stdlib ];
 
   mlPlugin = true;

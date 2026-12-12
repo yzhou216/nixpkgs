@@ -35,6 +35,8 @@ stdenv.mkDerivation {
   ]
   ++ (lib.optional stdenv.hostPlatform.isAarch64 ./no-sse-on-arm.patch);
 
+  strictDeps = true;
+
   buildInputs = [
     libsForQt5.qtbase
     libsForQt5.qttools

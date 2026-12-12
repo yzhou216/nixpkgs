@@ -95,6 +95,7 @@ stdenv.mkDerivation (finalAttrs: {
     openssl
     zlib
   ];
+  strictDeps = true;
 
   # Hack to fix the RPATH
   preFixup = ''

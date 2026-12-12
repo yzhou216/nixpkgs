@@ -26,11 +26,13 @@ stdenv.mkDerivation (finalAttrs: {
       sha256 = "0hg04rvm39fh4my4akmv4rhfc14s3ipz2aw718h505k9hppkhkch";
     })
   ];
+  strictDeps = true;
+  __structuredAttrs = true;
 
   dontUnpack = true;
 
   installPhase = ''
-    find $srcs -name '*.ttf' -exec install -m644 -Dt $out/share/fonts/truetype/migmix {} \;
+    find "''${srcs[@]}" -name '*.ttf' -exec install -m644 -Dt $out/share/fonts/truetype/migmix {} \;
   '';
 
   outputHashAlgo = "sha256";

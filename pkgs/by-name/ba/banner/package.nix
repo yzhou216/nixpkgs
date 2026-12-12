@@ -14,6 +14,8 @@ stdenv.mkDerivation (finalAttrs: {
     rev = "BANNER_V${finalAttrs.version}";
     sha256 = "sha256-g9i460W0SanW2xIfZk9Am/vDsRlL7oxJOUhksa+I8zY=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   meta = {
     homepage = "https://github.com/pronovic/banner";

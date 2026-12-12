@@ -20,6 +20,8 @@ stdenv.mkDerivation (finalAttrs: {
   sourceRoot = "${finalAttrs.src.name}/libutempter";
 
   buildInputs = [ glib ];
+  strictDeps = true;
+  __structuredAttrs = true;
 
   patches = [
     ./exec_path.patch

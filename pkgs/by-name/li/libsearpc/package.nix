@@ -26,6 +26,7 @@ stdenv.mkDerivation rec {
     pkg-config
     python3
   ];
+  strictDeps = true;
 
   propagatedBuildInputs = [
     glib

@@ -1,6 +1,8 @@
 {
   lib,
+  stdenv,
   mkDerivation,
+  bashNonInteractive,
   fetchFromGitHub,
   fluxbox,
   hicolor-icon-theme,
@@ -11,6 +13,7 @@
   qtmultimedia,
   qtsvg,
   qttools,
+  qtwayland,
   qtx11extras,
   libxcb-wm,
   libxcb-image,
@@ -32,13 +35,21 @@ mkDerivation rec {
     hash = "sha256-2GUVTasdfFICP1iKbYmXtnFMFf181eQQmsAxGl8xmdI=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     qmake
     qttools
     wrapGAppsHook3
+    # qmake finds the Qt modules through QMAKEPATH, which the qtbase hook only
+    # fills from nativeBuildInputs
+    qtmultimedia
+    qtsvg
+    qtx11extras
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of share/lumina-desktop/menu-scripts/ls.json.sh
     fluxbox # window manager for Lumina DE
     hicolor-icon-theme
     libarchive # make `bsdtar` available for lumina-archiver
@@ -53,7 +64,9 @@ mkDerivation rec {
     libxcb-image
     libxcb-wm
     xscreensaver
-  ];
+  ]
+  # Wayland QPA plugin and QML paths for wrapQtAppsHook
+  ++ lib.optional stdenv.hostPlatform.isLinux qtwayland;
 
   dontDropIconThemeCache = true;
 

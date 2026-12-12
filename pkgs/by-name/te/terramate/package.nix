@@ -20,6 +20,7 @@ buildGoModule (finalAttrs: {
 
   # required for version info
   nativeBuildInputs = [ git ];
+  __structuredAttrs = true;
 
   ldflags = [
     "-extldflags"

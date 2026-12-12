@@ -13,6 +13,8 @@ stdenv.mkDerivation (finalAttrs: {
     url = "mirror://osdn/nkf/70406/nkf-${finalAttrs.version}.tar.gz";
     sha256 = "0i5dbcb9aipwr8ym4mhvgf1in3frl6y8h8x96cprz9s7b11xz9yi";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   patches = [
     # Pull upstream fix for parllel build failures

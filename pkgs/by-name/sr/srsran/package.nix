@@ -1,6 +1,7 @@
 {
   stdenv,
   lib,
+  bashNonInteractive,
   cmake,
   fetchFromGitHub,
   pkg-config,
@@ -45,6 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of bin/srsepc_if_masq.sh and bin/srsran_install_configs.sh
     fftwFloat
     mbedtls
     boost

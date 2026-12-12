@@ -23,6 +23,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     sqlite
     xdg-utils
   ];
+  __structuredAttrs = true;
 
   meta = {
     homepage = "https://github.com/jonathanlmc/anup";

@@ -21,6 +21,7 @@ buildGoModule (finalAttrs: {
   ];
 
   vendorHash = null;
+  __structuredAttrs = true;
 
   meta = {
     description = "Print x509 certificate info";

@@ -38,6 +38,7 @@ buildGoModule (finalAttrs: {
   ];
 
   vendorHash = "sha256-hYRna6NaBbRW6jYLB6ioOjsesjFMaJUKMm9MD2p4XaM=";
+  __structuredAttrs = true;
 
   passthru.updateScript = nix-update-script {
     extraArgs = [

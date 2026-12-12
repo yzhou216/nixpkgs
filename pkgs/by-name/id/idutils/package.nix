@@ -2,12 +2,14 @@
   fetchurl,
   lib,
   stdenv,
+  bashNonInteractive,
   emacs,
   gnulib,
   autoconf,
   bison,
   automake,
   gettext,
+  libintl,
   gperf,
   texinfo,
   perl,
@@ -30,9 +32,13 @@ stdenv.mkDerivation (finalAttrs: {
     ./bootstrap --force --gnulib-srcdir=${gnulib} --skip-po --bootstrap-sync --no-git
   '';
 
-  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
-    emacs
-  ];
+  buildInputs = [
+    libintl # Translations where libc has no gettext
+  ]
+  # Shebang of defid
+  ++ lib.optional (lib.meta.availableOn stdenv.hostPlatform bashNonInteractive) bashNonInteractive;
+
+  strictDeps = true;
 
   nativeBuildInputs = [
     gnulib
@@ -44,6 +50,9 @@ stdenv.mkDerivation (finalAttrs: {
     texinfo
     perl
     rsync
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isLinux [
+    emacs
   ];
 
   doCheck = !stdenv.hostPlatform.isDarwin;

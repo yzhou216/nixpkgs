@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchzip,
+  bashNonInteractive,
   makeWrapper,
   python3,
   hadoop,
@@ -45,10 +46,12 @@ let
           "mirror://apache/spark/${pname}-${version}/${pname}-${version}-bin-without-hadoop.tgz";
         inherit (finalAttrs) hash;
       };
+      strictDeps = true;
       nativeBuildInputs = [ makeWrapper ];
       buildInputs =
         with finalAttrs;
         [
+          bashNonInteractive # Shebangs of the launcher scripts
           jdk
           pysparkPython
         ]

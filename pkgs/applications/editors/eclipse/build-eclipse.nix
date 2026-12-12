@@ -43,7 +43,10 @@ stdenv.mkDerivation (finalAttrs: {
     categories = [ "Development" ];
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
+    glib # Setup hook for GSETTINGS_SCHEMAS_PATH
     makeWrapper
     perl
   ];

@@ -28,11 +28,14 @@ buildDotnetModule {
     hash = "sha256-zELowmDTDMT2G22U85B+p31XX3UagP5mvMOIWr6w2tU=";
   };
 
-  nativeBuildInputs = [ autoPatchelfHook ];
+  strictDeps = true;
+  nativeBuildInputs = [
+    autoPatchelfHook
+    mono # sn for NLua.Sign.targets, see upstream README
+  ];
 
   buildInputs = [
     icu # For autoPatchelf
-    mono # See upstream README
   ];
 
   postPatch = ''

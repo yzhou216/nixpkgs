@@ -25,6 +25,7 @@ stdenv.mkDerivation (finalAttrs: {
     aprutil
     mod_ca
   ];
+  strictDeps = true;
 
   inherit (mod_ca) configureFlags installFlags;
 

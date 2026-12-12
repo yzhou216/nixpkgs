@@ -12,6 +12,8 @@ stdenv.mkDerivation (finalAttrs: {
     url = "mirror://sourceforge/reiser4/libaal-${finalAttrs.version}.tar.gz";
     sha256 = "sha256-fIVohp2PVCaNaQRVJ4zfW8mukiiqM3BgF8Vwu9qrmJE=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   preInstall = ''
     substituteInPlace Makefile --replace ./run-ldconfig true

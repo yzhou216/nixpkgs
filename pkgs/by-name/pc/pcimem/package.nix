@@ -14,6 +14,8 @@ stdenv.mkDerivation {
     rev = "09724edb1783a98da2b7ae53c5aaa87493aabc9b";
     sha256 = "0zlbvcl5q4hgna11p3w00px1p8qgn8ga79lh6a2m7d597g86kbq3";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   outputs = [
     "out"

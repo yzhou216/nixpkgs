@@ -1,6 +1,7 @@
 {
   stdenv,
   lib,
+  bashNonInteractive,
   pkg-config,
   cmake,
   fetchFromGitHub,
@@ -63,6 +64,8 @@ stdenv.mkDerivation (finalAttrs: {
   ];
   separateDebugInfo = true;
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
@@ -82,6 +85,7 @@ stdenv.mkDerivation (finalAttrs: {
     readline
     rpm-sequoia
     gnupg
+    bashNonInteractive # Shebangs of gendiff and the scripts in lib/rpm
   ]
   ++ lib.optional stdenv.cc.isClang llvmPackages.openmp
   ++ lib.optionals stdenv.hostPlatform.isLinux [
@@ -97,6 +101,10 @@ stdenv.mkDerivation (finalAttrs: {
     "-DWITH_SELINUX=OFF"
 
     "-DCMAKE_INSTALL_LOCALSTATEDIR=/var"
+
+    # Host tools for the macros file; findutil only searches PATH (see postPatch)
+    "-D__GPG=${lib.getExe' gnupg "gpg"}"
+    "-D__ZSTD=${lib.getExe zstd}"
   ]
   ++ lib.optionals (!stdenv.hostPlatform.isLinux) [
     "-DWITH_CAP=OFF"

@@ -5,18 +5,18 @@
 
   # nativeBuildInputs
   cmake,
-  kdePackages,
   gettext,
   gphoto2,
-  libgphoto2,
   libsForQt5,
-  libv4l,
-  libxml2,
   ninja,
   pkg-config,
 
   # buildInputs
   guvcview,
+  kdePackages,
+  libgphoto2,
+  libv4l,
+  libxml2,
 
   ffmpeg,
 }:
@@ -32,15 +32,13 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-jyBUyadkSuQKXOrr5XZ1jy6of1Qw8S2HPxuOrPc7RnE=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
-    kdePackages.extra-cmake-modules
     gettext
     gphoto2
-    libgphoto2
     libsForQt5.wrapQtAppsHook
-    libv4l
-    libxml2
     ninja
     pkg-config
   ];
@@ -50,10 +48,16 @@ stdenv.mkDerivation (finalAttrs: {
       useQt = true;
       useGtk = false;
     })
+    kdePackages.extra-cmake-modules
+    libgphoto2
+    libxml2
     libsForQt5.qtbase
     libsForQt5.qtimageformats
     libsForQt5.qtmultimedia
     libsForQt5.qtquickcontrols
+    # Wayland QPA plugin: wrapQtAppsHook does not pick it up from qtbase
+    # propagation under strictDeps
+    libsForQt5.qtwayland
     libsForQt5.qtxmlpatterns
     libsForQt5.qwt
     libv4l

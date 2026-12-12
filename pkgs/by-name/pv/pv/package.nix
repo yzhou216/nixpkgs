@@ -13,6 +13,8 @@ stdenv.mkDerivation (finalAttrs: {
     url = "https://www.ivarch.com/programs/sources/pv-${finalAttrs.version}.tar.gz";
     hash = "sha256-Uybtfule8YA5OQwLF4kawomFrHx6QjUHD6t2fB/je9g=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   # pv is used by syncoid (part of the sanoid package) by default
   passthru.tests = nixosTests.sanoid;

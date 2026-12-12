@@ -30,6 +30,7 @@ buildGoModule (finalAttrs: {
     '';
   };
   vendorHash = "sha256-l0vecLj11UA2WLiZ2hbNOFDOu3StjMCBND/fEk5ewSI=";
+  __structuredAttrs = true;
 
   excludedPackages = [
     "internal/gen-jsonschema"

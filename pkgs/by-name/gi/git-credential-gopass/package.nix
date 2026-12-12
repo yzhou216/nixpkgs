@@ -27,6 +27,7 @@ buildGoModule (finalAttrs: {
     makeWrapper
     writableTmpDirAsHomeHook
   ];
+  __structuredAttrs = true;
 
   ldflags = [
     "-s"

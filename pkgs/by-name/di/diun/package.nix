@@ -17,6 +17,7 @@ buildGo126Module (finalAttrs: {
     hash = "sha256-jEA5zPrnDwkY3QWt/0BTmMExFsACXgaRBiSjLyZBf9M=";
   };
   vendorHash = null;
+  __structuredAttrs = true;
 
   # upstream disable CGO in release build
   # https://github.com/crazy-max/diun/blob/76c0fe99212adc58d6a3433bbcde1ffa9fb879c4/Dockerfile#L11

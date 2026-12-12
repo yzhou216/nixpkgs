@@ -30,6 +30,7 @@ buildGoModule (finalAttrs: {
   ];
 
   nativeBuildInputs = [ installShellFiles ];
+  __structuredAttrs = true;
 
   # The importcmd tests write a state directory under $HOME.
   preCheck = ''

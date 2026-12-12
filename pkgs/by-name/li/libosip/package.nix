@@ -9,6 +9,9 @@ stdenv.mkDerivation (finalAttrs: {
     url = "mirror://gnu/osip/libosip2-${finalAttrs.version}.tar.gz";
     sha256 = "sha256-Fhhvb1VAk2tiw6rKboQJ4a8lzSKrw4grOTviFfSdOwA=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
+
   pname = "libosip2";
 
   meta = {

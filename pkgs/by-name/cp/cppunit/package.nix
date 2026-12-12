@@ -12,6 +12,8 @@ stdenv.mkDerivation (finalAttrs: {
     url = "https://dev-www.libreoffice.org/src/cppunit-${finalAttrs.version}.tar.gz";
     sha256 = "19qpqzy66bq76wcyadmi3zahk5v1ll2kig1nvg96zx9padkcdic9";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   # Avoid blanket -Werror to evade build failures on less
   # tested compilers.

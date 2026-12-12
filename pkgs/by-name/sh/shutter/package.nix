@@ -3,6 +3,8 @@
   stdenv,
   fetchFromGitHub,
   perlPackages,
+  bashNonInteractive,
+  gobject-introspection,
   wrapGAppsHook3,
   imagemagick,
   gdk-pixbuf,
@@ -75,8 +77,14 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-iri4yj2DujsEfpa6u4f5bpaOhWL0h/XbSlolkSJgKgE=";
   };
 
-  nativeBuildInputs = [ wrapGAppsHook3 ];
+  strictDeps = true;
+
+  nativeBuildInputs = [
+    gobject-introspection # GI_TYPELIB_PATH of the wrapper
+    wrapGAppsHook3
+  ];
   buildInputs = [
+    bashNonInteractive # Shebangs of shell plugins
     perlPackages.perl
     procps
     gdk-pixbuf

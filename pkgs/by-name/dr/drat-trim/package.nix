@@ -15,6 +15,8 @@ stdenv.mkDerivation {
     tag = "v05.22.2023";
     hash = "sha256-sV3A0f1TLSaTIdAtT6y8rU3ZS2UqEePJYSf3UySOlSA=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   patches = [
     # gcc-14 build fix: https://github.com/marijnheule/drat-trim/pull/40

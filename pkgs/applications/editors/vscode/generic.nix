@@ -47,6 +47,7 @@
   # needed to fix "Save as Root"
   asar,
   bash,
+  bashNonInteractive,
 }:
 
 {
@@ -282,6 +283,7 @@ stdenv.mkDerivation (
     __structuredAttrs = true;
 
     buildInputs = [
+      bashNonInteractive # Shebangs of the installed bin/<name> launchers
       libsecret
     ]
     ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [

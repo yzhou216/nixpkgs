@@ -1,6 +1,8 @@
 {
   lib,
   python3,
+  bashNonInteractive,
+  coreutils,
   fetchFromGitHub,
 }:
 let
@@ -29,6 +31,13 @@ python3.pkgs.buildPythonApplication rec {
     isort
     black
     ipython
+  ];
+
+  buildInputs = [
+    # Shebangs of bin/pyflyby-diff and libexec/pyflyby/colordiff are
+    # "#!/usr/bin/env -S bash -e", so the env from coreutils is needed too.
+    bashNonInteractive
+    coreutils
   ];
 
   pythonImportsCheck = [ "pyflyby" ];

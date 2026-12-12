@@ -18,6 +18,7 @@ buildGoModule (finalAttrs: {
   };
 
   vendorHash = "sha256-hDWqhwdaMkeXSMRJmv+ElL9EvpWTPXgvAxx0Mo/WHNU=";
+  __structuredAttrs = true;
 
   subPackages = [ "." ];
 

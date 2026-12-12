@@ -13,6 +13,8 @@ stdenv.mkDerivation (finalAttrs: {
     tag = "debian/${finalAttrs.version}";
     sha256 = "1p4g0yqgsy4hiqhr8gqp8d38zxzrss5qz70s0bw3i2pg4w668k6f";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   postPatch = ''
     patch -p1 < debian/patches/fix-ctype-usage.patch

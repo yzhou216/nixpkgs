@@ -57,6 +57,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     aws-lc
     zstd
   ];
+  __structuredAttrs = true;
 
   dontUseZigBuild = true;
   dontUseZigCheck = true;

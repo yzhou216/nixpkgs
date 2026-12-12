@@ -21,6 +21,8 @@ openocd.overrideAttrs (
     nativeBuildInputs = old.nativeBuildInputs ++ [
       autoreconfHook
     ];
+    strictDeps = true;
+
     meta = openocd.meta // {
       description = "ADI fork of OpenOCD";
       homepage = "https://github.com/analogdevicesinc/openocd";

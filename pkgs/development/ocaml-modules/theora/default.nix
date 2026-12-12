@@ -10,6 +10,7 @@
 buildDunePackage {
   pname = "theora";
   inherit (ogg) version src;
+  __structuredAttrs = true;
 
   buildInputs = [ dune-configurator ];
   propagatedBuildInputs = [

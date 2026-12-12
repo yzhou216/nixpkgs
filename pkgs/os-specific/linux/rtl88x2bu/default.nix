@@ -31,6 +31,8 @@ stdenv.mkDerivation {
   hardeningDisable = [ "pic" ];
 
   nativeBuildInputs = [ bc ] ++ kernel.moduleBuildDependencies;
+  strictDeps = true;
+
   makeFlags = kernelModuleMakeFlags ++ [
     "INSTALL_MOD_PATH=$(out)"
     "INSTALL_MOD_DIR=kernel/net/wireless"

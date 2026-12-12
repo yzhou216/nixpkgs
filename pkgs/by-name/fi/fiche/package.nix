@@ -14,6 +14,8 @@ stdenv.mkDerivation (finalAttrs: {
     rev = finalAttrs.version;
     sha256 = "1102r39xw17kip7mjp987jy8na333gw9vxv31f7v8q05cr7d7kfb";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   installPhase = ''
     install -Dm755 fiche -t $out/bin

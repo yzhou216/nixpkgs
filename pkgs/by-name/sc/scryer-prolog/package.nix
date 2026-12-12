@@ -22,6 +22,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   nativeBuildInputs = [ pkg-config ];
 
   buildInputs = [ openssl ];
+  __structuredAttrs = true;
 
   env.CARGO_FEATURE_USE_SYSTEM_LIBS = true;
 

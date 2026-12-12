@@ -29,6 +29,7 @@ buildGoModule (finalAttrs: {
   nativeBuildInputs = [
     writableTmpDirAsHomeHook
   ];
+  __structuredAttrs = true;
 
   doInstallCheck = true;
   nativeInstallCheckInputs = [

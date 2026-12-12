@@ -28,6 +28,7 @@ buildGoModule (finalAttrs: {
   ];
 
   nativeBuildInputs = [ installShellFiles ];
+  __structuredAttrs = true;
 
   subPackages = [ "cmd/tkn-pac" ];
 

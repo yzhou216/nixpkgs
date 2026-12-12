@@ -23,8 +23,11 @@ stdenv.mkDerivation (finalAttrs: {
 
   enableParallelBuilding = true;
 
+  strictDeps = true;
+
   makeFlags = [
-    "-C ./make"
+    "-C"
+    "./make"
     "prefix=$(out)"
   ];
 

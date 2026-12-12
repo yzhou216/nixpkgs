@@ -15,6 +15,7 @@ buildGoModule (finalAttrs: {
   };
 
   vendorHash = "sha256-2smXAK3mRweg0yKDerKgu3fcT3ulDjRSbbkMCSe+nVs=";
+  __structuredAttrs = true;
 
   ldflags = [
     "-X main.Version=${finalAttrs.version}"

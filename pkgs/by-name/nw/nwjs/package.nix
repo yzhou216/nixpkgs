@@ -140,6 +140,8 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     nwEnv
   ];
+  strictDeps = true;
+  __structuredAttrs = true;
 
   appendRunpaths = map (pkg: (lib.getLib pkg) + "/lib") [
     nwEnv

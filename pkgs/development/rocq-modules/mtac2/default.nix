@@ -29,6 +29,7 @@ mkCoqDerivation {
   release."1.4-coq8.19".hash = "sha256-G9eK0eLyECdT20/yf8yyz7M8Xq2WnHHaHpxVGP0yTtU=";
   releaseRev = v: "v${v}";
   mlPlugin = true;
+  strictDeps = true;
   propagatedBuildInputs = [
     stdlib
     unicoq

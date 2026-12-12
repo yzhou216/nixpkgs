@@ -5,6 +5,7 @@
   autoPatchelfHook,
   makeWrapper,
   installShellFiles,
+  bashNonInteractive,
 }:
 
 let
@@ -33,6 +34,8 @@ stdenv.mkDerivation {
       --zsh  <($out/bin/pulumi completion zsh)
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     installShellFiles
   ]
@@ -40,7 +43,10 @@ stdenv.mkDerivation {
     autoPatchelfHook
     makeWrapper
   ];
-  buildInputs = [ stdenv.cc.cc.libgcc or null ];
+  buildInputs = [
+    stdenv.cc.cc.libgcc or null
+    bashNonInteractive # Shebangs of bin/pulumi-resource-pulumi-{nodejs,python}
+  ];
 
   meta = {
     homepage = "https://pulumi.io/";

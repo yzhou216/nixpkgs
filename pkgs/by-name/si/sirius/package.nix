@@ -1,6 +1,7 @@
 {
   stdenv,
   lib,
+  bashNonInteractive,
   fetchFromGitHub,
   cmake,
   pkg-config,
@@ -104,6 +105,7 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optionals enablePython [ pythonPackages.python ];
 
   buildInputs = [
+    bashNonInteractive # for the shebang of bin/upf_to_json
     blas
     lapack
     gsl

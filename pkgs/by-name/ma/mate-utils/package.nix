@@ -67,6 +67,7 @@ stdenv.mkDerivation (finalAttrs: {
     hicolor-icon-theme
     wayland
   ];
+  strictDeps = true;
 
   postPatch = ''
     # Workaround undefined version requirements

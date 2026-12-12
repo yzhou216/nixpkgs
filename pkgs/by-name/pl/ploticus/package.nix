@@ -53,6 +53,8 @@ stdenv.mkDerivation (finalAttrs: {
     freetype
     libjpeg
   ];
+  strictDeps = true;
+  __structuredAttrs = true;
 
   hardeningDisable = [ "format" ];
 

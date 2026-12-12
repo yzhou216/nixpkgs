@@ -42,8 +42,11 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail gcc cc
   '';
 
+  strictDeps = true;
+
   makeFlags = [
-    "-C src"
+    "-C"
+    "src"
   ];
 
   enableParallelBuilding = true;

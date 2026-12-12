@@ -21,6 +21,7 @@ stdenv.mkDerivation (finalAttrs: {
     gettext
     libtool
   ];
+  strictDeps = true;
 
   meta = {
     description = "Library to provide basic file input/output abstraction";

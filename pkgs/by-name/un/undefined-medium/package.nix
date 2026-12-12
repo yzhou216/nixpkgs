@@ -12,6 +12,8 @@ stdenvNoCC.mkDerivation {
     url = "https://github.com/andirueckel/undefined-medium/archive/v1.3.zip";
     hash = "sha256-cVdk6a0xijAQ/18W5jalqRS7IiPufMJW27Scns+nbEY=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   installPhase = ''
     runHook preInstall

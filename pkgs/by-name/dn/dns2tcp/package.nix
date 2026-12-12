@@ -15,6 +15,8 @@ stdenv.mkDerivation (finalAttrs: {
     rev = "v${finalAttrs.version}";
     hash = "sha256-oBKkuQGVQNVzx8pds3qkZkZpwg8b44g1ovonrq2nqKw=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   patches = [
     # fixes gcc-10 build issues.

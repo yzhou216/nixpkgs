@@ -11,6 +11,7 @@ buildGoModule (finalAttrs: {
   pname = "fleetctl";
 
   inherit (fleet) version src vendorHash;
+  __structuredAttrs = true;
 
   subPackages = [
     "cmd/fleetctl"

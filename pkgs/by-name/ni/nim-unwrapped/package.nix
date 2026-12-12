@@ -3,6 +3,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchurl,
   boehmgc,
   openssl,
@@ -20,6 +21,7 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   buildInputs = [
+    bashNonInteractive # Shebang of bin/nim-gdb
     boehmgc
     openssl
     readline

@@ -30,6 +30,7 @@ stdenv.mkDerivation (finalAttrs: {
     yarnBuildHook
     nodejs
   ];
+  strictDeps = true;
 
   installPhase = ''
     runHook preInstall

@@ -46,6 +46,8 @@ mkCoqDerivation {
   release."1.0.1".hash = "sha256-utNjFCAqC5xOuhdyKhfMZkRYJD0xv9Gt6U3ZdQ56mek=";
   release."1.0.0".hash = "sha256:0r459r0makshzwlygw6kd4lpvdjc43b3x5y9aa8x77f2z5gymjq1";
 
+  strictDeps = true;
+
   propagatedBuildInputs = [
     mathcomp-ssreflect
     mathcomp-fingroup

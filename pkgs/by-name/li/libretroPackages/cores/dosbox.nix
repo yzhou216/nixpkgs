@@ -26,6 +26,7 @@ mkLibretroCore {
     rev = "a563bb5e9753f207d74e9d8c417d793b784fa4be";
     hash = "sha256-Gs1AV1gRBeTsqMCHiQjDRNXQGFPDsjDSuKDooevRydo=";
   };
+  __structuredAttrs = true;
 
   # cmake and ninja are only used by Makefile.libretro to build the
   # bundled fluidsynth and munt

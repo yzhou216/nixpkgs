@@ -21,6 +21,7 @@ stdenv.mkDerivation (finalAttrs: {
     autoreconfHook
     pkg-config
   ];
+  strictDeps = true;
 
   outputs = [
     "out"

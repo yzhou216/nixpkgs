@@ -27,6 +27,7 @@
   xtrans,
   libepoxy,
   bash,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -53,6 +54,8 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     meson
     ninja
@@ -65,9 +68,11 @@ stdenv.mkDerivation (finalAttrs: {
     docbook_xml_dtd_412
     python3
     dbus # for DTD
+    glib # glib-compile-schemas
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of bin/budgie-session
     glib
     gtk3
     libice

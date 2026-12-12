@@ -26,6 +26,7 @@ stdenv.mkDerivation {
     ucode
     json_c
   ];
+  strictDeps = true;
 
   nativeBuildInputs = [
     cmake

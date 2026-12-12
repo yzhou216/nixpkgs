@@ -22,6 +22,7 @@
   libxext,
   libx11,
   libxcb,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -59,7 +60,10 @@ stdenv.mkDerivation (finalAttrs: {
     libxcb
     libx11
     libxext
+    bashNonInteractive # Shebangs of the command and desktop-*.sh scripts
   ];
+
+  strictDeps = true;
 
   unpackPhase = ''
     runHook preUnpack

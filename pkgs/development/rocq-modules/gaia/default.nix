@@ -44,6 +44,8 @@ mkCoqDerivation {
       ]
       null;
 
+  strictDeps = true;
+
   propagatedBuildInputs = [
     mathcomp.boot
     mathcomp.finite-group

@@ -15,6 +15,8 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-k0hwBdjOweFoAE6jzhlRFZsMOVDDpi4R4LHA7SwO3os=";
     fetchSubmodules = true;
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
     substituteInPlace Makefile --replace "-flto" ""

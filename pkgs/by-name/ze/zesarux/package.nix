@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchFromGitHub,
   SDL2,
   aalib,
@@ -31,6 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of the installed speech_filters scripts
     SDL2
     aalib
     alsa-lib
@@ -53,7 +55,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   configureFlags = [
     "--prefix=${placeholder "out"}"
-    "--c-compiler ${stdenv.cc.targetPrefix}cc"
+    "--c-compiler"
+    "${stdenv.cc.targetPrefix}cc"
     "--enable-cpustats"
     "--enable-memptr"
     "--enable-sdl2"

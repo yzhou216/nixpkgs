@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitLab,
   fetchpatch2,
+  bashNonInteractive,
   bison,
   flex,
   makeWrapper,
@@ -38,6 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
+  strictDeps = true;
   nativeBuildInputs = [
     bison
     flex
@@ -46,6 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of euktoeps, euktopdf and euktotex
     getopt
     readline
   ];

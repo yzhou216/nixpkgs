@@ -8,6 +8,7 @@
   yarnInstallHook,
   nodejs,
   nix-update-script,
+  bashNonInteractive,
 }:
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "coc-stylelint";
@@ -31,11 +32,17 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     hash = "sha256-rcHjbiMDrgCHweRMDlfcMvAJT4VULks44fbpctPpZps=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     yarnConfigHook
     yarnBuildHook
     yarnInstallHook
     nodejs
+  ];
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of the ajv scripts
   ];
 
   env.NODE_OPTIONS = "--openssl-legacy-provider";

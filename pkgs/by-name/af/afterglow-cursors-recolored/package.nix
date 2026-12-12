@@ -97,6 +97,8 @@ lib.checkListOfEnum "${pname}: theme variants" availableThemeVariants themeVaria
       rev = "940a5d30e52f8c827fa249d2bbcc4af889534888";
       hash = "sha256-GR+d+jrbeIGpqal5krx83PxuQto2PQTO3unQ+jaJf6s=";
     };
+    strictDeps = true;
+    __structuredAttrs = true;
 
     installPhase =
       let

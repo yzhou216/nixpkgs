@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   jre,
   unzip,
   runtimeShell,
@@ -20,7 +21,12 @@ stdenv.mkDerivation {
     hash = "sha256-M6oVWbOmPBTygS+TFkY9PWucFfYLD33suNUuWpFLMIo=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ unzip ];
+
+  # Shebang of upstream's lib/umlet.sh launcher
+  buildInputs = [ bashNonInteractive ];
 
   installPhase = ''
     mkdir -p "$out/bin"

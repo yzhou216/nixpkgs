@@ -30,6 +30,10 @@ buildPythonPackage {
   # no tests
   doCheck = false;
 
+  # setup.py carries the version of the Python bindings (1.2.0), which is
+  # not updated in tandem with the repository's release tags
+  dontCheckPythonMetadata = true;
+
   meta = {
     description = "Phonemization library used by Piper text to speech system";
     inherit (piper-phonemize-native.meta) homepage license maintainers;

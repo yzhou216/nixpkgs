@@ -3,6 +3,7 @@
   buildPythonPackage,
   fetchFromGitHub,
   git,
+  pkg-resources-backport,
   pytestCheckHook,
   distutils,
   setuptools-scm,
@@ -23,7 +24,12 @@ buildPythonPackage rec {
 
   nativeBuildInputs = [ distutils ];
 
-  propagatedBuildInputs = [ setuptools-scm ];
+  propagatedBuildInputs = [
+    # Upstream still imports pkg_resources, which setuptools 82 removed, and
+    # pins setuptools<82 (https://github.com/acsone/setuptools-odoo/pull/125)
+    pkg-resources-backport
+    setuptools-scm
+  ];
 
   # HACK https://github.com/NixOS/nixpkgs/pull/229460
   patchPhase = ''

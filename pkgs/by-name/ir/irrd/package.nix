@@ -35,6 +35,33 @@ let
         doCheck = false;
       });
 
+      # https://github.com/irrdnet/irrd/blob/v4.5.3/pyproject.toml#L38
+      # coredis 6 changed its client API, which irrd and limits 5.6.0 do not support
+      coredis = prev.coredis.overridePythonAttrs (oldAttrs: rec {
+        version = "5.6.0";
+        src = fetchFromGitHub {
+          owner = "alisaifee";
+          repo = "coredis";
+          tag = version;
+          hash = "sha256-84mFHEPvCv7c1u2giTwTmC+56KCB/3snl8vJ4c+sE2s=";
+        };
+        postPatch = ''
+          sed -i '/mypy==/d' pyproject.toml
+          sed -i '/packaging/d' pyproject.toml
+          sed -i '/pympler/d' pyproject.toml
+          sed -i '/types_deprecated/d' pyproject.toml
+        '';
+        dependencies = with final; [
+          async-timeout
+          beartype
+          deprecated
+          packaging
+          pympler
+          typing-extensions
+          wrapt
+        ];
+        doCheck = false;
+      });
       # https://github.com/irrdnet/irrd/blob/0fd95020279060f2bc2816c0533c825e40f4c73c/pyproject.toml#L58C1-L59C1
       limits = prev.limits.overridePythonAttrs (oldAttrs: rec {
         version = "5.6.0";

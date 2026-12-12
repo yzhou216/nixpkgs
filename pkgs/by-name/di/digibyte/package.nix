@@ -87,7 +87,9 @@ stdenv.mkDerivation (finalAttrs: {
 
   enableParallelBuilding = true;
 
-  env.CXXFLAGS = "-Wno-error -std=c++17";
+  # protobuf's headers pull in abseil-cpp, which is built as C++20 (the
+  # GCC 16 default) and then needs std::partial_ordering and friends.
+  env.CXXFLAGS = "-Wno-error -std=c++20";
 
   configureFlags = [
     "--with-boost=${boost.dev}"

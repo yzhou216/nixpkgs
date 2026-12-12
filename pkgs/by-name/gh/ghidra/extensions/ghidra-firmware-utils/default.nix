@@ -14,6 +14,15 @@ buildGhidraExtension (finalAttrs: {
     hash = "sha256-M2GC2LHitZ9kJ5lOMb8koi4sxXGwXn119KXNb9BYArA=";
   };
 
+  # Ghidra 12.2 removed the deprecated TaskMonitor.checkCanceled()
+  # https://github.com/al3xtjames/ghidra-firmware-utils/pull/45
+  postPatch = ''
+    substituteInPlace \
+      src/main/java/firmware/cbfs/CBFSFileSystem.java \
+      src/main/java/firmware/uefi_fv/UEFIFirmwareVolumeHeader.java \
+      --replace-fail "monitor.checkCanceled()" "monitor.checkCancelled()"
+  '';
+
   meta = {
     description = "Ghidra utilities for analyzing PC firmware";
     homepage = "https://github.com/al3xtjames/ghidra-firmware-utils";

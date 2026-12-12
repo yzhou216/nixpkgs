@@ -41,6 +41,7 @@ stdenv.mkDerivation rec {
     qtsvg
     qttools
   ];
+  strictDeps = true;
   nativeBuildInputs = [ qmake ] ++ lib.optional stdenv.hostPlatform.isDarwin fixDarwinDylibNames;
 
   postPatch = ''

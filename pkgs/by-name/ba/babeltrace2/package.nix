@@ -31,6 +31,17 @@ stdenv.mkDerivation rec {
     hash = "sha256-4vqeIwCWEAzsHTdM2S2grF7F4vPqiWTeTEZpxsqf2g8=";
   };
 
+  # SWIG 4.5 no longer defines PyString_FromString and
+  # SWIG_Python_str_FromChar.  The patch touches only the Python bindings, so
+  # apply it only when building them.
+  patches = lib.optionals enablePython [
+    (fetchpatch {
+      name = "babeltrace2-swig-4.5.patch";
+      url = "https://github.com/efficios/babeltrace/commit/1c59884d4ddf384b87df95d317b62f5f5783ca27.patch";
+      hash = lib.fakeHash;
+    })
+  ];
+
   outputs = [
     "out"
     "man"

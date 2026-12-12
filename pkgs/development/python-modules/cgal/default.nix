@@ -4,6 +4,7 @@
   python,
   buildPythonPackage,
   fetchFromGitHub,
+  fetchpatch,
   fetchurl,
   setuptools,
   boost,
@@ -41,6 +42,16 @@ buildPythonPackage rec {
     tag = "v${version}";
     hash = "sha256-MnUsl4ozMamKcQ13TV6mtoG7VKq8BuiDSIVq1RPn2rs=";
   };
+
+  patches = [
+    # Replace the Python 2 PyInt_* API, which SWIG 4.5 no longer defines
+    (fetchpatch {
+      name = "cgal-swig-bindings-replace-pyint.patch";
+      url = "https://github.com/CGAL/cgal-swig-bindings/commit/b9f59e0e874595ad6f6262db40185b0c66d8f107.patch";
+      includes = [ "SWIG_CGAL/Python/*" ];
+      hash = lib.fakeHash;
+    })
+  ];
 
   env.CGAL_PYTHON_MODULE_VERSION = version;
 

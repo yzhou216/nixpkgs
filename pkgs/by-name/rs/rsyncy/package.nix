@@ -26,6 +26,7 @@ buildGoModule (finalAttrs: {
   ];
 
   nativeBuildInputs = [ makeWrapper ];
+  __structuredAttrs = true;
 
   postInstall = ''
     wrapProgram $out/bin/rsyncy \

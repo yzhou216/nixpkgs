@@ -7,6 +7,7 @@ buildGoModule (finalAttrs: {
   pname = "nodeinfo";
   version = "1.0.0";
   vendorHash = "sha256-P0klk3YWa2qprCUNUjiuF+Akxh246WCu4vwUAZmSDCw=";
+  __structuredAttrs = true;
 
   src = fetchFromCodeberg {
     owner = "thefederationinfo";

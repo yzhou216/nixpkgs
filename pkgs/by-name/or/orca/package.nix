@@ -96,8 +96,6 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
     at-spi2-core
   ];
 
-  strictDeps = false;
-
   buildInputs = [
     python3
     gtk3

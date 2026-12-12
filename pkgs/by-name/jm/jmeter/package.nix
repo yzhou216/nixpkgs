@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   fetchpatch,
+  bashNonInteractive,
   gradle,
   jdk17,
   jre,
@@ -33,6 +34,8 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     gradle
     # JMeter's Gradle build-logic uses toolchains that explicitly request Java 17
@@ -40,6 +43,9 @@ stdenv.mkDerivation (finalAttrs: {
     makeWrapper
     gitMinimal
   ];
+
+  # Shebangs of the bin and extras scripts
+  buildInputs = [ bashNonInteractive ];
 
   mitmCache = gradle.fetchDeps {
     inherit (finalAttrs) pname;

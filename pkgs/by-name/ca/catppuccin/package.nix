@@ -243,6 +243,8 @@ lib.checkListOfEnum "${pname}: variant" validVariants [ variant ] lib.checkListO
     version = "0-unstable-2026-03-24";
 
     srcs = selectedSources;
+    strictDeps = true;
+    __structuredAttrs = true;
 
     unpackPhase = ''
       for s in $selectedSources; do

@@ -4,6 +4,7 @@
   lib,
   antiword,
   aspell,
+  bashNonInteractive,
   bison,
   catdoc,
   catdvi,
@@ -19,6 +20,7 @@
   gzip,
   libiconv,
   libwpd,
+  libxml2,
   libxslt,
   lyx,
   makeWrapper,
@@ -112,6 +114,8 @@ stdenv.mkDerivation rec {
     ./0001-no-qtgui-darwin-bundle.patch
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     makeWrapper
     meson
@@ -130,6 +134,7 @@ stdenv.mkDerivation rec {
 
   buildInputs = [
     aspell
+    bashNonInteractive # Shebangs of filter scripts
     bison
     chmlib
   ]
@@ -138,6 +143,8 @@ stdenv.mkDerivation rec {
     python3Packages.mutagen
   ]
   ++ [
+    libxml2
+    libxslt
     xapian
     zlib
     file

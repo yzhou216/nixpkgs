@@ -22,6 +22,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [ libvdpau ];
+  strictDeps = true;
 
   meta = {
     homepage = "https://people.freedesktop.org/~aplattner/vdpau/";

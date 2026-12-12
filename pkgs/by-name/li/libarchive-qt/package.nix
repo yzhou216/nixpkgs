@@ -37,6 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
     xz
     qt6.qtbase
   ];
+  strictDeps = true;
 
   mesonFlags = [ "-Duse_qt_version=qt6" ];
 

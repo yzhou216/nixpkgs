@@ -2,6 +2,7 @@
   lib,
   stdenvNoCC,
   fetchFromGitHub,
+  bashNonInteractive,
   makeWrapper,
   fzf,
   gawk,
@@ -18,7 +19,11 @@ stdenvNoCC.mkDerivation rec {
     sha256 = "sha256-X9vj6ILPUKFo/i50JNehM2GSDWfxTdroWGYJv765Cm4=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
+  # Shebang of sysz
+  buildInputs = [ bashNonInteractive ];
   dontBuild = true;
 
   installPhase = ''

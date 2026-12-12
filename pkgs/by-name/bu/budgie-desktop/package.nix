@@ -70,6 +70,8 @@ stdenv.mkDerivation (finalAttrs: {
     ./plugins.patch
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     docbook-xsl-nons
     gobject-introspection
@@ -104,6 +106,7 @@ stdenv.mkDerivation (finalAttrs: {
     mutter # org.gnome.mutter.keybindings
     pythonEnv
     upower
+    vala # Meson checks for vapigen.pc
   ];
 
   propagatedBuildInputs = [

@@ -34,6 +34,8 @@ stdenv.mkDerivation (finalAttrs: {
   };
   sourceRoot = "${finalAttrs.src.name}/projects/rocfft";
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     clr
@@ -42,6 +44,9 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    # cmake package configs, found through CMAKE_PREFIX_PATH
+    rocm-cmake
+    clr
     sqlite
     hiprand
   ];

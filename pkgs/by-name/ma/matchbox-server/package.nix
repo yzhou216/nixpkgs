@@ -17,6 +17,7 @@ buildGoModule (finalAttrs: {
   };
 
   vendorHash = "sha256-sVC4xeQIcqAbKU4MOAtNicHcioYjdsleQwKWLstnjfk=";
+  __structuredAttrs = true;
 
   subPackages = [
     "cmd/matchbox"

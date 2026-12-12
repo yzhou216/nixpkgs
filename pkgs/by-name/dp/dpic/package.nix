@@ -12,6 +12,8 @@ stdenv.mkDerivation (finalAttrs: {
     url = "https://ece.uwaterloo.ca/~aplevich/dpic/dpic-${finalAttrs.version}.tar.gz";
     sha256 = "sha256-Dzj1wekVGIJsssbpViSzkNGAjvrcBAL4ORFRLwznJsM=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   # The prefix passed to configure is not used.
   makeFlags = [ "DESTDIR=$(out)" ];

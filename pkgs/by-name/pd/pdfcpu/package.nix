@@ -57,6 +57,7 @@ buildGoModule (finalAttrs: {
   nativeBuildInputs = [
     installShellFiles
   ];
+  __structuredAttrs = true;
 
   postInstall = ''
     installShellCompletion --cmd pdfcpu \

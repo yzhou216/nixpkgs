@@ -10,6 +10,7 @@
   makeWrapper,
   wrapGAppsHook4,
 
+  bashNonInteractive,
   cups,
   gtk3,
   json-glib,
@@ -71,6 +72,7 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail /usr/bin/xdg-open "${lib.getExe' xdg-utils "xdg-open"}"
   '';
 
+  strictDeps = true;
   nativeBuildInputs = [
     cmake
     pkg-config
@@ -83,6 +85,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of hwinfo2_fetch_sysdata
     gtk3
     json-glib
     lerc

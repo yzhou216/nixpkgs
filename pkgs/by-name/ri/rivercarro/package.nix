@@ -25,13 +25,19 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-7GXtQEOxFE9PWEeFo6HgNcgs/ySwmJwrskJJ3ZSg0XU=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     river-classic
-    wayland
-    wayland-protocols
     wayland-scanner
     zig
+  ];
+
+  buildInputs = [
+    wayland
+    wayland-protocols
+    wayland-scanner # pkg-config module for the protocol XML
   ];
 
   postConfigure = ''

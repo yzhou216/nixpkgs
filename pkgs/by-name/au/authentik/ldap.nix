@@ -11,6 +11,7 @@ buildGoModule {
   inherit vendorHash;
 
   nativeBuildInputs = [ apiGoVendorHook ];
+  __structuredAttrs = true;
 
   env.CGO_ENABLED = 0;
 

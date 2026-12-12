@@ -12,6 +12,8 @@ stdenv.mkDerivation (finalAttrs: {
     url = "http://rlog.googlecode.com/files/rlog-${finalAttrs.version}.tar.gz";
     sha256 = "0y9zg0pd7vmnskwac1qdyzl282z7kb01nmn57lsg2mjdxgnywf59";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   meta = {
     homepage = "https://www.arg0.net/rlog";

@@ -22,7 +22,9 @@ runCommand "appimage-run-tests"
     inherit (appimage-run) version;
     pname = "appimage-run-tests";
 
-    buildInputs = [
+    strictDeps = true;
+
+    nativeBuildInputs = [
       appimage-run
       glibcLocales
       file

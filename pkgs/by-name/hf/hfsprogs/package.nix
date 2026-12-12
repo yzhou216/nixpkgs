@@ -22,6 +22,7 @@ stdenv.mkDerivation {
     libuuid
     openssl
   ];
+  strictDeps = true;
 
   installPhase = ''
     # Copy executables

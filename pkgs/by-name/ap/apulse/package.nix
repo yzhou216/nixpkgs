@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   alsa-lib,
   cmake,
   pkg-config,
@@ -25,12 +26,15 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-SWvQvS9QBOevOSRpjY3XpyhzWoHAkXzkk8Mh4ovltNI=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of the apulse launcher
     alsa-lib
     glib
   ];

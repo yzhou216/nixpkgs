@@ -6,6 +6,7 @@
   alsa-lib,
   apple-sdk,
   aubio,
+  bashNonInteractive,
   boost,
   cairomm_1_0,
   cppunit,
@@ -19,6 +20,7 @@
   fixDarwinDylibNames,
   flac,
   fluidsynth,
+  gettext,
   glibc,
   glibmm_2_4,
   graphviz,
@@ -118,8 +120,10 @@ let
         --replace-fail 'xjadeo_exe = X_("");' 'xjadeo_exe = X_("${lib.getExe' xjadeo "xjremote"}");'
     '';
 
+    strictDeps = true;
     nativeBuildInputs = [
       doxygen
+      gettext # msgfmt
       graphviz # for dot
       installShellFiles
       itstool
@@ -132,6 +136,7 @@ let
 
     buildInputs = [
       aubio
+      bashNonInteractive # Shebangs of ardour9-lua and lib/ardour9 scripts
       boost
       cairomm_1_0
       cppunit

@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   fetchurl,
+  bashNonInteractive,
   unzip,
   pkg-config,
   python3,
@@ -61,6 +62,7 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   buildInputs = [
+    bashNonInteractive # Shebangs of the check scripts in share/naev/dat
     SDL2
     SDL2_image
     enet
@@ -81,6 +83,8 @@ stdenv.mkDerivation (finalAttrs: {
     cmark
     dbus
   ];
+
+  strictDeps = true;
 
   nativeBuildInputs = [
     (python3.withPackages (

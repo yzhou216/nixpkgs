@@ -35,6 +35,7 @@ buildGoModule (finalAttrs: {
   proxyVendor = true;
 
   vendorHash = "sha256-PkYDJK2oGl+siCG9p4R8shC0e5BhGFdJsc+ksL9J5zw=";
+  __structuredAttrs = true;
 
   # TODO investigate why some config tests are failing
   doCheck = !stdenv.hostPlatform.isDarwin;

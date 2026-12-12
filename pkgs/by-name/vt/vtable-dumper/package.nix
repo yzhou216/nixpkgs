@@ -17,6 +17,8 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   buildInputs = [ libelf ];
+  strictDeps = true;
+
   makeFlags = [ "prefix=$(out)" ];
 
   meta = {

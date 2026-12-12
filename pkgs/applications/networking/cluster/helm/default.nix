@@ -20,6 +20,7 @@ buildGoModule (finalAttrs: {
   };
 
   vendorHash = "sha256-CgdPLbO+yLfxB6T4tGwyqaNF9J1AdPybjHsvPYbVRfA=";
+  __structuredAttrs = true;
 
   subPackages = [ "cmd/helm" ];
   ldflags = [

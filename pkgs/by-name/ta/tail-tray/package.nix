@@ -19,6 +19,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-J6UpyhNT46Hi7lN9dPjr8UR2pJCdbMF3eFSplbk4oMk=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = with kdePackages; [
     wrapQtAppsHook
     qttools

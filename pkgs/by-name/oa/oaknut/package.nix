@@ -20,6 +20,7 @@ stdenv.mkDerivation (finalAttrs: {
     cmake
     ninja
   ];
+  strictDeps = true;
 
   meta = {
     description = "Header-only library that allows one to dynamically assemble code in-memory at runtime";

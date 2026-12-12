@@ -29,6 +29,8 @@ stdenv.mkDerivation {
       "cmake_minimum_required(VERSION 3.10)"
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     distutils
@@ -55,7 +57,7 @@ stdenv.mkDerivation {
     rm $out/bin/pyside_tool.py
 
     for tool in uic rcc; do
-      makeWrapper "$(command -v $tool)" $out/bin/pyside2-$tool --add-flags "-g python"
+      makeWrapper ${lib.getDev qt5.qtbase}/bin/$tool $out/bin/pyside2-$tool --add-flags "-g python"
     done
   '';
 

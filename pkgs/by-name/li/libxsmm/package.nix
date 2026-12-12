@@ -36,6 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
     util-linux
     which
   ];
+  strictDeps = true;
 
   enableParallelBuilding = true;
 

@@ -1,6 +1,7 @@
 {
   lib,
   beam27Packages,
+  bashNonInteractive,
   stdenv,
   fetchurl,
   python3,
@@ -53,6 +54,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-LqNnrbMO5dZDnU2e4yMhP/duePh6ETN1AUcqn7+53t4=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     unzip
     xmlto
@@ -63,9 +66,12 @@ stdenv.mkDerivation (finalAttrs: {
     python3
     which
     p7zip
+    beamPackages.erlang # Runs the erlang.mk build
+    beamPackages.elixir # Compiles the Elixir sources
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of the sbin scripts
     beamPackages.erlang
     beamPackages.elixir
     libxml2

@@ -14,6 +14,8 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-jZdDKAC4Cvmkih8VH84Z3Q8BzsqGO55Uefr8vOlbDAk=";
     inherit (finalAttrs) version;
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   installPhase = ''
     runHook preInstall

@@ -30,6 +30,7 @@ stdenv.mkDerivation (finalAttrs: {
     gettext
     readline
   ];
+  strictDeps = true;
 
   postPatch = ''
     # https://github.com/Dushistov/sdcv/pull/104

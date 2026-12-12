@@ -32,6 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
     gtkmm3
     gtksourceview3
   ];
+  strictDeps = true;
 
   meta = {
     platforms = lib.platforms.unix;

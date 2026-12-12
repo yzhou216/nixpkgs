@@ -10,6 +10,7 @@
   ghostscript,
   gnused,
   pkgsi686Linux,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation rec {
@@ -29,6 +30,11 @@ stdenv.mkDerivation rec {
     dpkg
     makeWrapper
   ];
+  buildInputs = [
+    bashNonInteractive # Shebangs of setupPrintcapij, filtermfc9140cdn and psconvertij2
+  ];
+
+  strictDeps = true;
 
   dontBuild = true;
 

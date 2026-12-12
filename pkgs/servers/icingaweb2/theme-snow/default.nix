@@ -14,6 +14,8 @@ stdenv.mkDerivation rec {
     rev = "v${version}";
     sha256 = "1c974v85mbsis52y2knwzh33996q8sza7pqrcs6ydx033s0rxjrp";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   patchPhase = ''
     # Module info contains some fancy ascii art which breaks the module list

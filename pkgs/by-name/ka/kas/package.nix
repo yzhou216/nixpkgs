@@ -1,4 +1,5 @@
 {
+  bashNonInteractive,
   lib,
   fetchFromGitHub,
   python3,
@@ -22,6 +23,10 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
 
   build-system = with python3.pkgs; [
     setuptools
+  ];
+
+  buildInputs = [
+    bashNonInteractive # Shebang of bin/kas-container
   ];
 
   dependencies = with python3.pkgs; [

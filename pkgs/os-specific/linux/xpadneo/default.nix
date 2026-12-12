@@ -24,6 +24,7 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   nativeBuildInputs = kernel.moduleBuildDependencies;
+  strictDeps = true;
 
   makeFlags = kernelModuleMakeFlags ++ [
     "-C"

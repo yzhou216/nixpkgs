@@ -16,6 +16,8 @@ tcl.mkTclDerivation (finalAttrs: {
   };
 
   buildInputs = [ tclPackages.tcllib ];
+  strictDeps = true;
+
   dontUnpack = true;
 
   installPhase = ''

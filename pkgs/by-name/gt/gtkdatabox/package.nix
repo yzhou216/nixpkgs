@@ -18,6 +18,7 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   nativeBuildInputs = [ pkg-config ];
+  strictDeps = true;
 
   propagatedBuildInputs = [
     gtk3

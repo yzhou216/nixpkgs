@@ -21,14 +21,17 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-WPUelgClqGiKmClIkGEMaBbtUrBlwN85L4Rs/qpIOYg=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     autoconf
     automake
+    libtool
+    libgcrypt # AM_PATH_LIBGCRYPT
   ];
   buildInputs = [
     bitlbee
-    libtool
     libgcrypt
   ];
 

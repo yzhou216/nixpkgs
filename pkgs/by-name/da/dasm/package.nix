@@ -15,6 +15,8 @@ stdenv.mkDerivation (finalAttrs: {
     rev = finalAttrs.version;
     sha256 = "1bna0bj503xyn5inwzzsrsgi9qg8p20by4dfk7azj91ynw56pl41";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   patches = [
     # Pull upstream gcc-15 build fix.

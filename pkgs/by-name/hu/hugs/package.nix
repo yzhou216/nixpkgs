@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   bison,
 }:
 
@@ -16,7 +17,12 @@ stdenv.mkDerivation {
     hash = "sha256-g6/4kmdWKGDIu5PXVfP8O6Fl3v4bstXWAVkoxZiS6qo=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ bison ];
+
+  # Shebangs of cpphs-hugs and hsc2hs-hugs
+  buildInputs = [ bashNonInteractive ];
 
   env.NIX_CFLAGS_COMPILE = toString [
     "-Wno-error=implicit-int"

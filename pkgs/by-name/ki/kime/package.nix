@@ -4,6 +4,7 @@
   rustPlatform,
   rustc,
   cargo,
+  bashNonInteractive,
   fetchFromGitHub,
   fetchpatch,
   pkg-config,
@@ -129,6 +130,7 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   buildInputs = [
+    bashNonInteractive # Shebang of kime-xdg-autostart
     libxkbcommon
     wayland
   ]
@@ -145,6 +147,7 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optionals withQt5 [ qt5.qtbase ]
   ++ lib.optionals (withQt6 && !withQt5) [ qt6.qtbase ];
 
+  strictDeps = true;
   nativeBuildInputs = [
     pkg-config
     meson

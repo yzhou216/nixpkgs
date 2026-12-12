@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   jre,
   makeWrapper,
 }:
@@ -15,7 +16,12 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-zpuwNwVu9iH7JSHsSyGt3gl6swOHa2b9uDC8Ck2Mtno=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
+
+  # Shebang of share/workcraft, which bin/workcraft wraps
+  buildInputs = [ bashNonInteractive ];
 
   dontConfigure = true;
 

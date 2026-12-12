@@ -2,6 +2,7 @@
   stdenv,
   lib,
   fetchFromGitHub,
+  bashNonInteractive,
   libxext,
   libx11,
 }:
@@ -16,7 +17,10 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-O6gkd+9iW6X8eMN99Ajz9Z0tqZBtbVEYDb67yI1b/Bk=";
   };
 
+  strictDeps = true;
+
   buildInputs = [
+    bashNonInteractive # Shebang of spnavd_ctl
     libx11
     libxext
   ];

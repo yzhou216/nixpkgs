@@ -22,6 +22,7 @@ buildGoModule {
   vendorHash = "sha256-25A4lnNZmGhA/P1Y30nvBbS3Q+UFNukJrdoPxA0Axto=";
 
   nativeBuildInputs = [ installShellFiles ];
+  __structuredAttrs = true;
 
   subPackages = [ "cmd/algolia" ];
 

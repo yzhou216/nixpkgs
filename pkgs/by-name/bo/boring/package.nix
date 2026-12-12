@@ -27,6 +27,7 @@ buildGoModule (finalAttrs: {
   subPackages = [ "cmd/boring" ];
 
   vendorHash = "sha256-xMRax6+bXjdWdqF4k3yV4CpXlaYyZ/BL6qIMnEp8n1k=";
+  __structuredAttrs = true;
 
   ldflags = [
     "-s"

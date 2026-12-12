@@ -21,6 +21,7 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [ cmake ];
 
   buildInputs = [ unixodbc ];
+  strictDeps = true;
 
   nativeCheckInputs = [ ctestCheckHook ];
   doCheck = true;

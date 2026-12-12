@@ -13,6 +13,9 @@ stdenv.mkDerivation (finalAttrs: {
     rev = "v${finalAttrs.version}";
     sha256 = "sha256-ep3JFFZD2l6gynUohXPtl7VJmfm6sAU5k5SWPPjUcSE=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
+
   installPhase = ''
     mkdir -p $out/bin $out/etc
     cp bin/mbpfan $out/bin

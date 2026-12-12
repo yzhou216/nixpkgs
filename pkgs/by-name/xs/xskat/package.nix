@@ -11,10 +11,13 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "xskat";
   version = "4.0";
 
-  nativeBuildInputs = [ gccmakedep ];
+  strictDeps = true;
+  nativeBuildInputs = [
+    gccmakedep
+    imake
+  ];
   buildInputs = [
     libx11
-    imake
   ];
 
   src = fetchurl {

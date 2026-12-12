@@ -3,6 +3,7 @@
   fetchFromGitHub,
   lib,
   autoreconfHook,
+  bashNonInteractive,
   bison,
   flex,
 }:
@@ -18,11 +19,16 @@ stdenv.mkDerivation {
     hash = "sha256-iTukxjo63Smk6wX8SQsi49iNLpmxeN9JSkBZB5aBMaQ=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     bison
     flex
   ];
+
+  # Shebang of pim6stat
+  buildInputs = [ bashNonInteractive ];
 
   meta = {
     description = "PIM for IPv6 sparse mode daemon";

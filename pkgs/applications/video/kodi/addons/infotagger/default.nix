@@ -15,6 +15,8 @@ buildKodiAddon rec {
     rev = "v${version}";
     hash = "sha256-Ns1OjrYLKz4znXRxqUErDLcmC0HBjBFVYI9GFqDVurY=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   passthru = {
     # Unusual Python path.

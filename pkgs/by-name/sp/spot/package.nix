@@ -46,6 +46,8 @@ stdenv.mkDerivation rec {
       "cargo_output = 'src' / '${stdenv.hostPlatform.rust.cargoShortTarget}' / rust_target / meson.project_name()"
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     appstream-glib
     blueprint-compiler

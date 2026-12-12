@@ -6,6 +6,7 @@
   gawk,
   peco,
   makeWrapper,
+  bashNonInteractive,
 }:
 
 stdenvNoCC.mkDerivation rec {
@@ -35,7 +36,12 @@ stdenvNoCC.mkDerivation rec {
     "LIBDIR=${placeholder "out"}/lib"
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
+
+  # Shebang of oil
+  buildInputs = [ bashNonInteractive ];
 
   postFixup = ''
     wrapProgram $out/bin/oil \

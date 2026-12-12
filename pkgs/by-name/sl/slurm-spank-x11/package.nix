@@ -14,6 +14,8 @@ stdenv.mkDerivation (finalAttrs: {
     rev = finalAttrs.version;
     sha256 = "1dmsr7whxcxwnlvl1x4s3bqr5cr6q5ssb28vqi67w5hj4sshisry";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   patches = [
     ./hostlist.patch

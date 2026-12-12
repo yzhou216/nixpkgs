@@ -12,6 +12,7 @@
   coreutils,
   getopt,
   makeWrapper,
+  bashNonInteractive,
 }:
 
 stdenvNoCC.mkDerivation {
@@ -32,7 +33,12 @@ stdenvNoCC.mkDerivation {
       --replace 'BASEDIR="$(dirname "$(readlink -f "''${BASH_SOURCE[0]}")")"' 'BASEDIR="${placeholder "out"}"'
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
+
+  # Shebangs of the wrapped vmctl and the contrib scripts
+  buildInputs = [ bashNonInteractive ];
 
   installPhase = ''
     runHook preInstall

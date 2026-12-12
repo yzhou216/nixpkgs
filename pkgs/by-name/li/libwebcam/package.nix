@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   cmake,
   pkg-config,
   libxml2,
@@ -21,12 +22,17 @@ stdenv.mkDerivation (finalAttrs: {
     ./uvcdynctrl_symlink_support_and_take_data_dir_from_env.patch
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
     udevCheckHook
   ];
-  buildInputs = [ libxml2 ];
+  buildInputs = [
+    bashNonInteractive # Shebang of the uvcdynctrl udev helper
+    libxml2
+  ];
 
   postPatch = ''
     substituteInPlace ./uvcdynctrl/CMakeLists.txt \

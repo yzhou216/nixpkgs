@@ -24,6 +24,7 @@ buildGoModule (finalAttrs: {
   ];
 
   vendorHash = "sha256-3X/0JHT0f6C7nlhD6Bh0hxyDcPZ3xqf6+wxa5VygXgo=";
+  __structuredAttrs = true;
 
   passthru.tests.version = testers.testVersion {
     package = wireproxy;

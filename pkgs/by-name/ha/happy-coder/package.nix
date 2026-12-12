@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   fetchYarnDeps,
+  bashNonInteractive,
   yarnConfigHook,
   yarnBuildHook,
   yarnInstallHook,
@@ -26,6 +27,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-3/qcbCJ+Iwc+9zPCHKsCv05QZHPUp0it+QR3z7m+ssw=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     nodejs
     yarnConfigHook
@@ -33,6 +36,9 @@ stdenv.mkDerivation (finalAttrs: {
     yarnInstallHook
     makeWrapper
   ];
+
+  # Shebangs of scripts in node_modules
+  buildInputs = [ bashNonInteractive ];
 
   # Currently `happy` requires `node` to start its daemon
   postInstall = ''

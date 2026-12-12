@@ -42,6 +42,7 @@ buildGoModule rec {
     zeromq
     zlib
   ];
+  __structuredAttrs = true;
 
   ldflags = [
     "-X github.com/trezor/blockbook/common.version=${version}"

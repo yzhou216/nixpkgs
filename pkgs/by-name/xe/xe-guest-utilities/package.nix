@@ -1,6 +1,7 @@
 {
   lib,
   buildGoModule,
+  bashNonInteractive,
   fetchFromGitHub,
   runtimeShell,
   udevCheckHook,
@@ -20,6 +21,9 @@ buildGoModule (finalAttrs: {
   nativeBuildInputs = [
     udevCheckHook
   ];
+
+  # Shebang of bin/xe-linux-distribution
+  buildInputs = [ bashNonInteractive ];
 
   doInstallCheck = true;
 

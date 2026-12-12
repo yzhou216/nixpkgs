@@ -23,7 +23,9 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-1xTIqJtTz7vfg34JvlwNe6kNZuPfd3KnAT0rI8ZYk2U=";
   };
 
+  strictDeps = true;
   nativeBuildInputs = [
+    discount # markdown
     pkg-config
   ];
 
@@ -33,7 +35,6 @@ stdenv.mkDerivation (finalAttrs: {
     file
     ffmpeg
     libmpdclient
-    discount
     systemdLibs
   ];
 

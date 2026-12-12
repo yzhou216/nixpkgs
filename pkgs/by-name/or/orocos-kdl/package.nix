@@ -21,6 +21,8 @@ stdenv.mkDerivation (finalAttrs: {
   sourceRoot = "${finalAttrs.src.name}/orocos_kdl";
 
   nativeBuildInputs = [ cmake ];
+  strictDeps = true;
+
   propagatedBuildInputs = [ eigen ];
 
   meta = {

@@ -18,15 +18,17 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "07b3xdd81n8ybsb4fzc5lx0813y9crzp1hj69khncf4faj48sdcs";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     intltool
     itstool
+    libxml2 # xmllint
   ];
 
   buildInputs = [
     gtk3
-    libxml2
   ];
 
   meta = {

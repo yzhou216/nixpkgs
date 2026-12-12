@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchpatch2,
   fetchFromGitHub,
   appstream,
@@ -81,6 +82,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   buildInputs = [
     appstream
+    bashNonInteractive # Shebang of bin/dnf-automatic
     cppunit
     fmt
     json_c

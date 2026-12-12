@@ -2,6 +2,7 @@
   stdenv,
   lib,
   fetchFromGitHub,
+  bashNonInteractive,
   blas,
   boost,
   cmake,
@@ -69,11 +70,15 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-9Yn79kt7JHS30lc+qImSbLOU3Cdb87S3xmlm3v9G1uo=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     gfortran
     swig
-  ];
+  ]
+  # mpicc, mpic++ and mpif77
+  ++ lib.optionals withMPI [ mpi ];
 
   buildInputs = [
     blas
@@ -81,6 +86,8 @@ stdenv.mkDerivation (finalAttrs: {
     lapack
     suitesparse
   ]
+  # Shebangs of hpcbind, kokkos_launch_compiler and nvcc_wrapper
+  ++ lib.optional (lib.meta.availableOn stdenv.hostPlatform bashNonInteractive) bashNonInteractive
   ++ lib.optionals withMPI [ mpi ];
 
   preConfigure =

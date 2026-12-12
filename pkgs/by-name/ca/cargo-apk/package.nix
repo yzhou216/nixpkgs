@@ -14,6 +14,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   cargoHash = "sha256-qd8xJz2nJb3R6EAi9GS7UhWK9Esm9eBsm4+rA1DjYPI=";
+  __structuredAttrs = true;
 
   meta = {
     description = "Tool for creating Android packages";

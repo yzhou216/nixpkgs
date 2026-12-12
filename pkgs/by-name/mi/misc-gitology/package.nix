@@ -3,6 +3,7 @@
   lib,
   fetchFromGitHub,
   nix-update-script,
+  bashNonInteractive,
   perl,
   python3,
 }:
@@ -19,7 +20,10 @@ stdenv.mkDerivation {
 
   dontBuild = true;
 
+  strictDeps = true;
+
   buildInputs = [
+    bashNonInteractive # Shebangs of the bash scripts
     python3
     # For `git-find-blob`:
     perl

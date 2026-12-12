@@ -59,6 +59,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
 
   buildInputs = [ zstd ];
+  __structuredAttrs = true;
 
   cargoBuildFlags = [
     "--bin"

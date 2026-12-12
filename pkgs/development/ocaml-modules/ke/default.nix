@@ -15,6 +15,7 @@ buildDunePackage (finalAttrs: {
     url = "https://github.com/mirage/ke/releases/download/v${finalAttrs.version}/ke-${finalAttrs.version}.tbz";
     hash = "sha256-YSFyB+IgCwSxd1lzZhD/kggmmmR/hUy1rnLNrA1nIwU=";
   };
+  __structuredAttrs = true;
 
   propagatedBuildInputs = [ fmt ];
 

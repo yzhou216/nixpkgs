@@ -94,6 +94,11 @@
 
   useDuneifVersion = v: v != null && (v == "dev" || lib.versionAtLeast v "1.3.1+9.0");
 
+  strictDeps = true;
+
+  # dune looks up the findlib library required by rocq-runtime in OCAMLPATH
+  buildInputs = [ rocq-core.ocamlPackages.findlib ];
+
   propagatedBuildInputs = [ stdlib ];
 
   useCoqifVersion = v: v != null && v != "dev" && lib.versions.isLe "1.3.2+9.2" v;

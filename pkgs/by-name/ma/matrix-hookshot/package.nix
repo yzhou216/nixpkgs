@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchFromGitHub,
   fetchPnpmDeps,
   makeWrapper,
@@ -46,9 +47,11 @@ stdenv.mkDerivation (finalAttrs: {
 
   buildInputs = [
     aws-lc
+    bashNonInteractive # Shebangs of scripts in node_modules
     openssl
   ];
 
+  strictDeps = true;
   nativeBuildInputs = [
     rustPlatform.cargoSetupHook
     pnpmConfigHook

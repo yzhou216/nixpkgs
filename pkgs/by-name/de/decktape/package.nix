@@ -14,6 +14,7 @@ buildNpmPackage rec {
     rev = "v${version}";
     hash = "sha256-BA6irs2qksuaIW1b/N/zF2kdyOAM5mY8/YcxlDi0bXE=";
   };
+  __structuredAttrs = true;
 
   npmDepsHash = "sha256-EuioTVb4yueju6XlOgQUgqF8Z4ZXC6qqzW/2+fi8DeA=";
   npmPackFlags = [ "--ignore-scripts" ];

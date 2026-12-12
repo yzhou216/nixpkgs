@@ -20,17 +20,19 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-HYBb1/SgjayJjdA0N8UHPde3y4SugYiWIPP+3Eu3CEI=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     qt6.wrapQtAppsHook
-  ]
-  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-    libx11
   ];
 
   buildInputs = [
     qt6.qtbase
     libspnav
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+    libx11
   ];
 
   configureFlags = [

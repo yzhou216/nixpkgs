@@ -1,5 +1,6 @@
 {
   lib,
+  bashNonInteractive,
   coreutils,
   curl,
   fetchFromGitHub,
@@ -39,6 +40,11 @@ stdenv.mkDerivation {
     rev = "91cacbdfbfb5e7ae9ba3babf8de41e135270c310";
     sha256 = "1w91fbgf8v2nn0a6m8l6kd455km2j1lvpvqil4yxhrg018aigax0";
   };
+
+  strictDeps = true;
+
+  # Shebangs of bin/hostsblock and bin/hostsblock-urlcheck
+  buildInputs = [ bashNonInteractive ];
 
   installPhase = ''
     mkdir -p $out/bin

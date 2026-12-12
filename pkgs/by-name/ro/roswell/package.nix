@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   curl,
   autoconf,
   automake,
@@ -40,6 +41,8 @@ stdenv.mkDerivation (finalAttrs: {
       --prefix PATH : ${lib.makeBinPath [ sbcl ]} --argv0 ros
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoconf
     automake
@@ -47,6 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of the etc/roswell scripts
     sbcl
     curl
   ];

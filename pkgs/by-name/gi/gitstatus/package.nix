@@ -3,6 +3,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   gitMinimal,
   zsh,
   zlib,
@@ -31,7 +32,10 @@ stdenv.mkDerivation (finalAttrs: {
     ++ lib.optional stdenv.hostPlatform.isDarwin "-liconv"
   );
 
+  strictDeps = true;
+
   buildInputs = [
+    bashNonInteractive # Shebang of share/gitstatus/install
     romkatv_libgit2
     zlib
   ];

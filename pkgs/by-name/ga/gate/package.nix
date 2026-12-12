@@ -20,6 +20,7 @@ buildGoModule (finalAttrs: {
   # (behind the geyserlite_embed and vialite_embed build tags) aren't in the modules
   proxyVendor = true;
   vendorHash = "sha256-3PRurHB8hY/nfumXXW8W4oW/TNA4r98rlc6ROFEd8iQ=";
+  __structuredAttrs = true;
 
   ldflags = [
     "-s"

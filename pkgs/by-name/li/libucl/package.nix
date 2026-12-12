@@ -45,6 +45,7 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = lib.concatLists (
     lib.mapAttrsToList (feat: enabled: lib.optionals enabled (featureDeps."${feat}" or [ ])) features
   );
+  strictDeps = true;
 
   enableParallelBuilding = true;
 

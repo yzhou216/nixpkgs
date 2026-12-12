@@ -20,6 +20,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-tjsSaKUvswp+/gyJeIJ/cnBrerNMAguzv2mFFLDPaoI=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
   ]

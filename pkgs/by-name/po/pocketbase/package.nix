@@ -16,6 +16,7 @@ buildGoModule (finalAttrs: {
   };
 
   vendorHash = "sha256-kpabcSXJQTAMzGYqVrQZIlrC44WUtuoKHGnLjShkRTQ=";
+  __structuredAttrs = true;
 
   # This is the released subpackage from upstream repo
   subPackages = [ "examples/base" ];

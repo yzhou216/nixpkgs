@@ -12,6 +12,8 @@ stdenv.mkDerivation (finalAttrs: {
     url = "http://ftp.de.debian.org/debian/pool/main/e/epstool/epstool_${finalAttrs.version}.orig.tar.xz";
     hash = "sha256-HoUknRpE+UGLH5Wjrr2LB4TauOSd62QXrJuZbKCPYBE=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   makeFlags = [
     "CC=${stdenv.cc.targetPrefix}cc"

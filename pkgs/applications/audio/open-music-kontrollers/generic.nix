@@ -17,6 +17,7 @@
   description,
   url ? "https://git.open-music-kontrollers.ch/lv2/${pname}.lv2/snapshot/${pname}.lv2-${version}.tar.xz",
   additionalBuildInputs ? [ ],
+  additionalNativeBuildInputs ? [ ],
   postPatch ? "",
   ...
 }:
@@ -36,7 +37,8 @@ stdenv.mkDerivation {
     pkg-config
     meson
     ninja
-  ];
+  ]
+  ++ additionalNativeBuildInputs;
   buildInputs = [
     lv2
     sord
@@ -46,6 +48,8 @@ stdenv.mkDerivation {
     lv2lint
   ]
   ++ additionalBuildInputs;
+
+  strictDeps = true;
 
   meta = {
     broken = stdenv.hostPlatform.isDarwin;

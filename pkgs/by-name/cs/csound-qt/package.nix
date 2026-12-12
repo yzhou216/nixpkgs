@@ -25,10 +25,10 @@ stdenv.mkDerivation (finalAttrs: {
     ./rtmidipath.patch
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = with qt6; [
     qmake
-    qtwebengine
-    qtdeclarative
     wrapQtAppsHook
   ];
 
@@ -37,6 +37,8 @@ stdenv.mkDerivation (finalAttrs: {
     csound
     desktop-file-utils
     rtmidi
+    qt6.qtwebengine
+    qt6.qtdeclarative
   ];
 
   qmakeFlags = [

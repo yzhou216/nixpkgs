@@ -29,7 +29,9 @@ stdenv.mkDerivation (finalAttrs: {
 
   src = sources."${stdenv.hostPlatform.system}";
 
-  buildInputs = [ squashfs-tools ];
+  strictDeps = true;
+
+  nativeBuildInputs = [ squashfs-tools ];
 
   unpackPhase = ''
     unsquashfs -dest . $src

@@ -1,6 +1,7 @@
 {
   lib,
   maven,
+  bashNonInteractive,
   fetchFromGitHub,
   jre,
   makeWrapper,
@@ -22,6 +23,10 @@ maven.buildMavenPackage (finalAttrs: {
   sourceRoot = "${finalAttrs.src.name}/javase";
 
   nativeBuildInputs = [ makeWrapper ];
+
+  buildInputs = [
+    bashNonInteractive # Shebang of bin/zxing
+  ];
 
   mvnParameters = "-Dproject.build.outputTimestamp=1980-01-01T00:00:02Z compile assembly:single";
 

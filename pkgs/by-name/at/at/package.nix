@@ -3,6 +3,7 @@
   stdenv,
   fetchurl,
   fetchpatch,
+  bashNonInteractive,
   bison,
   flex,
   pam,
@@ -44,13 +45,18 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail '6755' '0755'
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     bison
     flex
     perl # for `prove` (tests)
   ];
 
-  buildInputs = [ pam ];
+  buildInputs = [
+    bashNonInteractive # Shebangs of atrun, batch and batch-job
+    pam
+  ];
 
   preConfigure = ''
     export SENDMAIL=${sendmailPath}

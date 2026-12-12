@@ -16,6 +16,8 @@ stdenv.mkDerivation (finalAttrs: {
     tag = finalAttrs.version;
     hash = "sha256-Chetww+F46ZJ+cgVuoFXRVYOT9g13iBK5EembWXQhuc=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   nativeCheckInputs = [ hareHook ];
 

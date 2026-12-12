@@ -12,6 +12,8 @@ stdenv.mkDerivation (finalAttrs: {
     url = "https://smarden.org/socklog/socklog-${finalAttrs.version}.tar.gz";
     hash = "sha256-e8ej+ejhWn55EoHAV0GkwM8N6G50hw/SxvTX55QrleY=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   sourceRoot = "admin/socklog-${finalAttrs.version}";
 

@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchurl,
 }:
 
@@ -12,6 +13,11 @@ stdenv.mkDerivation (finalAttrs: {
     url = "https://www.ibr.cs.tu-bs.de/projects/libsmi/download/libsmi-${finalAttrs.version}.tar.gz";
     sha256 = "1lslaxr2qcj6hf4naq5n5mparfhmswsgq4wa7zm2icqvvgdcq6pj";
   };
+
+  strictDeps = true;
+
+  # Shebangs of bin/smicache and bin/smistrip
+  buildInputs = [ bashNonInteractive ];
 
   env.NIX_CFLAGS_COMPILE = "-std=gnu90";
 

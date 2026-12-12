@@ -26,11 +26,15 @@ stdenv.mkDerivation {
     hash = "sha256-3dQSbY/tvQpaJXCtC7cAGBP0nxW0RrVqDH75ZSEsvTY=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     libsForQt5.wrapQtAppsHook
     cmake
     ninja
     pkg-config
+    guile # guild compiles the Guile bindings
+    python3 # Python bindings need the interpreter
     python3.pkgs.pythonImportsCheckHook
   ];
   buildInputs = [

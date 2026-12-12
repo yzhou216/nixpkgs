@@ -16,6 +16,7 @@ buildNpmPackage rec {
   };
 
   npmDepsHash = "sha256-cybFoGLZYmcVg1nQ4s8CqhVDpA4zR74B+qwM0fpuIsI=";
+  __structuredAttrs = true;
 
   env = {
     ELECTRON_SKIP_BINARY_DOWNLOAD = true;

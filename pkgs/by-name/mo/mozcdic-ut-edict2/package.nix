@@ -15,6 +15,8 @@ stdenvNoCC.mkDerivation {
     rev = "8fe8f7918baf513c3d7e243807dfcda2d5c30139";
     hash = "sha256-YCxAmNmHVfGS1VxExK5FWQOA/SXBNuamU9yIWmfN9VU=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   installPhase = ''
     runHook preInstall

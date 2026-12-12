@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   autoreconfHook,
+  glib,
   gtk3,
   intltool,
   libintl,
@@ -21,8 +22,11 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-BI50jV/17jGX91rcmg98+gkoy35oNpdSSaVDLyagbIc=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
+    glib # AM_GLIB_GNU_GETTEXT
     intltool
     pkg-config
   ];

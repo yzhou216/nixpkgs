@@ -32,6 +32,7 @@ buildGoModule (finalAttrs: {
   vendorHash = "sha256-UpPhTP+JObPJJMpMKPDriRgA5DETkMUlsobPACOfeho=";
 
   nativeBuildInputs = [ installShellFiles ];
+  __structuredAttrs = true;
 
   subPackages = [ "cmd/starboard" ];
 

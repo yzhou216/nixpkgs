@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -14,6 +15,11 @@ stdenv.mkDerivation (finalAttrs: {
     rev = finalAttrs.version;
     hash = "sha256-uhjvtwDHXClYNqQVu7ATekWe6Xcy7DvNChlOf0au6T8=";
   };
+
+  strictDeps = true;
+
+  # Shebangs of the scripts in bin
+  buildInputs = [ bashNonInteractive ];
 
   preConfigure = ''
     chmod +x ./autogen.sh && ./autogen.sh

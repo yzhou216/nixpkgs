@@ -22,6 +22,8 @@ stdenv.mkDerivation (finalAttrs: {
       --replace '$$[QT_INSTALL_BINS]/lrelease' lrelease
   '';
 
+  strictDeps = true;
+
   buildInputs = [
     qt5.qtbase
   ];

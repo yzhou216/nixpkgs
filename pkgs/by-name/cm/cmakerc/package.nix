@@ -14,6 +14,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     rev = finalAttrs.version;
     hash = "sha256-++16WAs2K9BKk8384yaSI/YD1CdtdyXVBIjGhqi4JIk=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   # Fix the cmake_minimum_required version constraint in CMakeRC.cmake.
   patches = [

@@ -14,6 +14,7 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   buildInputs = [ libx11 ];
+  strictDeps = true;
 
   buildFlags = [
     "CC=${stdenv.cc.targetPrefix}cc"

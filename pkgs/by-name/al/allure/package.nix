@@ -3,6 +3,7 @@
   stdenv,
   makeWrapper,
   fetchurl,
+  bashNonInteractive,
   jre,
 }:
 
@@ -18,8 +19,13 @@ stdenv.mkDerivation (finalAttrs: {
   dontConfigure = true;
   dontBuild = true;
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
-  buildInputs = [ jre ];
+  buildInputs = [
+    bashNonInteractive # Shebang of bin/allure
+    jre
+  ];
 
   installPhase = ''
     runHook preInstall

@@ -36,6 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
     xz
     zlib
   ];
+  strictDeps = true;
 
   meta = {
     description = "C library which implements parts of the Avro Specification";

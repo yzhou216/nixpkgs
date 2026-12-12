@@ -50,6 +50,7 @@
   wayland, # ozone/wayland
 
   # Command line programs
+  bashNonInteractive,
   coreutils,
 
   # command line arguments which are always set e.g "--disable-gpu"
@@ -202,9 +203,7 @@ let
           .${debArch};
       };
 
-    # With strictDeps on, some shebangs were not being patched correctly
-    # ie, $out/share/google/chrome/google-chrome
-    strictDeps = false;
+    strictDeps = true;
 
     nativeBuildInputs = [
       makeWrapper
@@ -212,6 +211,8 @@ let
     ];
 
     buildInputs = [
+      # Shebangs of the shipped google-chrome and cron/google-chrome scripts
+      bashNonInteractive
       # needed for XDG_ICON_DIRS
       adwaita-icon-theme
       glib

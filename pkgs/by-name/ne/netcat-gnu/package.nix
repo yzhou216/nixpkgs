@@ -12,6 +12,8 @@ stdenv.mkDerivation (finalAttrs: {
     url = "mirror://sourceforge/netcat/netcat-${finalAttrs.version}.tar.bz2";
     hash = "sha256:1frjcdkhkpzk0f84hx6hmw5l0ynpmji8vcbaxg8h5k2svyxz0nmm";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   meta = {
     description = "Utility which reads and writes data across network connections";

@@ -18,6 +18,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-z6TlPsiccyYvr/DqUX+r6mLYHLkctvVD/ihzt8SLRkY=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
@@ -28,6 +30,7 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     liblscp
     qt6.qtbase
+    qt6.qtsvg
   ];
 
   qtWrapperArgs = [

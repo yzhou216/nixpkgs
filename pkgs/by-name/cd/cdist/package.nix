@@ -1,4 +1,5 @@
 {
+  bashNonInteractive,
   lib,
   python3Packages,
   fetchFromGitea,
@@ -24,6 +25,10 @@ python3Packages.buildPythonApplication (finalAttrs: {
   };
 
   build-system = with python3Packages; [ setuptools ];
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of bin/cdist-dump and bin/cdist-new-type
+  ];
 
   nativeBuildInputs = with python3Packages; [
     six

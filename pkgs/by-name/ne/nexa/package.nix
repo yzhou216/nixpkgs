@@ -98,6 +98,7 @@ buildGoModule (finalAttrs: {
       cudaPackages.cuda_cudart
       cudaPackages.libcublas
     ];
+  __structuredAttrs = true;
 
   # libcuda.so.1 is provided by the NVIDIA driver at runtime
   autoPatchelfIgnoreMissingDeps = lib.optionals stdenv.hostPlatform.isLinux (

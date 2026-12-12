@@ -58,6 +58,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     esbuild'
   ];
 
+  # Shebang of semver/bin/semver.js in the vendored node_modules
+  buildInputs = [ nodejs ];
+
   env.ESBUILD_BINARY_PATH = lib.getExe esbuild';
 
   passthru.updateScript = nix-update-script { };

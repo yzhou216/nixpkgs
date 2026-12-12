@@ -17,6 +17,8 @@ let
         url = "mirror://maven/org/eclipse/jetty/jetty-home/${version}/jetty-home-${version}.tar.gz";
         inherit hash;
       };
+      strictDeps = true;
+      __structuredAttrs = true;
 
       dontBuild = true;
 

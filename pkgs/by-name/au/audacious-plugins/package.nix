@@ -9,6 +9,7 @@
   flac,
   fluidsynth,
   gdk-pixbuf,
+  gettext,
   lame,
   libbs2b,
   libcddb,
@@ -61,7 +62,10 @@ stdenv.mkDerivation rec {
     ./0001-Set-plugindir-to-PREFIX-lib-audacious.patch
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
+    gettext
     meson
     ninja
     pkg-config

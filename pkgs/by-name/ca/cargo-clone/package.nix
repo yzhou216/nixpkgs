@@ -32,6 +32,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     sqlite
     zlib
   ];
+  __structuredAttrs = true;
 
   # requires internet access
   doCheck = false;

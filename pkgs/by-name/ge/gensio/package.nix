@@ -1,5 +1,6 @@
 {
   autoreconfHook,
+  bashNonInteractive,
   fetchFromGitHub,
   lib,
   nix-update-script,
@@ -27,12 +28,17 @@ stdenv.mkDerivation (finalAttrs: {
     "--with-python=no"
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     pkg-config
   ];
 
-  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ openssl ];
+  buildInputs = [
+    bashNonInteractive # Shebang of greflector
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [ openssl ];
 
   meta = {
     description = "General Stream I/O";

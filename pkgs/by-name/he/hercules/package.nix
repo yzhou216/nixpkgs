@@ -9,6 +9,7 @@
   bzip2,
   enableRexx ? stdenv.hostPlatform.isLinux,
   regina,
+  bashNonInteractive,
 }:
 let
   herculesCpu = if stdenv.hostPlatform.isx86 then "x86" else stdenv.hostPlatform.qemuArch;
@@ -121,12 +122,15 @@ stdenv.mkDerivation (finalAttrs: {
     patchShebangs _dynamic_version
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [ libtool ];
   buildInputs = [
-    (lib.getOutput "lib" libtool)
+    libtool # ltdl.h, propagates the lib output
     zlib
     bzip2
     extpkgs
+    bashNonInteractive # Shebang of dasdlist
   ]
   ++ lib.optionals enableRexx [
     regina

@@ -14,6 +14,8 @@ stdenvNoCC.mkDerivation {
     rev = "d23e57333e816033cf20481bdb47bb1245ed5d4d";
     hash = "sha256-Sec2DSnWYal6wzYzP9W+DDuTKHsFHWdRYyMzliMU5bU=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   installPhase = ''
     mkdir -p $out/share/icons

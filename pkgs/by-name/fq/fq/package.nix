@@ -29,6 +29,7 @@ buildGoModule (finalAttrs: {
   subPackages = [ "." ];
 
   nativeBuildInputs = [ installShellFiles ];
+  __structuredAttrs = true;
 
   postInstall = "installManPage doc/fq.1";
 

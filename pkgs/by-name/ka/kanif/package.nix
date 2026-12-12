@@ -37,6 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   strictDeps = true;
+  __structuredAttrs = true;
 
   meta = {
     description = "Cluster management and administration swiss army knife";

@@ -49,6 +49,8 @@ stdenv.mkDerivation (finalAttrs: {
     krb5
     systemdLibs
   ];
+  strictDeps = true;
+
   nativeBuildInputs = [
     libsForQt5.wrapQtAppsHook
     libsForQt5.qmake

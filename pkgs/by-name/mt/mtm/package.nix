@@ -21,6 +21,12 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "0gibrvah059z37jvn1qs4b6kvd4ivk2mfihmcpgx1vz6yg70zghv";
   };
 
+  strictDeps = true;
+
+  nativeBuildInputs = [
+    ncurses # tic
+  ];
+
   buildInputs = [ ncurses ];
 
   makeFlags = [

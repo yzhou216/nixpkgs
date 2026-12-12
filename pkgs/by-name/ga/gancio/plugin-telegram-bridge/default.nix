@@ -46,6 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
     yarnInstallHook
     nodejs
   ];
+  strictDeps = true;
 
   postInstall = ''
     ln -s "$out/lib/node_modules/gancio-plugin-telegram/index.js" "$out/index.js"

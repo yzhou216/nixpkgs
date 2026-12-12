@@ -1,6 +1,7 @@
 {
   lib,
   fetchFromGitHub,
+  bashNonInteractive,
   llvmPackages,
   cmake,
   makeWrapper,
@@ -19,7 +20,10 @@ llvmPackages.stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-i/tqH2RHU+LwvMFI8ft92j0i04mQxLVIyrGXlqzMGWs=";
   };
 
+  strictDeps = true;
+
   buildInputs = [
+    bashNonInteractive # Shebang of bin/clazy
     llvmPackages.llvm
     llvmPackages.libclang
   ];
@@ -27,6 +31,12 @@ llvmPackages.stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [
     cmake
     makeWrapper
+  ];
+
+  cmakeFlags = [
+    (lib.cmakeFeature "LLVM_CONFIG_EXECUTABLE" (
+      lib.getExe' (lib.getDev llvmPackages.llvm) "llvm-config"
+    ))
   ];
 
   postInstall = ''

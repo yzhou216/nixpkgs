@@ -57,8 +57,11 @@ stdenv.mkDerivation (finalAttrs: {
     substituteInPlace cmake/modules.cmake --replace-fail 'list(APPEND MODULES ctrl_dbus)' ""
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
+    glib # gdbus-codegen for ctrl_dbus
     pkg-config
   ];
   buildInputs = [

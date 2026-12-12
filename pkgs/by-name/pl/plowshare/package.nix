@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   makeBinaryWrapper,
   curl,
   recode,
@@ -20,7 +21,11 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-6fQgJZF5IxRSalB6rUpIVqlwhgbhSG8AuI2qTxswGt0=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeBinaryWrapper ];
+  # Shebangs of the share/plowshare scripts
+  buildInputs = [ bashNonInteractive ];
 
   dontBuild = true;
 

@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   perl,
   freetype,
   fetchpatch,
@@ -26,7 +27,12 @@ stdenv.mkDerivation (finalAttrs: {
     makeFlags="INSTDIR=$out OWNER=`id -u`"
   '';
 
-  buildInputs = [ freetype ];
+  strictDeps = true;
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of ttf2pt1_convert, ttf2pt1_x2gs and the share/ttf2pt1 scripts
+    freetype
+  ];
   nativeBuildInputs = [ perl ];
 
   patches = [

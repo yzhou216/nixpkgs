@@ -4,6 +4,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   makeDesktopItem,
   makeWrapper,
   unzip,
@@ -29,11 +30,16 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-aYwA2TRXI74s1BXfhlatBqPzC1xCfEqTe/yK8DCMo4E=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     makeWrapper
     unzip
   ];
-  buildInputs = [ jre ];
+  buildInputs = [
+    bashNonInteractive # Shebang of squirrel-sql.sh
+    jre
+  ];
 
   unpackPhase = ''
     runHook preUnpack

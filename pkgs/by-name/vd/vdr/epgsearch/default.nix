@@ -23,7 +23,13 @@ stdenv.mkDerivation rec {
     for f in *.sh; do
       patchShebangs "$f"
     done
+
+    # Makefile runs pcre2-config from PATH
+    substituteInPlace Makefile \
+      --replace-fail "pcre2-config" "${lib.getExe' (lib.getDev pcre2) "pcre2-config"}"
   '';
+
+  strictDeps = true;
 
   nativeBuildInputs = [
     perl # for pod2man and pos2html

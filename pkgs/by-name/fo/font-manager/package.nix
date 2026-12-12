@@ -51,6 +51,8 @@ stdenv.mkDerivation (finalAttrs: {
     ./fix-compilation-error-with-newer-vala-versions.patch
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     meson

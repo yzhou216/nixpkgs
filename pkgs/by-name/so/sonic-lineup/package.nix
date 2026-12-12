@@ -65,6 +65,9 @@ stdenv.mkDerivation (finalAttrs: {
     libjack2
     libsForQt5.qtbase
     libsForQt5.qtsvg
+    # Wayland QPA plugin; wrapQtAppsHook only propagates it as a native input,
+    # which strictDeps keeps out of the wrapper environment
+    libsForQt5.qtwayland
     liblo
     libmad
     liboggz

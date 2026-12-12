@@ -19,6 +19,7 @@ buildGoModule (finalAttrs: {
 
   nativeBuildInputs = [ makeWrapper ];
   buildInputs = [ wireshark-cli ];
+  __structuredAttrs = true;
 
   vendorHash = "sha256-C9XOiNjo+TZ+erdnypRhhfpbuBhB3yEqNpbtwjEv14g=";
 

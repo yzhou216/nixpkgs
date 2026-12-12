@@ -30,6 +30,8 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [ autoreconfHook ];
 
   buildInputs = [
@@ -43,13 +45,20 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   configureFlags = [
+    "--with-fastjet=${fastjet}"
     "--with-hepmc=${hepmc3}"
     "--with-hepmcversion=3"
+    "--with-lhapdf=${lhapdf}"
     "--with-rivet=${rivet}"
     "--without-javagui"
   ];
 
   enableParallelBuilding = true;
+
+  # thepeg-config runs on the build platform
+  postFixup = ''
+    patchShebangs --build $out/bin/thepeg-config
+  '';
 
   meta = {
     description = "Toolkit for High Energy Physics Event Generation";

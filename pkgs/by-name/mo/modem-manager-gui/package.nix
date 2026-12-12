@@ -5,6 +5,7 @@
   python3,
   fetchFromGitLab,
   fetchpatch,
+  gettext,
   gtk3,
   glib,
   gdbm,
@@ -29,10 +30,12 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-+VXqfA7TUUemY+DWeRHupWb8weJTeiSMZu+orlcmXd4=";
   };
 
+  strictDeps = true;
   nativeBuildInputs = [
     pkg-config
     python3
     perlPackages.Po4a
+    gettext
     itstool
     meson
     ninja

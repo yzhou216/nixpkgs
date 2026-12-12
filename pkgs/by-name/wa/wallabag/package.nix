@@ -24,6 +24,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-AEk0WuxZfazo4r4shcK453RCF/4V/VMDvKs4EXGe/w0=";
   };
 
+  strictDeps = true;
+
   patches = [
     ./wallabag-data.patch # exposes $WALLABAG_DATA
   ];

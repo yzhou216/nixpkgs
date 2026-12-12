@@ -24,6 +24,7 @@ stdenv.mkDerivation rec {
     ibus
     libthai
   ];
+  strictDeps = true;
 
   meta = {
     isIbusEngine = true;

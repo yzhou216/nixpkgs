@@ -63,6 +63,8 @@ ocamlPackages.buildDunePackage {
     sel
     ppx_optcomp
   ]);
+  __structuredAttrs = true;
+
   preBuild = ''
     make dune-files
   '';

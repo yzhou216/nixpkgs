@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchurl,
   buildPackages,
   diffutils,
@@ -31,7 +32,12 @@ stdenv.mkDerivation (finalAttrs: {
 
   hardeningDisable = lib.optional stdenv.cc.isClang "format";
 
+  strictDeps = true;
+
   nativeBuildInputs = [ lzip ];
+
+  # Shebangs of ci, co, rcsclean, rcsdiff, rcsmerge and rlog
+  buildInputs = [ bashNonInteractive ];
 
   meta = {
     homepage = "https://www.gnu.org/software/rcs/";

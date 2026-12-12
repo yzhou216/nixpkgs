@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   autoreconfHook,
+  bashNonInteractive,
   cairo,
   fontconfig,
   freetype,
@@ -34,13 +35,17 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-KcuX8las1n8UUE/BOHj7WOeZjva5hxgpFHtATMUk3bg=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
+    libxslt # xsltproc for man pages
     pkg-config
     python3Packages.wrapPython
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of fvwm-bug, fvwm-config and others
     cairo
     fontconfig
     freetype
@@ -52,7 +57,6 @@ stdenv.mkDerivation (finalAttrs: {
     libxt
     libpng
     librsvg
-    libxslt
     perl
     python3Packages.python
     readline
@@ -66,6 +70,9 @@ stdenv.mkDerivation (finalAttrs: {
   configureFlags = [
     "--enable-mandoc"
     "--disable-htmldoc"
+    # Interpreters of installed scripts; the man pages also need perl
+    "ac_cv_path_PERL=${lib.getExe perl}"
+    "ac_cv_path_PYTHON=${python3Packages.python.interpreter}"
   ];
 
   # Fix build on GCC 14 (see https://github.com/fvwmorg/fvwm/pull/100)

@@ -19,6 +19,7 @@ buildGoModule (finalAttrs: {
   };
 
   vendorHash = "sha256-xdLf55nUxv0Y/zpSj6+b9cvS6OUdwVgQrs0/lDxeoaY=";
+  __structuredAttrs = true;
 
   excludedPackages = [ "cronexpr/cronexpr" ];
 

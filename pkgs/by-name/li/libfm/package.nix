@@ -28,8 +28,11 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-HOx3L5IYPD/3Ez5Sb3nshfisIt1cIZJmdfGE6+q5gWE=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
+    glib # For AM_GLIB_GNU_GETTEXT and glib-genmarshal
     vala
     pkg-config
     intltool

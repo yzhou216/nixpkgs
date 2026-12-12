@@ -11,6 +11,8 @@ stdenv.mkDerivation (finalAttrs: {
     url = "https://www.pixelbeat.org/programs/dvd-vr/dvd-vr-${finalAttrs.version}.tar.gz";
     sha256 = "13wkdia3c0ryda40b2nzpb9vddimasgc4w95hvl0k555k9k8bl0r";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   makeFlags = [
     "PREFIX=$(out)"

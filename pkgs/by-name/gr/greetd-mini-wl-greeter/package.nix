@@ -30,8 +30,26 @@ stdenv.mkDerivation {
     hash = "sha256-ifeQbzMA9O+yhLveTXpEmgG2BsSp4lxbd3yo8o69fxA=";
   };
 
-  nativeBuildInputs = [
+  strictDeps = true;
+
+  depsBuildBuild = [
+    # To find native wayland-protocols and wayland-scanner
     pkg-config
+  ];
+
+  nativeBuildInputs = [
+    meson
+    ninja
+    pkg-config
+    scdoc
+    wayland-protocols
+    wayland-scanner
+  ];
+
+  # https://github.com/philj56/greetd-mini-wl-greeter/issues/2
+  mesonBuildType = "release";
+
+  buildInputs = [
     libGL
     cairo
     glib
@@ -41,17 +59,6 @@ stdenv.mkDerivation {
     libxkbcommon
     pango
     wayland
-    wayland-protocols
-    wayland-scanner
-  ];
-
-  # https://github.com/philj56/greetd-mini-wl-greeter/issues/2
-  mesonBuildType = "release";
-
-  buildInputs = [
-    meson
-    ninja
-    scdoc
   ];
 
   passthru.updateScript = unstableGitUpdater { };

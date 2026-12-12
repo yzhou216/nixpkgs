@@ -97,7 +97,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
         "forge"
         "steel"
         "steel-language-server"
-      ];
+      ]
+    + "\n"
+    + ''
+      # The installer gives repl-connect an "env steel" shebang.
+      substituteInPlace $out/bin/repl-connect \
+        --replace-fail '#!/usr/bin/env steel' "#!$out/bin/steel"
+    '';
 
   env = {
     OPENSSL_NO_VENDOR = true;

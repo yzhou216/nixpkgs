@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   ncurses,
   pkg-config,
   libiconv,
@@ -138,8 +139,11 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-8hgibGtkiwzenMI9YImIApRmw2EzTwE6RhglALpUkp4=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ pkg-config ];
   buildInputs = [
+    bashNonInteractive # Shebang of cmus-status-display
     ncurses
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [

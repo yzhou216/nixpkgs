@@ -40,6 +40,7 @@ buildGoModule (finalAttrs: {
   buildInputs = [
     firecracker
   ];
+  __structuredAttrs = true;
 
   postInstall = ''
     for prog in flintlockd flintlock-metrics; do

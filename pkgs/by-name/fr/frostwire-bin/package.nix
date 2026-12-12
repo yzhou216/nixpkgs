@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   jre,
   makeWrapper,
 }:
@@ -15,7 +16,12 @@ stdenv.mkDerivation rec {
     hash = "sha256-wRT8Oo+niOFBpEnq3pgjO9jpagZMgSE44V9RBYnGwig=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
+
+  # Shebang of the frostwire launcher script
+  buildInputs = [ bashNonInteractive ];
 
   installPhase = ''
     runHook preInstall

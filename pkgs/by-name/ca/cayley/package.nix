@@ -17,6 +17,7 @@ buildGoModule rec {
   };
 
   vendorHash = "sha256-SSjHGJoW3I7r8emh3IwmiZQIVzdilAsA2ULdAqld2fA=";
+  __structuredAttrs = true;
 
   subPackages = [ "cmd/cayley" ];
 

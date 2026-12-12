@@ -33,6 +33,7 @@ stdenv.mkDerivation {
   ];
 
   nativeBuildInputs = kernel.moduleBuildDependencies ++ [ git ];
+  strictDeps = true;
 
   installTargets = [ "modules_install" ];
 

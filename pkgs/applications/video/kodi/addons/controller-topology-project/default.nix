@@ -16,6 +16,8 @@ let
       rev = "v${version}";
       hash = "sha256-G1JB7EQAvUliksx/oJdZP+WtwQKnMBWmni6v2SQURNM=";
     };
+    strictDeps = true;
+    __structuredAttrs = true;
 
     postPatch = ''
       # remove addons already included in the base kodi package

@@ -18,6 +18,7 @@
 stdenv.mkDerivation {
   pname = "xorg-sys-opengl";
   version = "3";
+  strictDeps = true;
   builder = ./builder.sh;
   neededLibs = map (p: p.out) [
     libxxf86vm

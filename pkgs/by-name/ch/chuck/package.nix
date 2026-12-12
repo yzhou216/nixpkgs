@@ -24,6 +24,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-TL0mlcymNTX+LtBYATbqGudGZCyJFosNN05vj4ZBHgA=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     bison
     flex
@@ -43,7 +45,8 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   makeFlags = [
-    "-C src"
+    "-C"
+    "src"
     "DESTDIR=$(out)/bin"
     # fix hardcoded gcc
     "CC=cc"

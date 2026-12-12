@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchFromSourcehut,
   ncurses,
   nix-update-script,
@@ -20,6 +21,7 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   buildInputs = [
+    bashNonInteractive # Shebang of bin/vimtutor
     ncurses
   ];
 

@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitLab,
+  bashNonInteractive,
   meson,
   ninja,
   makeWrapper,
@@ -33,6 +34,10 @@ stdenv.mkDerivation (finalAttrs: {
     ninja
     makeWrapper
     udevCheckHook
+  ];
+
+  buildInputs = [
+    bashNonInteractive # Shebang of bin/bootmac
   ];
 
   mesonFlags = [ "-Dsystemd_units=true" ];

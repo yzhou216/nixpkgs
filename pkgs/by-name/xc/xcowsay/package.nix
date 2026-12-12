@@ -4,6 +4,7 @@
   fetchurl,
   makeWrapper,
   pkg-config,
+  bashNonInteractive,
   dbus,
   dbus-glib,
   gtk3,
@@ -22,12 +23,14 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   buildInputs = [
+    bashNonInteractive # Shebangs of xcowdream, xcowfortune and xcowthink
     dbus
     dbus-glib
     gtk3
     gdk-pixbuf # loading cow images
     librsvg # dreaming SVG images
   ];
+  strictDeps = true;
   nativeBuildInputs = [
     makeWrapper
     pkg-config

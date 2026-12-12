@@ -23,6 +23,8 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   buildInputs = [ bobcat ];
+  strictDeps = true;
+
   nativeBuildInputs = [
     icmake
     yodl

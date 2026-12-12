@@ -23,6 +23,7 @@ buildGoModule (finalAttrs: {
   subPackages = [ "cmd/license-eye" ];
 
   nativeBuildInputs = [ installShellFiles ];
+  __structuredAttrs = true;
 
   ldflags = [
     "-s"

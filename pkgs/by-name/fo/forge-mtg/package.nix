@@ -42,6 +42,8 @@ maven.buildMavenPackage {
     copyDesktopItems
     imagemagick
   ];
+  strictDeps = true;
+
   desktopItems = [
     (makeDesktopItem {
       name = "forge";

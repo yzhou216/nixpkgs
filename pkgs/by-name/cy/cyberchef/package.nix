@@ -2,6 +2,7 @@
   lib,
   fetchzip,
   fetchurl,
+  bashNonInteractive,
   stdenv,
   makeDesktopItem,
 }:
@@ -33,6 +34,11 @@ stdenv.mkDerivation {
     hash = "sha256-3DXIrxCefiEYqZOPs8pO5jWdHFj7cPGgrwZcwE4ESPg=";
     stripRoot = false;
   };
+
+  strictDeps = true;
+
+  # Shebang of bin/cyberchef
+  buildInputs = [ bashNonInteractive ];
 
   installPhase = ''
     mkdir -p "$out/share/cyberchef"

@@ -17,13 +17,16 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "db4e1655fc58f31e5770a17dfca4e6c89028ad8b2c8e043febc87a0beedeef05";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     intltool
+    gtk3 # gtk-update-icon-cache
+    texinfo # install-info
   ];
   buildInputs = [
     gtk3
-    texinfo
   ];
 
   meta = {

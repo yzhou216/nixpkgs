@@ -15,6 +15,8 @@ stdenvNoCC.mkDerivation {
     hash = "sha256-7AORrXi443+VK5lbgcjqW4QS7asbXu/dCKj8uCMC0PY=";
   };
 
+  strictDeps = true;
+
   installPhase = ''
     runHook preInstall
     mkdir -p $out/share/{fuzzdb,wordlists/fuzzdb}

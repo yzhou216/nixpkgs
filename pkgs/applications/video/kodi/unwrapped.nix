@@ -17,6 +17,7 @@
   libgpg-error,
   libunistring,
   boost,
+  bashNonInteractive,
   avahi,
   lame,
   gettext,
@@ -287,6 +288,7 @@ stdenv.mkDerivation (
       ;
 
     buildInputs = [
+      bashNonInteractive # Shebangs of kodi and kodi-standalone
       gnutls
       libidn2
       libtasn1
@@ -404,6 +406,7 @@ stdenv.mkDerivation (
       libdisplay-info
     ];
 
+    strictDeps = true;
     nativeBuildInputs = [
       cmake
       doxygen
@@ -424,7 +427,7 @@ stdenv.mkDerivation (
       waylandpp.bin
     ];
 
-    nativeCheckInputs = [
+    checkInputs = [
       gtest
     ];
 

@@ -50,6 +50,8 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-WAJATP7pmOfChizSZNVbiX7vW/mfWg/mf2KWlFu85PY=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     ninja
@@ -97,7 +99,10 @@ stdenv.mkDerivation (finalAttrs: {
   cmakeFlags = [
     "-DINTERFACE_TYPE=gtk"
   ]
-  ++ lib.optionals withQt6 [ "-DINTERFACE_TYPE=qt6 -DQT_VER=6" ];
+  ++ lib.optionals withQt6 [
+    "-DINTERFACE_TYPE=qt6"
+    "-DQT_VER=6"
+  ];
 
   meta = {
     description = "Simple Gtk/Qt front-end to tesseract-ocr";

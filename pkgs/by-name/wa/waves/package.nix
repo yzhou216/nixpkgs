@@ -24,6 +24,7 @@ buildGoModule (finalAttrs: {
   nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [ pkg-config ];
 
   buildInputs = lib.optionals stdenv.hostPlatform.isLinux [ alsa-lib ];
+  __structuredAttrs = true;
 
   ldflags = [
     "-s"

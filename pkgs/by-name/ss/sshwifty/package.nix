@@ -26,6 +26,7 @@ buildGoLatestModule (finalAttrs: {
     nodejs
     npmHooks.npmConfigHook
   ];
+  strictDeps = true;
 
   overrideModAttrs = oldAttrs: {
     nativeBuildInputs = lib.filter (drv: drv != npmHooks.npmConfigHook) oldAttrs.nativeBuildInputs;

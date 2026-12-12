@@ -15,6 +15,8 @@ stdenv.mkDerivation (finalAttrs: {
     rev = "v${finalAttrs.version}";
     hash = "sha256-FokJytwQsbGsryBzyglpb1Hg3wti/CPQTOfIGIz9ThA=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   patches = [
     (fetchpatch2 {

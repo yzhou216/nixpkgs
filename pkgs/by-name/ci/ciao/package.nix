@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -13,6 +14,11 @@ stdenv.mkDerivation (finalAttrs: {
     rev = "v${finalAttrs.version}";
     sha256 = "sha256-jsHz50+R/bs19ees3kKYalYk72ET9eSAAUY7QogI0go=";
   };
+
+  strictDeps = true;
+
+  # Shebangs of the ciao launcher scripts
+  buildInputs = [ bashNonInteractive ];
 
   postPatch = ''
     # hotfix https://github.com/ciao-lang/ciao/issues/122

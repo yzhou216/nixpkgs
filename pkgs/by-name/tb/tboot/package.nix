@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   openssl,
   perl,
   trousers,
@@ -17,7 +18,10 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-MBIT6WUV0rUQ9DTKfIPqpYylwxBv6YLVebNPNDuOBHo=";
   };
 
+  strictDeps = true;
+
   buildInputs = [
+    bashNonInteractive # Shebangs of the etc/grub.d scripts
     openssl
     trousers
     zlib

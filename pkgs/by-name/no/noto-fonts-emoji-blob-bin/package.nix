@@ -12,6 +12,8 @@ stdenvNoCC.mkDerivation rec {
     url = "https://github.com/C1710/blobmoji/releases/download/v${version}/Blobmoji.ttf";
     hash = "sha256-3MPWZ1A2ups171dNIiFTJ3C1vZiGy6I8ZF70aUfrePk=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   dontUnpack = true;
 

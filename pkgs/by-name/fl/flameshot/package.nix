@@ -50,6 +50,8 @@ stdenv.mkDerivation (finalAttrs: {
     ./macos-build.patch
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     kdePackages.qttools

@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   asciidoc,
+  bashNonInteractive,
   libcap,
   pkg-config,
   systemdLibs,
@@ -22,6 +23,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-ySs9AEsOzuoJxTv+bbcy7lYCuVU1lUN5aXYC2aZFhss=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     asciidoc
     installShellFiles
@@ -29,6 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of isolate-check-environment
     libcap.dev
     systemdLibs.dev
     libseccomp

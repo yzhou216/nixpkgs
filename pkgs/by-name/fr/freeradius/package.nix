@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   autoreconfHook,
+  bashNonInteractive,
   bsd-finger,
   perl,
   talloc,
@@ -48,6 +49,8 @@ stdenv.mkDerivation rec {
     hash = "sha256-+pFV6dDnL7T5G309cLACa+/0vGppCEdk3ghOQhgSjTs=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ autoreconfHook ];
 
   buildInputs = [
@@ -55,6 +58,7 @@ stdenv.mkDerivation rec {
     talloc
     bsd-finger
     perl
+    bashNonInteractive # Shebangs of radtest, radzap and others
   ]
   ++ lib.optional withCap libcap
   ++ lib.optional withCollectd collectd
@@ -72,6 +76,8 @@ stdenv.mkDerivation rec {
   configureFlags = [
     "--sysconfdir=/etc"
     "--localstatedir=/var"
+    # Shebangs and rlm_perl module, which runs ExtUtils::Embed
+    "ac_cv_path_PERL=${lib.getExe perl}"
   ]
   ++ lib.optional (!linkOpenssl) "--with-openssl=no";
 

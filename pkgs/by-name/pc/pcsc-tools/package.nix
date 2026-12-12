@@ -50,6 +50,8 @@ stdenv.mkDerivation (finalAttrs: {
     ]
     ++ lib.optional systemdSupport systemdLibs;
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoconf-archive
     autoreconfHook

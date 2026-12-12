@@ -26,6 +26,7 @@ buildGoModule (finalAttrs: {
   nativeBuildInputs = [ installShellFiles ];
 
   buildInputs = [ sqlite ];
+  __structuredAttrs = true;
 
   ldflags = [
     "-s"

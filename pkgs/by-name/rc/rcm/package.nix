@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchurl,
 }:
 
@@ -12,6 +13,11 @@ stdenv.mkDerivation (finalAttrs: {
     url = "https://thoughtbot.github.io/rcm/dist/rcm-${finalAttrs.version}.tar.gz";
     sha256 = "sha256-9P37xFHR+1dkUxKQogKgqHH2uBujwBprdsSUNchQgKU=";
   };
+
+  strictDeps = true;
+
+  # Shebangs of bin/lsrc, bin/mkrc, bin/rcdn and bin/rcup
+  buildInputs = [ bashNonInteractive ];
 
   patches = [ ./fix-rcmlib-path.patch ];
 

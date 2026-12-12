@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   enableUnfree ? false,
 }:
 
@@ -28,6 +29,11 @@ stdenv.mkDerivation (finalAttrs: {
       find $out -name makefile'*' -exec sed -i '/Rar/d' {} +
     '';
   };
+
+  strictDeps = true;
+
+  # Shebangs of the bin/7z, bin/7za and bin/7zr wrapper scripts
+  buildInputs = [ bashNonInteractive ];
 
   # Default makefile is full of impurities on Darwin. The patch doesn't hurt Linux so I'm leaving it unconditional
   postPatch = ''

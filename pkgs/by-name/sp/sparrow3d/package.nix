@@ -54,6 +54,7 @@ stdenv.mkDerivation (finalAttrs: {
     copyPkgconfigItems
     pkg-config
   ];
+  strictDeps = true;
 
   propagatedBuildInputs = [
     (lib.getDev SDL)

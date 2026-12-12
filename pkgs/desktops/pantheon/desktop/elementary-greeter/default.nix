@@ -20,6 +20,7 @@
   gnome-settings-daemon,
   mutter,
   elementary-icon-theme,
+  hicolor-icon-theme,
   elementary-settings-daemon,
   wingpanel-with-indicators,
   elementary-gtk-theme,
@@ -52,10 +53,13 @@ stdenv.mkDerivation {
     })
   ];
 
+  strictDeps = true;
+
   depsBuildBuild = [ pkg-config ];
 
   nativeBuildInputs = [
     desktop-file-utils
+    hicolor-icon-theme # XDG_ICON_DIRS for the wrapper
     meson
     ninja
     pkg-config

@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchurl,
   fetchFromGitHub,
   makeWrapper,
@@ -161,6 +162,7 @@ stdenv.mkDerivation {
     qt6.wrapQtAppsHook
   ];
   buildInputs = [
+    bashNonInteractive # Shebangs of share/caelestia-shell/assets/wrap_term_launch.sh
     quickshell
     extras
     plugin

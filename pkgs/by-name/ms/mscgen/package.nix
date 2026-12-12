@@ -34,6 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
     libwebp
     zlib
   ];
+  strictDeps = true;
 
   doCheck = true;
   preCheck = ''

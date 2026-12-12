@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   installShellFiles,
 }:
 
@@ -16,7 +17,12 @@ stdenv.mkDerivation {
     hash = "sha256-mKHsLHs9/I+NUdb1t9wZWkPxXcsBlVWSj8fgZckXFXk=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ installShellFiles ];
+
+  # Shebang of with
+  buildInputs = [ bashNonInteractive ];
 
   installPhase = ''
     runHook preInstall

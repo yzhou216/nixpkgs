@@ -15,6 +15,8 @@ buildGoModule (finalAttrs: {
     sha256 = "1szzfz5xsx9l8gjikfncgp86hydzpvsi0y5zvikd621xkp7g7l21";
   };
   vendorHash = null;
+  __structuredAttrs = true;
+
   subPackages = ".";
 
   passthru.updateScript = nix-update-script { };

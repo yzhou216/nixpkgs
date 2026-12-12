@@ -114,6 +114,7 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optionals enableOpenexr [ openexr ]
   ++ lib.optionals enableFfmpeg [ ffmpeg_7 ]
   ++ lib.optionals enableUsd [ openusd ];
+  strictDeps = true;
 
   cmakeFlags = [
     # Match the upstream SuperBuild; GCC 16's default C++20 breaks u8string() conversions.

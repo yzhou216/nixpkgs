@@ -49,6 +49,8 @@ stdenv.mkDerivation (finalAttrs: {
   };
   sourceRoot = "${finalAttrs.src.name}/projects/hipfft";
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     clr
     cmake
@@ -56,6 +58,9 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    # cmake package configs, found through CMAKE_PREFIX_PATH
+    rocm-cmake
+    clr
     rocfft
   ]
   ++ lib.optionals (buildTests || buildBenchmarks || buildSamples) [

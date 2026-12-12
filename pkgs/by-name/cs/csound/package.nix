@@ -74,6 +74,7 @@ stdenv.mkDerivation (finalAttrs: {
       fltk
     ]
   );
+  strictDeps = true;
 
   postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
     mkdir -p $out/Library/Frameworks

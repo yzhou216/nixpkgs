@@ -27,11 +27,15 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-JygsOTryLXpFodwPGbPH3Baawl8k1Qkx2StZ1naInCc=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
     qt6.wrapQtAppsHook
-  ];
+  ]
+  # Interpreter component of FindPython
+  ++ lib.optional withPython python3;
 
   buildInputs = [
     hunspell

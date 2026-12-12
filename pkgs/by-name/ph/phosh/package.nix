@@ -9,6 +9,7 @@
   python3,
   wayland-scanner,
   wrapGAppsHook4,
+  bashNonInteractive,
   libadwaita,
   libhandy,
   libxkbcommon,
@@ -85,8 +86,15 @@ stdenv.mkDerivation (finalAttrs: {
     forceFetchGit = true;
   };
 
+  strictDeps = true;
+
+  depsBuildBuild = [
+    # Required to find native gi-docgen
+    pkg-config
+  ];
+
   nativeBuildInputs = [
-    libadwaita
+    gobject-introspection # For g-ir-scanner
     meson
     ninja
     pkg-config
@@ -98,6 +106,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of phosh-session
     evince
     phoc
     libhandy
@@ -117,6 +126,7 @@ stdenv.mkDerivation (finalAttrs: {
     gnome-desktop
     gnome-session
     gtk4
+    libadwaita
     pam
     systemdLibs
     upower

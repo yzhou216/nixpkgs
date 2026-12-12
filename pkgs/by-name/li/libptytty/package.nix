@@ -21,6 +21,7 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   nativeBuildInputs = [ cmake ];
+  strictDeps = true;
 
   cmakeFlags =
     lib.optional isStatic "-DBUILD_SHARED_LIBS=OFF"

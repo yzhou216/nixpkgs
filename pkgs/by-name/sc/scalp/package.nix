@@ -50,6 +50,7 @@ stdenv.mkDerivation rec {
     ++ lib.optionals withLpsolve [
       lp_solve
     ];
+  strictDeps = true;
 
   cmakeFlags = [
     (lib.cmakeBool "BUILD_TESTS" doCheck)

@@ -21,6 +21,7 @@ buildGoModule (finalAttrs: {
   ];
 
   vendorHash = null;
+  __structuredAttrs = true;
 
   doCheck = false;
 

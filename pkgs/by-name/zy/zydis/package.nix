@@ -24,6 +24,8 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   nativeBuildInputs = [ cmake ];
+  strictDeps = true;
+
   propagatedBuildInputs = [ zycore ];
   cmakeFlags = [
     "-DCMAKE_INSTALL_LIBDIR=lib"

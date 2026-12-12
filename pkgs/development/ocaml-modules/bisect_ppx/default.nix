@@ -17,6 +17,7 @@ buildDunePackage (finalAttrs: {
     rev = finalAttrs.version;
     hash = "sha256-3qXobZLPivFDtls/3WNqDuAgWgO+tslJV47kjQPoi6o=";
   };
+  __structuredAttrs = true;
 
   # Ensure compatibility with ppxlib 0.36
   patches = lib.optionals (lib.versionAtLeast ppxlib.version "0.36") [

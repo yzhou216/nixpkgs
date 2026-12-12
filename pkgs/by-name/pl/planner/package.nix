@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitLab,
   desktop-file-utils,
+  gettext,
   gsettings-desktop-schemas,
   glib,
   gtk3,
@@ -34,8 +35,12 @@ stdenv.mkDerivation (finalAttrs: {
       tests/python/task-test.py
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     desktop-file-utils
+    gettext
+    glib # glib-compile-schemas
     makeWrapper
     meson
     ninja

@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   autoreconfHook,
+  bashNonInteractive,
   docbook_xml_dtd_412,
   docbook_xsl,
   intltool,
@@ -27,6 +28,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-3RnRF4oMCtZbIraHVqEPnkviAkELq7uYqyHY0uCf/lU=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     intltool
@@ -36,13 +39,14 @@ stdenv.mkDerivation (finalAttrs: {
     wrapGAppsHook3
     docbook_xml_dtd_412
     docbook_xsl
+    vala
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of wrapped scripts
     gtk3
     libx11
     polkit
-    vala
   ];
 
   configureFlags = [

@@ -18,6 +18,8 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-uvP26gdyIPC+IHxO5CYVuabfT4mnoWDOyaLTplYCW0I=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pandoc
     which

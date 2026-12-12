@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   util-linux,
   coreutils,
   fetchgit,
@@ -49,7 +50,12 @@ stdenv.mkDerivation (finalAttrs: {
 
   enableParallelBuilding = true;
 
-  buildInputs = [ udev ];
+  strictDeps = true;
+
+  buildInputs = [
+    bashNonInteractive # Shebang of mdadm.shutdown
+    udev
+  ];
 
   nativeBuildInputs = [
     groff

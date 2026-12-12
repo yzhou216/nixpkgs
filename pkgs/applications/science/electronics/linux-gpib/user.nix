@@ -8,6 +8,7 @@
   flex,
   automake,
   udevCheckHook,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation (
@@ -17,6 +18,8 @@ stdenv.mkDerivation (
   }
   // {
 
+    strictDeps = true;
+
     nativeBuildInputs = [
       autoconf
       libtool
@@ -24,6 +27,10 @@ stdenv.mkDerivation (
       flex
       automake
       udevCheckHook
+    ];
+
+    buildInputs = [
+      bashNonInteractive # Shebangs of the udev helper scripts
     ];
 
     configureFlags = [

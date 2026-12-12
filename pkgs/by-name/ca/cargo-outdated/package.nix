@@ -29,6 +29,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     openssl
     sqlite
   ];
+  __structuredAttrs = true;
 
   meta = {
     description = "Cargo subcommand for displaying when Rust dependencies are out of date";

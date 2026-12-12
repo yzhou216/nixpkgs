@@ -2,6 +2,7 @@
   stdenv,
   lib,
   fetchzip,
+  bashNonInteractive,
   makeWrapper,
   nodejs,
   writeScript,
@@ -16,7 +17,12 @@ stdenv.mkDerivation {
     hash = "sha256-p+TqmTh+Dyb71zf1eO0llVopn/Fof4r5cNWMj8yIUto=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
+
+  # Shebangs of share/heroku/bin/heroku and scripts in node_modules
+  buildInputs = [ bashNonInteractive ];
 
   dontBuild = true;
 

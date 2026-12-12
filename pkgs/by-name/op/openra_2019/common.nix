@@ -5,6 +5,7 @@
 {
   lib,
   makeSetupHook,
+  bashNonInteractive,
   curl,
   unzip,
   dos2unix,
@@ -75,7 +76,10 @@ in
   '';
 
   packageAttrs = {
-    buildInputs = [ libGL ];
+    buildInputs = [
+      bashNonInteractive # Shebangs of launch scripts
+      libGL
+    ];
 
     # TODO: Test if this is correct.
     nativeBuildInputs = [

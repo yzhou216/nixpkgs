@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   libxcrypt,
 }:
 
@@ -26,7 +27,10 @@ stdenv.mkDerivation (finalAttrs: {
     "-Wno-error=implicit-function-declaration"
   ];
 
+  strictDeps = true;
+
   buildInputs = [
+    bashNonInteractive # Shebang of syslogtocern
     libxcrypt
   ];
 

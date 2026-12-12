@@ -58,6 +58,8 @@ stdenv.mkDerivation {
     gnat
     which
   ];
+  strictDeps = true;
+  __structuredAttrs = true;
 
   # Fix compilation with GNAT 16
   patches = lib.optionals (lib.versionAtLeast gnat.version "16") [

@@ -14,6 +14,8 @@ stdenv.mkDerivation {
     rev = "44c98f12e8a4423501fc6d8cb7903cca11094dc6";
     hash = "sha256-1cQ4QMrXOdtelAbmMEuhWJPFi5XrAoR3IGlFzb8122k=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   installPhase = ''
     runHook preInstall

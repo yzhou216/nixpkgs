@@ -21,6 +21,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-ijyj4SFYQ0wZAFM2ehNnR9+yu5yDTSVW3VBycBT9l+A=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ pkg-config ];
 
   buildInputs = [
@@ -29,6 +31,11 @@ stdenv.mkDerivation (finalAttrs: {
     libuuid
     tzdata
     zlib
+  ];
+
+  configureFlags = [
+    # Host icu-config; the pkg-config fallback asks for a nonexistent icu module and links no ICU
+    "ac_cv_path_ICU_CONFIG=${lib.getExe' (lib.getDev icu) "icu-config"}"
   ];
 
   enableParallelBuilding = true;

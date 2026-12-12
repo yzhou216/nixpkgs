@@ -18,8 +18,11 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-YjLU3Cxb2dMxE5s7AfQ0PD4fucp4mDYaaZIGcwlBoHs=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
+    guile # guile-snarf
   ];
   buildInputs = [
     cairo

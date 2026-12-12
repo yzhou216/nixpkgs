@@ -1,6 +1,7 @@
 {
   stdenv,
   lib,
+  bashNonInteractive,
   fetchFromGitHub,
   protobuf,
   protobufc,
@@ -57,6 +58,7 @@ stdenv.mkDerivation (finalAttrs: {
     perl
   ];
   buildInputs = [
+    bashNonInteractive # Shebang of libexec/criu/scripts/systemd-autofs-restart.sh
     protobuf
     libnl
     libcap

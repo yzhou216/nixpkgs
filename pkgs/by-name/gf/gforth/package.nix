@@ -4,9 +4,11 @@
   fetchFromGitHub,
   buildPackages,
   autoreconfHook,
+  bashNonInteractive,
   gitUpdater,
   texinfo,
   libffi,
+  libtool,
   writableTmpDirAsHomeHook,
 }:
 
@@ -28,6 +30,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   patches = [ ./use-nproc-instead-of-fhs.patch ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     writableTmpDirAsHomeHook
     autoreconfHook
@@ -43,7 +47,10 @@ stdenv.mkDerivation (finalAttrs: {
 
   buildInputs = [
     libffi
-  ];
+    libtool # libltdl
+  ]
+  # Shebangs of gforthmi and vmgen
+  ++ lib.optional (lib.meta.availableOn stdenv.hostPlatform bashNonInteractive) bashNonInteractive;
 
   passthru = { inherit bootForth; };
 

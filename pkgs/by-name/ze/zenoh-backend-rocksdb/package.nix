@@ -30,6 +30,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     bzip2
     zstd
   ];
+  __structuredAttrs = true;
 
   env = {
     ROCKSDB_INCLUDE_DIR = "${rocksdb}/include";

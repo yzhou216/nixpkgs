@@ -14,6 +14,8 @@ anki-utils.buildAnkiAddon (finalAttrs: {
     sparseCheckout = [ "src/reviewer_refocus_card" ];
     hash = "sha256-181hyc4ED+0lBzn1FnrBvNIYIUQF8xEDB3uHK6SkpHw=";
   };
+  __structuredAttrs = true;
+
   sourceRoot = "${finalAttrs.src.name}/src/reviewer_refocus_card";
   passthru.updateScript = nix-update-script {
     extraArgs = [ "--version=branch" ];

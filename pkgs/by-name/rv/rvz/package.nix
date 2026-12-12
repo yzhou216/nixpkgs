@@ -17,6 +17,7 @@ buildGoModule rec {
   };
 
   vendorHash = "sha256-Spmp0ZuvC0IpbfZrXNzJQ18LIuRRfwvuwf3E7S+30GY=";
+  __structuredAttrs = true;
 
   buildInputs = [ zlib ];
 

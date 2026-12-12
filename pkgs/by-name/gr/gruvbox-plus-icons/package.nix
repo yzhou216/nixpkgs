@@ -22,7 +22,12 @@ stdenvNoCC.mkDerivation (finalAttrs: {
 
   patches = [ ./folder-color.patch ];
 
-  nativeBuildInputs = [ gtk3 ];
+  strictDeps = true;
+
+  nativeBuildInputs = [
+    gtk3
+    hicolor-icon-theme # Setup hook symlinks inherited parent icon themes
+  ];
 
   propagatedBuildInputs = [
     kdePackages.breeze-icons

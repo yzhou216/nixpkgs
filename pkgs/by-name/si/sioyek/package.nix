@@ -25,6 +25,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-wfV4Mwpj1WE00UMTE+8OzVTf3IwF5+ReM4NlBbsy5Ec=";
   };
 
+  strictDeps = true;
+
   buildInputs = [
     gumbo
     harfbuzz

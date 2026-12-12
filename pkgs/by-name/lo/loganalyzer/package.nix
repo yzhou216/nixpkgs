@@ -17,6 +17,8 @@ stdenv.mkDerivation rec {
     hash = "sha256-k9hOGI/TmiftwhSHQEh3ZVV8kkMSs1yKejqHelFSQJ4=";
   };
 
+  strictDeps = true;
+
   buildInputs = [
     libsForQt5.qtbase
     libsForQt5.qtsvg

@@ -8,6 +8,7 @@
   mpfr,
   perl,
   python3,
+  bashNonInteractive,
 }:
 stdenv.mkDerivation rec {
   pname = "viennarna";
@@ -26,8 +27,12 @@ stdenv.mkDerivation rec {
     find ./src/dlib-19.24 -type d -exec chmod +w {} \;
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
+    perl # Found by configure on PATH for the Perl bindings
+    python3 # Found by configure on PATH for the Python bindings
   ];
 
   buildInputs = [
@@ -35,6 +40,7 @@ stdenv.mkDerivation rec {
     mpfr
     perl
     python3
+    bashNonInteractive # Shebang of bin/RNAconsensus
   ];
 
   configureFlags = [

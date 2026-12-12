@@ -16,6 +16,7 @@ buildGoModule (finalAttrs: {
   };
 
   vendorHash = "sha256-SUE868jVJywqE0A5yjMWohrMw58OUnxGGxvcR8UzPfE=";
+  __structuredAttrs = true;
 
   meta = {
     homepage = "https://github.com/irccloud/irccat";

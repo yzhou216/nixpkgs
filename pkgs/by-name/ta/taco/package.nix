@@ -54,7 +54,13 @@ stdenv.mkDerivation (finalAttrs: {
   # Remove test cases from cmake build as they violate modern C++ expectations
   patches = [ ./taco.patch ];
 
-  nativeBuildInputs = [ cmake ];
+  strictDeps = true;
+
+  nativeBuildInputs = [
+    cmake
+  ]
+  # Interpreter that the pybind11 CMake code looks for
+  ++ lib.optional enablePython pyEnv;
 
   buildInputs = lib.optional stdenv.hostPlatform.isDarwin llvmPackages.openmp;
 

@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   nawk,
   groff,
   icon-lang,
@@ -31,8 +32,13 @@ stdenv.mkDerivation (finalAttrs: {
     substituteInPlace Makefile --replace '`./gitversion`' '${finalAttrs.src.rev}'
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [ groff ] ++ lib.optionals useIcon [ icon-lang ];
-  buildInputs = [ nawk ];
+  buildInputs = [
+    bashNonInteractive # Shebangs of the scripts and Icon programs
+    nawk
+  ];
 
   preBuild = ''
     mkdir -p "$out/lib/noweb"

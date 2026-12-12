@@ -16,6 +16,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     tag = "v${finalAttrs.version}";
     hash = "sha256-Zph+TwPXyf2r3PpJqWSdR0V9fFt2b2XWVfsAzuY3bP4=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   propagatedUserEnvPkgs = with kdePackages; [ kconfig ];
 

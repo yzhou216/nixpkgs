@@ -7,6 +7,7 @@
   copyDesktopItems,
   _7zz,
   jdk11,
+  bashNonInteractive,
 }:
 
 let
@@ -64,9 +65,15 @@ let
       desktopItems
       ;
 
+    strictDeps = true;
+
     nativeBuildInputs = [
       makeWrapper
       copyDesktopItems
+    ];
+
+    buildInputs = [
+      bashNonInteractive # Shebangs of the bin/ launchers and .install4j scripts
     ];
 
     installPhase = ''

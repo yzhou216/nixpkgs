@@ -39,6 +39,8 @@ let
     }:
     let
       is_extension = gawkextlib != null;
+      # Not rec-bound, because the derivation below defines its own env
+      extraEnv = env;
     in
     stdenv.mkDerivation rec {
       pname = "gawkextlib-${name}";
@@ -71,9 +73,14 @@ let
       propagatedBuildInputs = lib.optional is_extension gawkextlib;
 
       setupHook = if is_extension then ./setup-hook.sh else null;
-      inherit gawk;
 
-      inherit env;
+      strictDeps = true;
+
+      # substituteAll only sees exported variables, which structuredAttrs
+      # limits to env, so gawk must be passed there for @gawk@ in the setup hook
+      env = extraEnv // {
+        inherit gawk;
+      };
 
       inherit doCheck;
       nativeCheckInputs = [ more ];

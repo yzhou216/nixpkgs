@@ -25,6 +25,8 @@ stdenv.mkDerivation rec {
     "dev"
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     wrapQtAppsHook
     cmake

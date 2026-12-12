@@ -21,6 +21,7 @@ stdenv.mkDerivation (finalAttrs: {
     nss
     nspr
   ];
+  strictDeps = true;
 
   meta = {
     description = "Secure PIN handling using NSS crypto";

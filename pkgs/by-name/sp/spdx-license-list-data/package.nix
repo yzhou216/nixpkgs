@@ -27,6 +27,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     tag = "v${finalAttrs.version}";
     hash = "sha256-FbeeEBAg9ih6DkAsXdU6ruZwkC7A2u2zYBvblpl54q0=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   outputs = [ "out" ] ++ _types;
 

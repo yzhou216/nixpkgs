@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   nodejs,
   fetchFromGitHub,
   substitute,
@@ -51,13 +52,14 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-IyOnSB21bOYiPnYUorne8/11zxUItIqMtT88ExCoEmU=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     nodejs
     yarn-berry_4.yarn-berry-offline
     yarn-berry_4.yarnBerryConfigHook
     (python3.withPackages (ps: with ps; [ distutils ]))
     pkg-config
-    libsecret
     rsync
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
@@ -67,7 +69,9 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of installed shell scripts
     nodejs
+    libsecret
   ];
 
   env = {

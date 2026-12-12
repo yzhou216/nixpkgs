@@ -133,6 +133,8 @@ let
 
       env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.hostPlatform.isLinux "-ltbb";
 
+      strictDeps = true;
+
       dontUseCmakeBuildDir = true;
 
       postConfigure =
@@ -143,14 +145,19 @@ let
         # The workaround is to first configure the profiler since it includes all of the
         # dependencies and then short-circuit the patch command for the remaining projects.
         ''
-          cmake -B profiler/build -S profiler $cmakeFlags
+          # $cmakeFlags would expand to its first element under structuredAttrs.
+          local -a flagsArray
+          concatTo flagsArray cmakeFlags
+
+          cmake -B profiler/build -S profiler "''${flagsArray[@]}"
 
           appendToVar cmakeFlags -DPATCH_EXECUTABLE=${coreutils}/bin/true
+          flagsArray+=(-DPATCH_EXECUTABLE=${coreutils}/bin/true)
 
-          cmake -B capture/build -S capture $cmakeFlags
-          cmake -B csvexport/build -S csvexport $cmakeFlags
-          cmake -B import/build -S import $cmakeFlags
-          cmake -B update/build -S update $cmakeFlags
+          cmake -B capture/build -S capture "''${flagsArray[@]}"
+          cmake -B csvexport/build -S csvexport "''${flagsArray[@]}"
+          cmake -B import/build -S import "''${flagsArray[@]}"
+          cmake -B update/build -S update "''${flagsArray[@]}"
         '';
 
       postBuild = ''

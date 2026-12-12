@@ -23,7 +23,10 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     openssl
     qt6.qtbase
+    qt6.qttools # Qt6Help
   ];
+
+  strictDeps = true;
 
   nativeBuildInputs = [
     cmake

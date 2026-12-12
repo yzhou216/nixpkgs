@@ -37,7 +37,6 @@ stdenv.mkDerivation (finalAttrs: {
 
   buildInputs = [
     nghttp2
-    git
     readline
     icu
     zlib
@@ -47,9 +46,12 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeCheckInputs = [ gbenchmark ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     cmake
+    git
   ];
 
   preAutoreconf = ''

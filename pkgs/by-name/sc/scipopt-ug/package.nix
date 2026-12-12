@@ -24,8 +24,11 @@ stdenv.mkDerivation rec {
 
   sourceRoot = "${src.name}/ug";
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
+    mpi # mpicc and mpicxx for FindMPI
   ];
 
   buildInputs = [

@@ -72,12 +72,12 @@ stdenv.mkDerivation {
     ln -s ${desktopItem}/share/applications/* $out/share/applications
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     makeWrapper
     unzip
-  ];
-  buildInputs = [
-    perl
+    perl # Shebangs of the ant scripts, patched from PATH
     libicns
     imagemagick
   ];

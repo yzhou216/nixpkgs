@@ -38,6 +38,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
     aws-lc
     zstd
   ];
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     pkg-config
     protobuf

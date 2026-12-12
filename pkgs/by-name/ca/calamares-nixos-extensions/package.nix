@@ -9,6 +9,8 @@ stdenv.mkDerivation (finalAttrs: {
   version = "0.3.23";
 
   src = ./src;
+  strictDeps = true;
+  __structuredAttrs = true;
 
   installPhase = ''
     runHook preInstall

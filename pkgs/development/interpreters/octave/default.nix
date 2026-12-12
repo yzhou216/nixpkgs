@@ -148,6 +148,7 @@ stdenv.mkDerivation (finalAttrs: {
     qt6Packages.qtsvg
     qt6Packages.qt5compat
     qt6Packages.qscintilla
+    qt6Packages.qttools # Qt6Help
   ]
   ++ lib.optionals enableJava [
     jdk
@@ -163,6 +164,7 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     fast-float
   ];
+  strictDeps = true;
   nativeBuildInputs = [
     perl
     pkg-config
@@ -178,6 +180,9 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeCheckInputs = [
     writableTmpDirAsHomeHook
+    # Run by the test suite
+    ghostscript
+    gnuplot
   ];
 
   # When built with Qt support, Qt's platform integration probes Wayland at
@@ -225,6 +230,12 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.enableFeature use64BitIdx "64")
     (lib.enableFeature enableReadline "readline")
     (lib.withFeatureAs enableQt "qt" (lib.versions.major qt6Packages.qtbase.version))
+    # fltk-config of the host fltk, not found in PATH
+    "FLTK_CONFIG=${lib.getExe' (lib.getDev fltk) "fltk-config"}"
+  ]
+  ++ lib.optionals enableQt [
+    # moc, uic and rcc, otherwise found through qtpaths6 in PATH
+    "QT_HOST_LIBEXECS=${qt6Packages.qtbase}/libexec"
   ]
   # Ideally octave would have realized by itself that x is irrelevant for
   # darwin, but from some reason without this flag the build fails with a

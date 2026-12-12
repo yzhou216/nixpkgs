@@ -25,6 +25,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = lib.optionals enableOpenMP [ llvmPackages.openmp ];
+  strictDeps = true;
 
   cmakeFlags = [ "-DOPENMP=${if enableOpenMP then "ON" else "OFF"}" ];
 

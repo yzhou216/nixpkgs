@@ -375,6 +375,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    python3 # Shebang of bin/swift-api-checker.py
     libedit
     libffi
     libllvm

@@ -27,6 +27,7 @@ buildGoModule (finalAttrs: {
   proxyVendor = true;
 
   vendorHash = "sha256-AsUTv183deQQGABLeff6DH9P8jFFlU9BHO5PcNCZloY=";
+  __structuredAttrs = true;
 
   subPackages = [ "." ];
 

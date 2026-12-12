@@ -31,6 +31,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   buildInputs = [
     openssl
   ];
+  __structuredAttrs = true;
 
   passthru.updateScript = nix-update-script { };
 

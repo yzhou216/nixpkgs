@@ -4,6 +4,7 @@
   fetchurl,
   tk,
   makeWrapper,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation rec {
@@ -24,6 +25,11 @@ stdenv.mkDerivation rec {
   '';
 
   nativeBuildInputs = [ makeWrapper ];
+  buildInputs = [
+    bashNonInteractive # Shebangs of DAWN_GUI, dawninetd and dawnunixd
+  ];
+
+  strictDeps = true;
 
   dontConfigure = true;
 

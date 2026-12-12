@@ -42,6 +42,7 @@ stdenv.mkDerivation (finalAttrs: {
   propagatedBuildInputs = [ uucp ];
 
   strictDeps = true;
+  __structuredAttrs = true;
 
   buildPhase = ''
     runHook preBuild

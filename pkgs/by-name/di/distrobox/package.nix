@@ -2,6 +2,7 @@
   stdenvNoCC,
   lib,
   fetchFromGitHub,
+  bashNonInteractive,
   makeWrapper,
   wget,
   gnugrep,
@@ -23,7 +24,12 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   dontConfigure = true;
   dontBuild = true;
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
+
+  # Shebangs of the distrobox scripts
+  buildInputs = [ bashNonInteractive ];
 
   patches = [
     # https://github.com/89luca89/distrobox/issues/408

@@ -17,6 +17,7 @@
   zlib,
   ctestCheckHook,
   tzdata,
+  bashNonInteractive,
   # Databases
   withMysql ? true,
   withPostgresql ? false,
@@ -86,6 +87,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of icinga2, safe-reload and the mail scripts
     boost
     libedit
     openssl
@@ -93,6 +95,8 @@ stdenv.mkDerivation (finalAttrs: {
   ]
   ++ lib.optional withOtel protobuf
   ++ lib.optional withPostgresql libpq;
+
+  strictDeps = true;
 
   nativeBuildInputs = [
     cmake

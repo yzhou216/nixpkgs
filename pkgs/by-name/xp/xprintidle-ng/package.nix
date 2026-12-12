@@ -64,6 +64,7 @@ stdenv.mkDerivation (finalAttrs: {
     libxscrnsaver
     libxext
   ];
+  strictDeps = true;
 
   meta = {
     inherit (finalAttrs) version;

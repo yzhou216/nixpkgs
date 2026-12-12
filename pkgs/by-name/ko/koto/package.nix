@@ -27,6 +27,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   nativeBuildInputs = [
     yq # for `tomlq`
   ];
+  __structuredAttrs = true;
 
   cargoBuildFlags = [ "--package=koto_cli" ];
 

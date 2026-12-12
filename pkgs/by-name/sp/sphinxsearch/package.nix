@@ -28,8 +28,15 @@ stdenv.mkDerivation (finalAttrs: {
     "--without-mysql"
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
+  ]
+  ++ lib.optionals enableMysql [
+    # Configure runs mysql_config from PATH.  A --with-mysql=DIR flag would
+    # end up in the CONFIGURE_FLAGS string embedded in the binaries.
+    libmysqlclient
   ];
 
   buildInputs =

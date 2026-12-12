@@ -26,6 +26,7 @@ buildGo127Module (finalAttrs: {
   env.CGO_ENABLED = 0;
 
   nativeBuildInputs = [ installShellFiles ];
+  strictDeps = true;
 
   ldflags = [
     "-s"

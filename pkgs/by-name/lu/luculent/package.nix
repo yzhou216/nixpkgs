@@ -12,6 +12,8 @@ stdenvNoCC.mkDerivation {
     url = "http://www.eastfarthing.com/luculent/luculent.tar.xz";
     hash = "sha256-6NxLnTBnvHmTUTFa2wW0AuKPEbCqzaWQyiFVnF0sBqU=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   installPhase = ''
     runHook preInstall

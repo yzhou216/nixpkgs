@@ -22,6 +22,7 @@ buildGoModule (finalAttrs: {
   '';
 
   vendorHash = "sha256-2seQCVALU35l+aAsfag0W19FWlSTlEsSmxTmKKi3A+0=";
+  __structuredAttrs = true;
 
   meta = {
     description = "Open-Source Phishing Toolkit";

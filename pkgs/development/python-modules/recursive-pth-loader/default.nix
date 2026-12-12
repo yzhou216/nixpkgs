@@ -11,6 +11,8 @@ stdenv.mkDerivation {
   dontUnpack = true;
 
   buildInputs = [ python ];
+  strictDeps = true;
+  __structuredAttrs = true;
 
   patchPhase = "cat ${./sitecustomize.py} > sitecustomize.py";
 

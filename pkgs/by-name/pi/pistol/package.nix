@@ -27,6 +27,8 @@ buildGoModule (finalAttrs: {
   buildInputs = [
     file
   ];
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     installShellFiles
     asciidoctor

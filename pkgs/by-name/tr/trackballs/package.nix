@@ -25,7 +25,13 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-Zy4o/khWAdy27P6WIU7gouNTYXLgN5ursSoSDDboXAk=";
   };
 
-  nativeBuildInputs = [ cmake ];
+  strictDeps = true;
+
+  nativeBuildInputs = [
+    cmake
+    gettext # msgfmt
+    guile # guile-snarf
+  ];
   buildInputs = [
     zlib
     SDL2

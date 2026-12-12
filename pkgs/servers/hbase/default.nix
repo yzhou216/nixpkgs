@@ -3,6 +3,7 @@
   stdenv,
   fetchurl,
   makeWrapper,
+  bashNonInteractive,
   jdk11_headless,
   nixosTests,
 }:
@@ -24,7 +25,11 @@ let
         inherit hash;
       };
 
+      strictDeps = true;
       nativeBuildInputs = [ makeWrapper ];
+      buildInputs = [
+        bashNonInteractive # Shebangs of the bin scripts
+      ];
       installPhase = ''
         mkdir -p $out
         cp -R * $out

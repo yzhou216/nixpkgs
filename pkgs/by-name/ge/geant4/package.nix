@@ -3,6 +3,7 @@
   stdenv,
   fetchurl,
   callPackage,
+  bashNonInteractive,
   boost,
   clhep,
   cmake,
@@ -79,6 +80,8 @@ stdenv.mkDerivation (finalAttrs: {
     "-DINVENTOR_LIBRARY_RELEASE=${coin3d}/lib/libCoin.so"
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [ cmake ];
 
   propagatedNativeBuildInputs = lib.optionals enableQt [ qt6.wrapQtAppsHook ];
@@ -99,6 +102,9 @@ stdenv.mkDerivation (finalAttrs: {
     ++ lib.optionals enablePython [
       boost_python
       python3
+    ]
+    ++ [
+      bashNonInteractive # Shebangs of geant4.sh, geant4-config and geant4make.sh
     ];
 
   propagatedBuildInputs = [

@@ -46,6 +46,7 @@
   nspr,
   dbus,
   expat,
+  bashNonInteractive,
 }:
 let
   deps = [
@@ -100,6 +101,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha512-fNW5YVf7QJG0RjDyH8yhqOAiA8y5Q2qrK6qvFL+DqQOU1IGKRNbqm8b6+gJX4FkSjvF/XKpx+Yt4bmJbWdNwVQ==";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     squashfs-tools
     makeWrapper
@@ -108,7 +111,9 @@ stdenv.mkDerivation (finalAttrs: {
     imagemagick
   ];
 
-  buildInputs = deps;
+  buildInputs = deps ++ [
+    bashNonInteractive # Shebangs of command.sh and the desktop-*.sh scripts
+  ];
 
   unpackPhase = ''
     runHook preUnpack

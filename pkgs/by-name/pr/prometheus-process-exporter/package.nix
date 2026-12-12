@@ -17,6 +17,7 @@ buildGoModule rec {
   };
 
   vendorHash = "sha256-3uhwP8WgZ+zmP6Ex1xcQIj/qGoAot/YC3Vu+leMqEQ4=";
+  __structuredAttrs = true;
 
   postPatch = ''
     substituteInPlace proc/read_test.go --replace /bin/cat cat

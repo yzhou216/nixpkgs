@@ -18,6 +18,7 @@ buildGo127Module (finalAttrs: {
   };
 
   vendorHash = "sha256-tmNpGNjMY5PtJO/DU+eoZy2Miqu2VzBTiHKThVCDVZs=";
+  __structuredAttrs = true;
 
   subPackages = [
     "cmd/nebula"

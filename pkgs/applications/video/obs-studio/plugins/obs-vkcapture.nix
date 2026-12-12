@@ -16,6 +16,7 @@
   vulkan-headers,
   vulkan-loader,
   libGL,
+  bashNonInteractive,
   pkgsi686Linux,
 }:
 let
@@ -39,6 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
     "-DBUILD_PLUGIN=OFF"
   ];
 
+  strictDeps = true;
   nativeBuildInputs = [
     cmake
     ninja
@@ -46,6 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
     wayland-scanner
   ];
   buildInputs = [
+    bashNonInteractive # Shebangs of obs-gamecapture, obs-glcapture and obs-vkcapture
     libGL
     libffi
     libx11
@@ -55,6 +58,7 @@ stdenv.mkDerivation (finalAttrs: {
     vulkan-headers
     vulkan-loader
     wayland
+    wayland-scanner # wayland-scanner.pc for pkg_get_variable
   ]
   ++ lib.optionals (!stdenv.hostPlatform.isi686) [
     obs-studio

@@ -62,9 +62,10 @@ stdenv.mkDerivation (finalAttrs: {
     sed -i "23d" src/hidapi/configure.ac
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
-    curl
     git
     makeWrapper
     pkg-config
@@ -74,6 +75,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    curl
     libevent
     libtool
     udev

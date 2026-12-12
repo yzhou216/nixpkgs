@@ -20,6 +20,8 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-raZ+u8CnX33CsOSI20utegwPVVk8bcZqDNJ/5UcMP9w=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     wrapQtAppsHook
   ];

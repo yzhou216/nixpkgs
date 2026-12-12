@@ -33,6 +33,8 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail '$(VULKAN_SDK)/lib/libvulkan.dylib' '${lib.getLib vulkan-loader}/lib/libvulkan.dylib'
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     qt6.qmake
     qt6.wrapQtAppsHook
@@ -42,6 +44,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    qt6.qtbase
     vulkan-loader
   ]
   ++ lib.optionals waylandSupport [

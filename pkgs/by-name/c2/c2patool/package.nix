@@ -30,6 +30,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
 
   buildInputs = [ openssl ];
+  __structuredAttrs = true;
 
   # could not compile `c2pa` (lib test) due to 102 previous errors
   doCheck = false;

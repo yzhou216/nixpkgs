@@ -12,6 +12,8 @@ stdenv.mkDerivation {
     url = "https://dl.xpdfreader.com/old/xpdf-3.02.tar.gz";
     sha256 = "000zq4ddbwyxiki4vdwpmxbnw5n9hsg9hvwra2p33hslyib7sfmk";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   patches = [
     (fetchurl {

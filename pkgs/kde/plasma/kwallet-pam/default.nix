@@ -1,4 +1,5 @@
 {
+  bashNonInteractive,
   lib,
   mkKdeDerivation,
   pkg-config,
@@ -15,6 +16,7 @@ mkKdeDerivation {
 
   extraNativeBuildInputs = [ pkg-config ];
   extraBuildInputs = [
+    bashNonInteractive # Shebang of libexec/pam_kwallet_init
     pam
     libgcrypt
   ];

@@ -23,6 +23,7 @@ buildGoModule (finalAttrs: {
   subPackages = [ "projects/gloo/cli/cmd" ];
 
   nativeBuildInputs = [ installShellFiles ];
+  __structuredAttrs = true;
 
   ldflags = [
     "-s"

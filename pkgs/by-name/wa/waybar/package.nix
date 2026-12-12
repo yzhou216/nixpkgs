@@ -108,6 +108,13 @@ stdenv.mkDerivation (finalAttrs: {
     popd
   '';
 
+  strictDeps = true;
+
+  depsBuildBuild = [
+    # To find native scdoc
+    pkg-config
+  ];
+
   nativeBuildInputs = [
     meson
     ninja
@@ -159,7 +166,7 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optional (cavaSupport || pipewireSupport) pipewire
   ++ lib.optional (!stdenv.hostPlatform.isLinux) libinotify-kqueue;
 
-  nativeCheckInputs = [ catch2_3 ];
+  checkInputs = [ catch2_3 ];
   doCheck = runTests;
 
   mesonFlags =

@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchurl,
   fetchpatch2,
   gettext,
@@ -36,7 +37,10 @@ stdenv.mkDerivation (finalAttrs: {
        __private_extern__  '__attribute__ ((visibility ("hidden")))'
   '';
 
-  buildInputs = [ gettext ];
+  buildInputs = [
+    bashNonInteractive # Shebang of bin/over
+    gettext
+  ];
 
   doCheck = true;
 

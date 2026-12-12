@@ -17,6 +17,7 @@ buildGoModule (finalAttrs: {
   };
 
   vendorHash = "sha256-xH1y6IaEz2Np0d27Yu92h9Y/IsUroVwLky/wWf0QKvY=";
+  __structuredAttrs = true;
 
   ldflags = [
     "-X github.com/tus/tusd/v2/cmd/tusd/cli.VersionName=v${finalAttrs.version}"

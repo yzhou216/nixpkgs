@@ -1,4 +1,5 @@
 {
+  bashNonInteractive,
   coreutils,
   fetchurl,
   gnugrep,
@@ -17,7 +18,12 @@ stdenvNoCC.mkDerivation rec {
     sha256 = "I/Gm7vHUr29NClYWQ1kwu8HrNZpdLXfE/nutTNoqcdU=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
+
+  # Shebangs of the wrapped zstxtns-merge and zstxtns-unmerge
+  buildInputs = [ bashNonInteractive ];
 
   installPhase = ''
     runHook preInstall

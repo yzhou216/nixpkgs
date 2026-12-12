@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   libcdio-paranoia,
   cddiscid,
   wget,
@@ -43,9 +44,12 @@ stdenv.mkDerivation (finalAttrs: {
     runHook postConfigure
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
 
   buildInputs = with perlPackages; [
+    bashNonInteractive # Shebangs of abcde and cddb-tool
     perl
     MusicBrainz
     MusicBrainzDiscID

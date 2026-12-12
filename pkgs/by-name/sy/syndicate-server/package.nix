@@ -24,6 +24,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     versionCheckHook
   ];
   buildInputs = [ openssl ];
+  __structuredAttrs = true;
 
   env.RUSTC_BOOTSTRAP = 1;
 

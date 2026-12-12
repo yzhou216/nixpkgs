@@ -12,6 +12,8 @@ stdenvNoCC.mkDerivation {
     stripRoot = false;
     hash = "sha256-9s11lZSS4pYJZwl8Uk7qtdwfZ2bkoZkSIf1MkQlv7H4=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   stripRoot = false;
 

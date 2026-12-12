@@ -8,6 +8,7 @@
   curl,
   fetchFromGitHub,
   makeWrapper,
+  bashNonInteractive,
   maim ? null,
   xclip ? null,
   capture ? null,
@@ -28,7 +29,12 @@ stdenv.mkDerivation rec {
     sha256 = "0w6a789zffvz4ixsb92q45n5s4xyx7s2l2f07972i3dajaaai8z7";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
+
+  # Shebang of pb
+  buildInputs = [ bashNonInteractive ];
 
   liveDeps = [
     jq

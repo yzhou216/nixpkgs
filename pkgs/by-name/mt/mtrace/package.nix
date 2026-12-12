@@ -1,4 +1,8 @@
-{ glibc, perl }:
+{
+  glibc,
+  perl,
+  bashNonInteractive,
+}:
 
 # Small wrapper which only exposes `mtrace(3)` from `glibc`. This can't be placed
 # into `glibc` itself because it depends on Perl which would mean that the final
@@ -28,7 +32,10 @@ glibc.overrideAttrs (oldAttrs: {
   # Perl checked during configure
   nativeBuildInputs = oldAttrs.nativeBuildInputs ++ [ perl ];
   # Perl shebang used for `mtrace`.
-  buildInputs = oldAttrs.buildInputs ++ [ perl ];
+  buildInputs = oldAttrs.buildInputs ++ [
+    perl
+    bashNonInteractive # /bin/sh shebang of bin/mtrace
+  ];
 
   # Reset a few things declared by `pkgs.glibc`.
   outputs = [ "out" ];

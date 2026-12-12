@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchFromGitHub,
   glfw,
   freetype,
@@ -76,6 +77,8 @@ stdenv.mkDerivation {
   ]
   ++ lib.optional stdenv.hostPlatform.isUnix upx;
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     makeWrapper
     pkg-config
@@ -84,6 +87,8 @@ stdenv.mkDerivation {
   buildInputs = [
     binaryen
   ]
+  # Shebangs of bundled shell scripts
+  ++ lib.optional (lib.meta.availableOn stdenv.hostPlatform bashNonInteractive) bashNonInteractive
   ++ lib.optionals stdenv.hostPlatform.isLinux [
     libx11
     libxau

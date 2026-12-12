@@ -39,6 +39,7 @@ maven.buildMavenPackage rec {
     makeShellWrapper
     installShellFiles
   ];
+  strictDeps = true;
 
   # Based on the build_linux.sh script and jpackage configuration
   installPhase = ''

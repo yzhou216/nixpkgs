@@ -7,6 +7,7 @@
   pkg-config,
   SDL2,
   alsa-lib,
+  bashNonInteractive,
   bullet,
   check,
   curl,
@@ -46,6 +47,7 @@
   openjpeg,
   openssl,
   poppler,
+  python3,
   systemd,
   udev,
   util-linux,
@@ -99,6 +101,8 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optional (stdenv.buildPlatform != stdenv.hostPlatform) buildPackages.enlightenment.efl;
 
   buildInputs = [
+    bashNonInteractive # Shebangs of bin/diffeet, bin/edje_recc, bin/eo_debug and bin/vieet
+    python3 # Shebangs of bin/exactness_play and bin/exactness_record
     fontconfig
     freetype
     giflib

@@ -28,14 +28,18 @@ stdenv.mkDerivation {
     ./0001-Remove-cm_print_error-declaration.patch
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
-    cmocka
     meson
     ninja
     pkg-config
   ];
 
-  buildInputs = lib.optionals (!stdenv.hostPlatform.isDarwin) [
+  buildInputs = [
+    cmocka # Tests are always built
+  ]
+  ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
     gtk3
   ];
 

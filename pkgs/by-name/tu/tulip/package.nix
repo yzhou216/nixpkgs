@@ -27,8 +27,11 @@ stdenv.mkDerivation rec {
     hash = "sha256-7z21WkPi1v2AGishDmXZPAedMjgXPRnpUiHTzEnc5LY=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
+    python3 # CMake needs the interpreter
     qt5.wrapQtAppsHook
   ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [ autoPatchelfHook ];
@@ -66,6 +69,11 @@ stdenv.mkDerivation rec {
 
   # FIXME: "make check" needs Docbook's DTD 4.4, among other things.
   doCheck = false;
+
+  # tulip-config runs on the build platform
+  postFixup = ''
+    patchShebangs --build $out/bin/tulip-config
+  '';
 
   meta = {
     description = "Visualization framework for the analysis and visualization of relational data";

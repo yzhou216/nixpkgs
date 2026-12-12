@@ -58,8 +58,12 @@ stdenv.mkDerivation (finalAttrs: {
     "man"
   ];
 
+  strictDeps = true;
   buildInputs = [ perl' ];
-  nativeBuildInputs = [ autoreconfHook ];
+  nativeBuildInputs = [
+    autoreconfHook
+    perl' # Runs in configure and install
+  ];
 
   postPatch = ''
     sed -i 's/^SUBDIRS =.*$/SUBDIRS = lib/' Makefile.am

@@ -2,6 +2,7 @@
   fetchurl,
   lib,
   stdenv,
+  bashNonInteractive,
   writeText,
   openjdk21,
   openjfx21,
@@ -24,8 +25,13 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-5zwE/snEYApm23wjTnTWfgiEM0ymSNHPcIzKoY6ZK3c=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
-  buildInputs = [ jdk ];
+  buildInputs = [
+    bashNonInteractive # Shebangs of the bin/*.sh scripts
+    jdk
+  ];
 
   installPhase = ''
     runHook preInstall

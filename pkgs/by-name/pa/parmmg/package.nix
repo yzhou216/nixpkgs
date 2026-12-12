@@ -44,9 +44,12 @@ stdenv.mkDerivation (finalAttrs: {
     patchShebangs --build scripts
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     gfortran
+    mpi # mpicc for FindMPI
     perl
   ];
 

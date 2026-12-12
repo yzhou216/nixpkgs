@@ -51,6 +51,7 @@ buildGo127Module (finalAttrs: {
   });
 
   vendorHash = "sha256-AJkTk34kYa2I24F+naj9GX8b2YYhqTuK6i9MvDUoBU0=";
+  __structuredAttrs = true;
 
   ldflags = [
     "-X github.com/usememos/memos/internal/version.Version=${finalAttrs.version}"

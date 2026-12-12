@@ -1,4 +1,5 @@
 {
+  bashNonInteractive,
   bzip2,
   coreutils,
   cpio,
@@ -20,6 +21,11 @@ stdenv.mkDerivation (finalAttrs: {
     url = "https://dev.gentoo.org/~vapier/dist/rpm2targz-${finalAttrs.version}.tar.xz";
     hash = "sha256-rcV+o9V2wWKznqSW2rA8xgnpQ02kpK4te6mYvLRC5vQ=";
   };
+
+  strictDeps = true;
+
+  # Shebang of bin/rpm2targz
+  buildInputs = [ bashNonInteractive ];
 
   postPatch =
     let

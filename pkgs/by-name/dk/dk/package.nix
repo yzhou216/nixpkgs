@@ -6,6 +6,7 @@
   libxcb-keysyms,
   libxcb-wm,
   libxcb-cursor,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -19,11 +20,14 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-VkNF3F/NRQadBkbnbVmMZliIXRxFU0qqxOeQDX4UrJg=";
   };
 
+  strictDeps = true;
+
   buildInputs = [
     libxcb-util
     libxcb-keysyms
     libxcb-wm
     libxcb-cursor
+    bashNonInteractive # Shebang of share/doc/dk/dkrc
   ];
 
   postPatch = ''

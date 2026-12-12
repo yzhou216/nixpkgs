@@ -2,6 +2,7 @@
   lib,
   stdenvNoCC,
   fetchurl,
+  bashNonInteractive,
   jre,
 }:
 
@@ -22,7 +23,13 @@ stdenvNoCC.mkDerivation {
 
   dontUnpack = true;
 
+  strictDeps = true;
+
   nativeBuildInputs = [ jre ];
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of aj, aj5, ajc and ajdoc
+  ];
 
   installPhase = ''
     runHook preInstall

@@ -27,6 +27,8 @@ stdenv.mkDerivation (finalAttrs: {
         'COMMAND bash ''${CMAKE_CURRENT_SOURCE_DIR}/tools/bakeKernel.sh'
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     python3

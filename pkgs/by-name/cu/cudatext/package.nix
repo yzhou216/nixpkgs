@@ -71,6 +71,8 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail '/bin/cp' "${coreutils}/bin/cp"
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     lazarus
     fpc

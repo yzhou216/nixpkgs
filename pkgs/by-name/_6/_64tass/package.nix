@@ -12,6 +12,8 @@ stdenv.mkDerivation (finalAttrs: {
     url = "mirror://sourceforge/tass64/64tass-${finalAttrs.version}-src.zip";
     hash = "sha256-73/MoQqqM966xtN4D8F85HZSw/gEpcFQ2JiH3k6vI+4=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   installFlags = [ "prefix=$(out)" ];
 

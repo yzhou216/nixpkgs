@@ -64,6 +64,8 @@ let
         ]
         null;
 
+    strictDeps = true;
+
     propagatedBuildInputs = [
       mathcomp.field
       mathcomp-bigenough

@@ -14,6 +14,8 @@ stdenv.mkDerivation {
     rev = "75600d0b77448e6c410893830df0aec1dbacf8e3";
     sha256 = "04kalwgsr8khqr1j5j13vzwaml268c5dvc9wfcwfs13wp3snqwf2";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   installPhase = ''
     mkdir -p $out/lib/pkgconfig $out/include

@@ -29,8 +29,15 @@ let
           hash = "sha256-iEdlmCHgxRFr0UqUZEyCupMrLZoFrIGvLjSvgUqtfFg=";
         };
 
-      nativeBuildInputs = [ unzip ];
+      strictDeps = true;
+
+      nativeBuildInputs = [
+        unzip
+        tcl # Runs tclsh to generate .tclenv.sh
+      ];
       buildInputs = [ tcl ];
+
+      configureFlags = [ "--with-tcl=${lib.getLib tcl}/lib" ];
 
       makeFlags = [ makeTarget ];
 

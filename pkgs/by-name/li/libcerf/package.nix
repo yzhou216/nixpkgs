@@ -25,6 +25,7 @@ stdenv.mkDerivation (finalAttrs: {
     cmake
     perl
   ];
+  strictDeps = true;
 
   doCheck = true;
 

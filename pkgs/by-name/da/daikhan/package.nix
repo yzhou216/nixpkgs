@@ -35,6 +35,8 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail "dependencies: blueprints," "dependencies: [blueprints, metainfo_file],"
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     meson
     ninja

@@ -38,6 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   nativeBuildInputs = [ tie ];
+  strictDeps = true;
 
   makefile = "Makefile.unix";
 

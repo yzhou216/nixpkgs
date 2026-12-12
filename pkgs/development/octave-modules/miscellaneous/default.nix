@@ -21,9 +21,12 @@ buildOctavePackage rec {
     hash = "sha256-LuqRQefT2Z73113C18YSNvd9OBSr8GFBVVRZw/ucB7k=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     autoreconfHook
+    units # configure looks up GNU Units on PATH
   ];
 
   buildInputs = [

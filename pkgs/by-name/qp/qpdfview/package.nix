@@ -20,6 +20,8 @@ stdenv.mkDerivation rec {
     hash = "sha256-RO/EQKRhy911eps5bxRh7novQ2ToHfVb0CIfkQIZvpk=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     libsForQt5.qmake
     libsForQt5.qttools
@@ -54,6 +56,9 @@ stdenv.mkDerivation rec {
     "ICON_INSTALL_PATH=${placeholder "out"}/share/icons/hicolor/scalable/apps"
     "LAUNCHER_INSTALL_PATH=${placeholder "out"}/share/applications"
     "APPDATA_INSTALL_PATH=${placeholder "out"}/share/appdata"
+    # Otherwise queried from cups-config, which is not in PATH
+    "CUPS_VERSION=${cups.version}"
+    "CUPS_LIBS=-lcups"
   ];
 
   env = {

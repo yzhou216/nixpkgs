@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "redo-c";
@@ -13,6 +14,11 @@ stdenv.mkDerivation (finalAttrs: {
     rev = "v${finalAttrs.version}";
     sha256 = "sha256-oZcaBgESIaD7/SUBE7luh7axucKTEzXPVkQAQs2NCXE=";
   };
+
+  strictDeps = true;
+
+  # Shebangs of bin/redo-sources and bin/redo-targets
+  buildInputs = [ bashNonInteractive ];
 
   postPatch = ''
     cp '${./Makefile}' Makefile

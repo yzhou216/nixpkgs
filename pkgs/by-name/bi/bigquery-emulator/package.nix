@@ -21,6 +21,7 @@ buildGoModule.override
     };
 
     vendorHash = "sha256-xfqXW1LukyCLMIl80FsjjhMfEymFnVY3VKtowmE7I4I=";
+    __structuredAttrs = true;
 
     postPatch = ''
       # main module does not contain package

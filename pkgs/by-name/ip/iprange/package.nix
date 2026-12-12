@@ -18,6 +18,7 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   nativeBuildInputs = [ autoreconfHook ];
+  strictDeps = true;
 
   configureFlags = [ "--disable-man" ];
 

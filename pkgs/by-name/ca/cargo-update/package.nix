@@ -44,6 +44,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     curl
   ];
+  __structuredAttrs = true;
 
   postBuild = ''
     # Man pages contain non-ASCII, so explicitly set encoding to UTF-8.

@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   perl,
 }:
 
@@ -14,7 +15,12 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-Ph+U5ccm9fWc8IZ1bcFOZqP9KB3brHXq1hHUWqV+S9s=";
   };
 
-  buildInputs = [ perl ];
+  strictDeps = true;
+
+  buildInputs = [
+    bashNonInteractive # Shebang of punyinform.sh
+    perl
+  ];
 
   makeFlags = [
     "CC=${stdenv.cc.targetPrefix}cc"

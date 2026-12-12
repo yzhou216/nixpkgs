@@ -28,6 +28,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     libgit2
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [ zlib ];
+  __structuredAttrs = true;
 
   env = {
     LIBGIT2_NO_VENDOR = 1;

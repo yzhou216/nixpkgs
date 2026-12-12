@@ -23,6 +23,8 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-Go9lectXwBVJawKAiJainDCQNDfzMCsuaIMye07yjoc=";
   };
 
+  strictDeps = true;
+
   buildInputs = [
     glib
     libnl
@@ -39,7 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
   mesonFlags = [
     "-Drundir=/run"
     "-Dsystemdsystemunitdir=lib/systemd/system"
-    "--sysconfdir /etc"
+    "--sysconfdir=/etc"
   ];
 
   meta = {

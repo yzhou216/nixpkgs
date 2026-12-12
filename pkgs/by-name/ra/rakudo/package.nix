@@ -5,6 +5,7 @@
   perl,
   stdenv,
   versionCheckHook,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -28,6 +29,11 @@ stdenv.mkDerivation (finalAttrs: {
   patches = [
     ./rakudo-plain-wrapper.patch
   ];
+
+  strictDeps = true;
+
+  # Shebangs of the rakudo-gdb-m, rakudo-lldb-m and rakudo-valgrind-m wrappers
+  buildInputs = [ bashNonInteractive ];
 
   configureScript = "${lib.getExe perl} ./Configure.pl";
   configureFlags = [

@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   ostree,
   rpm,
   which,
@@ -56,6 +57,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-/dgF4jN4Sq7pRFmSMWXmG21y0PlkPPOMf8QhP8CB+yA=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     python3
     pkg-config
@@ -77,6 +80,8 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of rpm-ostreed and 05-rpmostree.install
+    gtk-doc # Looked for with pkg-config
     libcap
     ostree
     rpm

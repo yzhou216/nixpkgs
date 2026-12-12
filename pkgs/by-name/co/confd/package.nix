@@ -16,6 +16,7 @@ buildGoModule {
   };
 
   vendorHash = null;
+  __structuredAttrs = true;
 
   subPackages = [ "." ];
 

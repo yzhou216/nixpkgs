@@ -1,5 +1,6 @@
 {
   lib,
+  bashNonInteractive,
   fetchFromGitHub,
   python3Packages,
   makeWrapper,
@@ -28,6 +29,10 @@ python3Packages.buildPythonApplication rec {
 
   nativeBuildInputs = [
     makeWrapper
+  ];
+
+  buildInputs = [
+    bashNonInteractive # Shebang of src/wireless/airmon-ng, which the wireless attack vector executes
   ];
 
   propagatedBuildInputs = with python3Packages; [

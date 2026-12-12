@@ -16,6 +16,7 @@ buildGoModule (finalAttrs: {
   };
 
   vendorHash = "sha256-7Si2TyH9RKnD5+TvcLSbgZ95ZyEvs7BfadIsnxuEY1U=";
+  __structuredAttrs = true;
 
   postPatch = ''
     rm get_e2e_test.go get_e2e_utils_test.go

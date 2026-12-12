@@ -20,6 +20,7 @@ buildDunePackage {
   };
 
   nativeBuildInputs = [ cppo ];
+  __structuredAttrs = true;
 
   meta = {
     license = lib.licenses.lgpl21Only;

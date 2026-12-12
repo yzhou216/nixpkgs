@@ -1,5 +1,6 @@
 {
   fetchFromGitHub,
+  bashNonInteractive,
   lib,
   stdenvNoCC,
   testers,
@@ -15,6 +16,11 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     rev = finalAttrs.version;
     hash = "sha256-DToyP6TD9up0k2/skMW3el6hNvKD+c8q2zWpk0QZGRA=";
   };
+
+  strictDeps = true;
+
+  # Shebang of bin/mgitstatus
+  buildInputs = [ bashNonInteractive ];
 
   installFlags = [
     "PREFIX=$(out)"

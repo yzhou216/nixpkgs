@@ -19,6 +19,7 @@ materia-theme.overrideAttrs (old: {
   nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [
     dart-sass
   ];
+  strictDeps = true;
 
   passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
 

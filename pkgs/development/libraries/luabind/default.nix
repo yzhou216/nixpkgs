@@ -21,6 +21,7 @@ stdenv.mkDerivation {
   nativeBuildInputs = [ cmake ];
 
   buildInputs = [ boost ];
+  strictDeps = true;
 
   propagatedBuildInputs = [ lua ];
 

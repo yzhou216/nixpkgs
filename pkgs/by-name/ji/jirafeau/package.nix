@@ -4,6 +4,7 @@
   fetchFromGitLab,
   writeText,
   nixosTests,
+  bashNonInteractive,
 }:
 let
   localConfig = writeText "config.local.php" ''
@@ -22,6 +23,12 @@ stdenv.mkDerivation (finalAttrs: {
     rev = finalAttrs.version;
     hash = "sha256-zCmSdlHkYQVQXBeVk8AUPoC0UBxz3hWIdM2tGmnLTrw=";
   };
+
+  strictDeps = true;
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of docker/cleanup.sh, docker/run.sh and the lib/locales scripts
+  ];
 
   installPhase = ''
     mkdir $out

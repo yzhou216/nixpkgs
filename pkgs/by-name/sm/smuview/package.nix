@@ -31,9 +31,12 @@ stdenv.mkDerivation {
     hash = "sha256-WH8X75yk0aMivbBBOyODcM1eBWwa5UO/3nTaKV1LCGs=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
+    python3 # FindPythonLibsNew of the bundled pybind11
     qt5.wrapQtAppsHook
   ]
   ++ lib.optional stdenv.hostPlatform.isDarwin desktopToDarwinBundle;

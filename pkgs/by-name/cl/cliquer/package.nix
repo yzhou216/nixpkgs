@@ -24,6 +24,7 @@ stdenv.mkDerivation (finalAttrs: {
     autoreconfHook
     pkg-config
   ];
+  strictDeps = true;
 
   meta = {
     description = "Routines for clique searching";

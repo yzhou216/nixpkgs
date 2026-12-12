@@ -22,6 +22,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [ netsurf-buildsystem ];
+  strictDeps = true;
 
   makeFlags = [
     "PREFIX=$(out)"

@@ -21,6 +21,7 @@ stdenv.mkDerivation (finalAttrs: {
     openssl
     libpcap
   ];
+  strictDeps = true;
 
   installFlags = [ "PREFIX=$(out)" ];
 

@@ -38,6 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
     curl
     gdk-pixbuf
     libnotify
+    libconfig
   ]
   ++ lib.optionals (!stdenv.hostPlatform.isAarch32) [
     openal
@@ -46,9 +47,9 @@ stdenv.mkDerivation (finalAttrs: {
     freealut
     qrencode
   ];
+  strictDeps = true;
   nativeBuildInputs = [
     pkg-config
-    libconfig
   ];
 
   meta = finalAttrs.src.meta // {

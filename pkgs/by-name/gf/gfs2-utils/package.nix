@@ -3,6 +3,7 @@
   stdenv,
   fetchurl,
   autoreconfHook,
+  bashNonInteractive,
   bison,
   flex,
   pkg-config,
@@ -30,6 +31,8 @@ stdenv.mkDerivation (finalAttrs: {
     "man"
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     bison
@@ -38,13 +41,14 @@ stdenv.mkDerivation (finalAttrs: {
     udevCheckHook
   ];
   buildInputs = [
+    bashNonInteractive # Shebang of gfs2_withdraw_helper
     bzip2
     ncurses
     util-linux
     zlib
   ];
 
-  nativeCheckInputs = [ check ];
+  checkInputs = [ check ];
   doCheck = true;
   doInstallCheck = true;
 

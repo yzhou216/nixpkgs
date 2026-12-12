@@ -27,6 +27,8 @@ buildDunePackage {
   ];
 
   buildInputs = [ js_of_ocaml-ppx ];
+  __structuredAttrs = true;
+
   propagatedBuildInputs = [
     js_of_ocaml
     lwd

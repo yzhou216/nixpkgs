@@ -2,9 +2,11 @@
   stdenv,
   fetchFromGitHub,
   lib,
+  bashNonInteractive,
   bison,
   cairo,
   flex,
+  gawk,
   libx11,
   libxpm,
   pkg-config,
@@ -23,6 +25,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-ye97VJQ+2F2UbFLmGrZ8xSK9xFeF+Yies6fJKurPOD0=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     bison
     flex
@@ -30,7 +34,9 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of utile and generator scripts
     cairo
+    gawk # Shebangs of awk scripts
     libx11
     libxpm
     tcl

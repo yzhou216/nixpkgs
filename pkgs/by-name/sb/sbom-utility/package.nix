@@ -31,6 +31,7 @@ buildGoModule {
   nativeBuildInputs = [
     installShellFiles
   ];
+  __structuredAttrs = true;
 
   nativeInstallCheckInputs = [
     versionCheckHook

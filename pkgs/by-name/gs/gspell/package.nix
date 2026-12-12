@@ -52,6 +52,7 @@ stdenv.mkDerivation rec {
     gtk3
     icu
   ];
+  strictDeps = true;
 
   propagatedBuildInputs = [
     # required for pkg-config

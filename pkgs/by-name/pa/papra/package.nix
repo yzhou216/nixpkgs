@@ -1,4 +1,5 @@
 {
+  bashNonInteractive,
   makeBinaryWrapper,
   nodejs_26,
   nodejs-slim_26,
@@ -49,6 +50,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-iZIZFRjzeLUSKneyGwX++IUDgIZ079JgNo74RcHh/4E=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     makeBinaryWrapper
     nodejs
@@ -60,6 +63,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of scripts in node_modules
     vips
   ];
 

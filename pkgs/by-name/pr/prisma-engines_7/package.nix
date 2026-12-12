@@ -34,6 +34,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     zstd
     sqlite
   ];
+  __structuredAttrs = true;
 
   preBuild = ''
     export OPENSSL_DIR=${lib.getDev openssl}

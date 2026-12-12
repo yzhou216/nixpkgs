@@ -24,6 +24,7 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [
     cmake
   ];
+  strictDeps = true;
 
   propagatedBuildInputs = [
     coin3d

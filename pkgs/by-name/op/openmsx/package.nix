@@ -41,9 +41,13 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
+    libpng # libpng-config
     pkg-config
     python3
+    SDL2 # sdl2-config
   ];
 
   buildInputs = [

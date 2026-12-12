@@ -12,6 +12,8 @@ stdenv.mkDerivation {
     url = "https://web.archive.org/web/20160316212948/http://cis.poly.edu/zdelta/downloads/zdelta-2.1.tar.gz";
     sha256 = "sha256-WiQKWxJkINIwRBcdiuVLMDiupQ8gOsiXOEZvHDa5iFg=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   makeFlags = [ "CC=${stdenv.cc.targetPrefix}cc" ];
 

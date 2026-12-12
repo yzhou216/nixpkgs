@@ -21,6 +21,7 @@ stdenv.mkDerivation (finalAttrs: {
     meson
     ninja
   ];
+  strictDeps = true;
 
   postPatch = "sed -i s#/usr#$out#g meson.build";
 

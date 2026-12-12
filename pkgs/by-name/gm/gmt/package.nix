@@ -15,6 +15,7 @@
   dcw-gmt,
   gshhg-gmt,
   libxml2,
+  bashNonInteractive,
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "gmt";
@@ -26,6 +27,8 @@ stdenv.mkDerivation (finalAttrs: {
     tag = finalAttrs.version;
     hash = "sha256-uGPzMcE0bPJFqH+u9aOz5zhv/UYGnk4oyQ468msfIyE=";
   };
+
+  strictDeps = true;
 
   nativeBuildInputs = [ cmake ];
 
@@ -39,6 +42,7 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   buildInputs = [
+    bashNonInteractive # Shebangs of gmt-config and the other scripts
     curl
     gdal
     netcdf

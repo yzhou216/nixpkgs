@@ -21,6 +21,8 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "1y4laraq37kw8hc8jlzgcw7y37bfd0n71q0sy3d3z6yg7zh2prxi";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     libtool
     perl
@@ -56,6 +58,11 @@ stdenv.mkDerivation (finalAttrs: {
     "--without-libpsl"
     "--without-librtmp"
   ];
+
+  # gnurl-config runs on the build platform
+  postFixup = ''
+    patchShebangs --build $out/bin/gnurl-config
+  '';
 
   meta = {
     description = "Fork of libcurl used by GNUnet";

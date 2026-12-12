@@ -89,6 +89,8 @@ stdenv.mkDerivation {
     }_minimal.tar.bz2";
     hash = selectSystem srcHashes;
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   stripDebugList = [ "Release" ];
 

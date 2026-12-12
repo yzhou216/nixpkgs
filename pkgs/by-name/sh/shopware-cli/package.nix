@@ -23,6 +23,8 @@ buildGo127Module (finalAttrs: {
     installShellFiles
     makeWrapper
   ];
+  strictDeps = true;
+
   nativeCheckInputs = [
     git
     dart-sass

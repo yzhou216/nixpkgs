@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitLab,
+  bashNonInteractive,
   cmake,
   shared-mime-info,
   xz,
@@ -21,13 +22,17 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-1ih0kFS7opA5w1QyB7MQAOYFoSAUPKNM8fRi1G/mq2U=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     kdePackages.extra-cmake-modules
     qt6.wrapQtAppsHook
+    shared-mime-info # update-mime-database
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of struct2osd
     shared-mime-info
     xz
 

@@ -17,12 +17,19 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "025m7ha89q29swkc7s38knnbn8ysl24g2h5s7imfxflm91psj7sg";
   };
 
+  strictDeps = true;
+
   buildInputs = [
     libx11
     libxext
     libxt
     xorgproto
   ];
+
+  # xosd-config runs on the build platform
+  postFixup = ''
+    patchShebangs --build $out/bin/xosd-config
+  '';
 
   meta = {
     description = "Displays text on your screen";

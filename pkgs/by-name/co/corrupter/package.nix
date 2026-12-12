@@ -18,6 +18,7 @@ buildGoModule {
   };
 
   vendorHash = null;
+  __structuredAttrs = true;
 
   # There are no tests available for this package.
   doCheck = false;

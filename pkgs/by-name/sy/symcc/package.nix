@@ -8,6 +8,7 @@
   clang,
   z3,
   makeWrapper,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation {
@@ -45,6 +46,7 @@ stdenv.mkDerivation {
       --set SYMCC_PASS_DIR $out/lib
   '';
 
+  strictDeps = true;
   nativeBuildInputs = [
     cmake
     ninja
@@ -54,6 +56,7 @@ stdenv.mkDerivation {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of symcc and sym++
     llvm
     z3
   ];

@@ -31,6 +31,7 @@ buildDotnetModule rec {
   nugetDeps = ./deps.json;
   executables = "NickvisionMoney.GNOME";
 
+  strictDeps = true;
   nativeBuildInputs = [
     pkg-config
     wrapGAppsHook4

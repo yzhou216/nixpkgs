@@ -23,6 +23,7 @@ stdenv.mkDerivation (finalAttrs: {
     pkg-config
   ];
   buildInputs = [ gtest ];
+  strictDeps = true;
 
   # C++17 required by latest gtest
   env.NIX_CFLAGS_COMPILE = "-std=c++17";

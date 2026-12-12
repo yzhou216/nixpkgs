@@ -40,6 +40,8 @@ stdenv.mkDerivation rec {
         '-plugins ../src -import $out/${qtbase.qtQmlPrefix} -import ${lib.getBin qtdeclarative}/${qtbase.qtQmlPrefix}'
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [ qmake ];
   buildInputs = [
     python3
@@ -47,6 +49,10 @@ stdenv.mkDerivation rec {
     (if withQt6 then qtdeclarative else qtquickcontrols)
     qtsvg
     ncurses
+  ];
+
+  qmakeFlags = [
+    "PYTHON_CONFIG=${lib.getExe' python3 "python3-config"}"
   ];
 
   dontWrapQtApps = true;

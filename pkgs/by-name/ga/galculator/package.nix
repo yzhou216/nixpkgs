@@ -5,6 +5,7 @@
   fetchDebianPatch,
   fetchpatch2,
   flex,
+  glib,
   gtk3,
   intltool,
   pkg-config,
@@ -42,6 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [
     autoreconfHook
     flex
+    glib # AM_GLIB_GNU_GETTEXT macro
     intltool
     pkg-config
   ];
@@ -50,9 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
     gtk3
   ];
 
-  # BUG: when set as true, complains with:
-  # configure.in:76: error: possibly undefined macro: AM_GLIB_GNU_GETTEXT
-  strictDeps = false;
+  strictDeps = true;
 
   meta = {
     homepage = "https://galculator.sourceforge.net/";

@@ -63,6 +63,7 @@ buildGoModule rec {
   nativeBuildInputs = [
     go-rice
   ];
+  __structuredAttrs = true;
 
   preBuild = ''
     (cd source && rice embed-go)

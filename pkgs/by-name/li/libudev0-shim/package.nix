@@ -17,6 +17,7 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   buildInputs = [ udev ];
+  strictDeps = true;
 
   installPhase = ''
     name="$(echo libudev.so.*)"

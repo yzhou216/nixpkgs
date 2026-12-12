@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   autoreconfHook,
   binutils,
   elfutils,
@@ -94,6 +95,8 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    # for the shebang of bin/kismet_server
+    bashNonInteractive
     binutils
     elfutils
     libbtbb

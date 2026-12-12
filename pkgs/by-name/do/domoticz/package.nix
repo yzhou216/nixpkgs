@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   makeWrapper,
   cmake,
   python3,
@@ -44,16 +45,20 @@ stdenv.mkDerivation (finalAttrs: {
     boost
     zlib
     curl
-    git
     libusb-compat-0_1
     cereal
     minizip
-  ];
+  ]
+  # Shebangs of the installed scripts
+  ++ lib.optional (lib.meta.availableOn stdenv.hostPlatform bashNonInteractive) bashNonInteractive;
+
+  strictDeps = true;
 
   nativeBuildInputs = [
     cmake
     pkg-config
     makeWrapper
+    git # Revision lookup in getgit.cmake
   ];
 
   cmakeFlags = [

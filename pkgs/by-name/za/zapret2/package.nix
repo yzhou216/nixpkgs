@@ -2,6 +2,7 @@
   stdenv,
   fetchFromGitHub,
   lib,
+  bashNonInteractive,
   makeWrapper,
   pkg-config,
   curl,
@@ -50,6 +51,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of the wrapped share/zapret2 scripts
     luajit
     zlib
   ]

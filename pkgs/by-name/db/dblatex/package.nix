@@ -78,13 +78,15 @@ stdenv.mkDerivation rec {
     })
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     (python3.withPackages (ps: [ ps.setuptools_80 ]))
+    tex # Dependency checks and texlive.version detection of setup.py
   ];
 
   buildInputs = [
     libxslt
-    tex
   ]
   ++ lib.optionals enableAllFeatures [
     imagemagick

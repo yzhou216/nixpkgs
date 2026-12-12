@@ -43,6 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
     imagemagick
     libgsf
   ];
+  strictDeps = true;
 
   configureFlags = [
     "--disable-static"

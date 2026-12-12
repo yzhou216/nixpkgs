@@ -13,6 +13,8 @@ stdenv.mkDerivation (finalAttrs: {
     rev = "c6a5b588318d43bc8af986bbe48d0a06e92f4280";
     sha256 = "0xg43jlvrk8adfjgbjir15nxwcj0nhz4gxpqx7jdfvhg0kwliq0n";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   meta = {
     description = "Small utility that converts MDF images to ISO format";

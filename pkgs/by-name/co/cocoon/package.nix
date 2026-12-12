@@ -24,6 +24,7 @@ buildGoModule (finalAttrs: {
   ];
 
   vendorHash = "sha256-Dzhr1n8iuEOFTFiQ5sWonyk7rchKZOFclynXQZZctnk=";
+  __structuredAttrs = true;
 
   passthru = {
     tests = lib.optionalAttrs stdenvNoCC.hostPlatform.isLinux { inherit (nixosTests) cocoon; };

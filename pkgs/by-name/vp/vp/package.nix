@@ -38,6 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   strictDeps = true;
+  __structuredAttrs = true;
 
   # gcc15 build failure
   env.NIX_CFLAGS_COMPILE = toString [ "-std=gnu17" ];

@@ -1,6 +1,7 @@
 {
   stdenv,
   fetchzip,
+  bashNonInteractive,
   openjdk17,
   lib,
   makeWrapper,
@@ -11,8 +12,13 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "dita-ot";
   version = "4.4.2";
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
-  buildInputs = [ openjdk17 ];
+  buildInputs = [
+    bashNonInteractive # Shebangs of dita, ant and startcmd.sh
+    openjdk17
+  ];
 
   src = fetchzip {
     url = "https://github.com/dita-ot/dita-ot/releases/download/${finalAttrs.version}/dita-ot-${finalAttrs.version}.zip";

@@ -9,6 +9,8 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "hashcash";
   version = "1.22";
 
+  strictDeps = true;
+
   buildInputs = [ openssl ];
 
   src = fetchurl {
@@ -24,7 +26,7 @@ stdenv.mkDerivation (finalAttrs: {
   installFlags = [
     "INSTALL_PATH=${placeholder "out"}/bin"
     "MAN_INSTALL_PATH=${placeholder "out"}/share/man/man1"
-    "DOC_INSTALL_PATH=${placeholder "out"}/share/doc/hashcash-$(version)"
+    "DOC_INSTALL_PATH=${placeholder "out"}/share/doc/hashcash-${finalAttrs.version}"
   ];
 
   meta = {

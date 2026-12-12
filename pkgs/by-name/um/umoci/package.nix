@@ -31,6 +31,7 @@ buildGoModule (finalAttrs: {
     go-md2man
     installShellFiles
   ];
+  __structuredAttrs = true;
 
   postInstall = ''
     make docs SHELL="$SHELL"

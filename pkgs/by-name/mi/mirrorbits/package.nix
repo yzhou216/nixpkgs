@@ -31,6 +31,7 @@ buildGoModule (finalAttrs: {
     zlib
     geoip
   ];
+  __structuredAttrs = true;
 
   subPackages = [ "." ];
 

@@ -97,9 +97,12 @@ effectiveStdenv.mkDerivation (finalAttrs: {
     "man"
   ];
 
+  strictDeps = true;
   nativeBuildInputs = [
     cmake
   ]
+  # mpicc and mpicxx for FindMPI
+  ++ lib.optionals enableMpi [ mpi ]
   ++ lib.optionals enablePlumed [ plumed ]
   ++ lib.optionals enableCuda [ cudaPackages.cuda_nvcc ];
 

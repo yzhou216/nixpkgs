@@ -64,6 +64,7 @@ stdenv.mkDerivation (finalAttrs: {
     SDL2_ttf
     zlib
   ];
+  strictDeps = true;
 
   enableParallelBuilding = true;
 

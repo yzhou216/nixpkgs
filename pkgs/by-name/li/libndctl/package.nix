@@ -57,6 +57,7 @@ stdenv.mkDerivation (finalAttrs: {
     libtracefs
     libtraceevent
   ];
+  strictDeps = true;
 
   mesonFlags = [
     (lib.mesonOption "rootprefix" "${placeholder "out"}")

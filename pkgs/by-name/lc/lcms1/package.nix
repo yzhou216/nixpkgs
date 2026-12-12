@@ -12,6 +12,8 @@ stdenv.mkDerivation (finalAttrs: {
     url = "mirror://sourceforge/lcms/lcms-${finalAttrs.version}.tar.gz";
     sha256 = "1abkf8iphwyfs3z305z3qczm3z1i9idc1lz4gvfg92jnkz5k5bl0";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   patches = [ ./cve-2013-4276.patch ];
 

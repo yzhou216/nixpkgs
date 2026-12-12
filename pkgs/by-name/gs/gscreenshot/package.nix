@@ -31,10 +31,10 @@ python3Packages.buildPythonApplication (finalAttrs: {
     hash = "sha256-24eo4ihWM/sJXj7Dp3hSp0FEP1uYzvCON2emuMiONSc=";
   };
 
-  # needed for wrapGAppsHook3 to function
-  strictDeps = false;
-
-  nativeBuildInputs = [ wrapGAppsHook3 ];
+  nativeBuildInputs = [
+    gobject-introspection # Setup hook for GI_TYPELIB_PATH
+    wrapGAppsHook3
+  ];
   dependencies = [
     gettext
     gobject-introspection

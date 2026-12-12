@@ -19,6 +19,7 @@ buildGoModule (finalAttrs: {
   };
 
   vendorHash = "sha256-txwNfFrm3/3HJ2vW3fBkmTKWXGDQUta5rWPl6DZjkBA=";
+  __structuredAttrs = true;
 
   # Based on ldflags in upstream's .goreleaser.yaml
   ldflags = [

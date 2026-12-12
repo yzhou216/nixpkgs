@@ -10,6 +10,7 @@
   curl,
   love,
   xdg-utils,
+  bashNonInteractive,
 }:
 let
   lua_cpath =
@@ -30,7 +31,7 @@ buildDotnetModule {
   pname = "olympus-unwrapped";
   inherit version;
 
-  strictDeps = false;
+  strictDeps = true;
 
   src = fetchFromGitHub {
     inherit rev;
@@ -42,6 +43,10 @@ buildDotnetModule {
 
   nativeBuildInputs = [
     libarchive # To create the .love file (zip format).
+  ];
+
+  buildInputs = [
+    bashNonInteractive # Shebang of suppress-output
   ];
 
   nugetDeps = ./deps.json;

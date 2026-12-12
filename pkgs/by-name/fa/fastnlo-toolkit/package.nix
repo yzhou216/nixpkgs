@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchurl,
   boost,
   lhapdf,
@@ -41,6 +42,7 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optional withPython python;
 
   buildInputs = [
+    bashNonInteractive # Shebangs of bin/fnlo-tk-config
     boost
     lhapdf
     yoda

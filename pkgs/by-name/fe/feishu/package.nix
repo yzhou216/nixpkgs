@@ -5,6 +5,7 @@
   at-spi2-core,
   atk,
   autoPatchelfHook,
+  bashNonInteractive,
   cairo,
   cups,
   dbus,
@@ -140,13 +141,17 @@ stdenv.mkDerivation {
     sources.${stdenv.hostPlatform.system}
       or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoPatchelfHook
     makeShellWrapper
     dpkg
+    glib # GSETTINGS_SCHEMAS_PATH of the wrappers
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of bytedance-feishu and vulcan/xdg-*
     gtk3
 
     # for autopatchelf

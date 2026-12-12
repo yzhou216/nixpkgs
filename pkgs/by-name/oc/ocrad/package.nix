@@ -16,12 +16,14 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-ESAMxrC3uhaISnLcy1jvaU96omzSsgQeVVWA8GTS2ek=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     lzip # unpack
+    texinfo # install-info
   ];
 
   buildInputs = [
-    texinfo
     libpng
   ];
 

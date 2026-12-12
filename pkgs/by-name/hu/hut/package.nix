@@ -18,6 +18,7 @@ buildGoModule (finalAttrs: {
   };
 
   vendorHash = "sha256-zb1+7D6+9kKsFUNtvtO+sXMNNRPHSs6tpWTjtnSsjhI=";
+  __structuredAttrs = true;
 
   nativeInstallCheckInputs = [
     versionCheckHook

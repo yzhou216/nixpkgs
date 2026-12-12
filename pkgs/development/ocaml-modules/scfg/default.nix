@@ -22,6 +22,7 @@ buildDunePackage (finalAttrs: {
     url = "https://git.zapashcanon.fr/zapashcanon/scfg/archive/${finalAttrs.version}.tar.gz";
     hash = "sha256-XyNVmI0W0B1JqR+uuojpHe9L5KKLhyoH8vN8+9i7Xcg=";
   };
+  __structuredAttrs = true;
 
   nativeBuildInputs = [
     menhir

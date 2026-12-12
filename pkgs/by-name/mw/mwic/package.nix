@@ -16,7 +16,10 @@ stdenv.mkDerivation (finalAttrs: {
 
   makeFlags = [ "PREFIX=\${out}" ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
+    python3Packages.python # Used by make install
     python3Packages.wrapPython
   ];
 

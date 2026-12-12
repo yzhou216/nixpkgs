@@ -19,6 +19,7 @@ buildGoModule (finalAttrs: {
   };
 
   vendorHash = "sha256-zxGUCx4vnfqruLQZMerpMdHVgbF058Llglg84YnYUrM=";
+  __structuredAttrs = true;
 
   ldflags = [
     "-s -w -X github.com/UpCloudLtd/upcloud-cli/v3/internal/config.Version=${finalAttrs.version}"

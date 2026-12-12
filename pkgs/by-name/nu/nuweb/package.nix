@@ -14,7 +14,9 @@ stdenv.mkDerivation rec {
     hash = "sha256-DEi0cbcyO8qUDXbIRS3JtYixezaPX/vxDddbF7hbGeA=";
   };
 
-  buildInputs = [ texliveMedium ];
+  strictDeps = true;
+
+  nativeBuildInputs = [ texliveMedium ];
 
   postPatch = ''
     sed -i -e 's|nuweb -r|./nuweb -r|' Makefile

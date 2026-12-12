@@ -35,9 +35,16 @@ stdenv.mkDerivation (finalAttrs: {
     db
     expat
   ];
+  strictDeps = true;
   nativeBuildInputs = [
     libtool
     cmake
+  ];
+
+  # FindAPR and FindAPR-Util otherwise look up these scripts in PATH
+  cmakeFlags = [
+    "-DAPR_CONFIG_EXECUTABLE=${lib.getDev apr}/bin/apr-1-config"
+    "-DAPR_UTIL_CONFIG_EXECUTABLE=${lib.getDev aprutil}/bin/apu-1-config"
   ];
 
   meta = {

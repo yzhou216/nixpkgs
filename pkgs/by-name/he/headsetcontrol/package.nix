@@ -26,6 +26,7 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     hidapi
   ];
+  strictDeps = true;
 
   doInstallCheck = true;
 

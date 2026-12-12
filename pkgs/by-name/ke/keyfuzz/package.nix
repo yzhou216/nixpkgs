@@ -21,6 +21,8 @@ stdenv.mkDerivation {
     url = "https://0pointer.de/lennart/projects/keyfuzz/keyfuzz-0.2.tar.gz";
     sha256 = "0xv9ymivp8fnyc5xcyh1vamxnx90bzw66wlld813fvm6q2gsiknk";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   configureFlags = [
     "--without-initdir"

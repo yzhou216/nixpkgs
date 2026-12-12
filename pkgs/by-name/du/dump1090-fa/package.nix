@@ -34,6 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
     soapysdr-with-plugins
   ]
   ++ lib.optional stdenv.hostPlatform.isLinux limesuite;
+  strictDeps = true;
 
   buildFlags = [
     "DUMP1090_VERSION=${finalAttrs.version}"

@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   makeWrapper,
+  bashNonInteractive,
   curl,
   jq,
   gnugrep,
@@ -34,7 +35,12 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "0fkhvfraijbrw806pgij41bn1hc3r7l7l3snkicmshxj83lmsd5k";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
+
+  # Shebang of imgur-screenshot
+  buildInputs = [ bashNonInteractive ];
 
   installPhase = ''
     install -Dm755 imgur-screenshot $out/bin/imgur-screenshot

@@ -3,6 +3,7 @@
   makeGaugePlugin,
   gauge-unwrapped,
   stdenv,
+  bashNonInteractive,
 }:
 
 makeGaugePlugin {
@@ -13,7 +14,12 @@ makeGaugePlugin {
   releasePrefix = "gauge-dotnet-";
   isCrossArch = true;
 
-  buildInputs = [ (lib.getLib stdenv.cc.cc) ];
+  strictDeps = true;
+
+  buildInputs = [
+    (lib.getLib stdenv.cc.cc)
+    bashNonInteractive # Shebang of launcher.sh
+  ];
 
   meta = {
     description = "Gauge plugin that lets you write tests in C#";

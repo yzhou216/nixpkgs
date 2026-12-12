@@ -34,11 +34,14 @@ stdenv.mkDerivation (finalAttrs: {
     cp ${catch2}/include/catch2/catch.hpp libcudf/tests/catch.hpp
   '';
 
-  nativeBuildInputs = [ cmake ];
+  strictDeps = true;
+  nativeBuildInputs = [
+    cmake
+    re2c
+  ];
   buildInputs = [
     boost
     clingo
-    re2c
   ];
 
   cmakeFlags = [

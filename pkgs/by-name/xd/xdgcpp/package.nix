@@ -17,6 +17,7 @@ stdenv.mkDerivation {
   };
 
   nativeBuildInputs = [ cmake ];
+  strictDeps = true;
 
   meta = {
     description = "Implementation of the XDG Base Directory Specification in C++";

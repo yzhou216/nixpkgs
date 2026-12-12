@@ -6,6 +6,7 @@
   pkg-config,
   libxml2,
   libzip,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -27,6 +28,8 @@ stdenv.mkDerivation (finalAttrs: {
         'cmake_minimum_required(VERSION 3.10)'
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
@@ -34,7 +37,9 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     libxml2
     libzip
-  ];
+  ]
+  # Shebang of lit2epub
+  ++ lib.optional (lib.meta.availableOn stdenv.hostPlatform bashNonInteractive) bashNonInteractive;
 
   meta = {
     homepage = "http://ebook-tools.sourceforge.net";

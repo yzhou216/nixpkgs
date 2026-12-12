@@ -3,6 +3,7 @@
   lib,
   postgresql,
   postgresqlBuildExtension,
+  python3,
 }:
 
 postgresqlBuildExtension (finalAttrs: {
@@ -15,6 +16,8 @@ postgresqlBuildExtension (finalAttrs: {
     tag = "v${finalAttrs.version}";
     hash = "sha256-9ZuemWP4FdvcUxDLbWI9arOdqmY871XWeaI3aHS9CFM=";
   };
+
+  buildInputs = [ python3 ]; # Shebangs of bin/check_unique_constraint.py, bin/dump_partition.py and bin/vacuum_maintenance.py
 
   meta = {
     description = "Partition management extension for PostgreSQL";

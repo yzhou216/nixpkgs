@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchFromGitHub,
   git,
   makeWrapper,
@@ -19,14 +20,17 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-Fwh4haGXVDsLexe/1kjUhY4lF6u5cTrAwivZiOkPig0=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     makeWrapper
     which
     installShellFiles
+    git # Makefile checks that git is installed
   ];
 
   buildInputs = [
-    git
+    bashNonInteractive # Shebang of bin/git-subrepo
   ];
 
   makeFlags = [

@@ -26,6 +26,8 @@ stdenv.mkDerivation (finalAttrs: {
       sha256 = "sha256-DP3fKXYxUHpsw0msfPAZB3UtEa6CCOfqsabAmsmWq44=";
     })
   ];
+  strictDeps = true;
+  __structuredAttrs = true;
 
   sourceRoot = ".";
 

@@ -32,6 +32,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-sYMVe+Sj8tR7Off+Cgl+4pndTIforXgIOMoXrAdyd9s=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     installShellFiles
     pkg-config
@@ -63,6 +65,12 @@ stdenv.mkDerivation (finalAttrs: {
     # Uses png2icns instead of sips
     ./patches/0002-sips-to-png2icns.patch
   ];
+
+  # Host sdl2-config, which is not on PATH with strictDeps
+  postPatch = ''
+    substituteInPlace ruby/GNUmakefile \
+      --replace-fail "sdl2-config" "${lib.getExe' (lib.getDev SDL2) "sdl2-config"}"
+  '';
 
   dontConfigure = true;
 

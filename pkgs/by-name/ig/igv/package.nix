@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchzip,
+  bashNonInteractive,
   jdk21,
   testers,
   wrapGAppsHook3,
@@ -32,7 +33,10 @@ stdenv.mkDerivation (finalAttrs: {
     chmod +x $out/bin/igv
     chmod +x $out/bin/igvtools
   '';
+  strictDeps = true;
   nativeBuildInputs = [ wrapGAppsHook3 ];
+  # Shebangs of igv.sh, igvtools and the other launcher scripts in share
+  buildInputs = [ bashNonInteractive ];
 
   passthru.tests.version = testers.testVersion {
     package = igv;

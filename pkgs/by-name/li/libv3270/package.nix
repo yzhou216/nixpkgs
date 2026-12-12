@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   pkg-config,
+  gettext,
   gtk3,
   lib3270,
   meson,
@@ -20,8 +21,11 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-Cn/to1/7mH1Ygjcx12mMf52PTcz4smy/+bwWH1mbT9s=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
+    gettext
     meson
     ninja
   ];

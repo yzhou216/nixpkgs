@@ -16,6 +16,8 @@ stdenv.mkDerivation (finalAttrs: {
     url = "http://www.hping.org/wbox/wbox-${finalAttrs.version}.tar.gz";
     sha256 = "06daxwbysppvbh1mwprw8fgsp6mbd3kqj7a978w7ivn8hdgdi28m";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   meta = {
     description = "Simple HTTP benchmarking tool";

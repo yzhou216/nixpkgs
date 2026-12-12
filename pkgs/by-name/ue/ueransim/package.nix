@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   cmake,
   pkg-config,
   fetchFromGitHub,
@@ -20,13 +21,18 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-lTo/XYkRddyNdOpNO7MIAwq5mKMHDarCVzXjDomeXec=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
     makeWrapper
   ];
 
-  buildInputs = [ lksctp-tools ];
+  buildInputs = [
+    bashNonInteractive # Shebang of nr-binder
+    lksctp-tools
+  ];
 
   postPatch = ''
     substituteInPlace tools/nr-binder \

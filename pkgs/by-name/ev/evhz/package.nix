@@ -14,6 +14,8 @@ stdenv.mkDerivation {
     rev = "189e6c22a9acb01b6eea26659f6944e60f6cb3d8";
     hash = "sha256-p2KH5wpw8PpsICutUnwrKmKPtQ/MauWb+DY55WIJPkE=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   buildPhase = "gcc -o evhz evhz.c";
 

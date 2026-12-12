@@ -18,6 +18,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   buildFeatures = [ "cli" ];
 
   cargoHash = "sha256-ZuLbdsZadEkY5M4LoHBn6gnKYklVbXpRa60EocYUH+A=";
+  __structuredAttrs = true;
 
   meta = {
     description = "CLI for generating vim help docs from emmylua comments";

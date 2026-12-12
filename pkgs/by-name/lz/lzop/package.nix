@@ -15,6 +15,7 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   buildInputs = [ lzo ];
+  strictDeps = true;
 
   meta = {
     homepage = "http://www.lzop.org";

@@ -37,6 +37,8 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail "command -v setcap" "false"
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     qt5.wrapQtAppsHook

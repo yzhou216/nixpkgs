@@ -8,6 +8,9 @@ stdenvNoCC.mkDerivation rec {
   inherit (src) pname version;
 
   src = texlive.pkgs.iwona;
+  strictDeps = true;
+  __structuredAttrs = true;
+
   dontUnpack = true;
 
   installPhase = ''

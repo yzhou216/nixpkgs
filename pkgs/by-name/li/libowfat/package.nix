@@ -12,6 +12,8 @@ stdenv.mkDerivation (finalAttrs: {
     url = "https://deb.debian.org/debian/pool/main/libo/libowfat/libowfat_${finalAttrs.version}.orig.tar.xz";
     hash = "sha256-1DMNNzrJWBs5e8JKIq0ff11Yp/422dI5/jUs7/xdMEs=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   # Fix for glibc 2.34 from Gentoo
   # https://gitweb.gentoo.org/repo/gentoo.git/commit/?id=914a4aa87415dabfe77181a2365766417a5919a4

@@ -1,4 +1,5 @@
 {
+  bashNonInteractive,
   clang,
   fetchurl,
   lib,
@@ -19,17 +20,21 @@ stdenv.mkDerivation {
     sha256 = "sha256-FB43DAjHBFgxdysoLzBXLxii52a2CCh1skZP/RTzfdc=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
+    clang
+    llvm
     makeWrapper
     pkg-config
   ];
   buildInputs = [
-    clang
     libffi
-    llvm
     openssl
     readline
-  ];
+  ]
+  # Shebangs of pil and vip
+  ++ lib.optional (lib.meta.availableOn stdenv.hostPlatform bashNonInteractive) bashNonInteractive;
   sourceRoot = "pil21";
   preBuild = ''
     cd src

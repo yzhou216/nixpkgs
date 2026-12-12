@@ -29,6 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
     zlib
     openssl
   ];
+  strictDeps = true;
 
   meta = {
     description = "Reliable logging library";

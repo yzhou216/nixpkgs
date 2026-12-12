@@ -1,5 +1,6 @@
 {
   lib,
+  bashNonInteractive,
   fetchFromGitHub,
   installShellFiles,
   makeWrapper,
@@ -33,7 +34,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     hash = "sha256-tE+9bFDgiFS1Jj+AAwTMKjMh5wS5/gkRSQaCBR/riYQ=";
   };
 
+  strictDeps = true;
+
   buildInputs = [
+    bashNonInteractive # Shebang of wifi-qr
     zenity
     ncurses
     networkmanager

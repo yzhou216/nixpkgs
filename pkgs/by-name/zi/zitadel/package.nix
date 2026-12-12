@@ -113,6 +113,7 @@ buildGoModule rec {
     sass
     statik
   ];
+  __structuredAttrs = true;
 
   proxyVendor = true;
   vendorHash = goModulesHash;

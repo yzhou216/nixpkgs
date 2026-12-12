@@ -33,6 +33,7 @@ mkDerivation {
     python.pkgs.pybind11
     python.pkgs.numpy
   ];
+  strictDeps = true;
 
   nativeBuildInputs = [
     cmake

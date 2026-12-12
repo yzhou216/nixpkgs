@@ -6,6 +6,7 @@
   automake,
   pkg-config,
   bash,
+  bashNonInteractive,
   bc,
   coreutils,
   e2fsprogs,
@@ -54,6 +55,7 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
+  strictDeps = true;
   nativeBuildInputs = [
     autoconf
     automake
@@ -61,6 +63,7 @@ stdenv.mkDerivation (finalAttrs: {
     pkg-config
   ];
   buildInputs = [
+    bashNonInteractive # Shebang of src/scaleread.sh
     acl
     attr
     gawk

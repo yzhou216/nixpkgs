@@ -2,8 +2,10 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   cmake,
   makeBinaryWrapper,
+  perl,
   itk,
   vtk,
 }:
@@ -19,12 +21,16 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-6ncoXhIlEjZL7ABdqpupM7ebWKYeUits37SbT0Jr1Lk=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     makeBinaryWrapper
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of antsRegistrationSyN.sh and the other scripts
+    perl # Shebangs of .antsNeuroimagingBattery-wrapped and the waitFor*Jobs.pl-wrapped scripts
     itk
     vtk
   ];

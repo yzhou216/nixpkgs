@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   makeWrapper,
   mariadb,
   mailutils,
@@ -22,7 +23,12 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-C0p1AY4yIxybQ6a/HsE3ZTHumtvQw5kKM51Ap+Se0ZI=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
+
+  # Shebang of automysqlbackup
+  buildInputs = [ bashNonInteractive ];
 
   installPhase = ''
     mkdir -p $out/bin $out/etc

@@ -7,6 +7,7 @@
   sshfs,
   fetchFromGitHub,
   makeWrapper,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -21,7 +22,12 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "0j1ayncw1nnmgna7vyx44vwinh4ah1b0l5y8agc7i4s8clbvy3h0";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
+
+  # Shebang of the wrapped rmount
+  buildInputs = [ bashNonInteractive ];
 
   installPhase = ''
     install -D ${finalAttrs.src}/rmount.man  $out/share/man/man1/rmount.1

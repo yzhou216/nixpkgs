@@ -3,6 +3,8 @@
   lib,
   fetchurl,
   makeWrapper,
+  pkg-config,
+  bashNonInteractive,
   gnused,
   db,
   openssl,
@@ -41,6 +43,8 @@ let
       "-I${cyrus_sasl'.dev}/include/sasl"
       "-DHAS_DB_BYPASS_MAKEDEFS_CHECK"
       "-DHAS_LMDB"
+      # Otherwise detected through pcre2-config in PATH
+      "-DHAS_PCRE=2"
       # Fix build with gcc15, no upstream fix for stable releases:
       # https://www.mail-archive.com/postfix-devel@postfix.org/msg01270.html
       "-std=gnu17"
@@ -63,6 +67,7 @@ let
       "-lcrypto"
       "-ldb"
       "-llmdb"
+      "-lpcre2-8"
       "-lnsl"
       "-lresolv"
       "-lsasl2"
@@ -85,11 +90,15 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-JEvKIIyG9nitCnL/H3ROyO+SLM8zEIUfbJkv9Eu1tP8=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     makeWrapper
     m4
+    pkg-config # ICU detection in makedefs
   ];
   buildInputs = [
+    bashNonInteractive # Shebangs of the scripts in libexec/postfix
     cyrus_sasl'
     db
     icu

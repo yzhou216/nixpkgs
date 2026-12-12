@@ -35,6 +35,7 @@ buildGoModule rec {
   ];
 
   nativeBuildInputs = [ makeWrapper ];
+  __structuredAttrs = true;
 
   postInstall =
     let

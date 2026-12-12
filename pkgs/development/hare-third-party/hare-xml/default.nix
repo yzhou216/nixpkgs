@@ -17,6 +17,7 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   nativeBuildInputs = [ hareHook ];
+  strictDeps = true;
 
   makeFlags = [ "PREFIX=${placeholder "out"}" ];
 

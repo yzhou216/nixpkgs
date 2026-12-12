@@ -17,6 +17,8 @@ stdenv.mkDerivation (finalAttrs: {
     fetchSubmodules = true;
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ qt5.wrapQtAppsHook ];
 
   buildInputs = [ qt5.qmake ];

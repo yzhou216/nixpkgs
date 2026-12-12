@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   jre,
   makeWrapper,
 }:
@@ -15,8 +16,14 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-FMEu9KovAHikc75LELAV4OC4XnZ9aGfoWBZ53o/sP24=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     makeWrapper
+  ];
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of the bin scripts
   ];
 
   installPhase = ''

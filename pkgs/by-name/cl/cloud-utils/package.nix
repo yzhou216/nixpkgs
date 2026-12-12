@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   gitUpdater,
+  bashNonInteractive,
   makeWrapper,
   gawk,
   gnused,
@@ -43,8 +44,12 @@ stdenv.mkDerivation (finalAttrs: {
     tag = finalAttrs.version;
     hash = "sha256-YqfkmYclPZu6Mc2bFYxtiuH7uvfa3V4YlD0aHuKn1hw=";
   };
+  strictDeps = true;
   nativeBuildInputs = [ makeWrapper ];
-  buildInputs = [ python3 ];
+  buildInputs = [
+    bashNonInteractive # Shebangs of growpart, cloud-localds and other scripts
+    python3
+  ];
   installFlags = [
     "LIBDIR=$(out)/lib"
     "BINDIR=$(out)/bin"

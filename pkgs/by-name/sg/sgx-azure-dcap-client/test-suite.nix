@@ -7,6 +7,9 @@
 sgx-azure-dcap-client.overrideAttrs (old: {
   nativeBuildInputs = old.nativeBuildInputs ++ [
     makeWrapper
+  ];
+
+  buildInputs = old.buildInputs ++ [
     gtest
   ];
 

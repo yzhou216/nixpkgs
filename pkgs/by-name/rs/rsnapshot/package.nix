@@ -27,7 +27,19 @@ stdenv.mkDerivation (finalAttrs: {
     logger
   ];
 
-  configureFlags = [ "--sysconfdir=/etc --prefix=/" ];
+  strictDeps = true;
+
+  nativeBuildInputs = [ perl ]; # pod2man
+
+  configureFlags = [
+    "--sysconfdir=/etc"
+    "--prefix=/"
+    # Written into the scripts and rsnapshot.conf.default
+    "--with-perl=${lib.getExe perl}"
+    "--with-rsync=${lib.getExe rsync}"
+    "--with-ssh=${lib.getExe' openssh "ssh"}"
+    "--with-logger=${lib.getExe logger}"
+  ];
   makeFlags = [ "DESTDIR=$(out)" ];
 
   patchPhase = ''

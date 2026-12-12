@@ -39,6 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
     qtbase
     qtsvg
   ];
+  strictDeps = true;
 
   postPatch = ''
     substituteInPlace src/CMakeLists.txt \

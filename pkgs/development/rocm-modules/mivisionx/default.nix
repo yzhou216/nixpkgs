@@ -53,6 +53,8 @@ stdenv.mkDerivation (finalAttrs: {
     ./0001-set-__STDC_CONSTANT_MACROS-to-make-rocAL-compile.patch
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     rocm-cmake
@@ -67,6 +69,9 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    # cmake package configs, found through CMAKE_PREFIX_PATH
+    rocm-cmake
+    clr
     rpp
     openmp
     half

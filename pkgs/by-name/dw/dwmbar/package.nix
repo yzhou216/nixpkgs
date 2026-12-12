@@ -2,6 +2,7 @@
   stdenv,
   lib,
   fetchFromGitHub,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation {
@@ -14,6 +15,11 @@ stdenv.mkDerivation {
     rev = "574f5703c558a56bc9c354471543511255423dc7";
     sha256 = "sha256-IrelZpgsxq2dnsjMdh7VC5eKffEGRbDkZmZBD+tROPs=";
   };
+
+  strictDeps = true;
+
+  # Shebangs of dwmbar, bar.sh and the modules
+  buildInputs = [ bashNonInteractive ];
 
   postPatch = ''
     substituteInPlace dwmbar \

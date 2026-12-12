@@ -22,6 +22,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = lib.optional stdenv.cc.isClang llvmPackages.openmp;
+  strictDeps = true;
 
   meta = {
     description = "Automatic Differentiation of C/C++";

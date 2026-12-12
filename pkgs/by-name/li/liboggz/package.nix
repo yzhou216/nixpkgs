@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   libogg,
   pkg-config,
 }:
@@ -17,7 +18,12 @@ stdenv.mkDerivation (finalAttrs: {
 
   propagatedBuildInputs = [ libogg ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [ pkg-config ];
+
+  # Shebang of oggz-diff
+  buildInputs = [ bashNonInteractive ];
 
   meta = {
     homepage = "https://xiph.org/oggz/";

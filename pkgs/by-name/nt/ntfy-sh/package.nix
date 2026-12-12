@@ -69,6 +69,7 @@ buildGoModule (
       python3Packages.mkdocs-material
       python3Packages.mkdocs-minify-plugin
     ];
+    __structuredAttrs = true;
 
     postPatch = ''
       sed -i 's# /bin/echo# echo#' Makefile

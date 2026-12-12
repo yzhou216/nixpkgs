@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   cmake,
   gettext,
   itstool,
@@ -53,6 +54,8 @@ stdenv.mkDerivation (finalAttrs: {
                      ""
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     gettext
@@ -68,6 +71,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of the org.nickvision.tubeconverter launcher
     libnick
     boost
     glib

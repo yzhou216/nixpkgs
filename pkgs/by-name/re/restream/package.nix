@@ -4,6 +4,7 @@
   lz4,
   ffmpeg-full,
   fetchFromGitHub,
+  bashNonInteractive,
   openssh,
   netcat,
 }:
@@ -18,6 +19,11 @@ stdenv.mkDerivation (finalAttrs: {
     tag = "v${finalAttrs.version}";
     hash = "sha256-8YSZCekviquol0cggJPN60+PDCxcDxm42UKAgAC6YpU=";
   };
+
+  strictDeps = true;
+
+  # Shebang of bin/restream
+  buildInputs = [ bashNonInteractive ];
 
   dontConfigure = true;
   dontBuild = true;

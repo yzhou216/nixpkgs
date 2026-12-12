@@ -20,14 +20,17 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-OeHRJOg7UEOVBG7jTUGCpiuKZI0Jj7Gl7QDKpsjX5Bc=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
+    nodejs
     pnpmConfigHook
     pnpm_11
     wrapGAppsHook3
   ];
 
   buildInputs = [
-    nodejs
+    nodejs # Shebangs of dist/node/index.js and dist/browser/index.mjs
   ];
 
   buildPhase = ''

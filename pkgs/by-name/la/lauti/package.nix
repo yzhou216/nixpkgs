@@ -22,6 +22,7 @@ buildGoModule rec {
   inherit version src;
 
   vendorHash = "sha256-XO2Fo4rH6YDlj8x9f0847OEBLLpLlzFpK72uOEgW65o=";
+  __structuredAttrs = true;
 
   ldflags = [
     "-s"

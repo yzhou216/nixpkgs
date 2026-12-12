@@ -2,6 +2,7 @@
   stdenv,
   lib,
   fetchFromGitHub,
+  bashNonInteractive,
   cmake,
   flac,
   libpulseaudio,
@@ -20,6 +21,7 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-Y+kyadcrGGpqxY7y1xkYh3BMDItE2LLwT6nJ2YuHp10=";
   };
 
+  strictDeps = true;
   nativeBuildInputs = [
     cmake
     libsForQt5.wrapQtAppsHook
@@ -27,6 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of noson-app
     flac
     libpulseaudio
     libsForQt5.qtbase

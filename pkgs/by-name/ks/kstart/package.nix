@@ -22,6 +22,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-MGWL4oNc0MZTGWqBEt2wRTkqoagiUTDrS0kz4ewbZZA=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     perl
@@ -36,6 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   configureFlags = [
     "--enable-silent-rules"
+    "--with-aklog=${lib.getExe' openafs "aklog"}"
   ]
   ++ (lib.optional enableSetPAG "--enable-setpag");
 

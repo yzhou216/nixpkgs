@@ -4,6 +4,7 @@
   fetchFromGitLab,
   docbook_xsl,
   gettext,
+  bashNonInteractive,
   xfce4-exo,
   gdk-pixbuf,
   gtk3,
@@ -58,6 +59,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of bin/.thunar-settings-wrapped
     xfce4-exo
     gdk-pixbuf
     gtk3
@@ -76,6 +78,8 @@ stdenv.mkDerivation (finalAttrs: {
     "--enable-maintainer-mode"
     "--with-custom-thunarx-dirs-enabled"
   ];
+
+  strictDeps = true;
 
   enableParallelBuilding = true;
 

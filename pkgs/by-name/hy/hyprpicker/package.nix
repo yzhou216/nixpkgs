@@ -34,6 +34,8 @@ gcc16Stdenv.mkDerivation (finalAttrs: {
   dontStrip = debug;
   separateDebugInfo = !debug;
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     hyprwayland-scanner
@@ -43,6 +45,7 @@ gcc16Stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     cairo
     hyprutils
+    hyprwayland-scanner # pkg-config version check
     libGL
     libjpeg
     libxkbcommon

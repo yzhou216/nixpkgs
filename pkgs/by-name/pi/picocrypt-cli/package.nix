@@ -17,6 +17,7 @@ buildGoModule (finalAttrs: {
 
   sourceRoot = "${finalAttrs.src.name}/picocrypt";
   vendorHash = "sha256-HscCZ6z/tGLNlm6AjYmAG156LS3VGeye12eyeqYVGtw=";
+  __structuredAttrs = true;
 
   ldflags = [
     "-s"

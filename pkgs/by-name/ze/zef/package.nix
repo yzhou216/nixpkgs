@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   rakudo,
   makeBinaryWrapper,
 }:
@@ -17,11 +18,14 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-pRPYpp3ulxD+lVs6mHjI30zYr1VyBCAEHbsPgFNySr4=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     makeBinaryWrapper
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of the zef, zef-j, zef-js and zef-m launchers
     rakudo
   ];
 

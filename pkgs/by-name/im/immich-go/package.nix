@@ -33,6 +33,7 @@ buildGoModule (finalAttrs: {
   };
 
   vendorHash = "sha256-BwrP+eG+XPcTAbSKhJk0BOrfBlNeLHEeRhq49ZkQhwY=";
+  __structuredAttrs = true;
 
   # options used by upstream:
   # https://github.com/simulot/immich-go/blob/v0.25.0/.goreleaser.yaml

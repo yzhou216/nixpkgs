@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitLab,
+  bashNonInteractive,
   pkg-config,
   libusb1,
   util-linux,
@@ -19,11 +20,14 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-2Vi4NAKh+6N/at09egjS04ankEXnSHzsAIFSIau7jNc=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     util-linux
   ];
   buildInputs = [
+    bashNonInteractive # Shebang of dump-alg-minipro.bash
     libusb1
     zlib
   ];

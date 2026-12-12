@@ -41,7 +41,12 @@ stdenv.mkDerivation (finalAttrs: {
     sed -i appl_grid/serialise_base.h -e '1i#include <cstdint>'
   '';
 
-  nativeBuildInputs = [ gfortran ];
+  strictDeps = true;
+
+  nativeBuildInputs = [
+    gfortran
+    hoppet # hoppet-config
+  ];
 
   # For some reason zlib was only needed after bump to gfortran8
   buildInputs = [
@@ -70,6 +75,11 @@ stdenv.mkDerivation (finalAttrs: {
     for header in src/*.h; do
       install -Dm644 "$header" "$out"/include/appl_grid/"`basename $header`"
     done
+  '';
+
+  # applgrid-config runs on the build platform
+  postFixup = ''
+    patchShebangs --build $out/bin/applgrid-config
   '';
 
   meta = {

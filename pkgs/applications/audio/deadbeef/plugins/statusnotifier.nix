@@ -26,6 +26,7 @@ stdenv.mkDerivation (finalAttrs: {
     gtk3
     libdbusmenu
   ];
+  strictDeps = true;
 
   buildFlags = [ "gtk3" ];
 

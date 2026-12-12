@@ -42,6 +42,7 @@ stdenv.mkDerivation (finalAttrs: {
     openssl
     zlib
     zstd
+    # meson's dependency('scdoc') reads scdoc.pc for the generator path
     scdoc
     cmocka
   ]

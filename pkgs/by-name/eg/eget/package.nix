@@ -31,6 +31,7 @@ buildGoModule (finalAttrs: {
     pandoc
     installShellFiles
   ];
+  __structuredAttrs = true;
 
   postInstall = ''
     rm $out/bin/{test,tools}

@@ -54,6 +54,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     ++ lib.optionals stdenv.hostPlatform.isDarwin [ rustPlatform.bindgenHook ];
 
   buildInputs = lib.optionals stdenv.hostPlatform.isLinux [ alsa-lib ];
+  __structuredAttrs = true;
 
   meta = {
     description = "Music theory binary and library for Rust";

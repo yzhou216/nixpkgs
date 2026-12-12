@@ -19,11 +19,16 @@ stdenv.mkDerivation {
     hash = "sha256-7SgBbQPuz07eoZJ9km6yYEjkyf2p+BPW1ec0X2X8pKE=";
   };
 
+  strictDeps = true;
+
+  nativeBuildInputs = [
+    bison
+    flex
+  ];
+
   buildInputs = [
     zlib
     bzip2
-    bison
-    flex
   ];
 
   enableParallelBuilding = true;

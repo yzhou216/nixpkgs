@@ -23,6 +23,8 @@ mkCoqDerivation {
   };
   releaseRev = v: "v${v}";
 
+  strictDeps = true;
+
   propagatedBuildInputs = [ stdlib ];
 
   mlPlugin = true;

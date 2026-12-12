@@ -43,6 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
     udevCheckHook
   ];
   buildInputs = [ systemdLibs ];
+  strictDeps = true;
 
   doInstallCheck = true;
 

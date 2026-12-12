@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   util-linux,
   ncurses,
   flex,
@@ -27,7 +28,10 @@ stdenv.mkDerivation {
     ./disable-col-check.patch
   ];
 
+  strictDeps = true;
+
   buildInputs = [
+    bashNonInteractive # Shebang of bin/.wrapped_unnethack
     ncurses
     lua5_5
   ];
@@ -36,6 +40,7 @@ stdenv.mkDerivation {
     util-linux
     flex
     bison
+    lua5_5 # AX_PROG_LUA
   ];
 
   configureFlags = [

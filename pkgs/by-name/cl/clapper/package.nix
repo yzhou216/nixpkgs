@@ -16,6 +16,8 @@ stdenvNoCC.mkDerivation {
   dontConfigure = true;
   dontBuild = true;
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     wrapGAppsHook4
     gobject-introspection

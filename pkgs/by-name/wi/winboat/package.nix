@@ -42,6 +42,7 @@ buildNpmPackage (finalAttrs: {
   ];
 
   buildInputs = [ udev ];
+  __structuredAttrs = true;
 
   env.ELECTRON_SKIP_BINARY_DOWNLOAD = 1;
   npmDepsHash = "sha256-38hDI0z3lrdSvMTUZAotIuT7Kt/NZcl8UdrYpum1i1M=";

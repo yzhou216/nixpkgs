@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -12,6 +13,11 @@ stdenv.mkDerivation (finalAttrs: {
     url = "mirror://sourceforge/tsocks/tsocks-${finalAttrs.version}.tar.gz";
     sha256 = "0ixkymiph771dcdzvssi9dr2pk1bzaw9zv85riv3xl40mzspx7c4";
   };
+
+  strictDeps = true;
+
+  # Shebang of bin/tsocks
+  buildInputs = [ bashNonInteractive ];
 
   patches = [ ./poll.patch ];
 

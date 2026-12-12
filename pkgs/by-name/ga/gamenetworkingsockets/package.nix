@@ -34,6 +34,8 @@ stdenv.mkDerivation (finalAttrs: {
   preBuild = "export HOME=\"$TMPDIR\"";
 
   buildInputs = [ protobuf ];
+  strictDeps = true;
+
   propagatedBuildInputs = [ openssl ];
 
   meta = {

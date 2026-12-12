@@ -3,6 +3,7 @@
   fetchFromGitHub,
   stdenvNoCC,
   makeBinaryWrapper,
+  bashNonInteractive,
   gh,
   fzf,
   coreutils,
@@ -24,7 +25,12 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     hash = "sha256-QWk9bGjfsIFa/0kAmA2QUmk87iyHdlvblYxML5XmbJ8=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeBinaryWrapper ];
+
+  # Shebang of gh-f
+  buildInputs = [ bashNonInteractive ];
 
   propagatedUserEnvPkgs = [
     gh

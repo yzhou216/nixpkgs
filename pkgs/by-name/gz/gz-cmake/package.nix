@@ -8,6 +8,7 @@
   graphviz,
   pkg-config,
   python3,
+  bashNonInteractive,
   nix-update-script,
 }:
 let
@@ -33,6 +34,8 @@ stdenv.mkDerivation (finalAttrs: {
     }"
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     cppcheck
@@ -41,6 +44,8 @@ stdenv.mkDerivation (finalAttrs: {
     pkg-config
     python3
   ];
+
+  buildInputs = [ bashNonInteractive ]; # Shebang of doc_check.sh
 
   doBuildExamples = false;
 

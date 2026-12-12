@@ -38,6 +38,7 @@ maven.buildMavenPackage {
     jdk25_headless
     makeWrapper
   ];
+  strictDeps = true;
 
   dontConfigure = true;
   preBuild = ''

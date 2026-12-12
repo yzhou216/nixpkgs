@@ -55,6 +55,7 @@
       bison
       flex
     ];
+    strictDeps = true;
 
     # how is this necessary?
     makeFlags = [ "DESTDIR=${placeholder "out"}" ];

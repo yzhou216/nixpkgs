@@ -45,6 +45,8 @@ stdenv.mkDerivation (finalAttrs: {
       cp -r ${gnome-settings-daemon}/share/gsettings-schemas/ $out/share/
     '')
   ];
+  strictDeps = true;
+  __structuredAttrs = true;
 
   meta = {
     description = "Desktop integration portals for sandboxed apps";

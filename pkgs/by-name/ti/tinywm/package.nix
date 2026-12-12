@@ -19,6 +19,7 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [ libx11 ];
 
   strictDeps = true;
+  __structuredAttrs = true;
 
   dontConfigure = true;
 

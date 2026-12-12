@@ -31,6 +31,13 @@ stdenv.mkDerivation (finalAttrs: {
     ./fix-sound-path-overflow.patch
   ];
 
+  postPatch = ''
+    substituteInPlace CommonHeader \
+      --replace-fail '`sdl-config' '`${lib.getExe' (lib.getDev SDL) "sdl-config"}'
+  '';
+
+  strictDeps = true;
+
   buildInputs = [
     SDL
     SDL_image

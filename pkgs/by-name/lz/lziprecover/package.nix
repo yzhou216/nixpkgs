@@ -14,6 +14,8 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-4jQAWnVtVkn0FoYRbT5UhzbUp35aXsN7lDymZQeHgB0=";
     # This hash taken from the mailing list announcement.
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   configureFlags = [
     "CPPFLAGS=-DNDEBUG"

@@ -25,7 +25,9 @@ stdenv.mkDerivation {
     hash = "sha256-GjRkDWefQFdT4i9hRcQhYsY4beMUIXxy38I5lsQytyA=";
   };
 
-  nativeBuildInputs = [
+  strictDeps = true;
+
+  buildInputs = [
     zlib
     libpng
     libtiff

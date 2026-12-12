@@ -18,6 +18,8 @@ perlPackages.buildPerlPackage rec {
     "man"
   ];
   buildInputs = [ perlPackages.DateCalc ];
+  strictDeps = true;
+  __structuredAttrs = true;
 
   preConfigure = ''
     touch Makefile.PL

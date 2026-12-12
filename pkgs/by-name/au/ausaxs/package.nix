@@ -66,6 +66,7 @@ stdenv.mkDerivation (finalAttrs: {
     cli11
     miniz
   ];
+  strictDeps = true;
 
   cmakeFlags = [
     (lib.cmakeBool "USE_SYSTEM_CATCH" true)

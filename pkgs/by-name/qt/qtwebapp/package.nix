@@ -34,6 +34,8 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail "CONFIG += c++11" "CONFIG += c++20"
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     qt6.qmake
     qt6.wrapQtAppsHook

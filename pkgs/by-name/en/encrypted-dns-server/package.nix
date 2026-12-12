@@ -23,6 +23,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   nativeBuildInputs = [ pkg-config ];
 
   buildInputs = [ libsodium ];
+  __structuredAttrs = true;
 
   env = {
     SODIUM_USE_PKG_CONFIG = true;

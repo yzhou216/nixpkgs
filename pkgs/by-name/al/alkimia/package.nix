@@ -25,6 +25,8 @@ stdenv.mkDerivation (finalAttrs: {
     "-DBUILD_WITH_QT6=1"
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     doxygen

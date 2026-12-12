@@ -39,6 +39,8 @@ stdenv.mkDerivation (finalAttrs: {
     zstd
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     makeWrapper

@@ -16,6 +16,7 @@ clangStdenv.mkDerivation (finalAttrs: {
   };
 
   nativeBuildInputs = [ wrapGNUstepAppsHook ];
+  strictDeps = true;
 
   propagatedBuildInputs = [ gnustep-base ];
 

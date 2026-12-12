@@ -27,6 +27,7 @@ buildGoModule (finalAttrs: {
     makeWrapper
     writableTmpDirAsHomeHook
   ];
+  __structuredAttrs = true;
 
   postInstall = ''
     # make xdg-open overrideable at runtime

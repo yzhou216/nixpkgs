@@ -13,6 +13,8 @@ buildGhidraExtension (finalAttrs: {
     rev = finalAttrs.version;
     hash = "sha256-bd0NmIql4OHxaWtSvNvbJZLiJUjaRKgkA+nCSiVo478=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   sourceRoot = "${finalAttrs.src.name}/GolangAnalyzerExtension";
 

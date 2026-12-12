@@ -4,6 +4,7 @@
   makeDesktopItem,
   copyDesktopItems,
   stdenv,
+  bashNonInteractive,
   makeWrapper,
   replaceVars,
   pnpm_10,
@@ -114,6 +115,7 @@ stdenv.mkDerivation (finalAttrs: {
     mv package.json.new package.json
   '';
 
+  strictDeps = true;
   nativeBuildInputs = [
     copyDesktopItems
     makeWrapper
@@ -127,6 +129,10 @@ stdenv.mkDerivation (finalAttrs: {
     cctools # provides libtool needed for better-sqlite3
     xcodebuild
     darwin.autoSignDarwinBinariesHook
+  ];
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of the node_modules/.bin shims
   ];
 
   env = {

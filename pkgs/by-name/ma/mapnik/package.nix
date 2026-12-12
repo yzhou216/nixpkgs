@@ -63,6 +63,8 @@ stdenv.mkDerivation (finalAttrs: {
     ./use-sparsehash-package.patch
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
@@ -115,12 +117,18 @@ stdenv.mkDerivation (finalAttrs: {
   # C++ version.
   preBuild = ''
     cd ..
-    env CXX_STD=17 ${buildPackages.scons}/bin/scons utils/mapnik-config
+    env CXX_STD=17 ${buildPackages.scons}/bin/scons utils/mapnik-config \
+      GDAL_CONFIG=${lib.getExe' gdal "gdal-config"}
     cd build
   '';
 
   preInstall = ''
     install -Dm755 ../utils/mapnik-config/mapnik-config -t $out/bin
+  '';
+
+  # mapnik-config runs on the build platform
+  postFixup = ''
+    patchShebangs --build $out/bin/mapnik-config
   '';
 
   meta = {

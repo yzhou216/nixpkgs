@@ -29,6 +29,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   buildInputs = [
     oniguruma
   ];
+  __structuredAttrs = true;
 
   # Do not vendor Oniguruma
   env.RUSTONIG_SYSTEM_LIBONIG = true;

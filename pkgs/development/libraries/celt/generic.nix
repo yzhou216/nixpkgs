@@ -25,6 +25,7 @@ stdenv.mkDerivation {
   inherit prePatch;
 
   buildInputs = [ ] ++ lib.optional liboggSupport libogg;
+  strictDeps = true;
 
   doCheck = false; # fails
 

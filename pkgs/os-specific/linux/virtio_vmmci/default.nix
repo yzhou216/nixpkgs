@@ -23,6 +23,7 @@ stdenv.mkDerivation (finalAttrs: {
     "format"
   ];
   nativeBuildInputs = kernel.moduleBuildDependencies;
+  strictDeps = true;
 
   extraConfig = ''
     CONFIG_RTC_HCTOSYS yes

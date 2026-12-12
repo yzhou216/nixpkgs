@@ -50,6 +50,8 @@ stdenv.mkDerivation (finalAttrs: {
     ./0000-dont-fetch-googletest.patch
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     rocm-cmake
@@ -57,6 +59,9 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    # cmake package configs, found through CMAKE_PREFIX_PATH
+    rocm-cmake
+    clr
     openmp
   ]
   ++ lib.optionals (buildTests || buildBenchmarks) [

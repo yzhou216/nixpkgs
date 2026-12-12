@@ -36,6 +36,7 @@ stdenv.mkDerivation {
     libtermkey
     unibilium
   ];
+  strictDeps = true;
 
   nativeCheckInputs = [ perl ];
 

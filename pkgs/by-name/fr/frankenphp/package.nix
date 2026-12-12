@@ -52,6 +52,8 @@ buildGo127Module (finalAttrs: {
     watcher
   ]
   ++ phpUnwrapped.buildInputs;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     makeBinaryWrapper
     pkg-config

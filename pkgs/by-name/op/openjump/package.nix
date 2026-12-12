@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   unzip,
   makeBinaryWrapper,
   coreutils,
@@ -30,10 +31,15 @@ stdenv.mkDerivation (finalAttrs: {
     runHook postUnpack
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     makeBinaryWrapper
     unzip
   ];
+
+  # Shebang of oj_linux.sh
+  buildInputs = [ bashNonInteractive ];
 
   installPhase = ''
     runHook preInstall

@@ -3,6 +3,7 @@
   installShellFiles,
   fetchFromGitHub,
   python3Packages,
+  fish,
 }:
 
 python3Packages.buildPythonApplication (finalAttrs: {
@@ -20,6 +21,10 @@ python3Packages.buildPythonApplication (finalAttrs: {
   env.AWSUME_SKIP_ALIAS_SETUP = 1;
 
   nativeBuildInputs = [ installShellFiles ];
+
+  buildInputs = [
+    fish # Shebang of bin/awsume.fish
+  ];
 
   dependencies = with python3Packages; [
     colorama

@@ -4,6 +4,7 @@
   fetchFromGitHub,
   cmake,
   pkg-config,
+  bashNonInteractive,
   boost,
   curl,
   cxxopts,
@@ -45,9 +46,12 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail "\''${Python_SITEARCH}" "${placeholder "out"}/${python3.sitePackages}"
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
+    python3 # CMake needs the interpreter
     spatialite-tools
   ];
 
@@ -64,6 +68,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of valhalla_build_timezones
     boost
     cxxopts
     expat

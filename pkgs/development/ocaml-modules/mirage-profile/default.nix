@@ -18,6 +18,7 @@ buildDunePackage (finalAttrs: {
     url = "https://github.com/mirage/mirage-profile/releases/download/v${finalAttrs.version}/mirage-profile-v${finalAttrs.version}.tbz";
     hash = "sha256-K7bPA8c8b0Xe3DQ2XJExuL3aYjkLBNJut2eTpkIqA1I=";
   };
+  __structuredAttrs = true;
 
   buildInputs = [ ppx_cstruct ];
   propagatedBuildInputs = [

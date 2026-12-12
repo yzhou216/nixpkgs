@@ -34,6 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
     usbmuxd
     libimobiledevice
   ];
+  strictDeps = true;
 
   meta = {
     homepage = "https://github.com/libimobiledevice/ifuse";

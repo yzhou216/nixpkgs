@@ -14,6 +14,8 @@ stdenv.mkDerivation {
     rev = "d58b44d9f18b28fd732c27113e5607a454506d19";
     sha256 = "1m83ip40ln61qrvb1fbgaqbld2xip9n3k817lwkk1936pml9zcrq";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   enableParallelBuilding = true;
   makeFlags = [ "CC=${stdenv.cc.targetPrefix}cc" ];

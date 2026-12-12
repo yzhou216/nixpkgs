@@ -11,6 +11,8 @@ stdenv.mkDerivation {
   inherit (libpsl) src version patches;
   outputs = libpsl.outputs ++ [ "bin" ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     lzip
   ];
@@ -20,7 +22,7 @@ stdenv.mkDerivation {
   ];
 
   postPatch = ''
-    patchShebangs src/psl-make-dafsa
+    patchShebangs --host src/psl-make-dafsa
   '';
 
   dontConfigure = true;

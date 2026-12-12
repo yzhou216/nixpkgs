@@ -32,6 +32,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-eVndqIqJ3DRceuFMT++g2riXq0CL5r+TWbvzvaYIfZ8=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     kdePackages.qmake
     pkg-config

@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  glib,
   meson,
   ninja,
   pkg-config,
@@ -24,7 +25,10 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-8ZFExgE1aJ8XN4+ugSzI34UjdPHbtbhJ+3xetcLZ6sg=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
+    glib # glib-compile-schemas
     meson
     ninja
     pkg-config

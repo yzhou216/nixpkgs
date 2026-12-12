@@ -2,6 +2,7 @@
   lib,
   stdenv,
   autoreconfHook,
+  bashNonInteractive,
   fetchFromCodeberg,
   fetchpatch,
   ldns,
@@ -28,6 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of bin/resperf-report
     ldns # optional for DDNS (but cheap anyway)
     libck
     nghttp2

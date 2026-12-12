@@ -25,6 +25,7 @@ buildGoModule (finalAttrs: {
     "-X github.com/prometheus/common/version.Version=${finalAttrs.version}"
   ];
   vendorHash = null;
+  __structuredAttrs = true;
   passthru.updateScript = nix-update-script { };
   doInstallCheck = true;
   meta = {

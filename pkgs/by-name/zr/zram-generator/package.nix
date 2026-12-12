@@ -14,6 +14,7 @@
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "zram-generator";
   version = "1.2.1";
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "systemd";
@@ -58,7 +59,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
   dontCargoInstall = true;
 
   installFlags = [
-    "-o program" # already built by cargoBuildHook
+    # Already built by cargoBuildHook
+    "-o"
+    "program"
     "PREFIX=$(out)"
     "SYSTEMD_SYSTEM_UNIT_DIR=$(out)/lib/systemd/system"
     "SYSTEMD_SYSTEM_GENERATOR_DIR=$(out)/lib/systemd/system-generators"

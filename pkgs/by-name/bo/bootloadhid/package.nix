@@ -17,6 +17,7 @@ stdenv.mkDerivation {
   nativeBuildInputs = [
     libusb-compat-0_1
   ];
+  strictDeps = true;
 
   makeFlags = [ "CC=${stdenv.cc.targetPrefix}cc" ];
 

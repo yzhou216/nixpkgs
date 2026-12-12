@@ -20,7 +20,9 @@ stdenv.mkDerivation {
     sha256 = "15vixhwqcpbjdxlaznans9w63kwl29mdkds6spvbv2i7l33qnhq4";
   };
 
-  nativeBuildInputs = [ autoreconfHook ] ++ lib.optional withReadline readline;
+  strictDeps = true;
+  nativeBuildInputs = [ autoreconfHook ];
+  buildInputs = lib.optional withReadline readline;
   enableParallelBuilding = true;
   configureFlags =
     lib.optional (!withReadline) "--without-readline"

@@ -19,6 +19,14 @@ stdenv.mkDerivation (finalAttrs: {
     "dev"
   ];
 
+  # Host sdl-config, which is not on PATH with strictDeps
+  postPatch = ''
+    substituteInPlace Makefile \
+      --replace-fail "sdl-config" "${lib.getExe' (lib.getDev SDL) "sdl-config"}"
+  '';
+
+  strictDeps = true;
+
   buildInputs = [
     SDL
   ];

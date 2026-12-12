@@ -195,6 +195,8 @@ stdenv.mkDerivation {
     "out"
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs =
     (builtins.concatLists (
       lib.mapAttrsToList (

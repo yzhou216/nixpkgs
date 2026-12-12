@@ -31,6 +31,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   prePatch = "patchShebangs .";
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoconf
     automake

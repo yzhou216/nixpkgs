@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   cc65,
   ncurses,
   pkg-config,
@@ -32,11 +33,14 @@ stdenv.mkDerivation (finalAttrs: {
   ];
   installTargets = "install-all";
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cc65
     pkg-config
   ];
   buildInputs = [
+    bashNonInteractive # Shebang of opencbm_plugin_helper_tools
     libusb1
     ncurses
   ];

@@ -32,13 +32,15 @@ stdenv.mkDerivation (finalAttrs: {
   sourceRoot = "amoeba-1.1.orig";
 
   prePatch = ''
-    patches="${./include-string-h.patch} $(echo ../debian/patches/*.diff)"
+    appendToVar patches ${./include-string-h.patch} ../debian/patches/*.diff
   '';
   postPatch = ''
     sed -i packer/pakfile.cpp -e 's|/usr/share/amoeba|${amoeba-data}/share/amoeba|'
     sed -i main/linux-config/linux-config.cpp -e 's|libgdk-x11-2.0.so.0|${gtk3}/lib/&|'
     sed -i main/linux-config/linux-config.cpp -e 's|libgtk-x11-2.0.so.0|${gtk3}/lib/&|'
   '';
+
+  strictDeps = true;
 
   nativeBuildInputs = [
     pkg-config

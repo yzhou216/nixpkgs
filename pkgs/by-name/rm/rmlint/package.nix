@@ -4,6 +4,7 @@
   cairo,
   elfutils,
   fetchFromGitHub,
+  gettext,
   glib,
   gobject-introspection,
   gtksourceview4,
@@ -36,7 +37,10 @@ stdenv.mkDerivation (finalAttrs: {
     ./scons-nix-env.patch
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
+    gettext # msgfmt
     pkg-config
     python3Packages.sphinx
     scons

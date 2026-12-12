@@ -20,6 +20,8 @@ stdenv.mkDerivation (finalAttrs: {
     tag = "R${finalAttrs.version}";
     hash = "sha256-jM0mLVJRUmtHF9dcDJw81vkHpgqyz1RihB7+ZGJm8wQ=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   env.NIX_CFLAGS_COMPILE = toString [
     "-fcommon -O -DFOUR"

@@ -27,6 +27,8 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail NO_CACHEGEN ""
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config

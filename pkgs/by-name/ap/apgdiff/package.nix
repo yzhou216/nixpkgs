@@ -26,6 +26,7 @@ maven.buildMavenPackage rec {
   mvnHash = "sha256-xfXD/YnK3v++YJA6EJC/F7xz6G4J65gyB1Kf50Jsug4=";
 
   nativeBuildInputs = [ makeWrapper ];
+  strictDeps = true;
 
   installPhase = ''
     install -Dm644 target/apgdiff-${version}.jar $out/lib/apgdiff.jar

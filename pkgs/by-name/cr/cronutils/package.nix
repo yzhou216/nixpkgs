@@ -21,6 +21,8 @@ stdenv.mkDerivation (finalAttrs: {
     tag = "version/${finalAttrs.version}";
     hash = "sha256-XJksfX4jqE32l4HipvO26iv9W4c0Iss6DenlEatdL1k=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   patches = [
     # Add missing libgen.h include. Backported from https://github.com/google/cronutils/pull/11.

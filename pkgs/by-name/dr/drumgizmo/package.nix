@@ -5,6 +5,7 @@
   fetchDebianPatch,
   alsa-lib,
   expat,
+  gettext,
   glib,
   libjack2,
   libxext,
@@ -40,7 +41,12 @@ stdenv.mkDerivation rec {
 
   configureFlags = [ "--enable-lv2" ];
 
-  nativeBuildInputs = [ pkg-config ];
+  strictDeps = true;
+
+  nativeBuildInputs = [
+    gettext
+    pkg-config
+  ];
 
   buildInputs = [
     alsa-lib

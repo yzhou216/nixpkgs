@@ -40,6 +40,8 @@ stdenv.mkDerivation (finalAttrs: {
       'CMAKE_MINIMUM_REQUIRED(VERSION 3.10)'
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     libuuid
     pkg-config

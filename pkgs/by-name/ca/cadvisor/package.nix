@@ -21,6 +21,7 @@ buildGoModule (finalAttrs: {
   modRoot = "./cmd";
 
   vendorHash = "sha256-ECLpq1vk2EqJo0DcKvCqLI7Bq3k8L8ji+wuC9It6jGw=";
+  __structuredAttrs = true;
 
   ldflags = [
     "-s"

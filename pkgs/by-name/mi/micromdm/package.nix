@@ -16,6 +16,7 @@ buildGoModule (finalAttrs: {
   };
 
   vendorHash = "sha256-NxjxHKEB1+d2BsVImL405anuMcKF+DlpnRPvKkGNMAQ=";
+  __structuredAttrs = true;
 
   meta = {
     description = "Mobile Device Management server for Apple Devices, focused on giving you all the power through an API";

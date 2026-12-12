@@ -31,8 +31,6 @@ python3Packages.buildPythonApplication rec {
     wrapGAppsHook3
   ];
 
-  strictDeps = false;
-
   propagatedBuildInputs = with python3Packages; [
     moviepy
     pygobject3

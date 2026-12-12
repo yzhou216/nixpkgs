@@ -83,6 +83,7 @@ stdenv.mkDerivation (finalAttrs: {
     blas
     lapack
   ];
+  strictDeps = true;
 
   cmakeFlags = [
     (cmakeFeature "RUNDIR" "/run/rspamd")

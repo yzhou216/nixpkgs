@@ -14,6 +14,8 @@ stdenv.mkDerivation {
     rev = "74009d58f2305be3b95d88717619bde8ecbdd9a2";
     sha256 = "1kx4h8iv7yb30c6zjmj8zs9x12vxhi0jwkiwxsxj9swf6bww6p1g";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   buildFlags = [ "libdclxvipairing.so" ];
 

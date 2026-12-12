@@ -4,6 +4,7 @@
   fetchFromGitHub,
   nix-update-script,
   replaceVars,
+  gettext,
   pkg-config,
   meson,
   ninja,
@@ -36,7 +37,10 @@ stdenv.mkDerivation rec {
     })
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
+    gettext
     libxml2
     meson
     ninja

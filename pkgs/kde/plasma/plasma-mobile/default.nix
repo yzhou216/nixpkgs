@@ -1,4 +1,5 @@
 {
+  bashNonInteractive,
   mkKdeDerivation,
   pkg-config,
   qtsensors,
@@ -10,6 +11,7 @@ mkKdeDerivation {
 
   extraNativeBuildInputs = [ pkg-config ];
   extraBuildInputs = [
+    bashNonInteractive # Shebang of bin/startplasmamobile
     qtsensors
     qtwayland
   ];

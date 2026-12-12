@@ -42,6 +42,7 @@ stdenv.mkDerivation (finalAttrs: {
     gtk3
     glib
   ];
+  strictDeps = true;
 
   postFixup = ''
     # Cannot be in postInstall, otherwise _multioutDocs hook in preFixup will move right back.

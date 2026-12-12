@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchFromGitHub,
   cmake,
   pkg-config,
@@ -51,6 +52,8 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    # for the shebangs of the share/OpenLieroX/scripts scripts
+    bashNonInteractive
     curl
     gd
     libx11

@@ -1,5 +1,6 @@
 {
   lib,
+  bashNonInteractive,
   aalib,
   alsa-lib,
   autoreconfHook,
@@ -53,6 +54,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of bin/xine-config
     aalib
     alsa-lib
     ffmpeg

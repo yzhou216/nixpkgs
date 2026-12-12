@@ -14,6 +14,8 @@ stdenv.mkDerivation (finalAttrs: {
     rev = finalAttrs.version;
     sha256 = "0jjvydn4i4n9xv8vsal2jxpa95mk2lw6myv0gx9wih242k9vy0l7";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   prePatch = ''
     sed -i 's|gfind|find|' crumbs-completion.fish

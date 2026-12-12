@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchFromGitHub,
   python3,
 }:
@@ -18,7 +19,12 @@ stdenv.mkDerivation rec {
 
   dontBuild = true;
 
-  buildInputs = [ python3 ];
+  strictDeps = true;
+
+  buildInputs = [
+    bashNonInteractive # Shebang of lib/password-store/extensions/genphrase.bash
+    python3
+  ];
 
   installTargets = [ "globalinstall" ];
 

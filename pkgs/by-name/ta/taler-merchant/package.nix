@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchgit,
+  bashNonInteractive,
   gnunet,
   qrencode,
   taler-exchange,
@@ -52,6 +53,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = taler-exchange.buildInputs ++ [
+    bashNonInteractive # Shebangs of bin/taler-merchant-dbconfig and bin/taler-merchant-rproxy-setup
     qrencode
     taler-exchange
     # for ltdl.h

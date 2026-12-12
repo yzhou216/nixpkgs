@@ -2,6 +2,7 @@
   lib,
   stdenv,
   autoreconfHook,
+  bashNonInteractive,
   curl,
   expat,
   fetchFromGitHub,
@@ -43,6 +44,8 @@ stdenv.mkDerivation (finalAttrs: {
       --replace "/bin/rm" "rm"
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     git
@@ -52,6 +55,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of the scripts in share/ntopng/httpdocs/misc
     curl
     expat
     json_c

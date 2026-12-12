@@ -20,11 +20,14 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [
     pkg-config
     python3
+    ibus-table # Provides ibus-table-createdb, run by the tables Makefile
   ];
   buildInputs = [
     ibus
-    ibus-table
+    ibus-table # ibus-table.pc is required by configure
   ];
+
+  strictDeps = true;
 
   preBuild = ''
     export HOME=$TMPDIR

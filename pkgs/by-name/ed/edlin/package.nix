@@ -16,6 +16,8 @@ stdenv.mkDerivation (finalAttrs: {
       url = "mirror://sourceforge/freedos-edlin/freedos-edlin/${version}/edlin-${version}.tar.bz2";
       hash = "sha256-zj5kCDdEkjzDiun/5xL8yX2SVsnZc3hrzIAYUo4Vj+c=";
     };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   postInstall = ''
     mkdir -p $out/share/doc/edlin-${finalAttrs.version}/

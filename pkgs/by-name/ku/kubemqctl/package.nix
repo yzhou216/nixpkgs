@@ -16,6 +16,7 @@ buildGoModule (finalAttrs: {
   };
 
   vendorHash = "sha256-rou4IC5wMIq7i/OGAvE28qke0X6C5S7Iw+gwCPf5Zdk=";
+  __structuredAttrs = true;
 
   preBuild = ''
     # The go.sum file is missing from the upstream.

@@ -43,6 +43,8 @@ stdenv.mkDerivation (finalAttrs: {
     patchShebangs build-aux
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     appstream-glib
     blueprint-compiler

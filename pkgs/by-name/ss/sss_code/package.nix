@@ -44,6 +44,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     libxcb
     oniguruma
   ];
+  __structuredAttrs = true;
 
   env = {
     RUSTONIG_SYSTEM_LIBONIG = true;

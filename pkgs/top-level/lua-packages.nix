@@ -78,6 +78,7 @@ rec {
       stdenv,
       fetchFromGitHub,
       lua,
+      bashNonInteractive,
       lib,
     }:
 
@@ -91,6 +92,11 @@ rec {
         rev = "2a27e625056c50b40b1519eed623da253d36cc27";
         hash = "sha256-qz/kUIpuhWwTLbwbaES32wGKe4D2hfz90dnq+mrHrj0=";
       };
+
+      strictDeps = true;
+
+      # Shebangs of test_bitbucket_api.sh and pacman-widget/upgrade
+      buildInputs = [ bashNonInteractive ];
 
       installPhase = ''
         runHook preInstall
@@ -248,9 +254,12 @@ rec {
         sha256 = "1hvwslc25q7k82rxk461zr1a2041nxg7sn3sw3w0y5jxf0giz2pz";
       };
 
+      strictDeps = true;
+
       nativeBuildInputs = [
         which
         pkg-config
+        lua # const-proc.lua
       ];
 
       postPatch = ''

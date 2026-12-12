@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   python3,
 }:
 
@@ -16,7 +17,12 @@ stdenv.mkDerivation {
     hash = "sha256-6uUoYSjpGJGOgnLiIR0SdmLZKPG4GNB+e2Y9HpJUODQ=";
   };
 
-  buildInputs = [ python3 ];
+  strictDeps = true;
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of gitstatus.sh and the other scripts
+    python3
+  ];
 
   installPhase = ''
     runHook preInstall

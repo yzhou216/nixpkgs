@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchurl,
   libtheora,
   xvidcore,
@@ -54,7 +55,15 @@ stdenv.mkDerivation (finalAttrs: {
   ]
   ++ lib.optional enableEditor "--enable-uforadiant";
 
+  nativeBuildInputs = [
+    gettext # msgfmt, run by make install (lang target)
+    # sdl-config and curl-config, run by the makefiles for compiler and linker flags
+    SDL
+    curl
+  ];
+
   buildInputs = [
+    bashNonInteractive # Shebang of bin/ufo and bin/ufoded
     libtheora
     xvidcore
     libGLU
@@ -65,9 +74,10 @@ stdenv.mkDerivation (finalAttrs: {
     curl
     libjpeg
     libpng
-    gettext
     cunit
   ];
+
+  strictDeps = true;
 
   meta = {
     homepage = "http://ufoai.org";

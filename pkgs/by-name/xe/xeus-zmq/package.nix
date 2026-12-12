@@ -31,6 +31,7 @@ stdenv.mkDerivation (finalAttrs: {
     xeus
     zeromq
   ];
+  strictDeps = true;
 
   propagatedBuildInputs = [ nlohmann_json ];
 

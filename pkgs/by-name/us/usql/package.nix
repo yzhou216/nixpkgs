@@ -28,6 +28,7 @@ buildGo126Module (finalAttrs: {
     unixodbc
     icu
   ];
+  strictDeps = true;
 
   vendorHash = "sha256-JuM/SRYjkuGTHQmA3aqugACr7VUmxUuvd8Cl1ywb1HM=";
   proxyVendor = true;

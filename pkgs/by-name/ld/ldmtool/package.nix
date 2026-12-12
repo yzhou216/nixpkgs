@@ -34,17 +34,19 @@ stdenv.mkDerivation (finalAttrs: {
 
   configureScript = "sh autogen.sh";
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     autoconf
     automake
     gobject-introspection
+    gtk-doc
+    libtool
+    libxslt.bin
   ];
   buildInputs = [
-    gtk-doc
     lvm2
-    libxslt.bin
-    libtool
     readline
     json-glib
     libuuid

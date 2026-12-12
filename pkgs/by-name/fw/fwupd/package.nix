@@ -31,6 +31,7 @@
   mesonEmulatorHook,
 
   # buildInputs
+  bashNonInteractive,
   bash-completion,
   curl,
   elfutils,
@@ -194,6 +195,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   buildInputs = [
     bash-completion
+    bashNonInteractive # Shebangs of the installed tests and etc/grub.d/35_fwupd
     curl
     elfutils
     fwupd-efi

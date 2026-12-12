@@ -3,6 +3,7 @@
   lib,
   fetchFromGitHub,
   makeWrapper,
+  bashNonInteractive,
   libuchardet,
   dos2unix,
   file,
@@ -19,9 +20,12 @@ stdenv.mkDerivation {
     sha256 = "sha256-3ywBBCWbwDqNNkxRupNJX6mYKxVFnoCFKav3Hc4E+8A=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of the wrapped subedit
     libuchardet
     dos2unix
     file

@@ -27,8 +27,11 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-DRN2a20EdfCFeSLE7tMfXH7mgwY5FayhkLWSxThPSFY=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     desktop-file-utils
+    glib # glib-compile-schemas
     intltool
     meson
     ninja
@@ -42,6 +45,7 @@ stdenv.mkDerivation (finalAttrs: {
     gtk3
     gtk-layer-shell
     libxfce4windowing
+    vala # vapigen.pc
   ];
 
   passthru = {

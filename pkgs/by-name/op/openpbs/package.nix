@@ -6,6 +6,8 @@
   automake,
   libtool,
   gnum4,
+  bashNonInteractive,
+  coreutils,
   symlinkJoin,
   tcl,
   tk,
@@ -48,6 +50,8 @@ stdenv.mkDerivation {
     hash = "sha256-FQgps7vdxz4gIAEE333MvELWf+Qx7dhnpoH4hLwOp5Q=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoconf
     automake
@@ -56,9 +60,12 @@ stdenv.mkDerivation {
     tclWithTk
     swig
     pkg-config
-    cjson
   ];
   buildInputs = [
+    bashNonInteractive # Shebangs of pbs_habitat, pbs_mpirun and other scripts
+    coreutils # Shebang of pbs_db_env
+    tclWithTk # tcl.h for pbs_wish, which only gets the Tk include flags
+    cjson
     openssl
     zlib
     libxt
@@ -90,6 +97,7 @@ stdenv.mkDerivation {
   configureFlags = [
     "--with-tcl=${tclWithTk}"
     "--with-swig=${swig}"
+    "--with-python=${python3}"
     "--sysconfdir=$out/etc"
   ];
 

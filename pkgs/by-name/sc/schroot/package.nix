@@ -20,6 +20,7 @@
   perlPackages,
 
   # Build inputs
+  bashNonInteractive,
   boost,
 }:
 
@@ -53,6 +54,7 @@ stdenv.mkDerivation {
     ./boost-1.89.patch
   ];
 
+  strictDeps = true;
   nativeBuildInputs = [
     cmake
     findutils
@@ -63,6 +65,7 @@ stdenv.mkDerivation {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of the setup.d scripts
     boost
   ];
 

@@ -21,6 +21,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-qE54dhIw+vrZbd4LV/ThNJiRysJtqB3bU8zv84gcnh0=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoconf-archive
     autoreconfHook
@@ -31,6 +33,10 @@ stdenv.mkDerivation (finalAttrs: {
     libstrophe
     glib
     gpgme
+  ];
+
+  configureFlags = [
+    "ac_cv_path_GPGME_CONFIG=${lib.getExe' (lib.getDev gpgme) "gpgme-config"}"
   ];
 
   preAutoreconf = ''

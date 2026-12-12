@@ -4,6 +4,7 @@
   core,
 
   bash,
+  bashNonInteractive,
   bat,
   fish,
   getconf,
@@ -39,9 +40,13 @@ stdenv.mkDerivation (
 
     src = core;
 
+    strictDeps = true;
+
     nativeBuildInputs = [ makeWrapper ];
     # Make the dependencies available to the tests.
-    buildInputs = dependencies;
+    buildInputs = dependencies ++ [
+      bashNonInteractive # Shebang of the installed script
+    ];
 
     # Patch shebangs now because our tests rely on them
     postPatch = (args.postPatch or "") + ''

@@ -1,4 +1,5 @@
 {
+  bashNonInteractive,
   lib,
   fetchFromGitHub,
   coreutils,
@@ -55,6 +56,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of bin/faugus-launcher
     libadwaita
     libmanette
     libgudev

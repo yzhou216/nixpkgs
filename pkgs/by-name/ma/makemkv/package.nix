@@ -61,8 +61,11 @@ stdenv.mkDerivation (
       ffmpeg_8
       openssl
       qt5.qtbase
+      qt5.qtwayland # QML and plugin paths of the wrapper: qtquickcontrols, qtdeclarative, qtsvg
       zlib
     ];
+
+    strictDeps = true;
     runtimeDependencies = [ (lib.getLib curl) ];
 
     qtWrapperArgs =

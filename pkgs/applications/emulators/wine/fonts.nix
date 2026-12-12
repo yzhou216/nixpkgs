@@ -17,6 +17,7 @@ stdenv.mkDerivation {
   nativeBuildInputs = [
     installFonts
   ];
+  strictDeps = true;
 
   meta = {
     description = "Microsoft replacement fonts by the Wine project";

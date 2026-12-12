@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   fetchpatch2,
+  bashNonInteractive,
   cmake,
   pkg-config,
   miniupnpc,
@@ -44,6 +45,8 @@ stdenv.mkDerivation rec {
     })
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     libsForQt5.qmake
@@ -51,6 +54,7 @@ stdenv.mkDerivation rec {
     libsForQt5.wrapQtAppsHook
   ];
   buildInputs = [
+    bashNonInteractive # Shebang of make_images.sh
     speex
     miniupnpc
     libsForQt5.qtmultimedia

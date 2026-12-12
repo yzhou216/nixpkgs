@@ -3,6 +3,7 @@
   callPackage,
   lib,
   stdenv,
+  bashNonInteractive,
   ncurses,
   pixman,
   pkg-config,
@@ -152,19 +153,25 @@ stdenv.mkDerivation {
   ]
   ++ lib.optionals pythonSupport [
     "--enable-python3interp=yes"
+    "--with-python3-command=${python3.interpreter}"
     "--with-python3-config-dir=${python3}/lib"
     # Disables Python 2
     "--disable-pythoninterp"
   ]
   ++ lib.optional nlsSupport "--enable-nls"
   ++ lib.optional perlSupport "--enable-perlinterp"
-  ++ lib.optional rubySupport "--enable-rubyinterp"
+  ++ lib.optionals rubySupport [
+    "--enable-rubyinterp"
+    "--with-ruby-command=${lib.getExe ruby}"
+  ]
   ++ lib.optional tclSupport "--enable-tclinterp"
   ++ lib.optional multibyteSupport "--enable-multibyte"
   ++ lib.optional cscopeSupport "--enable-cscope"
   ++ lib.optional netbeansSupport "--enable-netbeans"
   ++ lib.optional ximSupport "--enable-xim"
   ++ lib.optional sodiumSupport "--enable-sodium";
+
+  strictDeps = true;
 
   nativeBuildInputs = [
     pkg-config
@@ -179,6 +186,7 @@ stdenv.mkDerivation {
     ncurses
     glib
     pixman
+    bashNonInteractive # Shebangs of vimtutor and of scripts in tools and macros
   ]
   # All X related dependencies
   ++ lib.optionals (guiSupport == "gtk2" || guiSupport == "gtk3") [

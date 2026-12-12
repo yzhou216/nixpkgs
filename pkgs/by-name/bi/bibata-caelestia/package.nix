@@ -38,6 +38,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    python3 # Shebang of bin/bibata-caelestia-builder
     librsvg
   ];
 

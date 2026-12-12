@@ -24,14 +24,16 @@ stdenv.mkDerivation (finalAttrs: {
     ./missing-header-include-pr-34.patch
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     libtool
     pkg-config
+    texinfo
   ];
   buildInputs = [
     re2
-    texinfo
   ];
 
   env.NIX_LDFLAGS = toString [

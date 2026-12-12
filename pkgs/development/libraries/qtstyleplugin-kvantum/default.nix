@@ -32,6 +32,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-wtQfPl+MgMGn9T5/ir/8P5UDaOw/sYwCJiCSUc4UFfE=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     qmake

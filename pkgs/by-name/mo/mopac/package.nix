@@ -22,6 +22,7 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-/A/JmXdTlnQjTCfuph0jth6p9TA28KQmHwmd/P2L/ao=";
   };
 
+  strictDeps = true;
   nativeBuildInputs = [
     gfortran
     cmake
@@ -32,7 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
     lapack
   ];
 
-  checkInputs = with python3Packages; [
+  nativeCheckInputs = with python3Packages; [
     python
     numpy
   ];

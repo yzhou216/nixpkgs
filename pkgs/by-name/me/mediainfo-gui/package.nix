@@ -21,6 +21,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-+FIJP5BQAi1plgbuq7OLJNpVI9AhL6tk3E5NPka1beE=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     pkg-config
@@ -36,6 +38,10 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   sourceRoot = "MediaInfo/Project/GNU/GUI";
+
+  configureFlags = [
+    "--with-wx-config=${lib.getExe' (lib.getDev wxwidgets_3_2) "wx-config"}"
+  ];
 
   enableParallelBuilding = true;
 

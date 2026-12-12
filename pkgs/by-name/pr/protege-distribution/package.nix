@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   unzip,
   jdk11,
   copyDesktopItems,
@@ -19,6 +20,8 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "08pr0rn76wcc9bczdf93nlshxbid4z4nyvmaz198hhlq96aqpc3i";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     copyDesktopItems
     iconConvTools
@@ -26,6 +29,9 @@ stdenv.mkDerivation (finalAttrs: {
     makeWrapper
     unzip
   ];
+
+  # Shebang of run-protege
+  buildInputs = [ bashNonInteractive ];
 
   patches = [
     # Replace logic for searching the install directory with a static cd into $out

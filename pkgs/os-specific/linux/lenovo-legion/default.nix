@@ -38,6 +38,7 @@ stdenv.mkDerivation {
   ];
 
   nativeBuildInputs = kernel.moduleBuildDependencies;
+  strictDeps = true;
 
   meta = {
     description = "Linux kernel module for controlling fan and power in Lenovo Legion laptops";

@@ -34,6 +34,7 @@ buildGo127Module (finalAttrs: {
   env.GOEXPERIMENT = "jsonv2";
 
   nativeBuildInputs = [ installShellFiles ];
+  strictDeps = true;
 
   nativeInstallCheckInputs = [ versionCheckHook ];
 

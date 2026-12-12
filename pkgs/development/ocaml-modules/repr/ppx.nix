@@ -12,6 +12,7 @@ buildDunePackage {
   pname = "ppx_repr";
 
   inherit (repr) src version;
+  __structuredAttrs = true;
 
   propagatedBuildInputs = [
     ppx_deriving

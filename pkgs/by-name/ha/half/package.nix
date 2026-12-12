@@ -13,6 +13,8 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-ZdGgBMZylFgkvs/XVBnvgBY2EYSHRLY3S4YwXjshpOY=";
     stripRoot = false;
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   buildCommand = ''
     mkdir -p $out/include $out/share/doc

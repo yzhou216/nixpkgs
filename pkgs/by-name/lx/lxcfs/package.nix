@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   fuse3,
   help2man,
   makeWrapper,
@@ -34,6 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
     ./skip-init.patch
   ];
 
+  strictDeps = true;
   nativeBuildInputs = [
     meson
     help2man
@@ -42,7 +44,10 @@ stdenv.mkDerivation (finalAttrs: {
     (python3.pythonOnBuildForHost.withPackages (p: [ p.jinja2 ]))
     pkg-config
   ];
-  buildInputs = [ fuse3 ];
+  buildInputs = [
+    bashNonInteractive # Shebangs of lxc.mount.hook and lxc.reboot.hook
+    fuse3
+  ];
 
   preConfigure = ''
     patchShebangs tools/

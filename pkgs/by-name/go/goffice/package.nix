@@ -56,6 +56,7 @@ stdenv.mkDerivation (finalAttrs: {
     libxslt
     librsvg
   ];
+  strictDeps = true;
 
   enableParallelBuilding = true;
 

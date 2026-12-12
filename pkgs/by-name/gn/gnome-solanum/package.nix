@@ -42,6 +42,8 @@ stdenv.mkDerivation (finalAttrs: {
     patchShebangs build-aux
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     meson
     ninja

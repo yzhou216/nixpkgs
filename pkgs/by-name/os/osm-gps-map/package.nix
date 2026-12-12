@@ -68,6 +68,7 @@ stdenv.mkDerivation (finalAttrs: {
     glib
     libsoup_3
   ];
+  strictDeps = true;
 
   propagatedBuildInputs = [
     gtk3

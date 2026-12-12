@@ -2,6 +2,7 @@
   lib,
   buildKodiAddon,
   fetchFromGitHub,
+  bashNonInteractive,
   dateutil,
   requests,
   routing,
@@ -22,6 +23,12 @@ buildKodiAddon rec {
     rev = version;
     hash = "sha256-b8nO3D/xTnj/5UDshGlIJdiHd75VhIlkrGUi0vkZqG4=";
   };
+
+  strictDeps = true;
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of applaunch.sh and the other launcher scripts
+  ];
 
   propagatedBuildInputs = [
     dateutil

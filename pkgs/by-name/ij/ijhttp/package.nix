@@ -1,4 +1,5 @@
 {
+  bashNonInteractive,
   fetchurl,
   jdk21_headless,
   lib,
@@ -16,9 +17,15 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     hash = "sha256-RlbpweLHmPvn/Xjtj8EkvAceu0bgJ3DhmKViaJ2jLJ0=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     makeWrapper
     unzip
+  ];
+
+  buildInputs = [
+    bashNonInteractive # Shebang of lib/ijhttp
   ];
 
   installPhase = ''

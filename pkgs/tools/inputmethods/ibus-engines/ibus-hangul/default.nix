@@ -4,6 +4,7 @@
   fetchFromGitHub,
   replaceVars,
   appstream-glib,
+  bashNonInteractive,
   gettext,
   pkg-config,
   wrapGAppsHook3,
@@ -15,6 +16,14 @@
   python3,
 }:
 
+let
+  python = python3.withPackages (
+    pypkgs: with pypkgs; [
+      pygobject3
+      (toPythonModule ibus)
+    ]
+  );
+in
 stdenv.mkDerivation rec {
   pname = "ibus-hangul";
   version = "1.5.5";
@@ -32,6 +41,8 @@ stdenv.mkDerivation rec {
     })
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     appstream-glib
     gettext
@@ -39,18 +50,15 @@ stdenv.mkDerivation rec {
     wrapGAppsHook3
     gobject-introspection.setupHook
     autoreconfHook
+    python # Configure substitutes the Python on PATH into ibus-setup-hangul
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of libexec/ibus-setup-hangul
     gtk3
     ibus
     libhangul
-    (python3.withPackages (
-      pypkgs: with pypkgs; [
-        pygobject3
-        (toPythonModule ibus)
-      ]
-    ))
+    python
   ];
 
   meta = {

@@ -19,6 +19,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   buildInputs = [
     zlib
   ];
+  __structuredAttrs = true;
 
   meta = {
     description = "Simple yet robust commandline random password generator";

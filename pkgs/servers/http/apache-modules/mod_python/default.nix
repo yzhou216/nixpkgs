@@ -9,6 +9,15 @@
   stdenv,
 }:
 
+let
+  pythonEnv = python3.withPackages (
+    ps: with ps; [
+      distutils
+      packaging
+      setuptools
+    ]
+  );
+in
 stdenv.mkDerivation (finalAttrs: {
   pname = "mod_python";
   version = "3.5.0.7";
@@ -29,21 +38,20 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = [
     ensureNewerSourcesForZipFilesHook
+    apacheHttpd
+    # configure looks up python3 and apxs from PATH and imports distutils
+    pythonEnv
   ];
 
   buildInputs = [
     apacheHttpd
-    (python3.withPackages (
-      ps: with ps; [
-        distutils
-        packaging
-        setuptools
-      ]
-    ))
+    pythonEnv
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     libintl
   ];
+
+  strictDeps = true;
 
   passthru = {
     inherit apacheHttpd;

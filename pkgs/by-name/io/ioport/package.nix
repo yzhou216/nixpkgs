@@ -14,7 +14,9 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "1h4d5g78y7kla0zl25jgyrk43wy3m3bygqg0blki357bc55irb3z";
   };
 
-  buildInputs = [ perl ];
+  strictDeps = true;
+
+  nativeBuildInputs = [ perl ];
 
   meta = {
     description = "Direct access to I/O ports from the command line";

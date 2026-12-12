@@ -24,6 +24,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   cargoHash = "sha256-LWVFzIx28kE805DOU8U8qrGJsqN40PUfRqm6umR9Wbs=";
+  __structuredAttrs = true;
 
   env = {
     AWS_LC_SYS_USE_SYSTEM = true;

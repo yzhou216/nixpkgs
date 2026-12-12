@@ -64,6 +64,8 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.cmakeBool "MEMENTO_OCR_SUPPORT" true)
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     makeWrapper

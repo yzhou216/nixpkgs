@@ -37,13 +37,15 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-z/R7zUVxXr9VXRtRKPh0DX40NbSDcYP1B7yasFGFKvM=";
   };
 
+  strictDeps = true;
   nativeBuildInputs = [
     cmake
     pkg-config
     copyDesktopItems
     qt5.wrapQtAppsHook
     (lib.getDev qt5.qttools)
-  ];
+  ]
+  ++ lib.optional trezorSupport python3; # Generates Trezor protobuf messages
 
   buildInputs = [
     boost186 # uses boost/asio/io_service.hpp

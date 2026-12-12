@@ -33,6 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     gnu-efi
   ];
+  strictDeps = true;
 
   postPatch = ''
     patchShebangs \

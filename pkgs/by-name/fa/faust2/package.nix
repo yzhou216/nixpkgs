@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   coreutils,
   fetchFromGitHub,
   makeWrapper,
@@ -240,6 +241,8 @@ let
       (faust2ApplBase args)
       // {
 
+        strictDeps = true;
+
         nativeBuildInputs = [
           pkg-config
           makeWrapper
@@ -250,6 +253,9 @@ let
         libPath = lib.makeLibraryPath propagatedBuildInputs;
 
         postFixup = ''
+          # The scripts run in the build environment that the wrappers
+          # export, so their shebangs take bash from it as well
+          patchShebangs --build "$out"/bin
 
           # export parts of the build environment
           for script in "$out"/bin/*; do
@@ -259,12 +265,13 @@ let
             # e.g. NIX_BINTOOLS_WRAPPER_TARGET_HOST_x86_64_unknown_linux_gnu
             nix_bintools_wrapper_target_host="$(printenv | grep ^NIX_BINTOOLS_WRAPPER_TARGET_HOST | sed 's/=.*//')"
 
+            # With strictDeps, propagatedBuildInputs are only on HOST_PATH
             wrapProgram "$script" \
               --set FAUSTLDDIR "${faust}/lib" \
               --set FAUSTLIB "${faust}/share/faust" \
               --set FAUSTINC "${faust}/include/faust" \
               --set FAUSTARCH "${faust}/share/faust" \
-              --prefix PATH : "$PATH" \
+              --prefix PATH : "$PATH:$HOST_PATH" \
               --prefix PKG_CONFIG_PATH : "$PKG_CONFIG_PATH" \
               --set NIX_CFLAGS_COMPILE "$NIX_CFLAGS_COMPILE" \
               --set NIX_LDFLAGS "$NIX_LDFLAGS -lpthread" \
@@ -296,7 +303,12 @@ let
       (faust2ApplBase args)
       // {
 
+        strictDeps = true;
+
         nativeBuildInputs = [ makeWrapper ];
+
+        # Shebangs of the scripts
+        buildInputs = [ bashNonInteractive ] ++ args.buildInputs or [ ];
 
         postFixup = ''
           for script in "$out"/bin/*; do

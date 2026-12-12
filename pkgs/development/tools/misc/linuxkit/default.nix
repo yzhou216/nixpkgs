@@ -34,6 +34,7 @@ buildGoModule rec {
   # - sigtool is allows us to validly sign such executables with a dummy
   #   authority.
   nativeBuildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ sigtool ];
+  __structuredAttrs = true;
 
   ldflags = [
     "-s"

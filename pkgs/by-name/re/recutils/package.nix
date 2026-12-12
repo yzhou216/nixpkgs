@@ -54,6 +54,7 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optionals withBashBuiltins [
     bash.dev
   ];
+  strictDeps = true;
 
   env.NIX_CFLAGS_COMPILE = toString (
     lib.optionals stdenv.cc.isClang [

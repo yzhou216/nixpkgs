@@ -51,6 +51,7 @@ stdenv.mkDerivation rec {
     switchboard
     wingpanel-indicator-power # settings schema
   ];
+  strictDeps = true;
 
   passthru = {
     updateScript = nix-update-script { };

@@ -2,6 +2,7 @@
   lib,
   buildGoModule,
   fetchFromSourcehut,
+  bashNonInteractive,
   libxkbcommon,
   pkg-config,
   installShellFiles,
@@ -29,7 +30,10 @@ buildGoModule (finalAttrs: {
     substituteInPlace ./dotoold --replace "@dotool@" "$out/bin/dotool"
   '';
 
-  buildInputs = [ libxkbcommon ];
+  buildInputs = [
+    libxkbcommon
+    bashNonInteractive # Shebangs of bin/dotoolc and bin/dotoold
+  ];
   nativeBuildInputs = [
     installShellFiles
     pkg-config

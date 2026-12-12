@@ -2,6 +2,7 @@
   lib,
   stdenvNoCC,
   fetchFromGitHub,
+  bashNonInteractive,
   installFonts,
   kdePackages,
   formats,
@@ -26,6 +27,11 @@ stdenvNoCC.mkDerivation {
   };
 
   dontWrapQtApps = true;
+
+  strictDeps = true;
+
+  # Shebang of share/sddm/themes/sddm-astronaut-theme/setup.sh
+  buildInputs = [ bashNonInteractive ];
 
   nativeBuildInputs = [ installFonts ];
 

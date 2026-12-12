@@ -44,6 +44,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [ glib ];
+  strictDeps = true;
 
   # fix build for gcc 15
   env.NIX_CFLAGS_COMPILE = "-Wno-error=free-nonheap-object";

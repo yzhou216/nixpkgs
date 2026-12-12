@@ -18,6 +18,7 @@ buildGoModule (finalAttrs: {
   modRoot = "v5";
 
   vendorHash = "sha256-W6XVd68MS0ungMgam8jefYMVhyiN6/DB+bliFzs2rdk=";
+  __structuredAttrs = true;
 
   env.CGO_ENABLED = 0;
 

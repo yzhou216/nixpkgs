@@ -33,6 +33,7 @@ buildGoModule (finalAttrs: {
   buildInputs = [
     openssl
   ];
+  __structuredAttrs = true;
 
   ldflags = [
     "-s"

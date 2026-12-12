@@ -30,6 +30,7 @@ stdenv.mkDerivation rec {
       --replace-fail "        Display *display = nullptr;" "        void *display = nullptr;"
   '';
 
+  strictDeps = true;
   nativeBuildInputs = [
     qt6.qmake
     qt6.qttools

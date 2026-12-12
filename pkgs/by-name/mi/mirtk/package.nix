@@ -63,7 +63,11 @@ stdenv.mkDerivation {
 
   env.NIX_CFLAGS_COMPILE = "-Wno-changes-meaning";
 
-  nativeBuildInputs = [ cmake ];
+  strictDeps = true;
+  nativeBuildInputs = [
+    cmake
+    python3 # CMake needs the interpreter
+  ];
   buildInputs = [
     boost186
     eigen

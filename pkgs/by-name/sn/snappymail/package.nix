@@ -14,6 +14,8 @@ stdenv.mkDerivation rec {
     url = "https://github.com/the-djmaze/snappymail/releases/download/v${version}/snappymail-${version}.tar.gz";
     sha256 = "sha256-isLfpMeeNEtbBDvizt1cjhij+XE5WoyXcfx5udJ3QXM=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   sourceRoot = "snappymail";
 

@@ -32,6 +32,8 @@ stdenv.mkDerivation {
 
   cmakeFlags = [ "-DOSMSCOUT_BUILD_TESTS=OFF" ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config

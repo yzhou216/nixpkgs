@@ -25,6 +25,7 @@ stdenv.mkDerivation rec {
     asciidoc
   ];
   buildInputs = [ cryptsetup ];
+  strictDeps = true;
 
   meta = {
     description = "Simple library for storing metadata in the LUKSv1 header";

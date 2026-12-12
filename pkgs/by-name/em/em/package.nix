@@ -12,6 +12,8 @@ stdenv.mkDerivation (finalAttrs: {
     url = "http://pgas.freeshell.org/C/em/em-${finalAttrs.version}.tar.gz";
     hash = "sha256-ijMBkl7U1f9MTXgli9kUFB8ttMG6TMQnxfDMP9AblTQ=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   meta = {
     homepage = "http://pgas.freeshell.org/C/em/";

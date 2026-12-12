@@ -20,6 +20,7 @@ buildGoModule (finalAttrs: {
   vendorHash = null;
 
   buildInputs = [ libpcap ];
+  __structuredAttrs = true;
 
   tags = [ "dynamic" ];
 

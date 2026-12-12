@@ -29,6 +29,8 @@ stdenv.mkDerivation {
     hash = "sha256-zSygZbc4LKb2rlKdyDUfdn/nNuqYhhbd8Ism1jfClrw=";
   };
 
+  strictDeps = true;
+
   dontBuild = true;
   doInstallCheck = true;
 

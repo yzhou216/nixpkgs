@@ -1,4 +1,5 @@
 {
+  bashNonInteractive,
   fetchFromGitHub,
   fetchpatch,
   lib,
@@ -28,6 +29,11 @@ stdenv.mkDerivation (finalAttrs: {
       hash = "sha256-+FBjnGnjs1nyN/zu0Gf0bIv7RHEDscevDsFkvb1/A20=";
     })
   ];
+
+  strictDeps = true;
+
+  # Shebang of preload-hardened-malloc
+  buildInputs = [ bashNonInteractive ];
 
   nativeCheckInputs = [ python3 ];
   # these tests cover use as a build-time-linked library

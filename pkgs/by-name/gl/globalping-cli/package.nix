@@ -22,6 +22,7 @@ buildGoModule (finalAttrs: {
   vendorHash = "sha256-HFgWH6kcCv3voyiWkcaNiK3NvnQlgop9DLC1o0xeSN0=";
 
   nativeBuildInputs = [ installShellFiles ];
+  __structuredAttrs = true;
 
   env.CGO_ENABLED = 0;
   subPackages = [ "." ];

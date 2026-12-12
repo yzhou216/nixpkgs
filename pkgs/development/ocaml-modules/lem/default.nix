@@ -27,6 +27,8 @@ stdenv.mkDerivation rec {
     findlib
     ocaml
   ];
+  strictDeps = true;
+
   propagatedBuildInputs = [
     zarith
     num

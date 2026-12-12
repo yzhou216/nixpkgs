@@ -35,6 +35,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     hash = "sha256-57QwpgyiIT/Qx8rhEPbkE7CVnruJEi6tidcWGK6+s8w=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     nodejs
     fixup-yarn-lock

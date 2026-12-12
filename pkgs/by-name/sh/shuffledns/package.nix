@@ -17,6 +17,7 @@ buildGoModule (finalAttrs: {
   };
 
   vendorHash = "sha256-dWO/Dut4zwEkJfuBeXvE4Yx85hn0ufCPS9mV09gUrnc=";
+  __structuredAttrs = true;
 
   subPackages = [ "cmd/shuffledns" ];
 

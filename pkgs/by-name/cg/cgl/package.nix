@@ -28,6 +28,7 @@ stdenv.mkDerivation (finalAttrs: {
     coin-utils
     osi
   ];
+  strictDeps = true;
 
   meta = {
     description = "Cut Generator Library";

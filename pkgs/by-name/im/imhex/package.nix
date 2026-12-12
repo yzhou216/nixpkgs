@@ -4,6 +4,7 @@
   cmake,
   llvm,
   fetchFromGitHub,
+  bashNonInteractive,
   mbedtls,
   gtk3,
   pkg-config,
@@ -64,6 +65,8 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optionals stdenv.hostPlatform.isLinux [ autoPatchelfHook ];
 
   buildInputs = [
+    # for the shebang of the share/imhex/imhex CLI helper
+    bashNonInteractive
     capstone
     curl
     dbus

@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   autoreconfHook,
+  bashNonInteractive,
   mlton,
 }:
 
@@ -17,9 +18,15 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-d2i/3rReFMbruN4Bt9O5JzX1Lb9ca4IPWskzunzwCuk=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     mlton
+  ];
+
+  buildInputs = [
+    bashNonInteractive # Shebang of share/mlkit/test/check-regressions.sh
   ];
 
   buildFlags = [

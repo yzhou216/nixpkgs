@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   mysql_jdbc,
   extensions ? { },
   libJars ? [ ],
@@ -26,6 +27,11 @@ stdenv.mkDerivation (finalAttrs: {
     url = "mirror://apache/druid/${finalAttrs.version}/apache-druid-${finalAttrs.version}-bin.tar.gz";
     hash = "sha256-xeYCvm70NWQ79fWCcTU5JXmMgYwj15qsB3ZjOMnKDdA=";
   };
+
+  strictDeps = true;
+
+  # Shebangs of the scripts in bin
+  buildInputs = [ bashNonInteractive ];
 
   dontBuild = true;
 

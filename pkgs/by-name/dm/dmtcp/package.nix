@@ -20,6 +20,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   dontDisableStatic = true;
 
+  strictDeps = true;
+
   nativeCheckInputs = [
     perl
     python3

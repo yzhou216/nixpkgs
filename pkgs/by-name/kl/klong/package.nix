@@ -3,6 +3,7 @@
   stdenv,
   fetchurl,
   fetchFromSourcehut,
+  bashNonInteractive,
   installShellFiles,
   makeBinaryWrapper,
   gv,
@@ -24,10 +25,15 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-yfvXljjJwCETWPa70zXhaQJOHhZYR2k+BKAd0Dw/U70=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     makeBinaryWrapper
     installShellFiles
   ];
+
+  # Shebang of kplot
+  buildInputs = [ bashNonInteractive ];
 
   installPhase = ''
     runHook preInstall

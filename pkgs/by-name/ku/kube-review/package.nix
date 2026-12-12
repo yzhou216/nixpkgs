@@ -17,6 +17,8 @@ buildGoModule (finalAttrs: {
   };
 
   vendorHash = "sha256-xHiHeSoiT/5h8pHTBTq1g/zJtnCbcUs+qMJ4vHjWzog=";
+  __structuredAttrs = true;
+
   ldflags = [
     "-X github.com/anderseknert/kube-review/cmd.version=v${finalAttrs.version}"
   ];

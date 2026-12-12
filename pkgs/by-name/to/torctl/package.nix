@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -14,6 +15,11 @@ stdenv.mkDerivation (finalAttrs: {
     rev = "v${finalAttrs.version}";
     hash = "sha256-rTJR+9pbK/sWMqdHyIqJgASgCGtGtpUPoHmYZJ7COFQ=";
   };
+
+  strictDeps = true;
+
+  # Shebang of bin/torctl
+  buildInputs = [ bashNonInteractive ];
 
   installPhase = ''
     mkdir -p $out/{bin,etc/{systemd,bash_completion.d}}

@@ -27,15 +27,17 @@ stdenv.mkDerivation rec {
     "-DRIME_DATA_DIR=${placeholder "out"}/share/rime-data"
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
-    kdePackages.extra-cmake-modules
     pkg-config
     gettext
     zstd
   ];
 
   buildInputs = [
+    kdePackages.extra-cmake-modules
     fcitx5
     librime
   ];

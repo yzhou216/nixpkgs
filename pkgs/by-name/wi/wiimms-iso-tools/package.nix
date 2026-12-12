@@ -3,6 +3,7 @@
   stdenv,
   fetchurl,
   fetchpatch,
+  bashNonInteractive,
   zlib,
   ncurses,
   fuse3,
@@ -18,7 +19,10 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-5aikiPJkZf9OwD8QmQ7ijhBOtFQpkIErvb6gOvEu2L0=";
   };
 
+  strictDeps = true;
+
   buildInputs = [
+    bashNonInteractive # Shebang of share/wit/load-titles.sh
     zlib
     ncurses
     fuse3

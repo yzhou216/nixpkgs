@@ -1,4 +1,5 @@
 {
+  bashNonInteractive,
   fetchurl,
   lib,
   makeWrapper,
@@ -61,6 +62,7 @@ ocamlPackages.buildDunePackage rec {
     which
   ];
   buildInputs = with ocamlPackages; [
+    bashNonInteractive # Shebang of bin/advi-latex-files
     camlimages
     ghostscriptX
     graphics

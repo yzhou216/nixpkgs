@@ -8,6 +8,7 @@
   pango,
   gtk3,
   alsa-lib,
+  bashNonInteractive,
   nss,
   libxdamage,
   libdrm,
@@ -47,6 +48,8 @@ stdenv.mkDerivation rec {
     })
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoPatchelfHook
     copyDesktopItems
@@ -79,6 +82,7 @@ stdenv.mkDerivation rec {
     libgbm
     libxshmfence
     udev
+    bashNonInteractive # Shebangs of command.sh and the desktop-*.sh scripts
   ];
 
   dontBuild = true;

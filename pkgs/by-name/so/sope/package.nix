@@ -43,6 +43,7 @@ clangStdenv.mkDerivation rec {
     mariadb
   ]
   ++ lib.optional (libpq != null) libpq;
+  strictDeps = true;
 
   # Configure directories where files are installed to. Everything is automatically
   # put into $out (thanks GNUstep) apart from the makefiles location which is where

@@ -38,6 +38,7 @@
   udftools,
   xfsprogs,
   xfsdump,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -65,7 +66,10 @@ stdenv.mkDerivation (finalAttrs: {
     "--enable-xhost-root"
   ];
 
+  strictDeps = true;
+
   buildInputs = [
+    bashNonInteractive # Shebang of the gparted launcher script
     parted
     glib
     libuuid

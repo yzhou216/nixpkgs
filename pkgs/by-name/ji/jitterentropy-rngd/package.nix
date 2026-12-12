@@ -15,6 +15,8 @@ stdenv.mkDerivation (finalAttrs: {
     tag = "v${finalAttrs.version}";
     hash = "sha256-iXpeN0PAPk8mcaNXwj6TlyK57NSFNOVs/XmEmUG1gIg=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   patches = [
     # Allow the systemd service to mlock the daemon's entropy buffer.

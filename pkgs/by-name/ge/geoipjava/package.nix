@@ -14,8 +14,11 @@ stdenv.mkDerivation (finalAttrs: {
     url = "https://geolite.maxmind.com/download/geoip/api/java/GeoIPJava-${finalAttrs.version}.zip";
     sha256 = "1gb2d0qvvq7xankz7l7ymbr3qprwk9bifpy4hlgw0sq4i6a55ypd";
   };
-  nativeBuildInputs = [ unzip ];
-  buildInputs = [ jdk ];
+  strictDeps = true;
+  nativeBuildInputs = [
+    jdk
+    unzip
+  ];
   buildPhase = ''
     cd source
     javac $(find . -name \*.java)

@@ -35,6 +35,7 @@ buildGoModule (finalAttrs: {
   };
 
   vendorHash = "sha256-YNB0NO4VyrJq7+ScizHozT+304Ec/W2THyxWmj9RoNs=";
+  __structuredAttrs = true;
 
   subPackages = [ "." ];
 

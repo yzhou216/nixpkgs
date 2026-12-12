@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   unstableGitUpdater,
   makeWrapper,
   openssl,
@@ -13,7 +14,12 @@ stdenv.mkDerivation {
   pname = "bash-supergenpass";
   version = "0-unstable-2024-03-24";
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
+
+  # Shebang of supergenpass
+  buildInputs = [ bashNonInteractive ];
 
   src = fetchFromGitHub {
     owner = "lanzz";

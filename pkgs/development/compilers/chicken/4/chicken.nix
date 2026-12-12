@@ -65,13 +65,20 @@ stdenv.mkDerivation {
   nativeBuildInputs = [
     makeWrapper
   ]
+  ++ lib.optionals (bootstrap-chicken != null) [
+    # Regenerates the C files that the patch invalidates
+    bootstrap-chicken
+  ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     darwin.autoSignDarwinBinariesHook
   ];
 
+  # Kept for the CHICKEN_REPOSITORY_EXTRA hook of the bootstrap chicken
   buildInputs = lib.optionals (bootstrap-chicken != null) [
     bootstrap-chicken
   ];
+
+  strictDeps = true;
 
   preBuild = lib.optionalString (bootstrap-chicken != null) ''
     # Backup the build* files - those are generated from hostname,
@@ -80,7 +87,9 @@ stdenv.mkDerivation {
     mv buildid buildbranch buildtag.h build-backup
 
     # Regenerate eval.c after the patch
-    make spotless $makeFlags
+    local -a flagsArray
+    concatTo flagsArray makeFlags
+    make spotless "''${flagsArray[@]}"
 
     mv build-backup/* .
   '';

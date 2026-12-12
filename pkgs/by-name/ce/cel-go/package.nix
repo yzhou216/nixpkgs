@@ -18,6 +18,7 @@ buildGoModule (finalAttrs: {
   modRoot = "repl";
 
   vendorHash = "sha256-7oI9hMcN1MixjjyvR06AUk3RBVc9jpOHYw8C30GXsSw=";
+  __structuredAttrs = true;
 
   subPackages = [
     "main"

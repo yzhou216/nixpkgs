@@ -16,6 +16,8 @@ buildGoModule (finalAttrs: {
   };
 
   vendorHash = "sha256-SbNFi5DE3zhTUw0rsX6n+dpYcdDsaDh+zVUrfxgo/4g=";
+  __structuredAttrs = true;
+
   subPackages = [ "cmd/portal/" ];
 
   ldflags = [ "-s -X main.version=${finalAttrs.version}" ]; # from: https://github.com/SpatiumPortae/portal/blob/master/Makefile#L3

@@ -13,6 +13,8 @@ stdenv.mkDerivation rec {
     url = "mirror://xfce/src/art/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.bz2";
     sha256 = "sha256-MhTV8A6XA7XoyefDKH1gbe3scoXOtNXbMy6TraZv1XU=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   passthru.updateScript = httpTwoLevelsUpdater {
     url = "https://archive.xfce.org/src/art/${pname}";

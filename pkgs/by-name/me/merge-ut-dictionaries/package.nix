@@ -24,6 +24,8 @@ stdenvNoCC.mkDerivation {
   ];
 
   buildInputs = [ python3 ];
+  strictDeps = true;
+  __structuredAttrs = true;
 
   dontBuild = true;
 

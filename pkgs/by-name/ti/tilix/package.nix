@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   meson,
   ninja,
   python3,
@@ -36,6 +37,8 @@ stdenv.mkDerivation (finalAttrs: {
     "debugoptimized"
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     desktop-file-utils
     ldc
@@ -48,6 +51,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of tilix_int.sh
     dbus
     gettext
     dconf

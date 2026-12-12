@@ -17,6 +17,8 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-VDBC5n2jWLNJsilX+PV1smL5JeBDj23jYFRwdObXwYs=";
   };
 
+  strictDeps = true;
+
   installPhase = ''
     pypath="$out/${python3.sitePackages}"
     mkdir -p $out/bin $pypath

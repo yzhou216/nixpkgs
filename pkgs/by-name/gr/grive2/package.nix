@@ -44,6 +44,8 @@ stdenv.mkDerivation (finalAttrs: {
       'find_package(Boost 1.40.0 COMPONENTS program_options filesystem unit_test_framework regex REQUIRED)'
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
@@ -56,6 +58,12 @@ stdenv.mkDerivation (finalAttrs: {
     expat
     boost
     libiberty
+  ];
+
+  cmakeFlags = [
+    (lib.cmakeFeature "LIBGCRYPTCONFIG_EXECUTABLE" (
+      lib.getExe' (lib.getDev libgcrypt) "libgcrypt-config"
+    ))
   ];
 
   meta = {

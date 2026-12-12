@@ -14,6 +14,8 @@ stdenv.mkDerivation (finalAttrs: {
     }.tar.gz";
     hash = "sha256-YIoesvxunK/zDWPWhAlfC8pxCPIpTSHub1YXQnwQRVo=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   postPatch = ''
     substituteInPlace core/makefile --replace 'gcc' '${stdenv.cc.targetPrefix}cc'

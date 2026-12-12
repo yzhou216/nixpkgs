@@ -36,7 +36,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   enableParallelBuilding = true;
   makeFlags = [
-    "-C build"
+    "-C"
+    "build"
     "DATAPREFIX=${placeholder "out"}/share/tomato"
     "PREFIX=${placeholder "out"}"
   ];
@@ -78,6 +79,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   strictDeps = true;
+  __structuredAttrs = true;
 
   meta = {
     homepage = "https://github.com/gabrielzschmitz/Tomato.C";

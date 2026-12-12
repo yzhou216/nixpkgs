@@ -32,6 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   # We must use linux-pam, using openpam will result in broken fprintd.
   buildInputs = [ linux-pam ];
+  strictDeps = true;
 
   meta = {
     description = "Wrapper for testing PAM modules";

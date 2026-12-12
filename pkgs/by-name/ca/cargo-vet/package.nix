@@ -17,6 +17,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   cargoHash = "sha256-epJWvKJ6Ks3eBfL+Ve9XydrJN+ses8J3OO2jld2PBag=";
+  __structuredAttrs = true;
 
   # the test_project tests require internet access
   checkFlags = [ "--skip=test_project" ];

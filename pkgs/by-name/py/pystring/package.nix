@@ -23,6 +23,7 @@ stdenv.mkDerivation {
     ninja
     pkg-config
   ];
+  strictDeps = true;
 
   doCheck = true;
 

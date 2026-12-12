@@ -31,6 +31,7 @@ sdcc.overrideAttrs (
       autoconf
       texinfo
     ];
+    strictDeps = true;
 
     patches = [
       # Fix build with gcc15

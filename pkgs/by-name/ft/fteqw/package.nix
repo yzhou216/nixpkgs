@@ -92,6 +92,9 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optionals withQccGui [
     libsForQt5.qtbase
     libsForQt5.qscintilla
+    # Wayland QPA plugin: wrapQtAppsHook does not pick it up from qtbase
+    # propagation under strictDeps
+    libsForQt5.qtwayland
   ];
 
   cmakeFlags = [

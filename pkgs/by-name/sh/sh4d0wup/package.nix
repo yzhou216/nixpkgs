@@ -43,6 +43,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
     xz
     zstd
   ];
+  __structuredAttrs = true;
+
   postInstall = ''
     wrapProgram $out/bin/sh4d0wup \
       --prefix XDG_DATA_DIRS : "${shared-mime-info}/share"

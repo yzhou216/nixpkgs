@@ -19,11 +19,13 @@ stdenv.mkDerivation (finalAttrs: {
     fetchSubmodules = true;
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoconf
     automake
+    mandoc # soelim
   ];
-  buildInputs = [ mandoc ];
 
   preConfigure = ''
     I2util/bootstrap.sh

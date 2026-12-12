@@ -7,6 +7,7 @@
   pkg-config,
   makeWrapper,
   # Dependencies
+  bashNonInteractive,
   yajl,
   alsa-lib,
   libpulseaudio,
@@ -38,13 +39,17 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-whO5pjUPaCwEb2GDCIPnTk39MejSQOoRRQ5kdYEQ0Pc=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
     makeWrapper
+    docutils # rst2man
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of wrapper scripts
     libxcb
     libx11
     libxcb-util
@@ -62,7 +67,6 @@ stdenv.mkDerivation (finalAttrs: {
     pcre2
     util-linux
     lua5_2_compat
-    docutils
   ];
 
   postPatch = ''

@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   ant,
+  bashNonInteractive,
   jdk,
   jre,
   docbook-xsl-ns,
@@ -24,6 +25,7 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-pJGZpSFdOvMkeetdX3+wB+8sk3LO6znJ0dUNvjOmiB8=";
   };
 
+  strictDeps = true;
   nativeBuildInputs = [
     ant
     jdk
@@ -32,6 +34,10 @@ stdenv.mkDerivation (finalAttrs: {
     libxslt
     stripJavaArchivesHook
     makeWrapper
+  ];
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of bin scripts
   ];
 
   buildPhase = ''

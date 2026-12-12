@@ -28,7 +28,10 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-mBm4C0t809NWI0/HR53eQGuGSGj7Jrgv9sDh36kxvqM=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
+    luajit # Lua bytecode compiler
     makeWrapper
     meson
     ninja
@@ -43,6 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
     luajit
     wayland
     wayland-protocols
+    wayland-scanner # Looked up without native: true
     libxcb
     xwayland
   ];

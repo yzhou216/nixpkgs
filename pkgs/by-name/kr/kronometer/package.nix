@@ -19,14 +19,16 @@ stdenv.mkDerivation {
     hash = "sha256-IhKlFGxUqr7wKcNKnRA6gK9QJeR0QyQaSwYlIsr0wyE=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
-    kdePackages.extra-cmake-modules
-    kdePackages.kdoctools
     qt6.wrapQtAppsHook
   ];
 
   buildInputs = [
+    kdePackages.extra-cmake-modules
+    kdePackages.kdoctools
     kdePackages.kconfig
     kdePackages.kcrash
     kdePackages.kwidgetsaddons

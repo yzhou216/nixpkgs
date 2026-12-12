@@ -15,6 +15,8 @@ buildPecl (finalAttrs: {
   passthru.updateScript = null;
 
   buildInputs = [ mpdecimal ];
+  __structuredAttrs = true;
+
   configureFlags = [ "--with-libmpdec-path=${mpdecimal}" ];
 
   meta = {

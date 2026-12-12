@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -12,6 +13,11 @@ stdenv.mkDerivation (finalAttrs: {
     url = "mirror://sourceforge/ddrutility/ddrutility-${finalAttrs.version}.tar.gz";
     sha256 = "023g7f2sfv5cqk3iyss4awrw3b913sy5423mn5zvlyrri5hi2cac";
   };
+
+  strictDeps = true;
+
+  # Shebang of bin/ddru_findbad
+  buildInputs = [ bashNonInteractive ];
 
   postPatch = ''
     substituteInPlace makefile --replace /usr/local ""

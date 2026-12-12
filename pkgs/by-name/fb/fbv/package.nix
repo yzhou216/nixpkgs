@@ -18,8 +18,11 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-4tAIFklKsx2uI+FQjq9vdolYm6d6YWugioG6k2ZUMrs=";
   };
 
+  strictDeps = true;
+
+  nativeBuildInputs = [ getopt ];
+
   buildInputs = [
-    getopt
     libjpeg
     libpng
   ];

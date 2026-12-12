@@ -30,6 +30,8 @@ stdenv.mkDerivation (finalAttrs: {
     lz4
     woff2
   ];
+  strictDeps = true;
+
   nativeBuildInputs = [
     meson
     ninja

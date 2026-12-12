@@ -2,6 +2,7 @@
   fetchurl,
   lib,
   stdenv,
+  bashNonInteractive,
   tk,
   makeWrapper,
 }:
@@ -17,8 +18,13 @@ stdenv.mkDerivation rec {
 
   patches = [ ./backslashes-quotes.diff ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
-  buildInputs = [ tk ];
+  buildInputs = [
+    bashNonInteractive # Shebang of the cbrowser script
+    tk
+  ];
 
   installPhase = ''
     mkdir -p $out/bin $out/share/${pname}-${version}

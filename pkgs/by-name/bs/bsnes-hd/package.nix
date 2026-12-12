@@ -45,6 +45,8 @@ stdenv.mkDerivation {
     ./patches/0001-macos-copy-app-to-prefix.patch
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
   ]
@@ -69,8 +71,15 @@ stdenv.mkDerivation {
     libpulseaudio
   ];
 
+  # Host sdl2-config, which is not on PATH with strictDeps
+  postPatch = ''
+    substituteInPlace ruby/GNUmakefile \
+      --replace-fail "sdl2-config" "${lib.getExe' (lib.getDev SDL2) "sdl2-config"}"
+  '';
+
   makeFlags = [
-    "-C bsnes"
+    "-C"
+    "bsnes"
     "prefix=$(out)"
   ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [ "hiro=gtk3" ]

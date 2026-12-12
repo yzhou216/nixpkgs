@@ -18,11 +18,15 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-/kIAWxeJATKSEqXfRA3/6+TbHVeaIWZqsMYumvj2OuU=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     qt5.qmake
     qt5.wrapQtAppsHook
   ]
   ++ lib.optional stdenv.hostPlatform.isLinux copyDesktopItems;
+
+  buildInputs = [ qt5.qtbase ];
 
   desktopItems = [
     (makeDesktopItem {

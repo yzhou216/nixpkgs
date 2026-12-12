@@ -28,14 +28,16 @@ llvmPackages.stdenv.mkDerivation (finalAttrs: {
       --replace-fail '/usr/local' '${placeholder "out"}'
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
-    zstd
     bpftools
-    libbpf
   ];
 
   buildInputs = [
+    libbpf
+    zstd
     elfutils
     zlib
     libseccomp

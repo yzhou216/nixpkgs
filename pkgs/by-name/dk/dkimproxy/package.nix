@@ -25,6 +25,8 @@ stdenv.mkDerivation (finalAttrs: {
     done
   '';
 
+  strictDeps = true;
+  nativeBuildInputs = [ perlPackages.perl ];
   buildInputs = [ perlPackages.perl ];
   propagatedBuildInputs = with perlPackages; [
     CryptX

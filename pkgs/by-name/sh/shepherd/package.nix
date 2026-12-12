@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   fetchYarnDeps,
   makeWrapper,
   nodejs,
@@ -25,12 +26,17 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-tJXJ8ePr5ArAV+0JcuJsTo/B2PUcgsXfZrSDCpna/9k=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     makeWrapper
     nodejs
     fixup-yarn-lock
     yarn
   ];
+
+  # Shebangs of the example migration scripts
+  buildInputs = [ bashNonInteractive ];
 
   configurePhase = ''
     runHook preConfigure

@@ -16,6 +16,8 @@ stdenv.mkDerivation rec {
     rev = "v${version}";
     hash = "sha256-VwPux6n+azpR4qDkzZJia95pJJOaFDBBoz6/VwlC0zw=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   configFile = lib.optionalString (conf != null) (writeText "config.def.h" conf);
 

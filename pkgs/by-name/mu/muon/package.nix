@@ -53,6 +53,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   strictDeps = true;
+  __structuredAttrs = true;
 
   postUnpack = ''
     for src in $srcs; do

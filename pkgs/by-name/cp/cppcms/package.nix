@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchurl,
   cmake,
   pcre2,
@@ -28,7 +29,9 @@ stdenv.mkDerivation (finalAttrs: {
     python3
   ];
   buildInputs = [
+    bashNonInteractive # Shebang of bin/cppcms_run
     pcre2
+    python3 # Shebang of bin/cppcms_tmpl_cc, also used at build time
     zlib
     openssl
   ];

@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitLab,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation (finalAttrs: rec {
@@ -15,6 +16,11 @@ stdenv.mkDerivation (finalAttrs: rec {
     domain = "gitlab.desy.de";
     hash = "sha256-tVWjCX+O1ZtefxtyzKU7hfBodIeFDBRyqAcwLama9YE=";
   };
+
+  strictDeps = true;
+
+  # Shebang of bin/create-nlojet-user
+  buildInputs = [ bashNonInteractive ];
 
   env.CXXFLAGS = "-std=c++11";
 

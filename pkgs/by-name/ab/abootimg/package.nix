@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   coreutils,
   cpio,
   findutils,
@@ -23,7 +24,10 @@ stdenv.mkDerivation (finalAttrs: {
 
   strictDeps = true;
   nativeBuildInputs = [ makeWrapper ];
-  buildInputs = [ util-linux ];
+  buildInputs = [
+    bashNonInteractive # Shebangs of bin/abootimg-pack-initrd and bin/abootimg-unpack-initrd
+    util-linux
+  ];
 
   postPatch = ''
     cat <<EOF > version.h

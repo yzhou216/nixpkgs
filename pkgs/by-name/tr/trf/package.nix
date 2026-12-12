@@ -14,6 +14,8 @@ stdenv.mkDerivation (finalAttrs: {
     rev = "v${finalAttrs.version}";
     sha256 = "sha256-73LypVqBdlRdDCblf9JNZQmS5Za8xpId4ha5GjTJHDo=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   meta = {
     description = "Tandem Repeats Finder: a program to analyze DNA sequences";

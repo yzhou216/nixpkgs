@@ -29,6 +29,8 @@ clangStdenv.mkDerivation (finalAttrs: {
     name = "jule-${finalAttrs.version}";
     hash = "sha256-m+IJiTNOrOzx/3e67r/yWOjGRRyOy5TWHhjFZXaMOsc=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   irSrc = fetchFromGitHub {
     owner = "julelang";

@@ -18,6 +18,7 @@ buildGoModule (finalAttrs: {
   };
 
   vendorHash = "sha256-3xcIrSm4BQ2AgwEr8X9q0W9RHscbgegzunUQV/Pb6Wo=";
+  __structuredAttrs = true;
 
   nativeCheckInputs = [ writableTmpDirAsHomeHook ];
 

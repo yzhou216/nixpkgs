@@ -2,6 +2,7 @@
   fetchurl,
   lib,
   stdenv,
+  bashNonInteractive,
   ncurses,
   emacsSupport ? true,
   emacs,
@@ -18,7 +19,12 @@ stdenv.mkDerivation (finalAttrs: {
 
   configureFlags = [ "--with-ncurses=${ncurses.dev}" ];
 
-  buildInputs = [ ncurses ];
+  strictDeps = true;
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of ocs and cscope-indexer
+    ncurses
+  ];
   nativeBuildInputs = lib.optional emacsSupport emacs;
 
   postInstall = lib.optionalString emacsSupport ''

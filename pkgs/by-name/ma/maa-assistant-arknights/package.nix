@@ -29,14 +29,16 @@ stdenv.mkDerivation (finalAttrs: {
     hash = if isBeta then sources.beta.hash else sources.stable.hash;
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
-    asio
     cmake
     fastdeploy.cmake
   ]
   ++ lib.optionals cudaSupport [ cudaPackages.cuda_nvcc ];
 
   buildInputs = [
+    asio
     fastdeploy
     libcpr
     onnxruntime

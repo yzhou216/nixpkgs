@@ -18,6 +18,8 @@ buildGoModule (finalAttrs: {
   };
 
   vendorHash = null;
+  __structuredAttrs = true;
+
   subPackages = [ "." ];
 
   ldflags = [

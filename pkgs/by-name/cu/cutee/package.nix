@@ -12,6 +12,8 @@ stdenv.mkDerivation (finalAttrs: {
     url = "https://www.codesink.org/download/cutee-${finalAttrs.version}.tar.gz";
     sha256 = "18bzvhzx8k24mpcim5669n3wg9hd0sfsxj8zjpbr24hywrlppgc2";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   buildFlags = [ "cutee" ];
 

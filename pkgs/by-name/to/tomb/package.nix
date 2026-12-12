@@ -60,6 +60,7 @@ stdenv.mkDerivation (finalAttrs: {
     pinentry-curses
     zsh
   ];
+  strictDeps = true;
 
   postPatch = ''
     # if not, it shows .tomb-wrapped when running

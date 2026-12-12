@@ -37,6 +37,7 @@ buildGo127Module (finalAttrs: {
     makeBinaryWrapper
     installShellFiles
   ];
+  strictDeps = true;
 
   vendorHash = null;
 

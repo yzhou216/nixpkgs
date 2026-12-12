@@ -55,6 +55,8 @@ stdenv.mkDerivation (finalAttrs: {
   texContainer = null;
   texdocContainer = null;
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     bison

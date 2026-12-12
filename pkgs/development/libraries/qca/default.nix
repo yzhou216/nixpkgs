@@ -26,6 +26,8 @@ stdenv.mkDerivation rec {
     qtbase
     qt5compat
   ];
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config

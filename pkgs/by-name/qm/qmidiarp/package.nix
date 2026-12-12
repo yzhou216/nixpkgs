@@ -20,6 +20,8 @@ stdenv.mkDerivation (finalAttrs: {
     rev = "qmidiarp-${finalAttrs.version}";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     pkg-config

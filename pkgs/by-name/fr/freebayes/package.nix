@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   zlib,
   bzip2,
   xz,
@@ -20,7 +21,10 @@ stdenv.mkDerivation (finalAttrs: {
     fetchSubmodules = true;
   };
 
+  strictDeps = true;
+
   buildInputs = [
+    bashNonInteractive # Shebangs of bgziptabix, freebayes-parallel and generate_freebayes_region_scripts.sh
     zlib
     bzip2
     xz

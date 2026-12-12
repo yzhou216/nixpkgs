@@ -1,6 +1,7 @@
 {
   stdenvNoCC,
   lib,
+  bashNonInteractive,
   fetchFromGitHub,
   fzf,
   kubectl,
@@ -19,6 +20,7 @@ stdenvNoCC.mkDerivation {
   strictDeps = true;
 
   buildInputs = [
+    bashNonInteractive # Shebangs of bin/kns, bin/ktx
     fzf
     kubectl
   ];

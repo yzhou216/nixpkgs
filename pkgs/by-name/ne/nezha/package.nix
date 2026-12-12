@@ -89,6 +89,7 @@ buildGoModule (finalAttrs: {
   '';
 
   nativeBuildInputs = [ go-swag ];
+  __structuredAttrs = true;
 
   # Generate code for Swagger documentation endpoints (see cmd/dashboard/docs).
   postConfigure = ''

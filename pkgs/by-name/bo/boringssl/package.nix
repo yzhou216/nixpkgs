@@ -41,6 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
     ninja
     perl
   ];
+  strictDeps = true;
 
   cmakeFlags = [
     (lib.cmakeBool "BUILD_SHARED_LIBS" withShared)

@@ -19,6 +19,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   cargoHash = "sha256-8gCzEVPQVu5qoddGN0vkkqm7Zf/LDL6j7RWNC42PEmo=";
+  __structuredAttrs = true;
 
   buildFeatures = lib.optionals enableSystemd [
     "systemd"

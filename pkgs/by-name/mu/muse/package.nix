@@ -37,9 +37,10 @@ stdenv.mkDerivation (finalAttrs: {
 
   sourceRoot = "${finalAttrs.src.name}/src";
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
-    kdePackages.extra-cmake-modules
     pkg-config
     libsForQt5.qttools
     libsForQt5.wrapQtAppsHook
@@ -48,6 +49,7 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     alsa-lib
     dssi
+    kdePackages.extra-cmake-modules
     fluidsynth
     ladspa-header
     libinstpatch
@@ -59,6 +61,7 @@ stdenv.mkDerivation (finalAttrs: {
     lrdf
     lv2
     libsForQt5.qtsvg
+    libsForQt5.qttools # Qt5UiTools, Qt5LinguistTools
     rtaudio
     rubberband
     sord

@@ -1,5 +1,6 @@
 {
   lib,
+  bashNonInteractive,
   bzip2,
   cmake,
   eigen,
@@ -47,13 +48,18 @@ stdenv.mkDerivation (finalAttrs: {
     fetchSubmodules = true;
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     git
+    jdk # javac
+    python3 # CMake needs the interpreter
     swig
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of scripts in share/sumo/tools
     bzip2
     eigen
     ffmpeg
@@ -82,6 +88,11 @@ stdenv.mkDerivation (finalAttrs: {
     libxft
     libxrandr
     libxrender
+  ];
+
+  cmakeFlags = [
+    # FindFOX looks up fox-config in PATH; without it the GUI is not built
+    (lib.cmakeFeature "FOX_CONFIG" (lib.getExe' (lib.getDev fox_1_6) "fox-config"))
   ];
 
   meta = {

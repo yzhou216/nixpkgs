@@ -17,6 +17,8 @@ stdenv.mkDerivation (finalAttrs: {
     rev = "v${finalAttrs.version}";
     sha256 = "sha256-cHRWPQm6aXsror0z+S2Ddm7w14c1OvEruDublWsvnXs=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   patches = [
     # https://github.com/NixOS/nixpkgs/issues/136093

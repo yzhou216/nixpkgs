@@ -25,6 +25,7 @@ buildGoModule (finalAttrs: {
   };
 
   vendorHash = "sha256-v1uJXiOeU4OtVHPFUgI7Lhu/AQqRcrSAH1VYo1d6EIQ=";
+  __structuredAttrs = true;
 
   env.CGO_ENABLED = "0";
   ldflags = [

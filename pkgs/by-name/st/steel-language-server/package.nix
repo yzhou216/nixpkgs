@@ -23,6 +23,7 @@ rustPlatform.buildRustPackage {
   ];
 
   buildInputs = [ openssl ];
+  __structuredAttrs = true;
 
   cargoBuildFlags = [
     "--package"

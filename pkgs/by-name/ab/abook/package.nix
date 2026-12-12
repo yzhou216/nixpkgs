@@ -6,6 +6,7 @@
   pkg-config,
   ncurses,
   readline,
+  libintl,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -37,7 +38,11 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     ncurses
     readline
+    # NLS on non-glibc systems; autoreconfHook only propagates gettext as a
+    # build tool
+    libintl
   ];
+  strictDeps = true;
 
   configureFlags = [ "CFLAGS=-std=gnu17" ];
 

@@ -15,6 +15,8 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "6ac9f76c2af010f97e916e4bae1cece341dc64ca28e3881ff4ddc3bc334060d7";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ pkg-config ];
 
   # use C++14 Standard until error handling code gets updated upstream
@@ -30,6 +32,11 @@ stdenv.mkDerivation (finalAttrs: {
   propagatedBuildInputs = [ gnutls ];
 
   doCheck = true;
+
+  # commoncpp-config and ucommon-config run on the build platform
+  postFixup = ''
+    patchShebangs --build $out/bin/commoncpp-config $out/bin/ucommon-config
+  '';
 
   meta = {
     description = "C++ library to facilitate using C++ design patterns";

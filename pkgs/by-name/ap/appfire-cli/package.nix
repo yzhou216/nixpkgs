@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchzip,
+  bashNonInteractive,
   makeBinaryWrapper,
   coreutils,
   findutils,
@@ -20,6 +21,12 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   nativeBuildInputs = [ makeBinaryWrapper ];
+
+  buildInputs = [
+    bashNonInteractive # Shebang of acli.sh
+  ];
+
+  strictDeps = true;
 
   installPhase = ''
     runHook preInstall

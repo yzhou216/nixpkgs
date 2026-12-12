@@ -18,13 +18,12 @@ stdenvNoCC.mkDerivation rec {
     hash = "sha256-EmFdGIeBEcTY0Pqp7BJded9WB/DaXWcMNWh6aTsZlLg=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     perl
+    perlPackages.XMLTokeParser # XML::Parser for the man pages
     installShellFiles
-  ];
-
-  buildInputs = [
-    perlPackages.XMLTokeParser
   ];
 
   dontBuild = true;

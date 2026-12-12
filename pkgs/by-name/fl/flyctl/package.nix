@@ -42,6 +42,7 @@ buildGoModule rec {
     installShellFiles
     git
   ];
+  __structuredAttrs = true;
 
   patches = [
     ./disable-auto-update.patch

@@ -43,9 +43,6 @@ python3Packages.buildPythonApplication {
     numpy
   ];
 
-  # Cannot find pango without strictDeps = false
-  strictDeps = false;
-
   outputs = [
     "out"
     "man"

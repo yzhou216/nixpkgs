@@ -15,6 +15,8 @@ stdenvNoCC.mkDerivation rec {
     rev = "v${version}";
     hash = "sha256-m3w7czESeKopQtFTJLgAZJwtcXKJAhFhZtZQqQAQXbM=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   makeFlags = [
     "PREFIX=$(out)"

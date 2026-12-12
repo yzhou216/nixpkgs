@@ -14,6 +14,8 @@ stdenv.mkDerivation (finalAttrs: {
     rev = "v${finalAttrs.version}";
     sha256 = "sha256-pkkxZ6YHRn/I1SJpT9A+EK4S5hWGmFdcDBJS0zh5mLA=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   meta = {
     description = "Bayesian Inference of Phylogeny";

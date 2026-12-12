@@ -93,10 +93,18 @@ stdenv.mkDerivation (finalAttrs: {
     patchShebangs rtosc/test/test-port-checker.rb src/Tests/check-ports.rb
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     makeWrapper
     pkg-config
+  ]
+  ++ lib.optionals (guiModule == "fltk") [
+    fltk # fluid
+  ]
+  ++ lib.optionals (guiModule == "ntk") [
+    ntk # ntk-fluid
   ];
 
   buildInputs = [

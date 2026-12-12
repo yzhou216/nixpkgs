@@ -91,7 +91,9 @@ python3Packages.buildPythonApplication (finalAttrs: {
   ]
   ++ lib.optionals rustSupport [
     zstd
-  ];
+  ]
+  # tk provides wish, the interpreter in the shebang of bin/hgk.
+  ++ lib.optional guiSupport tk;
 
   makeFlags = [ "PREFIX=$(out)" ] ++ lib.optional rustSupport "PURE=--rust";
 

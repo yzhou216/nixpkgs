@@ -30,11 +30,12 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
-  nativeBuildInputs = [ zlib ];
+  strictDeps = true;
   buildInputs = [
     bash
     coreutils
     gdb
+    zlib
   ];
 
   postPatch = ''

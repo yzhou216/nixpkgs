@@ -12,6 +12,8 @@ stdenvNoCC.mkDerivation rec {
     url = "https://software.sil.org/downloads/r/ezra/EzraSIL-${version}.zip";
     hash = "sha256-hGOHjvFVFLwyVkcoUz+7rQekCdn4oEOB+L16XRpthJM=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   installPhase = ''
     runHook preInstall

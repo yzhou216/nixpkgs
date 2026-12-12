@@ -12,6 +12,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     url = "https://github.com/trinsic-id/okapi/releases/download/v${finalAttrs.version}/okapi-vendor-${finalAttrs.version}.tar.gz";
     sha256 = "sha256-wszpCzh1VhqBlox7ywWi6WKUmxQUTsf5N5IiJumlEbM=";
   };
+  __structuredAttrs = true;
 
   cargoVendorDir = "vendor";
   doCheck = false;

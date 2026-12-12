@@ -1,6 +1,7 @@
 {
   stdenv,
   undmg,
+  bashNonInteractive,
   pname,
   version,
   passthru,
@@ -17,7 +18,11 @@ stdenv.mkDerivation (finalAttrs: {
 
   src = passthru.sources.${stdenv.hostPlatform.system};
 
+  strictDeps = true;
+
   nativeBuildInputs = [ undmg ];
+
+  buildInputs = [ bashNonInteractive ]; # Shebang of uninstall.sh
 
   sourceRoot = ".";
 

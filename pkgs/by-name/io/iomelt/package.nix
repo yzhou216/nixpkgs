@@ -14,6 +14,8 @@ stdenv.mkDerivation {
     url = "https://web.archive.org/web/20180816072405if_/http://iomelt.com/s/iomelt-${version}.tar.gz";
     sha256 = "1jhrdm5b7f1bcbrdwcc4yzg26790jxl4d2ndqiwd9brl2g5537im";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   preBuild = ''
     install -d $out/{bin,share/man/man1}

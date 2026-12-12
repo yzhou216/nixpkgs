@@ -23,9 +23,12 @@ stdenv.mkDerivation (finalAttrs: {
     patchShebangs build.sh odinfmt.sh
   '';
 
-  nativeBuildInputs = [ makeBinaryWrapper ];
+  strictDeps = true;
 
-  buildInputs = [ odin ];
+  nativeBuildInputs = [
+    makeBinaryWrapper
+    odin
+  ];
 
   buildPhase = ''
     runHook preBuild

@@ -30,7 +30,15 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
+  strictDeps = true;
+
   buildInputs = [ rpm ];
+
+  # Programs that epm runs, otherwise searched in PATH
+  configureFlags = [
+    "ac_cv_path_RPM=${lib.getExe' rpm "rpm"}"
+    "ac_cv_path_RPMBUILD=${lib.getExe' rpm "rpmbuild"}"
+  ];
 
   meta = {
     description = "ESP Package Manager generates distribution archives for a variety of platforms";

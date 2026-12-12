@@ -85,6 +85,7 @@ stdenv.mkDerivation (finalAttrs: {
     libtasn1
     libuchardet
     qt6.qtbase
+    qt6.qtsvg # Plugins for SVG icons
     sqlite
     taglib
     sparsehash
@@ -105,6 +106,8 @@ stdenv.mkDerivation (finalAttrs: {
     gst-plugins-rs
     gstreamer
   ]);
+
+  strictDeps = true;
 
   nativeBuildInputs = [
     cmake

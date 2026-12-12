@@ -15,6 +15,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-wCuHiYlmZodJdyFJSTANL1TfUhENrSSQ72hMGo7VQrc=";
     fetchSubmodules = true;
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   makeFlags = [ "--directory=Make/gcc" ];
   buildFlags = [ "release" ];

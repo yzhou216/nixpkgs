@@ -35,6 +35,7 @@ stdenvNoCC.mkDerivation rec {
   ];
 
   strictDeps = true;
+  __structuredAttrs = true;
   buildInputs = [ bash ];
   nativeBuildInputs = [ makeWrapper ];
 

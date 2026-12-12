@@ -8,6 +8,7 @@
   qtbase,
   qtwayland,
   wayland,
+  wayland-scanner,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -21,10 +22,14 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-rC4Gdhr8mkL2V3bMWprMRo75AIhk9OJsoWjlBUnILEA=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     meson
     pkg-config
     ninja
+    qtbase # qmake6
+    wayland-scanner
   ];
 
   buildInputs = [

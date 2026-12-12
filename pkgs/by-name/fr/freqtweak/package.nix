@@ -25,6 +25,8 @@ stdenv.mkDerivation {
     hash = "sha256-0RXdVXf/IoxCeW11Hpi4oGEOIlSJKkAUKSzn1+oRmIE=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     pkg-config
@@ -35,6 +37,10 @@ stdenv.mkDerivation {
     libsigcxx_2_0
     libxml2
     wxwidgets_3_2
+  ];
+
+  configureFlags = [
+    "--with-wxconfig-path=${lib.getExe' (lib.getDev wxwidgets_3_2) "wx-config"}"
   ];
 
   enableParallelBuilding = true;

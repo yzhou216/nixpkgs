@@ -2,6 +2,7 @@
   stdenv,
   lib,
   fetchFromGitHub,
+  bashNonInteractive,
   perl,
   perlPackages,
   sharnessExtensions ? { },
@@ -18,11 +19,16 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-C0HVWgTm9iXDSFyXcUVRfT0ip31YGaaZ6ZvxggK/x7o=";
   };
 
+  strictDeps = true;
+
   # Used for testing
   nativeBuildInputs = [
     perl
     perlPackages.IOTty
   ];
+
+  # Shebang of the example test script
+  buildInputs = [ bashNonInteractive ];
 
   outputs = [
     "out"
@@ -37,7 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
     extDir=$out/share/sharness/sharness.d
     mkdir -p "$extDir"
     linkExtensions() {
-      set -- $extensions
+      set -- ''${extensions[@]}
       while [ $# -ge 2 ]; do
         ln -s "$2" "$extDir/$1"
         shift 2

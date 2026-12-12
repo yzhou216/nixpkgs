@@ -40,11 +40,11 @@ stdenv.mkDerivation (finalAttrs: {
     ./darwin-no-ffmpeg-vulkan.patch
   ];
 
+  strictDeps = true;
   nativeBuildInputs = [
     qt6.qmake
     qt6.wrapQtAppsHook
     pkg-config
-    vulkan-headers
   ];
 
   buildInputs = [
@@ -56,6 +56,7 @@ stdenv.mkDerivation (finalAttrs: {
     qt6.qtdeclarative
     qt6.qtsvg
     openssl
+    vulkan-headers
   ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [
     alsa-lib

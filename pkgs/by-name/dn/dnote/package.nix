@@ -104,9 +104,10 @@ buildGoModule rec {
     mv $out/bin/watcher $out/bin/dnote-watcher
   '';
 
-  checkFlags = [ "-p 1" ];
+  checkFlags = [ "-p=1" ];
 
   vendorHash = "sha256-YURzSakmtgkb02ptcEyhyyxxlQV6EgBKmZ8Bl/MvrrA=";
+  __structuredAttrs = true;
 
   nativeInstallCheckInputs = [
     versionCheckHook

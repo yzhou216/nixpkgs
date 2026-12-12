@@ -37,6 +37,7 @@ stdenv.mkDerivation rec {
     libxfixes
     libxcursor
   ];
+  strictDeps = true;
 
   passthru = {
     updateScript = gnome.updateScript {

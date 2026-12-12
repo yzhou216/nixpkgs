@@ -24,6 +24,8 @@ stdenv.mkDerivation (finalAttrs: {
     gtest
     tinycmmc
   ];
+  strictDeps = true;
+
   propagatedBuildInputs = [ glm ];
 
   cmakeFlags = [

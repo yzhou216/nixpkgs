@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchFromGitHub,
   asciidoc,
   autoconf-archive,
@@ -22,6 +23,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   configureFlags = [ "--with-openssl" ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     asciidoc
     autoconf-archive
@@ -30,6 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of the hook scripts in share/uacme
     curl
     openssl
   ];

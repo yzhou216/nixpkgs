@@ -1,5 +1,6 @@
 {
   lib,
+  bashNonInteractive,
   buildPythonPackage,
   fetchFromGitHub,
   multiprocess,
@@ -21,6 +22,9 @@ buildPythonPackage rec {
   build-system = [ setuptools ];
 
   dependencies = [ multiprocess ];
+
+  # Shebangs of bin/btest-*
+  buildInputs = [ bashNonInteractive ];
 
   # No tests available and no module to import
   doCheck = false;

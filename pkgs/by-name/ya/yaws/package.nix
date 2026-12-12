@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   beamPackages,
   pam,
   perl,
@@ -21,8 +22,14 @@ stdenv.mkDerivation (finalAttrs: {
 
   configureFlags = [ "--with-extrainclude=${pam}/include/security" ];
 
-  nativeBuildInputs = [ autoreconfHook ];
+  strictDeps = true;
+
+  nativeBuildInputs = [
+    autoreconfHook
+    beamPackages.erlang # erl, erlc
+  ];
   buildInputs = [
+    bashNonInteractive # Shebang of yaws
     beamPackages.erlang
     pam
     perl

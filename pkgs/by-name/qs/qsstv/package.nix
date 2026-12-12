@@ -23,6 +23,8 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "0s3sivc0xan6amibdiwfnknrl3248wzgy98w6gyxikl0qsjpygy0";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     libsForQt5.qmake
     pkg-config

@@ -45,6 +45,7 @@ stdenv.mkDerivation (finalAttrs: {
     glib
     openssl
   ];
+  strictDeps = true;
 
   propagatedBuildInputs = [
     curl

@@ -14,6 +14,8 @@ stdenvNoCC.mkDerivation {
     rev = "4d8b9f668ba76a15ca9cd44d9bfedaf95a4c0d96";
     hash = "sha256-7GW4W08d5sB9EIlPPTol29nWA64pPF+8PvrugrRkXtA=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   outputs = [
     "out"

@@ -12,6 +12,8 @@ stdenv.mkDerivation {
     url = "https://bricxcc.sourceforge.net/wavrsocvt.tgz";
     sha256 = "15qlvdfwbiclljj7075ycm78yzqahzrgl4ky8pymix5179acm05h";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   unpackPhase = ''
     tar -zxf $src

@@ -65,6 +65,8 @@ stdenv.mkDerivation (finalAttrs: {
   ]
   ++ lib.optional withLuaJIT luajit
   ++ lib.optional (!withLuaJIT) lua5_5;
+  strictDeps = true;
+  __structuredAttrs = true;
 
   cmakeFlags = [
     (lib.cmakeBool "EXTERNAL_LIBOSMIUM" true)

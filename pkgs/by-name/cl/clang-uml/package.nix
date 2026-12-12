@@ -12,6 +12,7 @@
   elfutils,
   libunwind,
   versionCheckHook,
+  bashNonInteractive,
   enableLibcxx ? false,
   debug ? false,
 }:
@@ -29,6 +30,8 @@ clangStdenv.mkDerivation (finalAttrs: {
   patches = [
     ./darwin-system-libunwind.patch
   ];
+
+  strictDeps = true;
 
   nativeBuildInputs = [
     cmake
@@ -54,6 +57,7 @@ clangStdenv.mkDerivation (finalAttrs: {
     libclang
     libllvm
     yaml-cpp
+    bashNonInteractive # Shebang of the clang-uml wrapper
   ];
 
   cmakeBuildType = if debug then "Debug" else "Release";
@@ -66,7 +70,9 @@ clangStdenv.mkDerivation (finalAttrs: {
     export unwrapped_clang_uml="$out/bin/clang-uml-unwrapped"
 
     # inject clang and unwrapp_clang_uml variables into wrapper
-    substituteAll ${./wrapper} $out/bin/clang-uml
+    substitute ${./wrapper} $out/bin/clang-uml \
+      --subst-var clang \
+      --subst-var unwrapped_clang_uml
     chmod +x $out/bin/clang-uml
 
     installShellCompletion --cmd clang-uml \

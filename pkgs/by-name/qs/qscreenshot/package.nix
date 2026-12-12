@@ -18,6 +18,8 @@ stdenv.mkDerivation {
 
   preConfigure = "cd qScreenshot";
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     libsForQt5.qttools

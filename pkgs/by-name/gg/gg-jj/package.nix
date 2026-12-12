@@ -63,6 +63,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ++ lib.optionals stdenv.hostPlatform.isLinux [
     webkitgtk_4_1
   ];
+  __structuredAttrs = true;
 
   nativeCheckInputs = [
     # Failing tests: Could not execute the git process, found in the OS path 'git'

@@ -49,6 +49,8 @@ stdenv.mkDerivation (finalAttrs: {
   ]
   ++ lib.optional stdenv.hostPlatform.isDarwin qt'.qtmacextras;
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config

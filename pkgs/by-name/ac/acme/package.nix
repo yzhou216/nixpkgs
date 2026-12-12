@@ -13,6 +13,8 @@ stdenv.mkDerivation (finalAttrs: {
     rev = "323";
     sha256 = "1dzvip90yf1wg0fhfghn96dwrhg289d06b624px9a2wwy3vp5ryg";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   sourceRoot = "${finalAttrs.src.name}/src";
 

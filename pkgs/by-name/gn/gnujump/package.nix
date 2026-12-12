@@ -19,6 +19,7 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "05syy9mzbyqcfnm0hrswlmhwlwx54f0l6zhcaq8c1c0f8dgzxhqk";
   };
 
+  strictDeps = true;
   nativeBuildInputs = [ copyDesktopItems ];
   buildInputs = [
     libGL
@@ -29,6 +30,8 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   patches = [ ./fix-c23-prototypes.patch ];
+
+  configureFlags = [ "SDL_CONFIG=${lib.getExe' (lib.getDev SDL) "sdl-config"}" ];
 
   env.NIX_LDFLAGS = "-lm";
 

@@ -15,6 +15,8 @@ mkDerivation rec {
     rev = "v${version}";
     hash = "sha256-7TFjdpqG6tv6qTtWdaGhVXXR7RJYL1R4QlKkYaWdVvI=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   passthru.tests = { inherit (nixosTests) agda; };
   meta = {

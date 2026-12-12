@@ -39,6 +39,7 @@ buildGoModule (finalAttrs: {
     installShellFiles
     podman
   ];
+  __structuredAttrs = true;
 
   nativeCheckInputs = [
     writableTmpDirAsHomeHook

@@ -27,11 +27,19 @@ stdenv.mkDerivation {
   # 'int (*)(void)' from incompatible pointer type 'int (*)(double)' [-Wincompatible-pointer-types]`
   env.NIX_CFLAGS_COMPILE = "-std=gnu17";
 
-  makeFlags = [ "DESTDIR= BINDIR=$(out)/bin" ];
+  makeFlags = [
+    "DESTDIR="
+    "BINDIR=$(out)/bin"
+  ];
+
+  strictDeps = true;
+
   nativeBuildInputs = [
     bison
     flex
   ];
+
+  buildInputs = [ flex ]; # libfl
 
   enableParallelBuilding = true;
 

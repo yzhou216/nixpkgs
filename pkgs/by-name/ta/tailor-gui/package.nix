@@ -39,19 +39,21 @@ stdenv.mkDerivation {
     hash = "sha256-jeI98XnlzPlr6wUSdH1EDcBYLz/ZHBzQ60gviAoxdVM=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     rustPlatform.cargoSetupHook
     pkg-config
     desktop-file-utils
     appstream-glib
     wrapGAppsHook4
-  ];
-
-  buildInputs = [
     cargo
     rustc
     meson
     ninja
+  ];
+
+  buildInputs = [
     libadwaita
     gtk4
   ];

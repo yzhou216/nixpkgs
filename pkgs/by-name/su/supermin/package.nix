@@ -19,6 +19,8 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-0oLIHccG7+pGZIGhOfmwso0sHqagofV912GmvBG5nOI=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cpio
     e2fsprogs
@@ -29,7 +31,10 @@ stdenv.mkDerivation (finalAttrs: {
     findlib
     ocaml
   ]);
-  buildInputs = lib.optionals stdenv.hostPlatform.isGnu [
+  buildInputs = [
+    e2fsprogs # libext2fs is linked
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isGnu [
     glibc
     glibc.static
   ];

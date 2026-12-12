@@ -19,6 +19,7 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [ installShellFiles ];
 
   buildInputs = [ perl ];
+  strictDeps = true;
 
   buildPhase = ''
     runHook preBuild

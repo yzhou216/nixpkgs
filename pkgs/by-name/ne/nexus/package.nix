@@ -6,6 +6,7 @@
   jre_headless,
   gawk,
   nixosTests,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation rec {
@@ -22,6 +23,11 @@ stdenv.mkDerivation rec {
   sourceRoot = "${pname}-${version}";
 
   nativeBuildInputs = [ makeWrapper ];
+  buildInputs = [
+    bashNonInteractive # Shebangs of bin/nexus and replicator/bin/replicator
+  ];
+
+  strictDeps = true;
 
   patches = [
     ./nexus-bin.patch

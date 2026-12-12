@@ -1,6 +1,7 @@
 {
   lib,
   gcc13Stdenv,
+  bashNonInteractive,
   fetchFromCodeberg,
   autoreconfHook,
   fig2dev,
@@ -29,12 +30,15 @@ gcc13Stdenv.mkDerivation (finalAttrs: {
       --replace-fail "main(foo)" "int main(int foo)"
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     fig2dev
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of ybasic
     readline
     libx11
     SDL2

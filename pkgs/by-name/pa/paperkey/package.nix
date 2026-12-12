@@ -12,6 +12,8 @@ stdenv.mkDerivation (finalAttrs: {
     url = "https://www.jabberwocky.com/software/paperkey/paperkey-${finalAttrs.version}.tar.gz";
     sha256 = "1xq5gni6gksjkd5avg0zpd73vsr97appksfx0gx2m38s4w9zsid2";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   postPatch = ''
     for a in checks/*.sh ; do

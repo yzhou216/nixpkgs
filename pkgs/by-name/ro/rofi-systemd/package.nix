@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   rofi,
   systemd,
   coreutils,
@@ -22,7 +23,11 @@ stdenv.mkDerivation rec {
     sha256 = "1zwbw119mblp5b6dj4h92fi0y2ymimlgh4bawi5ks2051hpq6c1a";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
+  # Shebang of rofi-systemd
+  buildInputs = [ bashNonInteractive ];
 
   dontBuild = true;
 

@@ -16,7 +16,10 @@ stdenv.mkDerivation rec {
     hash = "sha256-uUWRKUjS2LvHgT5xrK+LZLQRHc6wMaxGca2OsVxVlRs=";
   };
 
+  # apxs runs at build time, the headers it generates are compiled in
+  nativeBuildInputs = [ apacheHttpd ];
   buildInputs = [ apacheHttpd ];
+  strictDeps = true;
 
   buildPhase = ''
     apxs -ca mod_cspnonce.c

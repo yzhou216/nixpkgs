@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
 
   autoreconfHook,
   pkg-config,
@@ -43,6 +44,7 @@ stdenv.mkDerivation {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of bin/nqs2pbs, bin/pbs-config and bin/torque.setup
     openssl
     groff
     libxml2

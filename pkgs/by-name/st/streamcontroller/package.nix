@@ -4,6 +4,7 @@
   isKde ? false,
   python3Packages,
   fetchFromGitHub,
+  bashNonInteractive,
   copyDesktopItems,
   makeDesktopItem,
   wrapGAppsHook4,
@@ -43,7 +44,7 @@ stdenv.mkDerivation {
     # Some plugins needs to load things dynamically and in that case we won't find python3 without this
     let
       binPath = [
-        python3Packages.python.interpreter
+        python3Packages.python
       ]
       # Allows automatic detection of windows to switch pages on KDE
       ++ lib.optional isKde kdotool;
@@ -85,6 +86,8 @@ stdenv.mkDerivation {
     })
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     copyDesktopItems
     wrapGAppsHook4
@@ -93,6 +96,7 @@ stdenv.mkDerivation {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of flatpak/install.sh
     libadwaita
     libportal
     libportal-gtk4

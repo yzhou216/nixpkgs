@@ -18,6 +18,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   sourceRoot = "${finalAttrs.src.name}/example/unpfs";
 
   cargoHash = "sha256-jRe1lgzfhzBUsS6wwwlqxxomap2TIDOyF3YBv20GJ14=";
+  __structuredAttrs = true;
 
   env.RUSTC_BOOTSTRAP = 1;
 

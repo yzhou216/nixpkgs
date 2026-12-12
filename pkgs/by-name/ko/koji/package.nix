@@ -40,6 +40,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     openssl
   ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [ udev ];
+  __structuredAttrs = true;
 
   nativeCheckInputs = [
     gitMinimal

@@ -5,6 +5,7 @@
   cmake,
   ninja,
 
+  bashNonInteractive,
   libxcrypt,
   zlib,
   openssl,
@@ -138,6 +139,8 @@ stdenv.mkDerivation {
       --replace-fail 'iconutil -c icns "$ICONSET_DIR" -o "$OUTPUT"' 'png2icns "$OUTPUT" "$INPUT"'
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     ninja
@@ -147,6 +150,7 @@ stdenv.mkDerivation {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of latex2html
     libarchive
     libxcrypt
     zlib

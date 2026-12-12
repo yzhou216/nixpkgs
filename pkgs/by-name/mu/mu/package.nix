@@ -61,11 +61,9 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     cld2
     cli11
-    emacs
     fmt_11
     glib
     gmime3
-    texinfo
     tl-expected
     xapian
   ];
@@ -78,6 +76,8 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.strings.mesonOption "lispdir" "${placeholder "mu4e"}/share/emacs/site-lisp")
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     meson
@@ -86,6 +86,8 @@ stdenv.mkDerivation (finalAttrs: {
     ninja
     python3
     glibcLocales
+    emacs # Byte-compiles mu4e, generates man pages
+    texinfo # makeinfo, install-info
   ];
 
   doCheck = true;

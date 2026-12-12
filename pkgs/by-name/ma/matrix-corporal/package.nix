@@ -26,6 +26,7 @@ buildGoModule (finalAttrs: {
   ];
 
   vendorHash = "sha256-sC9JA6VRmHGuO3anaZW2Ih5QnRrUom9IIOE7yi3TTG8=";
+  __structuredAttrs = true;
 
   meta = {
     homepage = "https://github.com/devture/matrix-corporal";

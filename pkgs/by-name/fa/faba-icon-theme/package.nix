@@ -21,11 +21,14 @@ stdenvNoCC.mkDerivation rec {
     sha256 = "0xh6ppr73p76z60ym49b4d0liwdc96w41cc5p07d48hxjsa6qd6n";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     meson
     ninja
     python3
     gtk3
+    hicolor-icon-theme # Setup hook symlinks inherited parent icon themes
   ];
 
   propagatedBuildInputs = [

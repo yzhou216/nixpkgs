@@ -14,6 +14,8 @@ stdenv.mkDerivation {
     rev = "OFX_Release_1.5.1";
     hash = "sha256-qiY5klmGDiU9cqjfNdFsCcNqSBwV0dVZB2ZIsElRBD4=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   outputs = [
     "dev"

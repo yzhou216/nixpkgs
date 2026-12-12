@@ -15,6 +15,7 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   buildInputs = lib.optional stdenv.hostPlatform.isMusl musl-fts;
+  strictDeps = true;
 
   env = lib.optionalAttrs stdenv.hostPlatform.isMusl {
     NIX_LDFLAGS = "-lfts";

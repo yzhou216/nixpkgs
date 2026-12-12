@@ -26,6 +26,7 @@ toLuaModule (
       cargoHash
       buildInputs
       ;
+    __structuredAttrs = true;
 
     buildAndTestSubdir = "lux-lua";
     buildNoDefaultFeatures = true;

@@ -41,6 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
     ln -s $out/lib/molsketch/* $out/lib/.
   '';
 
+  strictDeps = true;
   nativeBuildInputs = [
     cmake
     pkg-config
@@ -51,6 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
     hicolor-icon-theme
     openbabel
     desktop-file-utils
+    libsForQt5.qtsvg
   ];
 
   meta = {

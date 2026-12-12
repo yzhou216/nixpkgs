@@ -6,6 +6,7 @@
   automake,
   libtool,
   pkg-config,
+  bashNonInteractive,
   bzip2,
   libpcap,
   flex,
@@ -23,6 +24,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-7e3gV/yibVU76BUeGAlwVbOUgDmj63eh1p9g4MM8YoM=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoconf
     automake
@@ -33,6 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of updateGeoDB.sh and updateTorDB.sh
     bzip2
     libpcap
   ];

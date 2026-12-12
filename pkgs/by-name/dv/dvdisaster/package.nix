@@ -38,6 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optionals withGui [
     gtk3
   ];
+  strictDeps = true;
 
   patches = [
     ./md5sum.patch

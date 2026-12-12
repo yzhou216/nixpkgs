@@ -88,12 +88,14 @@ stdenv.mkDerivation {
     rm m4/*
   '';
 
+  strictDeps = true;
   nativeBuildInputs = [
     pkg-config
     autoreconfHook
     autoconf-archive
     gettext
-  ];
+  ]
+  ++ lib.optional musepackSupport taglib; # taglib-config
 
   buildInputs = [
     ncurses

@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchFromGitHub,
   fetchpatch,
   bison,
@@ -30,9 +31,15 @@ stdenv.mkDerivation (finalAttrs: {
   # boolean type guards in olsr_types.h are incompatible with C23
   env.NIX_CFLAGS_COMPILE = "-std=gnu17";
 
-  buildInputs = [
+  strictDeps = true;
+
+  nativeBuildInputs = [
     bison
     flex
+  ];
+
+  buildInputs = [
+    bashNonInteractive # Shebang of sgw_policy_routing_setup.sh
   ];
 
   preConfigure = ''

@@ -10,6 +10,7 @@
   libsodium,
   pkg-config,
   help2man,
+  bashNonInteractive,
   nix-update-script,
 }:
 
@@ -24,12 +25,15 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-vQu8IGCRvGv5FZo1AufSHpBE4TApVSxNgvCQ7p9e8Jk=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     help2man
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of oidc-agent-service, oidc-keychain and oidc-tokensh
     curl
     webkitgtk_4_1
     libmicrohttpd

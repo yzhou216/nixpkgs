@@ -61,6 +61,7 @@ stdenv.mkDerivation {
     "format"
   ];
   nativeBuildInputs = kernel.moduleBuildDependencies;
+  strictDeps = true;
 
   meta = {
     description = "Coral Gasket Driver allows usage of the Coral EdgeTPU on Linux systems";

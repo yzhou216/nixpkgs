@@ -18,6 +18,8 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   buildInputs = [ ncurses ];
+  strictDeps = true;
+
   nativeBuildInputs = [ pkg-config ];
 
   enableParallelBuilding = true;

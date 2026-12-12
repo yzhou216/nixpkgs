@@ -16,6 +16,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
       }
     else
       throw "Unsupported platform ${stdenvNoCC.hostPlatform.system}";
+  strictDeps = true;
+  __structuredAttrs = true;
 
   dontUnpack = true;
   dontConfigure = true;

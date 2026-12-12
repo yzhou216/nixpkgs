@@ -44,6 +44,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-XP0Q3Q40cvAl3MEqShY+VMWjlCtqs9e91nkxocVNQQQ=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     appstream-glib
     desktop-file-utils
@@ -56,9 +58,6 @@ stdenv.mkDerivation (finalAttrs: {
     wrapGAppsHook3
     gobject-introspection
     blueprint-compiler
-    udisks
-    libgtop
-    gtk4-layer-shell
   ];
 
   buildInputs = [
@@ -76,6 +75,9 @@ stdenv.mkDerivation (finalAttrs: {
     pantheon.granite7
     gtk4
     libadwaita
+    udisks
+    libgtop
+    gtk4-layer-shell
   ];
 
   patches = [

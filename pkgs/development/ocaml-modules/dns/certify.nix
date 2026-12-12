@@ -20,6 +20,7 @@ buildDunePackage {
   pname = "dns-certify";
 
   inherit (dns) version src;
+  __structuredAttrs = true;
 
   propagatedBuildInputs = [
     dns

@@ -43,9 +43,14 @@ stdenv.mkDerivation (finalAttrs: {
   };
   sourceRoot = "${finalAttrs.src.name}/projects/roctracer";
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     clr
+    # FindPython3 Interpreter; the header generators import CppHeaderParser
+    python3Packages.python
+    python3Packages.cppheaderparser
   ]
   ++ lib.optionals buildDocs [
     doxygen
@@ -53,10 +58,10 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    # hsa-runtime64 cmake config, propagated by clr
+    clr
     libxml2
     libbacktrace
-    python3Packages.python
-    python3Packages.cppheaderparser
   ];
 
   cmakeFlags = [

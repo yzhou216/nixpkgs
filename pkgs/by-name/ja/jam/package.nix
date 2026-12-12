@@ -43,6 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
   enableParallelBuilding = true;
 
   strictDeps = true;
+  __structuredAttrs = true;
 
   # Jambase expects ar to have flags.
   preConfigure = ''

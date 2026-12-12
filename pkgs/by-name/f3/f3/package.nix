@@ -2,6 +2,7 @@
   stdenv,
   lib,
   fetchFromGitHub,
+  bashNonInteractive,
   parted,
   systemdLibs,
   argp-standalone,
@@ -27,12 +28,16 @@ stdenv.mkDerivation (finalAttrs: {
     done
   '';
 
-  buildInputs =
-    lib.optionals stdenv.hostPlatform.isLinux [
-      systemdLibs
-      parted
-    ]
-    ++ lib.optionals stdenv.hostPlatform.isDarwin [ argp-standalone ];
+  strictDeps = true;
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of f3write.h2w and log-f3wr
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isLinux [
+    systemdLibs
+    parted
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [ argp-standalone ];
 
   buildFlags = [
     "all" # f3read, f3write

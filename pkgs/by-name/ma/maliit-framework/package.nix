@@ -49,7 +49,12 @@ stdenv.mkDerivation {
     wayland
     libxdmcp
     libxtst
+    libsForQt5.qtbase
+    libsForQt5.qtdeclarative
+    libsForQt5.qtwayland
   ];
+
+  strictDeps = true;
 
   nativeBuildInputs = [
     cmake

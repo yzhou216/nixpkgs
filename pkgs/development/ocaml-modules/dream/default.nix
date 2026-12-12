@@ -31,6 +31,7 @@ buildDunePackage {
   inherit (dream-pure) version src;
 
   buildInputs = [ lwt_ppx ];
+  __structuredAttrs = true;
 
   propagatedBuildInputs = [
     caqti-lwt

@@ -44,6 +44,8 @@ stdenv.mkDerivation (finalAttrs: {
     libxcb
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     addDriverRunpath
     xvfb-run

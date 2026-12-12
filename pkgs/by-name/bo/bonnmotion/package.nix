@@ -3,7 +3,7 @@
   lib,
   fetchzip,
   replaceVars,
-  bash,
+  bashNonInteractive,
   jre,
 }:
 
@@ -17,12 +17,15 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "16bjgr0hy6an892m5r3x9yq6rqrl11n91f9rambq5ik1cxjqarxw";
   };
 
+  strictDeps = true;
+
   patches = [
     # The software has a non-standard install bash script which kind of works.
     # However, to make it fully functional, the automatically detection of the
     # program paths must be substituted with full paths.
     (replaceVars ./install.patch {
-      inherit bash jre;
+      bash = bashNonInteractive;
+      inherit jre;
     })
   ];
 

@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   fetchpatch,
+  bashNonInteractive,
   autoreconfHook,
   autoconf,
   automake,
@@ -29,16 +30,20 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-XYj0vUqxnc6SuH+fV0EWgVBV3W1W2yhMCK/zcEWrMQ4=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     autoconf
     automake
+    glib # AM_PATH_GLIB_2_0
     pkg-config
     perl
     python3Packages.pexpect
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of play_vk and soundlog
     glib
     ncurses5
     hamlib
@@ -55,7 +60,7 @@ stdenv.mkDerivation (finalAttrs: {
     "--enable-python-plugin"
   ];
 
-  nativeCheckInputs = [
+  checkInputs = [
     cmocka
   ];
 

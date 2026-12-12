@@ -20,6 +20,8 @@ stdenv.mkDerivation rec {
     inherit hash;
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ pkg-config ];
 
   buildInputs = [
@@ -29,6 +31,11 @@ stdenv.mkDerivation rec {
   ];
 
   makeFlags = [ "crypttokenplugindir=$(out)/lib/gwenhywfar/plugins/ct" ];
+
+  # chipcard-config runs on the build platform
+  postFixup = ''
+    patchShebangs --build $out/bin/chipcard-config
+  '';
 
   meta = {
     description = "Library for access to chipcards";

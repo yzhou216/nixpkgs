@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   lockfile-progs,
   perlPackages,
 }:
@@ -14,6 +15,11 @@ stdenv.mkDerivation (finalAttrs: {
     url = "mirror://debian/pool/main/l/logcheck/logcheck_${finalAttrs.version}.tar.xz";
     hash = "sha256-zBYMvKwo85OI6LluRixOYtAFRTtpV/Hw6qjAk/+c898=";
   };
+
+  strictDeps = true;
+
+  # Shebangs of bin/logcheck and bin/logcheck-test
+  buildInputs = [ bashNonInteractive ];
 
   prePatch = ''
     # do not set sticky bit in nix store.

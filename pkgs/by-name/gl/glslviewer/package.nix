@@ -1,5 +1,6 @@
 {
   stdenv,
+  bashNonInteractive,
   cmake,
   ninja,
   lib,
@@ -26,10 +27,12 @@ stdenv.mkDerivation (finalAttrs: {
     tag = finalAttrs.version;
     hash = "sha256-rfiTiyCcOa5+ZTU7JrM35mmoZNRzco6M3ZyeZ+hio4w=";
   };
+  strictDeps = true;
   nativeBuildInputs = [
     cmake
     ninja
     pkg-config
+    python3 # Lygia bundle script
   ];
   buildInputs = [
     libx11
@@ -42,6 +45,7 @@ stdenv.mkDerivation (finalAttrs: {
     ncurses
     ffmpeg_7
     python3
+    bashNonInteractive # Shebang of glslThumbnailer
   ];
 
   # https://github.com/patriciogonzalezvivo/vera/pull/31/changes

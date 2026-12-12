@@ -3,6 +3,7 @@
   lib,
   stdenv,
   autogen,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -14,7 +15,16 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "1vfns9xm7w0wrz12a3w15slrqnrfh6qxk15nv7qkj3irll3ff522";
   };
 
-  buildInputs = [ autogen ];
+  strictDeps = true;
+
+  nativeBuildInputs = [
+    autogen # autogen and autoopts-config
+  ];
+
+  buildInputs = [
+    autogen # libopts
+    bashNonInteractive # Shebang of bin/cx-vs-mc
+  ];
 
   doCheck = true;
 

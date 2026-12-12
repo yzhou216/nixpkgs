@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   fetchpatch,
   texinfo,
   perl,
@@ -44,6 +45,10 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   strictDeps = true;
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of bin/maxima and bin/rmaxima
+  ];
 
   nativeCheckInputs = [
     gnuplot

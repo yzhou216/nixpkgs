@@ -16,8 +16,14 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-eNigZUeUz6ZjQsn+0S6+Orv0WoLbqGgoA3+wG5ZcSBI=";
   };
 
+  strictDeps = true;
+
+  nativeBuildInputs = [
+    gcc # Makefile calls g++, which the clang stdenv lacks
+    python312Packages.pybind11 # Runs python3 -m pybind11 --includes
+  ];
+
   buildInputs = [
-    gcc
     python312Packages.pybind11
   ];
 

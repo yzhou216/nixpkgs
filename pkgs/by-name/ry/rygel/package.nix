@@ -56,6 +56,8 @@ stdenv.mkDerivation (finalAttrs: {
     ./add-option-for-installation-sysconfdir.patch
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     docbook-xsl-nons
     meson

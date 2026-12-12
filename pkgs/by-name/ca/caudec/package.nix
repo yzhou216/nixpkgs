@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   makeWrapper,
   bc,
   findutils,
@@ -25,7 +26,13 @@ stdenv.mkDerivation (finalAttrs: {
     patchShebangs ./install.sh
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of caudec and APEv2
+  ];
 
   installPhase = ''
     ./install.sh --prefix=$out/bin

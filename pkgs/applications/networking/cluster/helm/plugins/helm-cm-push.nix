@@ -16,6 +16,7 @@ buildGoModule rec {
   };
 
   vendorHash = "sha256-W7nWiWCLrzevunxYoDAqVbG5LhG+VXCAeI1D78fQQvw=";
+  __structuredAttrs = true;
 
   subPackage = [ "cmd/helm-cm-push" ];
 

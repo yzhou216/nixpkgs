@@ -10,6 +10,7 @@
   # nativeBuildInputs
   blueprint-compiler,
   cargo,
+  desktop-file-utils,
   makeWrapper,
   libxml2,
   meson,
@@ -25,7 +26,6 @@
   cairo,
   cmake,
   dbus,
-  desktop-file-utils,
   gdk-pixbuf,
   gettext,
   glib,
@@ -157,11 +157,13 @@ stdenv.mkDerivation (finalAttrs: {
       '';
     };
 
+  strictDeps = true;
   nativeBuildInputs = [
     cmake
     addDriverRunpath
     blueprint-compiler
     cargo
+    desktop-file-utils
     libxml2
     makeWrapper
     meson
@@ -180,7 +182,6 @@ stdenv.mkDerivation (finalAttrs: {
     blueprint-compiler
     cairo
     dbus
-    desktop-file-utils
     gdk-pixbuf
     gettext
     glib

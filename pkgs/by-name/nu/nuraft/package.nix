@@ -31,7 +31,11 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
-  nativeBuildInputs = [ cmake ];
+  strictDeps = true;
+  nativeBuildInputs = [
+    cmake
+    openssl # Generates the test certificate and key
+  ];
   buildInputs = [
     boost
     # Depends on io_service

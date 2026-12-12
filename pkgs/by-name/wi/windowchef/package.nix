@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchFromGitHub,
   libxcb,
   libxrandr,
@@ -21,7 +22,10 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "1m4vly7w2f28lrj26rhh3x9xsp3d97m5cxj91fafgh5rds4ygyhp";
   };
 
+  strictDeps = true;
+
   buildInputs = [
+    bashNonInteractive # Shebang of the example windowchefrc
     libxcb
     libxrandr
     libxcb-util

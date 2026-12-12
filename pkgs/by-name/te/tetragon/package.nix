@@ -29,14 +29,13 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-/UnmA3k3NcCEFA+JW19dbQCN9fUYAWkbKV+SGmRmdhw=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     writableTmpDirAsHomeHook
     gitMinimal
     installShellFiles
-  ];
-
-  buildInputs = [
     clang
     go
     llvm

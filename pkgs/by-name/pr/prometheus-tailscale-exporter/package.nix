@@ -18,6 +18,7 @@ buildGoModule (finalAttrs: {
   };
 
   vendorHash = "sha256-vnHAx6S35dHyLscpSMMicswuD1ZClBW6swEvCy0AlHM=";
+  __structuredAttrs = true;
 
   subPackages = [
     "cmd/tailscale-exporter"

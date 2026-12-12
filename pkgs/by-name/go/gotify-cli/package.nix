@@ -16,6 +16,7 @@ buildGoModule (finalAttrs: {
   };
 
   vendorHash = "sha256-320MFcSPv05Zh/Lawq6ry+eemcsRpJu85LSd6TOZ8mM=";
+  __structuredAttrs = true;
 
   postInstall = ''
     mv $out/bin/cli $out/bin/gotify

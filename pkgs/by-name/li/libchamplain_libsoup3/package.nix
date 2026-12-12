@@ -34,6 +34,8 @@ stdenv.mkDerivation rec {
     sha256 = "qRXNFyoMUpRMVXn8tGg/ioeMVxv16SglS12v78cn5ac=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     meson
     ninja
@@ -50,6 +52,10 @@ stdenv.mkDerivation rec {
   buildInputs = [
     sqlite
     libsoup_3
+    vala # For vapigen.pc
+  ]
+  ++ lib.optionals (stdenv.buildPlatform == stdenv.hostPlatform) [
+    gtk-doc # Looked for with pkg-config
   ];
 
   propagatedBuildInputs = [

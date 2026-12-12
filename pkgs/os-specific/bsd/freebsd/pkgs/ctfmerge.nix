@@ -16,8 +16,12 @@ mkDerivation {
     "sys/cddl/contrib/opensolaris"
     "sys/contrib/openzfs"
   ];
-  OPENSOLARIS_USR_DISTDIR = "$(SRCTOP)/cddl/contrib/opensolaris";
-  OPENSOLARIS_SYS_DISTDIR = "$(SRCTOP)/sys/cddl/contrib/opensolaris";
+  env = {
+    OPENSOLARIS_USR_DISTDIR = "$(SRCTOP)/cddl/contrib/opensolaris";
+    OPENSOLARIS_SYS_DISTDIR = "$(SRCTOP)/sys/cddl/contrib/opensolaris";
+  };
+
+  __structuredAttrs = true;
 
   makeFlags = [
     "STRIP=-s"

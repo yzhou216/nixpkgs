@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   callPackage,
   makeWrapper,
   jq,
@@ -13,6 +14,9 @@ stdenv.mkDerivation {
   strictDeps = true;
 
   nativeBuildInputs = [ makeWrapper ];
+
+  # Shebang of bin/.swiftpm2nix-wrapped
+  buildInputs = [ bashNonInteractive ];
 
   dontUnpack = true;
 

@@ -57,6 +57,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
     gtk4
     adwaita-icon-theme
     gtksourceview5
+    libadwaita
     glib-networking
     gstreamer
     gst-plugins-base
@@ -77,7 +78,6 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
     gettext
     wrapGAppsHook3
     gobject-introspection
-    libadwaita
   ];
 
   dontWrapGApps = true;
@@ -119,9 +119,6 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
   nativeCheckInputs = [
     python3.pkgs.pytestCheckHook
   ];
-
-  # necessary for wrapGAppsHook3
-  strictDeps = false;
 
   meta = {
     homepage = "http://gajim.org/";

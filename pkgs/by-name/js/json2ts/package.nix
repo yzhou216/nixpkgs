@@ -15,6 +15,8 @@ buildNpmPackage {
   };
 
   nativeBuildInputs = [ jq ];
+  __structuredAttrs = true;
+
   npmDepsHash = "sha256-kLKau4SBxI9bMAd7X8/FQfCza2sYl/+0bg2LQcOQIJo=";
 
   # forceConsistentCasingInFileNames: false is needed for typescript on darwin

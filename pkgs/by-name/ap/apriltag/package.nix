@@ -28,10 +28,14 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = [
     cmake
+    # CMake builds the Python bindings only when Development and NumPy are found
+    (python3Packages.python.withPackages (ps: [ ps.numpy ]))
   ]
   ++ lib.optionals cudaSupport [ cudaPackages.cuda_nvcc ];
 
   buildInputs = [ opencv4WithGtk ] ++ lib.optionals cudaSupport [ cudaPackages.cuda_cudart ];
+
+  strictDeps = true;
 
   cmakeFlags = [ (lib.cmakeBool "BUILD_EXAMPLES" true) ];
 

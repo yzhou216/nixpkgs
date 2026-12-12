@@ -33,6 +33,7 @@ buildGo127Module rec {
   doCheck = false;
 
   nativeBuildInputs = [ installShellFiles ] ++ lib.optionals isFull [ coredns ];
+  strictDeps = true;
 
   preBuild = ''
     export HOME=$TMPDIR

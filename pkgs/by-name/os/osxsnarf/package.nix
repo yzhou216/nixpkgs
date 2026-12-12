@@ -16,9 +16,9 @@ stdenv.mkDerivation rec {
     sha256 = "1vpg39mpc5avnv1j0yfx0x2ncvv38slmm83zv6nmm7alfwfjr2ss";
   };
 
-  buildInputs = [
-    plan9port
-  ];
+  nativeBuildInputs = [ plan9port ]; # 9c, 9l
+
+  strictDeps = true;
   makeFlags = [ "prefix=${placeholder "out"}" ];
 
   meta = {

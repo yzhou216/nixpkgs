@@ -17,6 +17,11 @@ buildPythonPackage rec {
     hash = "sha256-RDZF1mNcZnrcOzjQpjbZq8yXHnjeLAeAjYmvzXvFhEQ=";
   };
 
+  patches = [
+    # Fix the import with SciPy built by Cython >= 3.3
+    ./skip-cython-3.3-fused-names.patch
+  ];
+
   propagatedBuildInputs = [
     scipy
     numba

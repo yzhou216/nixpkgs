@@ -1,0 +1,19 @@
+Cython 3.3 exports fused functions under additional names such as
+"elliprj[double,double,double,double]", next to the "__pyx_fuse_0elliprj"
+style names it keeps for backwards compatibility.  Skip the new names, which
+de_mangle_function_name does not know and which would only duplicate the
+old ones.
+
+--- a/numba_scipy/special/signatures.py
++++ b/numba_scipy/special/signatures.py
+@@ -53,6 +53,10 @@
+     signature_to_pointer = {}
+ 
+     for mangled_name, capsule in cysc.__pyx_capi__.items():
++        if '[' in mangled_name:
++            # Cython 3.3 also exports fused functions as "name[types]",
++            # next to the "__pyx_fuse" names handled below.
++            continue
+         numba_signature = [
+             CYTHON_TO_NUMBA.get(t) for t in parse_capsule_name(capsule)
+         ]

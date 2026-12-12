@@ -72,7 +72,9 @@ buildPythonPackage (finalAttrs: {
     "multimethod"
     "numba"
     "numpy"
+    "pandas"
     "scipy"
+    "visions"
   ];
 
   dependencies = [

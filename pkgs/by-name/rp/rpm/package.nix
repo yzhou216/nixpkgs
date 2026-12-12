@@ -4,6 +4,7 @@
   pkg-config,
   cmake,
   fetchFromGitHub,
+  fetchpatch,
   zlib,
   bzip2,
   file,
@@ -45,6 +46,16 @@ stdenv.mkDerivation (finalAttrs: {
     tag = "rpm-${finalAttrs.version}-release";
     hash = "sha256-+ugPW3dJ2qULYTIkgS1g6MU5otnF26SJe8ltsFrpUiE=";
   };
+
+  patches = [
+    # Construct the string pool with new, so that its std::shared_mutex is
+    # initialized; on Darwin the first lock of the zeroed mutex aborts with
+    # "mutex lock failed: Invalid argument" when parsing a spec.
+    (fetchpatch {
+      url = "https://github.com/rpm-software-management/rpm/commit/c1fe256483b4802af27c2fe67a31443ac4045bd4.patch";
+      hash = lib.fakeHash;
+    })
+  ];
 
   postPatch = ''
     sed -i 's#''${Python3_SITEARCH}#${placeholder "out"}/${python3.sitePackages}#' python/CMakeLists.txt

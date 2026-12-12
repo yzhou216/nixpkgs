@@ -38,6 +38,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
   checkFlags = [
     # flaky timing test
     "--skip=byte_budget::paced_duration_covers_delivery"
+    # timing-dependent: kills the server 1 s after starting the client and
+    # expects the client to have connected by then, which fails on busy builders
+    "--skip=test_quic_client_gives_up_on_dead_server"
   ];
 
   postInstall = ''

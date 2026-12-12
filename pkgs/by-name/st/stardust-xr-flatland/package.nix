@@ -16,8 +16,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
     hash = "sha256-vr0rAHyykVmKg6a7D2PGaQAu8FmgI2lgpmaFEwpvpxg=";
   };
 
-  patches = [ ./fix-reify-test-signature.patch ];
-
   env.STARDUST_RES_PREFIXES = "${finalAttrs.src}/res";
 
   cargoHash = "sha256-iNvDxgRjvyql76064MQtTDxXiG6rlqBpCVkQB2nqUQU=";

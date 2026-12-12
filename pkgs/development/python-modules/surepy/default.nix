@@ -8,6 +8,7 @@
   pytest-asyncio,
   pytest-cov,
   pytestCheckHook,
+  pythonOlder,
   rich,
 }:
 
@@ -15,6 +16,8 @@ buildPythonPackage rec {
   pname = "surepy";
   version = "0.10.0";
   pyproject = true;
+
+  disabled = pythonOlder "3.14";
 
   src = fetchFromGitHub {
     owner = "benleb";

@@ -1,6 +1,7 @@
 {
   cmake,
   fetchFromGitHub,
+  fetchpatch,
   lib,
   llvmPackages,
   withPython ? false,
@@ -21,6 +22,17 @@ stdenv.mkDerivation (finalAttrs: {
     rev = finalAttrs.version;
     hash = "sha256-0JrPAq/4yzr7XbxvcnFj8CKmMyZT05PkSdGprNdAsJA=";
   };
+
+  # The patch touches only the SWIG interface, so apply it only with Python to
+  # keep the C library (and igraph) from rebuilding
+  patches = lib.optionals withPython [
+    # Use the Python 3 long API in the sample typemap (C23 rejects the
+    # implicit declarations of PyInt_Check and PyInt_AsLong)
+    (fetchpatch {
+      url = "https://github.com/ntamas/plfit/commit/122f03cf2e77ff1317e5d974f29d07a8f01f3660.patch";
+      hash = lib.fakeHash;
+    })
+  ];
 
   postPatch = lib.optionalString withPython ''
     substituteInPlace src/CMakeLists.txt \

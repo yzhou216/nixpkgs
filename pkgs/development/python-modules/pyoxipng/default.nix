@@ -18,9 +18,16 @@ buildPythonPackage rec {
     hash = "sha256-aVya+0+X2p0VaWCZTxVlVUFFlqkqZ7A2lJjhxiXAgrE=";
   };
 
+  patches = [
+    # libdeflate-sys 1.24.0 bundles a libdeflate that uses the "evex512"
+    # target attribute, which GCC 16 dropped; 1.25 has the fix
+    # https://github.com/ebiggers/libdeflate/commit/6bb493615b0ef35c98fc4aa4ec04f448788db6a5
+    ./update-libdeflate-gcc-16.patch
+  ];
+
   cargoDeps = rustPlatform.fetchCargoVendor {
-    inherit src;
-    hash = "sha256-wMCx6cujqM4q96b1mg4eovKjWmsv0FcaDBCxy0OodmA=";
+    inherit src patches;
+    hash = lib.fakeHash;
   };
 
   nativeBuildInputs = with rustPlatform; [

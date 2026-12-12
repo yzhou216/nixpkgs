@@ -86,6 +86,8 @@ stdenv.mkDerivation (finalAttrs: {
       --set NODE_PATH $out/lib/node_modules
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     yarnConfigHook
     yarnBuildHook

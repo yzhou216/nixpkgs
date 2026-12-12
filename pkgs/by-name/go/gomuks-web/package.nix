@@ -33,6 +33,7 @@ buildGoModule (finalAttrs: {
   buildInputs = [
     libheif
   ];
+  __structuredAttrs = true;
 
   env = {
     npmRoot = "web";

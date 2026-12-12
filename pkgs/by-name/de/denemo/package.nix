@@ -3,6 +3,7 @@
   stdenv,
   fetchgit,
   fetchDebianPatch,
+  bashNonInteractive,
   pkg-config,
   libjack2,
   gettext,
@@ -38,6 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   buildInputs = [
+    bashNonInteractive # Shebang of denemo_file_update
     libjack2
     guile
     lilypond
@@ -88,6 +90,8 @@ stdenv.mkDerivation (finalAttrs: {
       --prefix PATH : "${lilypond}/bin"
     )
   '';
+
+  strictDeps = true;
 
   nativeBuildInputs = [
     autoreconfHook

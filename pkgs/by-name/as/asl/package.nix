@@ -27,6 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   nativeBuildInputs = lib.optionals buildDocs [ texliveMedium ];
+  strictDeps = true;
 
   postPatch =
     lib.optionalString (!buildDocs) ''

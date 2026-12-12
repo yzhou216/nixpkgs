@@ -24,7 +24,8 @@ buildDotnetModule rec {
 
   projectFile = "MinEdLauncher.sln";
   nugetDeps = ./deps.json;
-  buildInputs = [
+  strictDeps = true;
+  nativeBuildInputs = [
     git # During build the current commit is appended to the version
   ];
 

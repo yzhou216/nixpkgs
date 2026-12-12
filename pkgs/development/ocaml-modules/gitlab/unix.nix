@@ -25,6 +25,7 @@ buildDunePackage {
     tls
     stringext
   ];
+  __structuredAttrs = true;
 
   propagatedBuildInputs = [
     gitlab

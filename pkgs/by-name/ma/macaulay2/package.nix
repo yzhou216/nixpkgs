@@ -2,6 +2,7 @@
   fetchFromGitHub,
   fetchurl,
   lib,
+  bashNonInteractive,
   makeWrapper,
   runCommand,
   stdenv,
@@ -84,6 +85,7 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   buildInputs = [
+    bashNonInteractive # Shebang of bin/M2-language-server
     blas
     boehmgc
     boost

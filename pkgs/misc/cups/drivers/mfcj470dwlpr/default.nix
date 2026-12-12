@@ -11,6 +11,7 @@
   gawk,
   file,
   makeWrapper,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation rec {
@@ -22,13 +23,19 @@ stdenv.mkDerivation rec {
     hash = "sha256-cgLdiV041Qu3ZwgPKZXtNQ7tmbwreHFFLDyRXI7vwwo=";
   };
 
-  nativeBuildInputs = [ makeWrapper ];
+  nativeBuildInputs = [
+    makeWrapper
+    dpkg # dpkg-deb in installPhase
+  ];
   buildInputs = [
     cups
     ghostscript
-    dpkg
     a2ps
+    bashNonInteractive # Shebangs of the filter and setup scripts
   ];
+
+  strictDeps = true;
+  __structuredAttrs = true;
 
   dontUnpack = true;
 

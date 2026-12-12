@@ -1,6 +1,7 @@
 {
   lib,
   gccStdenv,
+  bashNonInteractive,
   fetchFromGitHub,
   cmake,
   expat,
@@ -61,6 +62,7 @@ gccStdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of bin/icewm-set-gnomewm
     expat
     flac
     fontconfig
@@ -94,6 +96,7 @@ gccStdenv.mkDerivation (finalAttrs: {
     libxcursor
     mkfontdir
     pcre2
+    perl # Shebangs of bin/icewm-menu-xrandr
   ];
 
   cmakeFlags = [

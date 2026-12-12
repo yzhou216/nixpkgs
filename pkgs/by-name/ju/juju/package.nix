@@ -19,6 +19,7 @@ buildGoModule (finalAttrs: {
   };
 
   vendorHash = "sha256-PVatDTls9w4K3+ilSGO0JK4Cr6/1497GdJ3nYlIEZvE=";
+  __structuredAttrs = true;
 
   subPackages = [
     "cmd/juju"

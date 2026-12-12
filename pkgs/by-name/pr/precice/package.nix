@@ -31,9 +31,13 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.cmakeBool "BUILD_SHARED_LIBS" (!stdenv.hostPlatform.isStatic))
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
+    mpi # mpicc and mpicxx for FindMPI
+    python3Packages.python # Interpreter and NumPy detection
   ];
 
   buildInputs = [

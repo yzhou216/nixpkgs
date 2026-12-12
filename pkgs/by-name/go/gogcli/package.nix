@@ -17,6 +17,7 @@ buildGo127Module (finalAttrs: {
   };
 
   vendorHash = "sha256-ZDKRGXRFfjMp1z/aV4gBjmHY8AjCfFU3Ath8t4bwjNA=";
+  __structuredAttrs = true;
 
   subPackages = [ "cmd/gog" ];
 

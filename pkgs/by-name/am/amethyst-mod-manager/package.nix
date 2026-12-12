@@ -70,6 +70,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
   ];
 
   buildInputs = [
+    bash # Shebangs of bin/amethyst-mod-manager and bin/amethyst-mod-manager-cli
     qt6.qtbase
   ];
 

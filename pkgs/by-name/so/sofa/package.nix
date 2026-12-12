@@ -48,6 +48,8 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
+  strictDeps = true;
+
   propagatedNativeBuildInputs = [
     cmake
     qt6Packages.wrapQtAppsHook

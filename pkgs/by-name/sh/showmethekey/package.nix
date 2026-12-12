@@ -25,16 +25,18 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-YcRlcfkdSF3z+5raIECdJsnxYP0ij8P2aHAODrblzP4=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     meson
     ninja
-    json-glib
     pkg-config
     wrapGAppsHook4
   ];
 
   buildInputs = [
     gtk4
+    json-glib
     libadwaita
     libevdev
     libinput

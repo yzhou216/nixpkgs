@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   fetchPnpmDeps,
+  bashNonInteractive,
   cargo,
   cmake,
   makeBinaryWrapper,
@@ -42,6 +43,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-pDhvndbEIUJAwGSbMUGB0g/Zat25ecjQXu+Jh5h8XwU=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cargo
     cmake
@@ -51,6 +54,10 @@ stdenv.mkDerivation (finalAttrs: {
     pnpm_10
     rustPlatform.cargoSetupHook
     rustc
+  ];
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of the node_modules/.bin shims
   ];
 
   # cmake is only needed for libmimalloc-sys2 crate, not for top-level build

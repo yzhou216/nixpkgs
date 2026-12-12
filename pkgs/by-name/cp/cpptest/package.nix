@@ -12,6 +12,8 @@ stdenv.mkDerivation (finalAttrs: {
     url = "mirror://sourceforge/project/cpptest/cpptest/cpptest-${finalAttrs.version}/cpptest-${finalAttrs.version}.tar.gz";
     sha256 = "sha256-bKrKAU/QBl74KAkw9kWbfjXapxq6t+wgnP0aLzCd9oM=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   meta = {
     homepage = "http://cpptest.sourceforge.net/";

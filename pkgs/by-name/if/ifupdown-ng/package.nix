@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   libbsd,
   pkg-config,
   coreutils,
@@ -19,9 +20,14 @@ stdenv.mkDerivation {
     hash = "sha256-c06NbF0LpyK3hTMxCeWyQcUP9dL17hOm3993wjW/OzQ=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ pkg-config ];
 
-  buildInputs = [ libbsd ];
+  buildInputs = [
+    bashNonInteractive # Shebangs of the executors in libexec/ifupdown-ng
+    libbsd
+  ];
 
   postPatch = ''
     # The Makefile hardcodes -static; remove it to build dynamically.

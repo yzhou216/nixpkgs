@@ -16,6 +16,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   };
 
   nativeBuildInputs = [ installFonts ];
+  strictDeps = true;
+  __structuredAttrs = true;
 
   meta = {
     description = "MOE Song font, a Song-style Chinese character typeface";

@@ -27,6 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   nativeBuildInputs = [ autoreconfHook ];
+  strictDeps = true;
 
   # Cross compilation shenanigans
   configureFlags = lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [

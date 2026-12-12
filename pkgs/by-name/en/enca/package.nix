@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   libiconv,
   recode,
 }:
@@ -17,7 +18,10 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-TMWAGT3iY/ND8pB4THU4PbBGpb8EfT6z+peT8T6mp4o=";
   };
 
+  strictDeps = true;
+
   buildInputs = [
+    bashNonInteractive # Shebangs of the extconv scripts
     recode
     libiconv
   ];

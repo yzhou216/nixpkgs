@@ -33,6 +33,7 @@ stdenv.mkDerivation rec {
   ];
 
   strictDeps = true;
+  __structuredAttrs = true;
 
   buildInputs = [ libyaml ];
 

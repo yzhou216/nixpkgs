@@ -33,6 +33,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   buildInputs = [
     oniguruma
   ];
+  __structuredAttrs = true;
 
   postPatch = ''
     # In these `Cargo.toml`s, local dependencies should be specified by path,

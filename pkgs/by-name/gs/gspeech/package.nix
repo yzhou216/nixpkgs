@@ -34,15 +34,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
   nativeBuildInputs = [
     wrapGAppsHook3
     gobject-introspection
-    pango
-    gdk-pixbuf
-    atk
     gettext
-    libnotify
-    libappindicator
-    gst_all_1.gstreamer
-    gst_all_1.gst-plugins-base
-    gst_all_1.gst-plugins-good
     makeWrapper
   ];
 
@@ -50,6 +42,14 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
     glibcLocales
     gtk3
     python3
+    pango
+    gdk-pixbuf
+    atk
+    libnotify
+    libappindicator
+    gst_all_1.gstreamer
+    gst_all_1.gst-plugins-base
+    gst_all_1.gst-plugins-good
   ];
 
   propagatedBuildInputs = with python3.pkgs; [
@@ -76,8 +76,6 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
       ]
     }
   '';
-
-  strictDeps = false;
 
   meta = {
     description = "Minimal GUI for the Text To Speech 'Svox Pico'. Read clipboard or selected text in different languages and manage it : pause, stop, replay";

@@ -17,6 +17,8 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "1gv0hrgdl4wp562virpf9sib6pdhapwv4zvwbl0d5f5xyx04il11";
   };
 
+  strictDeps = true;
+
   # Prebuilt Java package.
   installPhase = ''
     mkdir -p "$out/bin"

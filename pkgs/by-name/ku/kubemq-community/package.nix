@@ -25,6 +25,7 @@ buildGoModule (finalAttrs: {
   doCheck = false; # grpc tests are flaky
 
   vendorHash = "sha256-L1BxxSI2t0qWXizge+X3BrpGPaSy5Dk81vKuI0N5Ywg=";
+  __structuredAttrs = true;
 
   meta = {
     homepage = "https://github.com/kubemq-io/kubemq-community";

@@ -19,6 +19,7 @@ buildDunePackage (finalAttrs: {
     tag = "v${finalAttrs.version}";
     hash = "sha256-PQbr2sjASoWz0OHAMV6buAJERpnUJxVpLAigIVnADIc=";
   };
+  __structuredAttrs = true;
 
   nativeCheckInputs = [ mdx.out ];
 

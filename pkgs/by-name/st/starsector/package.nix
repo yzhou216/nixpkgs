@@ -1,6 +1,7 @@
 {
   lib,
   fetchzip,
+  bashNonInteractive,
   libGL,
   makeWrapper,
   openal,
@@ -24,12 +25,16 @@ stdenv.mkDerivation rec {
     sha256 = "sha256-9OevINVphu5ZKcOPFxiXVYo5uqfsgO1bRBYUau5BH2c=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     copyDesktopItems
     makeWrapper
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of starsector.sh
     libxxf86vm
     openal
     libGL

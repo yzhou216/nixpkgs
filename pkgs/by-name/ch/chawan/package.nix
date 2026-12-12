@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromSourcehut,
+  bashNonInteractive,
   makeBinaryWrapper,
   openssl,
   libssh2,
@@ -24,15 +25,18 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-4MrJoBNQ4Sbx02/Cl/JdTux5UUu8ioSwRNvDxCH6gcY=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     makeBinaryWrapper
     nim
     pkg-config
-    brotli
     writableTmpDirAsHomeHook
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of mancha and the CGI scripts
+    brotli
     openssl
     libssh2
   ];

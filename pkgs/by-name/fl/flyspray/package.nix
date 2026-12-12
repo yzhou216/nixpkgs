@@ -24,6 +24,8 @@ stdenv.mkDerivation (finalAttrs: {
     url = "https://github.com/flyspray/flyspray/releases/download/v${finalAttrs.version}/flyspray-${finalAttrs.version}.tgz";
     hash = "sha256-VNukYtHqf1OqWoyR+GXxgoX2GjTD4RfJ0SaGoDyHLJ4=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   php =
     php.buildEnv {

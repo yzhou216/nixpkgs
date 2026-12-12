@@ -19,17 +19,15 @@ stdenv.mkDerivation (finalAttrs: {
 
   sourceRoot = "${finalAttrs.src.name}/pcsc-relay";
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     libtool
     pkg-config
     help2man
-  ];
-
-  buildInputs = [
-    pcsclite
-    libnfc
     gengetopt
+    # AM_PATH_PYTHON in configure
     (python3.withPackages (
       pp: with pp; [
         pyscard
@@ -39,6 +37,11 @@ stdenv.mkDerivation (finalAttrs: {
         gnureadline
       ]
     ))
+  ];
+
+  buildInputs = [
+    pcsclite
+    libnfc
   ];
 
   meta = {

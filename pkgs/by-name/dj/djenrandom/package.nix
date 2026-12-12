@@ -14,6 +14,8 @@ stdenv.mkDerivation (finalAttrs: {
     rev = "${finalAttrs.version}";
     hash = "sha256-r5UT8z8vvFZDffsl6CqBXuvBaZ/sl1WLxJi26CxkpAw=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   preBuild = ''
     sed -i s/gcc/${stdenv.cc.targetPrefix}gcc/g Makefile

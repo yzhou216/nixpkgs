@@ -26,6 +26,8 @@ stdenv.mkDerivation rec {
   nativeBuildInputs = [ unzip ];
 
   buildInputs = [ zlib ];
+  strictDeps = true;
+  __structuredAttrs = true;
 
   makeFlags = [ "r" ];
 

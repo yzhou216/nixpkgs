@@ -13,6 +13,8 @@ stdenv.mkDerivation (finalAttrs: {
     url = "https://github.com/plantuml/plantuml-server/releases/download/v${finalAttrs.version}/plantuml-v${finalAttrs.version}.war";
     hash = "sha256-7QIA0rrETRLPXx5LX1a2M9UzGbU0/ux3CAlxdxSJ3yE=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   dontUnpack = true;
 

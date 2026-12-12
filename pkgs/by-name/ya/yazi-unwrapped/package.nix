@@ -33,6 +33,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     oniguruma
     rust-jemalloc-sys
   ];
+  __structuredAttrs = true;
 
   postInstall = ''
     installShellCompletion --cmd yazi \

@@ -46,6 +46,7 @@ buildGo127Module (finalAttrs: {
     installShellFiles
     makeWrapper
   ];
+  strictDeps = true;
 
   postInstall = ''
     install -Dm644 $src/assets/dev.duxlabs.files.desktop \

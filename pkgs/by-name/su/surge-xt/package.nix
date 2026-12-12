@@ -53,6 +53,8 @@ stdenv.mkDerivation (finalAttrs: {
       'cmake_minimum_required(VERSION 4.0)'
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config

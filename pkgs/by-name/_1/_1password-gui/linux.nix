@@ -14,6 +14,7 @@
   # buildInputs
   alsa-lib,
   at-spi2-atk,
+  bashNonInteractive,
   at-spi2-core,
   atk,
   cairo,
@@ -63,6 +64,8 @@ stdenv.mkDerivation {
     meta
     ;
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoPatchelfHook
     makeShellWrapper
@@ -73,6 +76,7 @@ stdenv.mkDerivation {
     alsa-lib
     at-spi2-atk
     at-spi2-core
+    bashNonInteractive # Shebangs of install.sh, after-install.sh and after-remove.sh
     atk
     cairo
     cups

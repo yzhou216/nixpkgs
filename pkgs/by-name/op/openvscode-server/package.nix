@@ -7,6 +7,7 @@
   cacert,
   moreutils,
   jq,
+  bashNonInteractive,
   git,
   pkg-config,
   runCommand,
@@ -101,6 +102,9 @@ stdenv.mkDerivation (finalAttrs: {
     forceGitDeps = true;
 
   };
+
+  strictDeps = true;
+
   nativeBuildInputs = [
     nodejs
     nodejs-slim_22.python
@@ -114,6 +118,7 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs =
     lib.optionals (!stdenv.hostPlatform.isDarwin) [ libsecret ]
     ++ [
+      bashNonInteractive # Shebangs of bin/openvscode-server and helper scripts
       libx11
       libxkbfile
       libkrb5
@@ -144,6 +149,8 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   preConfigure = ''
+    # npm sources $stdenv/setup to patch shebangs of git dependencies
+    export stdenv
     export HOME=$TMPDIR/home
     mkdir -p $HOME
     mkdir -p $TMPDIR

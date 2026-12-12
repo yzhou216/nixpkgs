@@ -17,8 +17,11 @@ stdenv.mkDerivation (finalAttrs: {
     ./include-string.h.patch
   ];
 
+  strictDeps = true;
+
   makeFlags = [
-    "-C src"
+    "-C"
+    "src"
   ];
 
   postPatch = ''

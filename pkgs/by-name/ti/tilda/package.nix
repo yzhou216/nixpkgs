@@ -5,6 +5,7 @@
   autoreconfHook,
   expat,
   gettext,
+  glib,
   gtk3,
   libconfuse,
   makeWrapper,
@@ -25,8 +26,11 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-Gseti810JwhYQSaGdE2KRRqnwNmthNBiFvXH9DyVpak=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
+    glib # glib-mkenums, and GSETTINGS_SCHEMAS_PATH for the wrapper
     makeWrapper
     pkg-config
   ];

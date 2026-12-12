@@ -17,11 +17,15 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "12gqblz400kr11m1fdr1vvwr85lgy5v55zy0cf782whpk8lyyj97";
   };
 
-  nativeBuildInputs = [ pkg-config ];
+  strictDeps = true;
+
+  nativeBuildInputs = [
+    pkg-config
+    help2man
+  ];
   buildInputs = [
     pcsclite
     libzip
-    help2man
   ];
 
   configureFlags = [

@@ -3,6 +3,7 @@
   stdenv,
   fetchurl,
   fetchFromGitHub,
+  bashNonInteractive,
   jdk11,
   jdk17,
   gradle_8,
@@ -76,6 +77,8 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     jdk17
     gradle
@@ -84,6 +87,10 @@ stdenv.mkDerivation (finalAttrs: {
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     writeDarwinBundle
+  ];
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of armitage and teamserver
   ];
 
   mitmCache = gradle.fetchDeps {

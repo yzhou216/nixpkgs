@@ -36,6 +36,8 @@ stdenv.mkDerivation (finalAttrs: {
     zlib
   ]
   ++ finalAttrs.runtimeDependencies;
+  strictDeps = true;
+  __structuredAttrs = true;
 
   runtimeDependencies = map lib.getLib [
     icu

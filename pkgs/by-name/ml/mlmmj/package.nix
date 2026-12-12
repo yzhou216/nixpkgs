@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchFromCodeberg,
   autoreconfHook,
   atf,
@@ -18,11 +19,18 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-f1SiqAzFw+uu3GqsxWNCJVh5hvlbezhUFTH0YFMgUx8=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
-    atf
+    atf # atf-sh
     pkg-config
     kyua
+  ];
+
+  buildInputs = [
+    atf # atf-c for the test programs, which are built by default
+    bashNonInteractive # Shebang of mlmmj-make-ml
   ];
 
   configureFlags = lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [

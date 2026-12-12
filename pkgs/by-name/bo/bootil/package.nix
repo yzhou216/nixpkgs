@@ -32,6 +32,7 @@ stdenv.mkDerivation {
   '';
 
   nativeBuildInputs = [ premake4 ];
+  strictDeps = true;
 
   premakefile = "projects/premake4.lua";
 

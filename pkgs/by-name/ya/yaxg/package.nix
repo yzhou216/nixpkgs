@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   makeWrapper,
+  bashNonInteractive,
   maim,
   slop,
   ffmpeg,
@@ -22,8 +23,10 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "01p6ghp1vfrlnrm78bgbl9ppqwsdxh761g0qa172dpvsqg91l1p6";
   };
 
+  strictDeps = true;
   nativeBuildInputs = [ makeWrapper ];
   buildInputs = [
+    bashNonInteractive # Shebang of yaxg
     maim
     slop
     ffmpeg

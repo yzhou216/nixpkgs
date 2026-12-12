@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   pkg-config,
   freetype,
   imlib2,
@@ -30,11 +31,14 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-BrbvWToTBRcNnLcHFOoVsFSoSon01QfCpdTXTaJj3g0=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of starte16 and the other scripts
     freetype
     imlib2
     libsm

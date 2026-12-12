@@ -23,6 +23,8 @@ stdenv.mkDerivation (finalAttrs: {
     jansson
     openssl
   ];
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     pkg-config

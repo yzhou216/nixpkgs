@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   autoreconfHook,
+  bashNonInteractive,
   python3,
   ibus,
   pkg-config,
@@ -39,13 +40,17 @@ stdenv.mkDerivation rec {
     pkg-config
     wrapGAppsHook3
     gobject-introspection
+    python # Configure probes for it
   ];
   buildInputs = [
+    bashNonInteractive # Shebangs of emoji-picker and the engine scripts
     python
     ibus
     gtk3
     m17n_lib
   ];
+
+  strictDeps = true;
 
   preFixup = ''
     gappsWrapperArgs+=(--prefix LD_LIBRARY_PATH : "${m17n_lib}/lib")

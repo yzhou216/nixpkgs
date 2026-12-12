@@ -6,6 +6,7 @@
 }:
 {
   bash,
+  bashNonInteractive,
   config,
   coreutils,
   curl,
@@ -80,8 +81,17 @@ else
 
     inherit version debugInfo;
 
-    nativeBuildInputs = [ makeWrapper ];
-    buildInputs = [ erlang ];
+    # erl and erlc compile Elixir at build time, the wrappers below put
+    # erlang on PATH again for the scripts at run time
+    nativeBuildInputs = [
+      makeWrapper
+      erlang
+    ];
+    buildInputs = [
+      erlang
+      bashNonInteractive # Shebangs of bin/elixir, bin/elixirc and bin/iex
+    ];
+    strictDeps = true;
 
     env = {
       LANG = "C.UTF-8";

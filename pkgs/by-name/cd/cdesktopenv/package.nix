@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   libx11,
   bison,
   mksh,
@@ -71,6 +72,7 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   buildInputs = [
+    bashNonInteractive # Shebangs of generated scripts such as Xfailsafe
     libx11
     libxinerama
     libxt
@@ -91,6 +93,9 @@ stdenv.mkDerivation (finalAttrs: {
     sessreg
     lmdb
   ];
+
+  strictDeps = true;
+
   nativeBuildInputs = [
     bison
     ncompress
@@ -123,6 +128,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   configureFlags = [
     "--with-tcl=${tcl}/lib"
+    "KSH=${lib.getExe mksh}"
+    "SESSREG=${lib.getExe sessreg}"
   ];
 
   preInstall = ''

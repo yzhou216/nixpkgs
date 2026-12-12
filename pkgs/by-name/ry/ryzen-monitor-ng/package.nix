@@ -25,6 +25,8 @@ stdenv.mkDerivation {
       make -C "$out" clean
     '';
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   makeFlags = [ "PREFIX=${placeholder "out"}" ];
 

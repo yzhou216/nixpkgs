@@ -12,6 +12,8 @@ stdenv.mkDerivation (finalAttrs: {
     url = "http://tthsum.devs.nu/pkg/tthsum-${finalAttrs.version}.tar.bz2";
     sha256 = "0z6jq8lbg9rasv98kxfs56936dgpgzsg3yc9k52878qfw1l2bp59";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   installPhase = ''
     mkdir -p $out/bin $out/share/man/man1

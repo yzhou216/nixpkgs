@@ -15,6 +15,8 @@ stdenv.mkDerivation (finalAttrs: {
     rev = "v${finalAttrs.version}";
     sha256 = "sha256-KU4XQJNK7Ua7rZaXA32lv16RlloCysAb54E5kEY847A=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   installPhase = ''
     mkdir -p $out/feediron

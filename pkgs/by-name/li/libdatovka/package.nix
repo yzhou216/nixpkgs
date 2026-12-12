@@ -29,18 +29,24 @@ stdenv.mkDerivation (finalAttrs: {
 
   configureFlags = [
     "--with-docbook-xsl-stylesheets=${docbook_xsl}/xml/xsl/docbook"
+    "--with-gpgme-prefix=${lib.getDev gpgme}"
+    "--with-libcurl=${lib.getDev curl}"
+    "--with-libgcrypt-prefix=${lib.getDev libgcrypt}"
+    "XML2_CONFIG=${lib.getExe' (lib.getDev libxml2) "xml2-config"}"
   ];
+
+  strictDeps = true;
 
   nativeBuildInputs = [
     pkg-config
     autoreconfHook
+    libxslt # xsltproc
   ];
   buildInputs = [
     expat
     gpgme
     libgcrypt
     libxml2
-    libxslt
     gnutls
     curl
     docbook_xsl

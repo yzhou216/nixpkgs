@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   iproute2,
   runtimeShell,
   systemd,
@@ -20,6 +21,11 @@ stdenv.mkDerivation (finalAttrs: {
     tag = "v${finalAttrs.version}";
     hash = "sha256-lYJTR3oBmpENcqNHa9PFXsw7ly6agwjBWf4UXf1d8Kc=";
   };
+
+  strictDeps = true;
+
+  # Shebang of libexec/openvpn/update-systemd-resolved
+  buildInputs = [ bashNonInteractive ];
 
   # set SCRIPT_NAME in case we are wrapped and inject PATH
   patches = [

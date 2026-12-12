@@ -2,6 +2,7 @@
   stdenv,
   lib,
   fetchFromGitHub,
+  bashNonInteractive,
   buildRubyGem,
   bundlerEnv,
   ruby_3_4,
@@ -70,10 +71,16 @@ buildRubyGem rec {
   doInstallCheck = true;
   dontBuild = false;
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   # Some reports indicate that some connection types, particularly
   # WinRM, suffer from "Digest initialization failed" errors. Adding
   # openssl as a build input resolves this runtime error.
-  buildInputs = [ openssl ];
+  buildInputs = [
+    bashNonInteractive # Shebangs of the bundled scripts
+    openssl
+  ];
 
   patches = [
     ./use-system-bundler-version.patch

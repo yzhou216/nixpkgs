@@ -14,6 +14,8 @@ stdenv.mkDerivation (finalAttrs: {
     tag = "v${finalAttrs.version}";
     hash = "sha256-AptSSnCKpQOF7kRkGbKyHgwMDVn3c4kgNBOF2g++06Y=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   installFlags = [
     "PREFIX="

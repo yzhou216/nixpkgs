@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   installShellFiles,
+  bashNonInteractive,
   openssh,
   tmux,
   gitUpdater,
@@ -19,11 +20,14 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-Rh8eyKoUydixj+X7muWleZW9u8djCQAyexIfRWIOr0o=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     installShellFiles
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of hostmux
     openssh
     tmux
   ];

@@ -14,6 +14,8 @@ stdenv.mkDerivation (finalAttrs: {
     rev = "v${finalAttrs.version}";
     sha256 = "sha256-2ULkzNeyEkXFdd8BUEcY5wZswh8Z4s4ONqSQbeWK2Qs=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   installPhase = ''
     mkdir -p $out/bin

@@ -28,6 +28,8 @@
   release."0.0.6".hash = "sha256-c/ddrj0ahuaj9Zu7YBqK7Q0ur+LK7Fgaa//nxQpQcm4=";
   release."0.0.5".hash = "sha256-vkZIAAr82GNuCGlCVRgSCj/nqIdD8FITBiX1a8fybqw=";
 
+  strictDeps = true;
+
   nativeBuildInputs = [ findutils ];
 
   propagatedBuildInputs = [ ];

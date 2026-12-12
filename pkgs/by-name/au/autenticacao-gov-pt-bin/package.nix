@@ -62,6 +62,8 @@ stdenv.mkDerivation (finalAttrs: {
   dontConfigure = true;
   dontBuild = true;
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoPatchelfHook
     copyDesktopItems

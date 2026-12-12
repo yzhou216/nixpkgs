@@ -55,13 +55,19 @@ stdenv.mkDerivation rec {
     libsForQt5.qtwebsockets
     libsForQt5.qtx11extras
   ]
+  # Wayland QPA plugin: wrapQtAppsHook only sees it as a native input
+  # without strictDeps, so it would be missing from QT_PLUGIN_PATH
+  ++ lib.optional stdenv.hostPlatform.isLinux libsForQt5.qtwayland
   ++ lib.optional stdenv.hostPlatform.isLinux libcec
   ++ lib.optional withRPiDispmanx libraspberrypi;
+
+  strictDeps = true;
 
   nativeBuildInputs = [
     cmake
     gitMinimal
     libsForQt5.wrapQtAppsHook
+    python3 # Runs the JSON schema checks
   ]
   ++ lib.optional stdenv.hostPlatform.isDarwin perl; # for macos bundle
 

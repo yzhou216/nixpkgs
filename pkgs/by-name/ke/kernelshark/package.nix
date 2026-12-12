@@ -4,6 +4,7 @@
   fetchzip,
   qt6,
   cmake,
+  bashNonInteractive,
   json_c,
   mesa_glu,
   libglut,
@@ -34,6 +35,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   outputs = [ "out" ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     cmake
@@ -41,6 +44,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of kshark-su-record
     qt6.qtbase
     qt6.qtscxml
     qt6.qtwayland
@@ -57,6 +61,7 @@ stdenv.mkDerivation (finalAttrs: {
     "-D_POLKIT_INSTALL_PREFIX=${placeholder "out"}"
     "-DPKG_CONGIG_DIR=${placeholder "out"}/lib/pkgconfig"
     "-DTT_FONT_FILE=${freefont_ttf}/share/fonts/truetype/FreeSans.ttf"
+    "-DTRACECMD_EXECUTABLE=${lib.getExe trace-cmd}"
   ];
 
   meta = {

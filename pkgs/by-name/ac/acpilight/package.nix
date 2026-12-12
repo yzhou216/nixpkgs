@@ -30,7 +30,12 @@ stdenv.mkDerivation (finalAttrs: {
 
   buildInputs = [ finalAttrs.pyenv ];
 
-  makeFlags = [ "DESTDIR=$(out) prefix=" ];
+  makeFlags = [
+    "DESTDIR=$(out)"
+    "prefix="
+  ];
+
+  strictDeps = true;
 
   nativeBuildInputs = [
     udevCheckHook

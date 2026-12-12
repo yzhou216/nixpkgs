@@ -20,6 +20,7 @@ buildGo127Module {
   subPackages = "cmd/cli";
 
   nativeBuildInputs = [ installShellFiles ];
+  __structuredAttrs = true;
 
   env.CGO_ENABLED = 0;
   postInstall = ''

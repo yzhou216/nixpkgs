@@ -37,6 +37,8 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail "initGenericErrorDefaultFunc ( NULL )" "xmlSetGenericErrorFunc( nullptr , nullptr )"
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     intltool
     pkg-config
@@ -51,6 +53,10 @@ stdenv.mkDerivation (finalAttrs: {
     pcre2
     wxwidgets_3_2
     xercesc
+  ];
+
+  configureFlags = [
+    "--with-wx-config=${lib.getExe' (lib.getDev wxwidgets_3_2) "wx-config"}"
   ];
 
   env.NIX_LDFLAGS = lib.optionalString stdenv.hostPlatform.isDarwin "-liconv";

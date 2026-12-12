@@ -43,6 +43,9 @@ stdenvNoCC.mkDerivation {
   pname = "azuki";
   version = "0-unstable-2021-07-02";
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   sourceRoot = "azuki";
 
   srcs = map (
@@ -61,7 +64,7 @@ stdenvNoCC.mkDerivation {
   installPhase = ''
     runHook preInstall
 
-    for font in $srcs; do
+    for font in "''${srcs[@]}"; do
       install -Dm644 $font/azukifont*/*.ttf -t $out/share/fonts/truetype
     done
 

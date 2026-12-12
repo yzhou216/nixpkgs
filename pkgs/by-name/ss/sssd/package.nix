@@ -151,6 +151,7 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     augeas
     bashNonInteractive
+    python3 # Shebangs of bin/sss_obfuscate and libexec/sssd/sss_analyze
     dnsutils
     c-ares
     curl

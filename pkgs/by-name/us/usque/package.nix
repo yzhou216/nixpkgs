@@ -26,6 +26,8 @@ buildGoModule (finalAttrs: {
     "-X github.com/Diniboy1123/usque/cmd.version=${finalAttrs.version}"
   ];
   nativeBuildInputs = [ installShellFiles ];
+  __structuredAttrs = true;
+
   postInstall =
     let
       exe =

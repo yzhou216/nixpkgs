@@ -28,6 +28,7 @@ buildGoModule rec {
   subPackages = [ "." ];
 
   nativeBuildInputs = [ installShellFiles ];
+  __structuredAttrs = true;
 
   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
     for shell in bash fish zsh; do

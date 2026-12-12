@@ -174,6 +174,8 @@ stdenv.mkDerivation {
   pname = "cling";
   version = unwrapped.version;
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
   inherit unwrapped flags;
   inherit (unwrapped) meta;
@@ -185,7 +187,7 @@ stdenv.mkDerivation {
     runHook preBuild
 
     makeWrapper $unwrapped/bin/cling $out/bin/cling \
-      --add-flags "$flags"
+      --add-flags "''${flags[*]}"
 
     runHook postBuild
   '';

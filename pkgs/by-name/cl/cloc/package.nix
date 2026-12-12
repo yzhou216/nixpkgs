@@ -24,7 +24,12 @@ stdenv.mkDerivation {
     sourceRoot=$(echo */Unix)
   '';
 
-  nativeBuildInputs = [ makeWrapper ];
+  strictDeps = true;
+
+  nativeBuildInputs = [
+    makeWrapper
+    perlPackages.perl # podchecker and pod2man
+  ];
   buildInputs = with perlPackages; [
     perl
     AlgorithmDiff

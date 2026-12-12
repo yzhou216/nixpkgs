@@ -29,6 +29,7 @@ buildGoModule (finalAttrs: {
     pacman
     libarchive
   ];
+  __structuredAttrs = true;
 
   env.CGO_ENABLED = 1;
 

@@ -40,6 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
     zlib
     mustache-hpp
   ];
+  strictDeps = true;
 
   propagatedBuildInputs = [
     curl

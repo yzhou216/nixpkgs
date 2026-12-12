@@ -6,6 +6,7 @@
 
   autoconf,
   automake,
+  bashNonInteractive,
   dpdk,
   fetchFromGitHub,
   installShellFiles,
@@ -70,6 +71,8 @@ stdenv.mkDerivation (finalAttrs: {
   sphinxRoot = "./Documentation";
 
   buildInputs = [
+    # for the shebangs of bin/ovs-docker, bin/ovs-pki and the share/openvswitch scripts
+    bashNonInteractive
     libcap_ng
     openssl
     perl

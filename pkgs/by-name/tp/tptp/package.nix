@@ -31,6 +31,8 @@ stdenv.mkDerivation rec {
     swi-prolog
     perl
   ];
+  strictDeps = true;
+  __structuredAttrs = true;
 
   installPhase = ''
     sharedir=$out/share/tptp

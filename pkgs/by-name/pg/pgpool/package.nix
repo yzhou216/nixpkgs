@@ -2,6 +2,7 @@
   lib,
   stdenv,
   autoreconfHook,
+  bashNonInteractive,
   bison,
   fetchFromGitHub,
   flex,
@@ -42,6 +43,8 @@ stdenv.mkDerivation (finalAttrs: {
     ./darwin-strchrnul.patch
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     bison
@@ -49,6 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of pgpool_setup and watchdog_setup
     libpq
     libxcrypt
     openssl

@@ -35,6 +35,11 @@ stdenv.mkDerivation (finalAttrs: {
     doxygen
     cmake
     pkg-config
+  ]
+  ++ lib.optionals pythonSupport [
+    # bindings/python/CMakeLists.txt runs find_package(Python), which searches
+    # PATH for the interpreter
+    python3Packages.python
   ];
   buildInputs = [
     blas
@@ -59,6 +64,8 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.cmakeBool "SLEQP_ENABLE_PYTHON" pythonSupport)
     "-DSLEQP_LPS=HiGHS"
   ];
+
+  strictDeps = true;
 
   meta = {
     description = "Active set-based NLP solver";

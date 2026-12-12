@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   swi-prolog,
   makeWrapper,
   fetchFromGitHub,
@@ -14,8 +15,16 @@ stdenv.mkDerivation {
   inherit pname;
   version = "2019-08-10";
 
-  nativeBuildInputs = [ makeWrapper ];
-  buildInputs = [ swi-prolog ];
+  strictDeps = true;
+
+  nativeBuildInputs = [
+    makeWrapper
+    swi-prolog # Builds the saved state, which runs swipl
+  ];
+  buildInputs = [
+    bashNonInteractive # Shebang of ape.exe
+    swi-prolog
+  ];
 
   src = fetchFromGitHub {
     owner = "Attempto";

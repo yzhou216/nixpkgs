@@ -39,6 +39,8 @@ stdenv.mkDerivation (finalAttrs: {
       --subst-var-by gschemasCompiled ${glib.makeSchemaPath (placeholder "out") "${finalAttrs.pname}-${finalAttrs.version}"}
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     gobject-introspection
     meson

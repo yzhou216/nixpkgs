@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchurl,
 }:
 let
@@ -52,6 +53,10 @@ stdenv.mkDerivation {
 
   __structuredAttrs = true;
   strictDeps = true;
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of the bin/ml-* and bin/sml scripts
+  ];
 
   unpackPhase = ''
     for s in "''${sources[@]}"; do

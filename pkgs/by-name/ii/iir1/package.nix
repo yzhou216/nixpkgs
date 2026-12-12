@@ -17,6 +17,7 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   nativeBuildInputs = [ cmake ];
+  strictDeps = true;
 
   meta = {
     homepage = "https://berndporr.github.io/iir1/";

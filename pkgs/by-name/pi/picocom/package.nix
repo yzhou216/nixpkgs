@@ -35,6 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     linenoise
   ];
+  strictDeps = true;
 
   makeFlags = [
     "HISTFILE=.cache/picocom_history"

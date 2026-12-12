@@ -58,8 +58,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
     makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
   '';
 
-  strictDeps = false;
-
   meta = {
     homepage = "https://bleachbit.sourceforge.net";
     description = "Program to clean your computer";

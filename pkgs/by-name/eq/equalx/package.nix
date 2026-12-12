@@ -31,6 +31,8 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail 'git describe --abbrev=0 --tags' 'echo ${finalAttrs.version}'
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     protobuf
     qt5.qmake

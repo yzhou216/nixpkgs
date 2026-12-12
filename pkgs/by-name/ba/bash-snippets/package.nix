@@ -2,6 +2,7 @@
   stdenv,
   lib,
   fetchFromGitHub,
+  bashNonInteractive,
   makeWrapper,
   curl,
   python3,
@@ -32,6 +33,9 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   nativeBuildInputs = [ makeWrapper ];
+  buildInputs = [
+    bashNonInteractive # Shebangs of the bin/ scripts
+  ];
 
   postPatch = ''
     patchShebangs install.sh

@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchFromGitHub,
   pkg-config,
   makeBinaryWrapper,
@@ -37,6 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of bin/vis-clipboard, bin/vis-complete and bin/vis-open
     ncurses
     luaEnv
     tre

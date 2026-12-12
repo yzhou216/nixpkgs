@@ -4,6 +4,7 @@
   fetchFromGitHub,
   makeWrapper,
   installShellFiles,
+  bashNonInteractive,
   git,
   jq,
   fzf,
@@ -20,7 +21,10 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-OXUVIL4bIqqxnLLwdO0+8gxCDMqA4TPvjIc2i8BeBmw=";
   };
 
+  strictDeps = true;
+
   buildInputs = [
+    bashNonInteractive # Shebang of wt
     fzf
     git
     jq

@@ -35,8 +35,11 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
+  strictDeps = true;
+
   makeFlags = [
-    "-C src"
+    "-C"
+    "src"
     "CC=cc"
   ];
 

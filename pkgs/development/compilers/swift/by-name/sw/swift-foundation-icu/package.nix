@@ -17,6 +17,8 @@ stdenvNoCC.mkDerivation {
     tag = "swift-${swift_release}-RELEASE";
     inherit (swift_sources.swift-foundation-icu) hash;
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   propagatedBuildInputs = [ (lib.getLib darwin.ICU) ];
 

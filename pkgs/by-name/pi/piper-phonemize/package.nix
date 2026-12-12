@@ -44,6 +44,7 @@ stdenv.mkDerivation (finalAttrs: {
     espeak-ng
     onnxruntime
   ];
+  strictDeps = true;
 
   meta = {
     description = "C++ library for converting text to phonemes for Piper";

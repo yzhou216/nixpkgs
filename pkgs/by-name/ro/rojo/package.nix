@@ -28,6 +28,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     openssl
     zstd
   ];
+  __structuredAttrs = true;
 
   # reqwest's native-tls-vendored feature flag uses vendored openssl. this disables that
   env.OPENSSL_NO_VENDOR = true;

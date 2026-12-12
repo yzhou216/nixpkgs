@@ -38,6 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
     gettext
     glib
   ];
+  strictDeps = true;
 
   mesonFlags = [ "-Dextension_set=all" ];
 

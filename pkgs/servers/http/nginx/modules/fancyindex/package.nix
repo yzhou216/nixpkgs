@@ -14,6 +14,8 @@ mkNginxPlugin (finalAttrs: {
     tag = "v${finalAttrs.version}";
     hash = "sha256-97HCAm3hcgrwyOvBEwC+vcVkuuzedgHC67+w8OK2bEQ=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   meta = {
     description = "Fancy indexes module";

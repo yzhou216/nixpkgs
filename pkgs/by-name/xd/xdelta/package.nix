@@ -31,6 +31,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = [ cmake ];
   buildInputs = lib.optionals lzmaSupport [ xz ];
+  strictDeps = true;
 
   cmakeFlags = [
     (lib.cmakeFeature "XD3_LZMA_MODE" (if lzmaSupport then "on" else "off"))

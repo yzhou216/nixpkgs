@@ -46,7 +46,10 @@ stdenv.mkDerivation (finalAttrs: {
     libdbusmenu-gtk3
   ];
 
-  mesonFlags = [ "--sysconfdir /etc" ];
+  strictDeps = true;
+
+  # One argument, so that it survives structuredAttrs.
+  mesonFlags = [ "--sysconfdir=/etc" ];
 
   meta = {
     homepage = "https://github.com/WayfireWM/wf-shell";

@@ -2,6 +2,7 @@
   stdenv,
   lib,
   fetchFromGitHub,
+  bashNonInteractive,
   coursier,
 }:
 
@@ -15,6 +16,11 @@ stdenv.mkDerivation {
     rev = "9bf096ca81f4974d7327e291eac291e22b344a8f";
     sha256 = "032fds5nr102h1lc81n9jc60jmxzivi4md4hcjrlqn076hfhj4ax";
   };
+
+  strictDeps = true;
+
+  # Shebang of lib/scala-runner
+  buildInputs = [ bashNonInteractive ];
 
   dontBuild = true;
   installPhase = ''

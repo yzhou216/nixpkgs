@@ -30,9 +30,13 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
-  nativeBuildInputs = [ pkg-config ];
-  buildInputs = [
+  strictDeps = true;
+
+  nativeBuildInputs = [
     ninja
+    pkg-config
+  ];
+  buildInputs = [
     libevdev
     libev
     udev

@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -14,6 +15,12 @@ stdenv.mkDerivation (finalAttrs: {
     tag = finalAttrs.version;
     hash = "sha256-18KvmcfLwelyk9RV/IMaj6O/nkQEQz84eUEB/mRaKE4=";
   };
+
+  strictDeps = true;
+
+  buildInputs = [
+    bashNonInteractive # Shebang of lib/password-store/extensions/file.bash
+  ];
 
   installFlags = [ "PREFIX=$(out)" ];
 

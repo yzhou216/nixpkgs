@@ -19,11 +19,13 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-t3Y576dXWp2Mj6OSQN5cm9FuNBWNqKq6xxkVRbjIBgE=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     copyDesktopItems
+    jdk
     makeWrapper
   ];
-  buildInputs = [ jdk ];
 
   buildPhase = ''
     runHook preBuild

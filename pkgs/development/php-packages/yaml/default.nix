@@ -16,6 +16,7 @@ buildPecl {
   buildInputs = [
     libyaml
   ];
+  __structuredAttrs = true;
 
   meta = {
     broken = lib.versionAtLeast php.version "8.6";

@@ -36,6 +36,7 @@ buildGoModule {
   inherit pname version src;
 
   vendorHash = "sha256-EYrAv3cd4WiA1k6s+C1I4yiv3IEfawHM5gBSNc7dFHo=";
+  __structuredAttrs = true;
 
   postPatch = ''
     rm -r assets

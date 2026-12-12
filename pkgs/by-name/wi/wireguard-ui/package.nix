@@ -39,6 +39,7 @@ buildGoModule (finalAttrs: {
     fixup-yarn-lock
     nodejs
   ];
+  __structuredAttrs = true;
 
   ldflags = [
     "-X main.appVersion=v${finalAttrs.version}"

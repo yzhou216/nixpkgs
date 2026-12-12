@@ -54,6 +54,8 @@ stdenv.mkDerivation (finalAttrs: {
     docbook_xsl_ns
   ];
   buildInputs = [ libcap ] ++ lib.optional (!stdenv.hostPlatform.isMusl) libidn2;
+  strictDeps = true;
+
   nativeCheckInputs = [ iproute2 ];
 
   postInstall = ''

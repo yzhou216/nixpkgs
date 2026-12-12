@@ -19,10 +19,14 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-y0zNrUXHXqBa6xNxRiZSUOSrFT2cDmdpMsCRHJXpUac=";
   };
 
-  nativeBuildInputs = [ makeWrapper ];
+  strictDeps = true;
+
+  nativeBuildInputs = [
+    groff
+    makeWrapper
+  ];
 
   buildInputs = [
-    groff
     ncurses
   ];
 

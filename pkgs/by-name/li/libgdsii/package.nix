@@ -22,6 +22,7 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   nativeBuildInputs = [ autoreconfHook ];
+  strictDeps = true;
 
   meta = {
     description = "Library and command-line utility for reading GDSII geometry files";

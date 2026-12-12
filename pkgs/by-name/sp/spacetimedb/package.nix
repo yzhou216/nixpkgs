@@ -53,11 +53,17 @@ rustPlatform.buildRustPackage (finalAttrs: {
     libgit2
   ];
 
-  cargoBuildFlags = [ "-p spacetimedb-standalone -p spacetimedb-cli" ];
+  cargoBuildFlags = [
+    "-p"
+    "spacetimedb-standalone"
+    "-p"
+    "spacetimedb-cli"
+  ];
 
   nativeCheckInputs = [ writableTmpDirAsHomeHook ];
 
   __darwinAllowLocalNetworking = true;
+  __structuredAttrs = true;
 
   checkFlags = [
     # require wasm32-unknown-unknown target

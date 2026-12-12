@@ -30,6 +30,8 @@ stdenv.mkDerivation rec {
       stripRoot = false;
       inherit hash;
     };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   dontConfigure = true;
   dontBuild = true;

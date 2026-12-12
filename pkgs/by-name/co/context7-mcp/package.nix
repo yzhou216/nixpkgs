@@ -7,6 +7,7 @@
   nix-update-script,
   versionCheckHook,
 
+  bashNonInteractive,
   nodejs,
   pnpm_10,
   pnpmConfigHook,
@@ -28,12 +29,17 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-JSlo9oqnbvG6lQUREY5PjuVYoDCB4cetld7llZ48m3c=";
   };
 
+  strictDeps = true;
   nativeBuildInputs = [
     nodejs
     pnpm
     pnpmConfigHook
     makeWrapper
     installAgentSkills
+  ];
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of node_modules/.bin shims
   ];
 
   # the monorepo vendors the same skills for many agents and packages

@@ -15,6 +15,7 @@ buildGoModule (finalAttrs: {
   };
 
   vendorHash = "sha256-x0saXXcnCFaABYpwJRSo1+l2R4EaWSowCdHd+TA71kc=";
+  __structuredAttrs = true;
 
   # Needs a specific user...
   doCheck = false;

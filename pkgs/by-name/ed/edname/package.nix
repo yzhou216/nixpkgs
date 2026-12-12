@@ -1,5 +1,6 @@
 {
   stdenv,
+  bashNonInteractive,
   coreutils,
   findutils,
   gnused,
@@ -12,7 +13,12 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "edname";
   version = "1.0.2";
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
+
+  # Shebang of edname
+  buildInputs = [ bashNonInteractive ];
 
   src = fetchFromGitea {
     domain = "git.tudbut.de";

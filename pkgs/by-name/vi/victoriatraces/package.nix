@@ -23,6 +23,7 @@ buildGo127Module (finalAttrs: {
   };
 
   vendorHash = null;
+  __structuredAttrs = true;
 
   subPackages =
     lib.optionals withServer [ "app/victoria-traces" ]

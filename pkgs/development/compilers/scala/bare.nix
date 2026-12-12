@@ -3,6 +3,7 @@
   stdenv,
   fetchurl,
   makeWrapper,
+  bashNonInteractive,
   jre,
   ncurses,
 }:
@@ -16,11 +17,15 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-js3e4z7NpiAlbkt0S5KNOtbeZGU71B5LajCJkrO2uzE=";
   };
 
+  strictDeps = true;
+
   propagatedBuildInputs = [
     jre
     ncurses.dev
   ];
   nativeBuildInputs = [ makeWrapper ];
+  # Shebangs of the wrapped scala, scalac and scaladoc
+  buildInputs = [ bashNonInteractive ];
 
   installPhase = ''
     mkdir -p $out

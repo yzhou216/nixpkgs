@@ -2,6 +2,7 @@
   stdenv,
   lib,
   fetchurl,
+  bashNonInteractive,
   perl,
   ghostscript,
   coreutils,
@@ -23,11 +24,17 @@ stdenv.mkDerivation rec {
     hash = "sha256-fK6RHaW/ej1nFgSaTbzWxVgjIW32YTbJbd1xD37ZE7c=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     dpkg
     makeWrapper
   ];
-  buildInputs = [ perl ];
+  buildInputs = [
+    bashNonInteractive # Shebangs of cupswrapperdcpt725dw and setupPrintcapij
+    perl
+  ];
 
   dontUnpack = true;
 

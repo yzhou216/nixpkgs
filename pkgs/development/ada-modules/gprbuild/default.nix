@@ -25,6 +25,8 @@ stdenv.mkDerivation {
     gprbuild-boot
     which
   ];
+  strictDeps = true;
+  __structuredAttrs = true;
 
   propagatedBuildInputs = [
     xmlada

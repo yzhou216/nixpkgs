@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -12,6 +13,11 @@ stdenv.mkDerivation (finalAttrs: {
     url = "http://www.call-with-current-continuation.org/fleng/fleng-${finalAttrs.version}.tgz";
     hash = "sha256-I8ksy3UAah/LTvtNrzjhw5vNUM55ba80ivo4S/r5yHg=";
   };
+
+  strictDeps = true;
+
+  # Shebang of bin/fleng
+  buildInputs = [ bashNonInteractive ];
 
   doCheck = true;
 

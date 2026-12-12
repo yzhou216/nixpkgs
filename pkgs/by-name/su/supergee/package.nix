@@ -26,6 +26,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-lv7C4ku3MdiHxg1LfmnzT5Sx3DTtvP9g3XPOQlNBDkg=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     meson
     ninja
@@ -33,7 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
     vala
     pkg-config
     cmake
-    glib.bin
+    glib # glib-compile-resources
   ];
 
   buildInputs = [

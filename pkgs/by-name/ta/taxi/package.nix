@@ -31,6 +31,8 @@ stdenv.mkDerivation {
     sha256 = "sha256-boPwRSHzFpbrzRoSmNWf/fgi3cJDEt9qjZHWQWutL+o=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     desktop-file-utils
     gobject-introspection

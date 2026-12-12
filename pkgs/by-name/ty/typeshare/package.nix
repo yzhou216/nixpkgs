@@ -22,6 +22,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoHash = "sha256-t5OJ4chxVhCRczfRPTZe2mkIDevSp7+1aVdplvJFCfg=";
 
   nativeBuildInputs = [ installShellFiles ];
+  __structuredAttrs = true;
 
   buildFeatures = [ "go" ];
 

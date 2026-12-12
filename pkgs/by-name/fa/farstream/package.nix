@@ -39,6 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
     gupnp-igd
     libnice
   ];
+  strictDeps = true;
 
   nativeBuildInputs = [
     pkg-config

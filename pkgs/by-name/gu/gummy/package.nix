@@ -30,6 +30,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-ic+kTBoirMX6g79NdNoeFbNNo1LYg/z+nlt/GAB6UyQ=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     udevCheckHook
@@ -48,12 +50,10 @@ stdenv.mkDerivation (finalAttrs: {
     libxcb-image
   ];
 
-  cmakeFlags = [
-    (lib.mapAttrsToList lib.cmakeFeature {
-      "UDEV_DIR" = "${placeholder "out"}/lib/udev";
-      "UDEV_RULES_DIR" = "${placeholder "out"}/lib/udev/rules.d";
-    })
-  ];
+  cmakeFlags = lib.mapAttrsToList lib.cmakeFeature {
+    "UDEV_DIR" = "${placeholder "out"}/lib/udev";
+    "UDEV_RULES_DIR" = "${placeholder "out"}/lib/udev/rules.d";
+  };
 
   # Fixes the "gummy start" command, without this it cannot find the binary.
   # Setting this through cmake does not seem to work.

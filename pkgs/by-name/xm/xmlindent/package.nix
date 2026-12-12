@@ -14,7 +14,11 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "0k15rxh51a5r4bvfm6c4syxls8al96cx60a9mn6pn24nns3nh3rs";
   };
 
-  buildInputs = [ flex ];
+  strictDeps = true;
+
+  nativeBuildInputs = [ flex ];
+
+  buildInputs = [ flex ]; # libfl
 
   preConfigure = ''
     substituteInPlace Makefile --replace "PREFIX=/usr/local" "PREFIX=$out"

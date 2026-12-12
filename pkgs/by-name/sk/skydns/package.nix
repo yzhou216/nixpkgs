@@ -18,6 +18,7 @@ buildGoModule {
   };
 
   vendorHash = "sha256-J3+DACU9JuazGCZZrfKxHukG5M+nb+WbV3eTG8EaT/w=";
+  __structuredAttrs = true;
 
   patches = [
     # Add Go Modules support

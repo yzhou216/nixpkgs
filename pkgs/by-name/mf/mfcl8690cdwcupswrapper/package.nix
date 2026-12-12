@@ -1,4 +1,5 @@
 {
+  bashNonInteractive,
   coreutils,
   dpkg,
   fetchurl,
@@ -20,9 +21,16 @@ stdenv.mkDerivation rec {
     hash = "sha256-CREQRr4nhw1pD+8AfD5p/EHpx3R6vQIO8h6VtnHxXls=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     dpkg
     makeWrapper
+  ];
+
+  buildInputs = [
+    bashNonInteractive # Shebang of cupswrappermfcl8690cdw
   ];
 
   dontUnpack = true;

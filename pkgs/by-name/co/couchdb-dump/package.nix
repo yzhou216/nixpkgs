@@ -3,6 +3,7 @@
   lib,
   fetchFromGitHub,
   makeWrapper,
+  bashNonInteractive,
   coreutils,
   curl,
   gawk,
@@ -22,7 +23,12 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-fBvbt/1ukpvcu8Aa/uAmVzw0ms8Sp35WLJPvHs9E9Bc=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
+
+  # Shebang of couchdb-dump
+  buildInputs = [ bashNonInteractive ];
 
   patches = [ ./gsed.patch ];
 

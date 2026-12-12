@@ -19,6 +19,7 @@ stdenv.mkDerivation {
   ];
 
   nativeBuildInputs = kernel.moduleBuildDependencies;
+  strictDeps = true;
 
   env.KERN_DIR = "${kernel.dev}/lib/modules/${kernel.modDirVersion}/build";
 

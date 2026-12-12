@@ -1,5 +1,6 @@
 {
   stdenv,
+  bashNonInteractive,
   cjdns,
   nodejs,
   makeWrapper,
@@ -12,7 +13,10 @@ stdenv.mkDerivation {
 
   src = cjdns.src;
 
+  strictDeps = true;
+
   buildInputs = [
+    bashNonInteractive # Shebang of cjdns-tools
     nodejs
   ];
 

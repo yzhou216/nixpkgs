@@ -3,6 +3,7 @@
   stdenv,
   fetchurl,
   makeWrapper,
+  bashNonInteractive,
   jre,
   unzip,
 }:
@@ -16,6 +17,10 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-fMFA522vQWoEJKVVf5mv18qJ69Rj6hEBJh4+AcM+dc0=";
   };
 
+  strictDeps = true;
+
+  # Shebangs of the bin scripts
+  buildInputs = [ bashNonInteractive ];
   propagatedBuildInputs = [ jre ];
   nativeBuildInputs = [
     makeWrapper

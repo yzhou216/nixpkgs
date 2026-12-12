@@ -1,4 +1,5 @@
 {
+  bashNonInteractive,
   fetchFromGitHub,
   lib,
   makeWrapper,
@@ -50,7 +51,13 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-59Ct7XIfZqU3yaW9FO7UV8SSMLdcZMPRc7WJangxFPo=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
+
+  buildInputs = [
+    bashNonInteractive # Shebang of betterlockscreen
+  ];
 
   installPhase = ''
     runHook preInstall

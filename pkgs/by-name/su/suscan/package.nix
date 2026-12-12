@@ -42,6 +42,7 @@ stdenv.mkDerivation (finalAttrs: {
     volk
     zlib
   ];
+  strictDeps = true;
 
   meta = {
     description = "Channel scanner based on sigutils library";

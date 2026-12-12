@@ -4,6 +4,7 @@
   fetchurl,
   fetchDebianPatch,
   autoreconfHook,
+  bashNonInteractive,
   testers,
 }:
 
@@ -47,9 +48,14 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
+  strictDeps = true;
+
   # Regenerate `configure`; the checked in version was generated in 2002 and
   # contains snippets like `main(){return(0);}` that modern compilers dislike.
   nativeBuildInputs = [ autoreconfHook ];
+
+  # Shebangs of uusched and uuto
+  buildInputs = [ bashNonInteractive ];
 
   # clang rejects old-style function definitions in C23
   env.NIX_CFLAGS_COMPILE = "-std=gnu17";

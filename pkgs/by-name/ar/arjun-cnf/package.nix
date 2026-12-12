@@ -37,6 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
     cryptominisat
     louvain-community
   ];
+  strictDeps = true;
 
   postPatch = ''
     substituteInPlace CMakeLists.txt \

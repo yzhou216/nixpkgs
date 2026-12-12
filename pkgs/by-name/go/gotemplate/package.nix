@@ -16,6 +16,7 @@ buildGoModule (finalAttrs: {
   };
 
   vendorHash = "sha256-gxKtwA9i9wYWYsBx7zSfKiTsADN8cC7tbWzoX2mctZM=";
+  __structuredAttrs = true;
 
   # This is the value reported when running `gotemplate --version`,
   # see https://github.com/coveooss/gotemplate/issues/262

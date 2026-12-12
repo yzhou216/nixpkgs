@@ -35,6 +35,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   nativeBuildInputs = lib.optionals stdenvNoCC.hostPlatform.isLinux [
     autoPatchelfHook
   ];
+  strictDeps = true;
+  __structuredAttrs = true;
 
   installPhase = ''
     runHook preInstall

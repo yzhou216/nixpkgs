@@ -65,6 +65,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
     grilo-plugins
     libnotify
     libsoup_3
+    libxml2 # Required by grilo-0.3.pc
     libadwaita
     gsettings-desktop-schemas
     tinysparql
@@ -92,9 +93,6 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
   '';
 
   doCheck = false;
-
-  # handle setup hooks better
-  strictDeps = false;
 
   passthru = {
     updateScript = gnome.updateScript { packageName = "gnome-music"; };

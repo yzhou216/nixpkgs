@@ -23,6 +23,8 @@ stdenv.mkDerivation {
     jdk
     stripJavaArchivesHook
   ];
+  strictDeps = true;
+  __structuredAttrs = true;
 
   buildPhase = ''
     runHook preBuild

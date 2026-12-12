@@ -24,6 +24,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "xcursor-pro";
   version = "2.0.2";
   srcs = map (variant: fetchurl { inherit (sources.${variant}) url sha256; }) selectedVariants;
+  strictDeps = true;
+  __structuredAttrs = true;
 
   sourceRoot = ".";
 

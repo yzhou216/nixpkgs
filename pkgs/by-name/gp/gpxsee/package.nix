@@ -29,6 +29,8 @@ stdenv.mkDerivation (finalAttrs: {
     qt6.qt5compat
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     qt6.qmake
     qt6.qttools

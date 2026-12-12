@@ -574,11 +574,13 @@ stdenvNoCC.mkDerivation {
   pname = "authentik";
   inherit src version;
 
+  strictDeps = true;
+
   buildInputs = [ bash ];
 
   postPatch = ''
     rm Makefile
-    patchShebangs lifecycle/ak
+    patchShebangs --host lifecycle/ak
   '';
 
   installPhase = ''

@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   kernel,
   kernelModuleMakeFlags,
 }:
@@ -22,7 +23,12 @@ stdenv.mkDerivation {
 
   hardeningDisable = [ "pic" ];
 
+  strictDeps = true;
+
   nativeBuildInputs = kernel.moduleBuildDependencies;
+  buildInputs = [
+    bashNonInteractive # Shebang of test_discrete_video_off.sh
+  ];
 
   makeFlags = kernelModuleMakeFlags ++ [
     "KDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"

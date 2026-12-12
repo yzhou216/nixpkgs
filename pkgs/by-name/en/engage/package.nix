@@ -23,6 +23,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   cargoHash = "sha256-wHPjVP/hzMdmKVYDzjUGoaSKwcf7A9nYeM5HhvBQ+bc=";
+  __structuredAttrs = true;
 
   nativeBuildInputs = [
     installShellFiles

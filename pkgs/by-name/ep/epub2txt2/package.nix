@@ -14,6 +14,8 @@ stdenv.mkDerivation (finalAttrs: {
     tag = "v${finalAttrs.version}";
     sha256 = "sha256-YFaXkcIdat2cn1ITYFyG1hxbbepqcxvyJ6ZzDo4dVYI=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   makeFlags = [
     "CC:=$(CC)"

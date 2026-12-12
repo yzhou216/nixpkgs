@@ -2,6 +2,7 @@
   stdenv,
   fetchFromGitHub,
   lib,
+  bashNonInteractive,
   cmake,
   ninja,
   level-zero,
@@ -40,6 +41,8 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    # for the shebangs of the vendored jemalloc bin scripts
+    bashNonInteractive
     onetbb
     level-zero
   ]

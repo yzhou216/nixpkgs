@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchgit,
   curl,
   gnunet,
@@ -54,6 +55,8 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of the bin/taler-* helper scripts
+    python3 # Shebang of bin/taler-helper-auditor-render.py
     libgcrypt
     libmicrohttpd
     jansson

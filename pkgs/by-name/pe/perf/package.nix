@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchurl,
   linux_latest,
   elfutils,
@@ -116,6 +117,7 @@ stdenv.mkDerivation {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of libexec/perf-core/perf-archive, perf-iostat and scripts/python/bin/*
     elfutils
     newt
     slang

@@ -19,6 +19,7 @@
   libwebp,
   libxml2,
   pantheon,
+  shared-mime-info,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -32,11 +33,13 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-QPXgxWOftTZaybBB1GjGZVFNBzZiKiSDHIPEYElsY/8=";
   };
 
+  strictDeps = true;
   nativeBuildInputs = [
     desktop-file-utils
     meson
     ninja
     pkg-config
+    shared-mime-info # update-mime-database
     vala
     wrapGAppsHook4
   ];

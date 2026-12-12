@@ -8,6 +8,7 @@
   blas,
   dpkg,
   fetchurl,
+  bashNonInteractive,
   gtk3,
   libglvnd,
   libxkbcommon,
@@ -55,11 +56,15 @@ stdenv.mkDerivation {
         hash = "sha256-NWmBXtVAg63YGnhW+BszotZLPI40nisM/4FU2PvykQY=";
       };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   buildInputs = [
     makeShellWrapper
   ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [
     alsa-lib
+    bashNonInteractive # Shebangs of the bundled scripts
     gtk3
     libglvnd
     libxkbcommon

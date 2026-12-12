@@ -26,8 +26,14 @@ stdenv.mkDerivation {
   '';
 
   # The custom configurePhase bypasses the CMake hook's install name dir.
-  nativeBuildInputs = [ cmake ] ++ lib.optional stdenv.hostPlatform.isDarwin fixDarwinDylibNames;
+  nativeBuildInputs = [
+    cmake
+    mpi # mpicc is the CMake C compiler
+  ]
+  ++ lib.optional stdenv.hostPlatform.isDarwin fixDarwinDylibNames;
   enableParallelBuilding = true;
+  strictDeps = true;
+  __structuredAttrs = true;
   buildInputs = [
     gklib
     metis

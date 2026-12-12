@@ -13,6 +13,8 @@ stdenv.mkDerivation (finalAttrs: {
     url = "https://trac.mpich.org/projects/openpa/raw-attachment/wiki/Downloads/openpa-${finalAttrs.version}.tar.gz";
     sha256 = "0flyi596hm6fv7xyw2iykx3s65p748s62bf15624xcnwpfrh8ncy";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   prePatch = "substituteInPlace configure --replace /usr/bin/file ${file}/bin/file";
 

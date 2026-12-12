@@ -23,6 +23,7 @@ stdenv.mkDerivation rec {
     qtbase
     qtdeclarative
   ];
+  strictDeps = true;
   nativeBuildInputs = [
     qmake
     which

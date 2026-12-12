@@ -24,6 +24,8 @@ buildDunePackage (finalAttrs: {
 
   nativeBuildInputs = [ pkg-config ];
   buildInputs = [ dune-configurator ];
+  __structuredAttrs = true;
+
   propagatedBuildInputs = [ openssl ];
 
   __darwinAllowLocalNetworking = true;

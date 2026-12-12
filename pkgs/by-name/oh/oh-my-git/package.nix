@@ -37,6 +37,8 @@ stdenv.mkDerivation rec {
     sha256 = "sha256-XqxliMVU55D5JSt7Yo5btvZnnTlagSukyhXv6Akgklo=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoPatchelfHook
     copyDesktopItems
@@ -79,7 +81,7 @@ stdenv.mkDerivation rec {
   # error: /usr/bin/env 'perl': No such file or directory
   # error: There was a problem with the editor
   postPatch = ''
-    patchShebangs scripts
+    patchShebangs --host scripts
   '';
 
   buildPhase = ''

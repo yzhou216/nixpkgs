@@ -18,7 +18,12 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     sha256 = "1fks2rrrb62ybzn8gqan5swcgksrb579vk37bx4xpwkc552dz2z2";
   };
 
-  nativeBuildInputs = [ gtk3 ];
+  strictDeps = true;
+
+  nativeBuildInputs = [
+    gtk3
+    hicolor-icon-theme # Setup hook symlinks inherited parent icon themes
+  ];
 
   propagatedBuildInputs = [
     kdePackages.breeze-icons

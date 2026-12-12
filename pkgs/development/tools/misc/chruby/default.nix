@@ -2,6 +2,7 @@
   stdenv,
   lib,
   fetchFromGitHub,
+  bashNonInteractive,
   runCommand,
   rubies ? null,
 }:
@@ -24,6 +25,11 @@ stdenv.mkDerivation rec {
     rev = "v${version}";
     sha256 = "1894g6fymr8kra9vwhbmnrcr58l022mcd7g9ans4zd3izla2j3gx";
   };
+
+  strictDeps = true;
+
+  # Shebang of bin/chruby-exec
+  buildInputs = [ bashNonInteractive ];
 
   patches = lib.optionalString (rubies != null) [
     ./env.patch

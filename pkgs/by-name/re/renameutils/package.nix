@@ -31,7 +31,9 @@ stdenv.mkDerivation (finalAttrs: {
   # Fix build with gcc 15
   env.NIX_CFLAGS_COMPILE = "-std=gnu17";
 
-  nativeBuildInputs = [ readline ];
+  strictDeps = true;
+
+  buildInputs = [ readline ];
 
   preConfigure = lib.optionalString stdenv.hostPlatform.isDarwin ''
     export ac_cv_func_lstat64=no

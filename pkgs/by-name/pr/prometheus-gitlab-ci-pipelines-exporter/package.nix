@@ -22,6 +22,8 @@ buildGoModule rec {
   ];
 
   vendorHash = "sha256-k1yqPVaCRtU9qpCSBR4Mo4n+9cOCT9xyRI1Ian9rNOk=";
+  __structuredAttrs = true;
+
   doCheck = true;
 
   meta = {

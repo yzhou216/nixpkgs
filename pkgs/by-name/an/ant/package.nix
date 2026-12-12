@@ -2,6 +2,9 @@
   fetchurl,
   lib,
   stdenv,
+  bashNonInteractive,
+  perl,
+  python3,
   jdk,
   jdk8,
   callPackage,
@@ -35,6 +38,12 @@ stdenv.mkDerivation (
     };
 
     env.JAVA_HOME = jdk.home;
+
+    buildInputs = [
+      bashNonInteractive # Shebangs of share/ant/bin/ant and share/ant/bin/antRun
+      perl # Shebangs of share/ant/bin/antRun.pl, complete-ant-cmd.pl and runant.pl
+      python3 # Shebang of share/ant/bin/runant.py
+    ];
 
     buildPhase = ''
       runHook preBuild

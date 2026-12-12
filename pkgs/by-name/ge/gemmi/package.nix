@@ -34,6 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
   );
 
   buildInputs = [ zlib ];
+  strictDeps = true;
 
   cmakeFlags = [
     (lib.cmakeBool "USE_PYTHON" enablePython)

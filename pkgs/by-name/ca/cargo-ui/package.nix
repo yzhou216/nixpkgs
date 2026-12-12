@@ -45,6 +45,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     libxrandr
     libxcb
   ];
+  __structuredAttrs = true;
 
   postFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
     patchelf $out/bin/cargo-ui \

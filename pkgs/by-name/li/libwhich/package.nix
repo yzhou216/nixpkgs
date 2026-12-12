@@ -14,6 +14,8 @@ stdenv.mkDerivation (finalAttrs: {
     rev = "v${finalAttrs.version}";
     sha256 = "sha256-Or436P5O7k/KGhEyDMjag+s9uxstq7k780Cl7sZYFjs=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   installPhase = ''
     install -Dm755 -t $out/bin libwhich

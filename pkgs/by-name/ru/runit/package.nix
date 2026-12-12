@@ -33,6 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
     stdenv.cc.libc
     stdenv.cc.libc.static
   ];
+  strictDeps = true;
 
   postPatch = ''
     sed -i "s,\(#define RUNIT\) .*,\1 \"$out/bin/runit\"," src/runit.h

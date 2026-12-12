@@ -1,6 +1,7 @@
 {
   stdenv,
   lib,
+  bashNonInteractive,
   fetchFromGitHub,
   fetchurl,
   fetchpatch,
@@ -8,6 +9,7 @@
   makeWrapper,
   nix-update-script,
   glibcLocales,
+  python3,
   python3Packages,
   dotnetCorePackages,
   gtk-sharp-3_0,
@@ -80,6 +82,8 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of libexec/renode/renode, renode-test and tools/*.sh
+    python3 # Shebangs of libexec/renode/tools/*.py and bin/Lib/*.py
     # bin/platform-lib/linux-x64/librenode.so
     (lib.getLib stdenv.cc.cc)
 

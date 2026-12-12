@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   dpkg,
   makeWrapper,
   gnused,
@@ -35,9 +36,16 @@ stdenv.mkDerivation rec {
     hash = "sha256-N1GjQHth5k4qhbfWLInzub9DcNsee4gKc3EW2WIfrko=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     makeWrapper
     dpkg
+  ];
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of the lpd wrapper and filter scripts
   ];
 
   preUnpack = ''

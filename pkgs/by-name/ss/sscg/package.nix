@@ -25,10 +25,13 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-lfb7sMREF3KEfUu6a2NW50F8ke7pG6ZokfBDlH1+K7o=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     meson
     pkg-config
     ninja
+    help2man
   ];
 
   buildInputs = [
@@ -36,7 +39,6 @@ stdenv.mkDerivation (finalAttrs: {
     ding-libs
     talloc
     popt
-    help2man
   ];
 
   nativeInstallCheckInputs = [ versionCheckHook ];

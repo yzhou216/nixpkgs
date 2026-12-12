@@ -21,6 +21,7 @@ buildGoModule (finalAttrs: {
 
   # vendor folder exists
   vendorHash = null;
+  __structuredAttrs = true;
 
   ldflags = [ "-X main.version=${finalAttrs.version}" ];
 

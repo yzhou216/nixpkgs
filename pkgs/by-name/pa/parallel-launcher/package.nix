@@ -85,6 +85,8 @@ stdenv.mkDerivation (
         })
       ];
 
+    strictDeps = true;
+
     nativeBuildInputs = [
       qt6.wrapQtAppsHook
       qt6.qttools

@@ -16,6 +16,7 @@ rustPlatform.buildRustPackage {
   };
 
   cargoHash = "sha256-H2KyqphEleEnWNfPdswns5QOLAlhO4UnmolnHcsV5FU=";
+  __structuredAttrs = true;
 
   checkFlags = [
     # The test utilizes a redirect stdout to file with dup2 and breaks sandbox assumptions

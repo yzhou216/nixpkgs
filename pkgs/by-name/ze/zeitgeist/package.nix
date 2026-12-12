@@ -59,6 +59,8 @@ stdenv.mkDerivation (finalAttrs: {
     librdf_raptor2
     python3.pkgs.rdflib
   ];
+  strictDeps = true;
+  __structuredAttrs = true;
 
   configureFlags = [
     "--disable-telepathy"

@@ -18,6 +18,7 @@ stdenv.mkDerivation {
 
   hardeningDisable = [ "pic" ];
   nativeBuildInputs = kernel.moduleBuildDependencies;
+  strictDeps = true;
 
   makeFlags = [
     "-C${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"

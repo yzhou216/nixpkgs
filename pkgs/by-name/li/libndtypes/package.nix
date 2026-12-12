@@ -19,6 +19,8 @@ stdenv.mkDerivation {
     rev = "3ce6607c96d8fe67b72cc0c97bf595620cdd274e";
     sha256 = "18303q0jfar1lmi4krp94plczb455zcgw772f9lb8xa5p0bkhx01";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   # Override linker with cc (symlink to either gcc or clang)
   # Library expects to use cc for linking

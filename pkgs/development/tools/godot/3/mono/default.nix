@@ -27,6 +27,7 @@
       glue = callPackage ./glue.nix { };
 
       buildInputs = base.buildInputs ++ [
+        mono # libmonosgen-2.0.so.1 for autoPatchelfHook
         (mkNugetDeps {
           name = "deps";
           sourceFile = ./deps.json;

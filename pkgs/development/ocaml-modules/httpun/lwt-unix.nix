@@ -8,6 +8,7 @@ buildDunePackage {
   pname = "httpun-lwt-unix";
 
   inherit (httpun-lwt) version src;
+  __structuredAttrs = true;
 
   propagatedBuildInputs = [
     httpun-lwt

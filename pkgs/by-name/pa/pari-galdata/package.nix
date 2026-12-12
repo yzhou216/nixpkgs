@@ -12,6 +12,8 @@ stdenv.mkDerivation {
     url = "https://pari.math.u-bordeaux.fr/pub/pari/packages/galdata.tgz";
     sha256 = "1pch6bk76f1i6cwwgm7hhxi5h71m52lqayp4mnyj0jmjk406bhdp";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   installPhase = ''
     mkdir -p "$out/share/pari"

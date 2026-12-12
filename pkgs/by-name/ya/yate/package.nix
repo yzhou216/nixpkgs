@@ -2,6 +2,7 @@
   stdenv,
   fetchurl,
   lib,
+  bashNonInteractive,
   openssl,
   pkg-config,
 }:
@@ -15,9 +16,14 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-jCPca/+/jUeNs6hZZLUBl3HI9sms9SIPNGVRanSKA7A=";
   };
 
+  strictDeps = true;
+
   # TODO zaptel ? postgres ?
   nativeBuildInputs = [ pkg-config ];
-  buildInputs = [ openssl ];
+  buildInputs = [
+    bashNonInteractive # Shebangs of the scripts in share/yate/scripts
+    openssl
+  ];
 
   # /dev/null is used when linking which is a impure path for the wrapper
   postPatch = ''
@@ -33,6 +39,12 @@ stdenv.mkDerivation (finalAttrs: {
     find . -type f -iname Makefile | xargs sed -i \
       -e 's@-Wl,--unresolved-symbols=ignore-in-shared-libs@@' \
       -e 's@-Wl,--retain-symbols-file@@'
+  '';
+
+  # yate-config runs on the build platform, so patch it before the fixup
+  # phase patches the other scripts for the host.
+  postInstall = ''
+    patchShebangs --build $out/bin/yate-config
   '';
 
   meta = {

@@ -12,6 +12,7 @@ stdenv.mkDerivation {
   version = "0.0.8-rc5-unstable-2021-05-13";
 
   strictDeps = true;
+  __structuredAttrs = true;
 
   nativeBuildInputs = [ autoreconfHook ];
 

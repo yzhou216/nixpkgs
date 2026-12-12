@@ -31,6 +31,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-GPV4lEv7qAD3CRrvg1UNiY4MNr3f4pafe7h4B99g5bM=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = with kdePackages; [
     extra-cmake-modules
     kdoctools

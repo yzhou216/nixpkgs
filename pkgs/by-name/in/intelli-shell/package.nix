@@ -39,6 +39,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     zlib
     aws-lc
   ];
+  __structuredAttrs = true;
 
   env = {
     OPENSSL_NO_VENDOR = true;

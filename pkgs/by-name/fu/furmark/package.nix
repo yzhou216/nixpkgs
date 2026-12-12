@@ -64,6 +64,8 @@ stdenv.mkDerivation (finalAttrs: {
   ]
   ++ lib.optionals stdenv.hostPlatform.isAarch64 [ libxcrypt-legacy ];
 
+  strictDeps = true;
+
   unpackPhase = ''
     runHook preUnpack
     7z x $src

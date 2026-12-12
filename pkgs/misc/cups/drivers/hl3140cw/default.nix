@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   cups,
   dpkg,
   gnused,
@@ -32,11 +33,16 @@ in
 stdenv.mkDerivation {
   pname = "cups-brother-hl3140cw";
   inherit version;
+
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     makeWrapper
     dpkg
   ];
   buildInputs = [
+    bashNonInteractive # Shebangs of the cupswrapper and lpd scripts
     cups
     ghostscript
     a2ps

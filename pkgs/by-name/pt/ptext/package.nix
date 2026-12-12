@@ -14,6 +14,8 @@ stdenv.mkDerivation {
     rev = "86cc1a165f398bd1f08fc45f2db93d4a9701ab0e";
     hash = "sha256-bmqQslC/T7dFJwg/ZCevQRpmkVJHRQ++0EV4b88xF6k=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   enableParallelBuilding = true;
   hardeningDisable = [ "fortify" ];

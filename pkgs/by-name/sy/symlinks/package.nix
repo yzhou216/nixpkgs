@@ -14,6 +14,8 @@ stdenv.mkDerivation (finalAttrs: {
     rev = "v${finalAttrs.version}";
     sha256 = "EMWd7T/k4v1uvXe2QxhyPoQKUpKIUANE9AOwX461FgU=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   buildFlags = [ "CC=${stdenv.cc}/bin/cc" ];
 

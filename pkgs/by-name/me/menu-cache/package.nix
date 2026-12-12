@@ -30,6 +30,7 @@ stdenv.mkDerivation (finalAttrs: {
     glib
     libfm-extra
   ];
+  strictDeps = true;
 
   meta = {
     description = "Library to read freedesktop.org menu files";

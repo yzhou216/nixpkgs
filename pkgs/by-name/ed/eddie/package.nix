@@ -52,6 +52,8 @@ buildDotnetModule (finalAttrs: {
   dotnet-sdk = dotnetCorePackages.sdk_10_0;
   dotnet-runtime = dotnetCorePackages.runtime_10_0;
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     gcc
     makeWrapper
@@ -77,8 +79,12 @@ buildDotnetModule (finalAttrs: {
   ];
 
   makeWrapperArgs = [
-    "--add-flags \"--path.resources=${placeholder "out"}/share/eddie-ui\""
-    "--prefix PATH : ${finalAttrs.nativeRuntimeInputs}"
+    "--add-flags"
+    "--path.resources=${placeholder "out"}/share/eddie-ui"
+    "--prefix"
+    "PATH"
+    ":"
+    finalAttrs.nativeRuntimeInputs
   ];
 
   executables = [ "eddie-cli" ];

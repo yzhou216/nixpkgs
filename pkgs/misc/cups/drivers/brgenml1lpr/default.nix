@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   cups,
   perl,
   ghostscript,
@@ -57,8 +58,12 @@ stdenv.mkDerivation rec {
     tar xfvz data.tar.gz
   '';
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [ makeWrapper ];
   buildInputs = [
+    bashNonInteractive # Shebang of setupPrintcap
     cups
     perl
     stdenv.cc.libc

@@ -2,6 +2,7 @@
   stdenvNoCC,
   lib,
   fetchFromGitHub,
+  bashNonInteractive,
   meson,
   ninja,
   glib,
@@ -23,11 +24,16 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     hash = "sha256-jlUmA+a59VGXtPUftmA7DruZK53IQM+66RgeP1Jg3e8=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     meson
     ninja
     glib
   ];
+
+  # Shebangs of mate-wayland.sh and mate-wayland-components.sh
+  buildInputs = [ bashNonInteractive ];
 
   postPatch = ''
     substituteInPlace session/mate-wayland-components.sh \

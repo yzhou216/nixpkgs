@@ -49,6 +49,8 @@ stdenv.mkDerivation (finalAttrs: {
     ./missing-includes.patch
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
   ];
@@ -65,13 +67,14 @@ stdenv.mkDerivation (finalAttrs: {
 
     substitute src/Linux/Makefile{.in,} \
       --replace-fail '##CURLINC##' '${curl.dev}/include/curl/' \
+      --replace-fail '$(shell curl-config' '$(shell ${lib.getExe' (lib.getDev curl) "curl-config"}' \
       --replace-fail '$(TEST_SUITE): $(PROVIDER_LIB) $(TEST_SUITE_OBJ)' '$(TEST_SUITE): $(TEST_SUITE_OBJ)'
   '';
 
   env.NIX_CFLAGS_COMPILE = "-Wno-deprecated-declarations";
 
   makeFlags = [
-    "-C src/Linux"
+    "--directory=src/Linux"
     "prefix=$(out)"
   ];
 

@@ -23,10 +23,17 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-uT7qPq7zPW6RVdLDSwaMUFSTqlpJNuYydPQ0KrD0Clg=";
   };
 
+  strictDeps = true;
+
   buildInputs = [
     libgcrypt
     libgpg-error
     gettext
+  ];
+
+  configureFlags = [
+    "--with-libgcrypt-prefix=${lib.getDev libgcrypt}"
+    "--with-gpg-error-prefix=${lib.getDev libgpg-error}"
   ];
 
   meta = {

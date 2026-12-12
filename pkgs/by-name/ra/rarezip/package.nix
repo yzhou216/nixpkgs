@@ -14,6 +14,8 @@ stdenv.mkDerivation (finalAttrs: {
     rev = "2c4ba146c1b2fec851d3db8cf455c6af090bc544";
     hash = "sha256-t4/DgDeUOZAiX3yc2FUrm5mCRIgX0THFVBFSEYOSAhI=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   buildPhase = ''
     substituteInPlace gzip/zip.c \

@@ -17,6 +17,7 @@
     stdenv.hostPlatform.isLinux && stdenv.buildPlatform == stdenv.hostPlatform, # xdg-utils doesn't cross-compile
   xdg-utils,
   autoreconfHook,
+  bashNonInteractive,
   nix-update-script,
 }:
 
@@ -40,14 +41,18 @@ stdenv.mkDerivation (finalAttrs: {
     "--with-vpnc-script=${vpnc-scripts}/bin/vpnc-script"
     "--disable-nls"
     "--without-openssl-version-check"
-  ];
+  ]
+  ++ lib.optional useDefaultExternalBrowser "--with-external-browser=${lib.getExe' xdg-utils "xdg-open"}";
 
   # Not finding iconv on Darwin
   env = {
     am_cv_func_iconv_works = "yes";
   };
 
+  strictDeps = true;
+
   buildInputs = [
+    bashNonInteractive # Shebangs of the libexec scripts
     gmp
     libxml2
     stoken

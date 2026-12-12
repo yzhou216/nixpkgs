@@ -65,6 +65,7 @@ stdenv.mkDerivation (finalAttrs: {
     xz
     zstd
   ];
+  strictDeps = true;
 
   mesonFlags = [
     "--libexecdir=${placeholder "out"}/libexec"

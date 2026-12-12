@@ -9,6 +9,7 @@ buildGoModule {
   src = ./src;
 
   vendorHash = null;
+  __structuredAttrs = true;
 
   env.CGO_ENABLED = 0;
 

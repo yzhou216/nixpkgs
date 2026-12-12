@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchFromGitHub,
   cmake,
   libGL,
@@ -11,6 +12,7 @@
   libgbm,
   meson,
   ninja,
+  python3,
   pixman,
   pkg-config,
   udev,
@@ -44,6 +46,8 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of bin/waybox
+    python3 # Shebang of bin/waybox-menu
     libGL
     libxkbcommon
     libxml2

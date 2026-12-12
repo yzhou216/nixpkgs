@@ -3,6 +3,7 @@
   buildNpmPackage,
   fetchFromGitHub,
   avahi-compat,
+  bashNonInteractive,
   nodejs_22,
   python3,
   stdenv,
@@ -32,7 +33,10 @@ buildNpmPackage rec {
   npmDepsHash = "sha256-23EZC9v4ODu3k+O9NDVhOdGJ/FfaiTVWtTrK8liAevk=";
 
   nativeBuildInputs = [ python3 ];
-  buildInputs = [ avahi-compat ];
+  buildInputs = [
+    avahi-compat
+    bashNonInteractive # Shebang of the generated bin/fx_cast_bridge
+  ];
 
   postPatch = ''
     substituteInPlace bin/lib/paths.js \

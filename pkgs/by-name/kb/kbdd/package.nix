@@ -19,9 +19,12 @@ stdenv.mkDerivation {
     hash = "sha256-cbMcB6jgssfMUjemBOiE06zJK2TbzOWt1Rvt41V33Mo=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     pkg-config
+    dbus-glib # dbus-binding-tool
   ];
   buildInputs = [
     libx11

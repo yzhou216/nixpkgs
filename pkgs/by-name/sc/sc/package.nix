@@ -1,6 +1,7 @@
 {
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   ncurses,
   bison,
   lib,
@@ -16,7 +17,12 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-4Ma3JWrK2udMLEAUboBGzfLTQjX+TdXG7ygvhS14BiM=";
   };
 
-  buildInputs = [ ncurses ];
+  strictDeps = true;
+
+  buildInputs = [
+    bashNonInteractive # Shebang of xsc
+    ncurses
+  ];
 
   nativeBuildInputs = [ bison ];
 

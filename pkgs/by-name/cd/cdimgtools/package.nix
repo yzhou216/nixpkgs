@@ -25,10 +25,13 @@ stdenv.mkDerivation {
     hash = "sha256-HFlXGmi6YcYP+ZAdu79lJHLBmtMEhW17gs4I2ekbr8M=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     makeWrapper
     asciidoc
+    perl # pod2man and pod2html
     perlPackages.PodPerldoc
     xmlto
     source-highlight

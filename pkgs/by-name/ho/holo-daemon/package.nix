@@ -34,6 +34,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   buildInputs = [
     pcre2
   ];
+  __structuredAttrs = true;
 
   passthru = {
     updateScript = nix-update-script { };

@@ -19,6 +19,7 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [
     cmake
   ];
+  strictDeps = true;
 
   meta = {
     description = "Filesystem watcher. Works anywhere. Simple, efficient and friendly";

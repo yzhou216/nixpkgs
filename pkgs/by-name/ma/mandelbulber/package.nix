@@ -29,6 +29,8 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-FrJ5X7dZgciEsInfzW45+CenAdtTRmLInRo6OLvhdB8=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     libsForQt5.qmake
     libsForQt5.wrapQtAppsHook

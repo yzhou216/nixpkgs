@@ -36,6 +36,7 @@ buildGoModule (finalAttrs: {
   ];
 
   nativeBuildInputs = [ installShellFiles ];
+  __structuredAttrs = true;
 
   preInstall = ''
     installManPage doc/*.1

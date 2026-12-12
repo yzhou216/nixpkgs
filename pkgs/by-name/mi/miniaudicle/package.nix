@@ -33,6 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail "/usr/local" $out
   '';
 
+  strictDeps = true;
   nativeBuildInputs = [
     bison
     flex
@@ -45,6 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
     alsa-lib
     libsndfile
     kdePackages.qscintilla
+    kdePackages.qtbase
   ]
   ++ lib.optional (audioBackend == "pulse") libpulseaudio
   ++ lib.optional (audioBackend == "jack") libjack2;

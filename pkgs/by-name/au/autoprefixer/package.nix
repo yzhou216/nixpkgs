@@ -20,11 +20,16 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-ZVgNKrZryKAJPVLx/oRO9EGIe/2lRM/94y/j9tzSEW0=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     nodejs
     pnpmConfigHook
     pnpm_10
   ];
+
+  # Shebang of bin/autoprefixer
+  buildInputs = [ nodejs ];
 
   pnpmDeps = fetchPnpmDeps {
     inherit (finalAttrs) pname version src;

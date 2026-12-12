@@ -574,14 +574,13 @@ in
   });
 
   lua-rtoml = prev.lua-rtoml.overrideAttrs (old: {
-    strictDeps = false;
-
+    # luarocks-build-rust-mlua runs cargo while the package is built
     cargoDeps = rustPlatform.fetchCargoVendor {
       inherit (old) src;
       hash = "sha256-nkWQOjqShgDcLfQDOGsB9CMHZxI/Lrx/+tC4ZeUl/Ak=";
     };
 
-    propagatedBuildInputs = old.propagatedBuildInputs ++ [
+    nativeBuildInputs = old.nativeBuildInputs ++ [
       cargo
       rustPlatform.cargoSetupHook
     ];

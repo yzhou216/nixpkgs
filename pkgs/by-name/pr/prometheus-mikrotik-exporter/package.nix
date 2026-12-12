@@ -18,6 +18,7 @@ buildGoModule rec {
   };
 
   vendorHash = "sha256-rRIQo+367nHdtgfisBka0Yn6f4P75Mm3Ead4CscnRCw=";
+  __structuredAttrs = true;
 
   doCheck = false;
 

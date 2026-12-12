@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   wrapGAppsHook4,
   meson,
   blueprint-compiler,
@@ -41,6 +42,8 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    # for the shebang of share/mendingwall/org.indii.mendingwall.restore.sh
+    bashNonInteractive
     glib
     gtk4
     libadwaita

@@ -40,6 +40,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-XfRUAlqPp6m0HXeBWPmKZNxVUVKvIRNjDqzBbKWz2Ms=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     yarn-berry.yarnBerryConfigHook
     yarn-berry

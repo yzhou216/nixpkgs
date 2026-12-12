@@ -33,6 +33,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-4XxhKzrfTulAnLvlzRCrxSxuR+Nl/ANqcUem0YqCQ0Y=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
@@ -54,6 +56,7 @@ stdenv.mkDerivation (finalAttrs: {
   cmakeFlags = [
     "-DUSE_GDAL=ON"
     "-DUSE_OCTAVE=ON"
+    "-DOCTAVE_CONFIG_EXECUTABLE=${lib.getExe' octave "octave-config"}"
     "-DVPV_VERSION=v${finalAttrs.version}"
     "-DBUILD_TESTING=ON"
   ];

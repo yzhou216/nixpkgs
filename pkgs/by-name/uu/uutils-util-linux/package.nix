@@ -30,6 +30,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   '';
 
   cargoHash = "sha256-XdFwScItuXWqd/IBhsZcDMilv7KkUwm0JT1sM0QFmC4=";
+  __structuredAttrs = true;
 
   nativeBuildInputs = [
     pkg-config

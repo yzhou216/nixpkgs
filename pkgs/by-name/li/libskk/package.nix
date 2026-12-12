@@ -32,6 +32,9 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   buildInputs = [ libxkbcommon ];
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     vala
     gnome-common

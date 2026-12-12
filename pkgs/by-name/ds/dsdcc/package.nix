@@ -28,6 +28,7 @@ stdenv.mkDerivation (finalAttrs: {
     mbelib
     serialdv
   ];
+  strictDeps = true;
 
   cmakeFlags = [
     "-DUSE_MBELIB=ON"

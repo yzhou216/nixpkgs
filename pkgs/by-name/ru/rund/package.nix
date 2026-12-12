@@ -19,7 +19,8 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "10x6f1nn294r5qnpacrpcbp348dndz5fv4nz6ih55c61ckpkvgcf";
   };
 
-  buildInputs = [ dcompiler ];
+  strictDeps = true;
+  nativeBuildInputs = [ dcompiler ];
   buildPhase = ''
     for candidate in dmd ldmd2; do
       echo Checking for DCompiler $candidate ...

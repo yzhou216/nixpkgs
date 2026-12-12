@@ -18,11 +18,17 @@ stdenv.mkDerivation rec {
     hash = "sha256-FhOSU8/4QoWa73bNi/qkgKm3CeEEdboh2MgxgQxcYzE=";
   };
 
+  # configure looks up apxs and python3 from PATH
+  nativeBuildInputs = [
+    apacheHttpd
+    python3
+  ];
   buildInputs = [
     apacheHttpd
     python3
     ncurses
   ];
+  strictDeps = true;
 
   postPatch = ''
     substituteInPlace configure --replace '/usr/bin/lipo' 'lipo'

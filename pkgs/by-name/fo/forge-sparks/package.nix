@@ -40,6 +40,8 @@ stdenv.mkDerivation (finalAttrs: {
     patchShebangs troll/gjspack/bin/gjspack
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     blueprint-compiler
     desktop-file-utils

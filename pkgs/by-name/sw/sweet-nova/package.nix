@@ -15,6 +15,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     rev = "6e82150d7c3bb1e30ed9bd64de4d2ddd8e113205";
     hash = "sha256-vy4SO1j4y/cUmbQJNqW1/EPJljEtaRrigYIg4yMKXr4=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   buildPhase = ''
     runHook preBuild

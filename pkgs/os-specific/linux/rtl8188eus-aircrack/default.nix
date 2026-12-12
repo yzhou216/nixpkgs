@@ -36,6 +36,7 @@ stdenv.mkDerivation {
   enableParallelBuilding = true;
 
   nativeBuildInputs = [ bc ] ++ kernel.moduleBuildDependencies;
+  strictDeps = true;
 
   passthru.updateScript = ./update.sh;
 

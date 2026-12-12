@@ -19,13 +19,18 @@ stdenv.mkDerivation rec {
 
   src = sources.${pname};
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
-    extra-cmake-modules
+    libsForQt5.qtwayland # qtwaylandscanner
+    wayland-scanner
   ];
 
   buildInputs = [
+    extra-cmake-modules
+
     libsForQt5.qtbase
     libsForQt5.qtwayland
 
@@ -35,7 +40,7 @@ stdenv.mkDerivation rec {
     plasma-wayland-protocols
     wayland
     wayland-protocols
-    wayland-scanner
+    wayland-scanner # wayland.xml through pkg-config
   ];
 
   dontWrapQtApps = true;

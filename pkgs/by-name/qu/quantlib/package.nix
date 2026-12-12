@@ -23,6 +23,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-cKGzThgJYGfiLPWshrQLNK89T8voG3ciSEAzFIHtPfs=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ cmake ];
   buildInputs = [ boost ];
 
@@ -32,6 +34,8 @@ stdenv.mkDerivation (finalAttrs: {
   # Needed for RQuantLib and possible others
   postInstall = ''
     cp ./quantlib-config $out/bin/
+    # quantlib-config runs on the build platform
+    patchShebangs --build $out/bin/quantlib-config
   '';
 
   passthru.updateScript = nix-update-script { };

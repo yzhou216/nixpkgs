@@ -20,6 +20,7 @@ buildPecl (finalAttrs: {
 
   nativeBuildInputs = [ pkg-config ];
   buildInputs = [ lua51Packages.lua ];
+  __structuredAttrs = true;
 
   meta = {
     broken = lib.versionAtLeast php.version "8.6";

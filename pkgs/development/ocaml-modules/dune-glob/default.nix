@@ -9,6 +9,7 @@
 buildDunePackage {
   pname = "dune-glob";
   inherit (dune) src version;
+  __structuredAttrs = true;
 
   dontAddPrefix = true;
 

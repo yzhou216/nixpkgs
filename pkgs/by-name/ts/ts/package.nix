@@ -19,6 +19,8 @@ stdenv.mkDerivation (finalAttrs: {
     url = "https://viric.name/~viric/soft/ts/ts-${finalAttrs.version}.tar.gz";
     sha256 = "sha256-sas9tS3KNq82mReLjQ6TajAQf41chql0FjxYCCOwF5A=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   meta = {
     homepage = "http://vicerveza.homeunix.net/~viric/soft/ts";

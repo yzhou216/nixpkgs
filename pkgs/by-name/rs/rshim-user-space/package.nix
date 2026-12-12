@@ -44,6 +44,7 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optionals withBfbInstall [ makeBinaryWrapper ];
 
   buildInputs = [
+    perl # Shebang of bin/bf-reg
     fuse3
     libusb1
     pciutils

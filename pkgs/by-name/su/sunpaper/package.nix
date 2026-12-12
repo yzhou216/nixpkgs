@@ -2,6 +2,7 @@
   lib,
   stdenvNoCC,
   fetchFromGitHub,
+  bashNonInteractive,
   sunwait,
   wallutils,
 }:
@@ -17,7 +18,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     hash = "sha256-koCK0ntzRf8OXoUj5DJdPWsFDD8EAMjnGdM1B5oeBBc=";
   };
 
+  strictDeps = true;
+
   buildInputs = [
+    bashNonInteractive # Shebang of bin/sunpaper
     sunwait
     wallutils
   ];

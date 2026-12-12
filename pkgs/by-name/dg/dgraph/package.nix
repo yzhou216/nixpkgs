@@ -38,6 +38,7 @@ buildGoModule (finalAttrs: {
     jemalloc
     nodejs
   ];
+  __structuredAttrs = true;
 
   subPackages = [ "dgraph" ];
 

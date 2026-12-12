@@ -156,6 +156,8 @@ stdenv.mkDerivation {
   ++ lib.optionals (lib.versionAtLeast version "5.4") [ eigen ]
   ++ lib.optionals enablePython [ python ]
   ++ lib.optionals withVtk [ vtk ];
+  strictDeps = true;
+
   # Due to ITKVtkGlue=ON and the additional dependencies needed to configure VTK 9
   # (specifically libGL and libx11 on Linux),
   # it's now seemingly necessary for packages that configure ITK to

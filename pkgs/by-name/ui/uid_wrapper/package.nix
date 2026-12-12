@@ -19,6 +19,7 @@ stdenv.mkDerivation (finalAttrs: {
     cmake
     pkg-config
   ];
+  strictDeps = true;
 
   meta = {
     description = "Wrapper for the user, group and hosts NSS API";

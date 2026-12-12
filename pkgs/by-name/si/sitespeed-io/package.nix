@@ -50,6 +50,7 @@ buildNpmPackage (finalAttrs: {
   dontNpmBuild = true;
   npmInstallFlags = [ "--omit=dev" ];
   npmDepsHash = "sha256-NFhsVh3Hu/PFE1pPLPBYWswSWUqJmSriCaDn1KFM054=";
+  __structuredAttrs = true;
 
   postInstall = ''
     mv $out/bin/sitespeed{.,-}io

@@ -12,6 +12,8 @@ stdenv.mkDerivation (finalAttrs: {
     url = "mirror://sourceforge/ccd2iso/ccd2iso-${finalAttrs.version}.tar.gz";
     sha256 = "1z000zi7hpr2h9cabj6hzf3n6a6gd6glmm8nn36v4b8i4vzbhx7q";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   patches = [
     ./include.patch

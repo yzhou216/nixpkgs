@@ -57,7 +57,7 @@ symlinkJoin {
 
   paths = (optional withBaseWrapper baseWrapper) ++ [ sway ];
 
-  strictDeps = false;
+  strictDeps = true;
   nativeBuildInputs = [ makeBinaryWrapper ] ++ (optional withGtkWrapper wrapGAppsHook3);
 
   buildInputs = optionals withGtkWrapper [

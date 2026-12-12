@@ -89,6 +89,7 @@ stdenv.mkDerivation (finalAttrs: {
     openssl
     zlib
   ];
+  strictDeps = true;
 
   # propagation is needed for Security.framework to be available when linking
   propagatedBuildInputs = [ aws-crt-cpp ];

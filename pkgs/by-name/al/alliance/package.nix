@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   xorgproto,
   motif,
   libx11,
@@ -28,19 +29,21 @@ stdenv.mkDerivation (finalAttrs: {
 
   sourceRoot = "${finalAttrs.src.name}/alliance/src";
 
+  strictDeps = true;
   nativeBuildInputs = [
     libtool
     automake
     autoconf
     flex
+    bison
   ];
   buildInputs = [
+    bashNonInteractive # Shebangs of attila, genlib, sea and other scripts
     xorgproto
     motif
     libx11
     libxt
     libxpm
-    bison
   ];
 
   configureFlags = [

@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   bison,
   flex,
   gtk3,
@@ -24,6 +25,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-VaKyR7KJOAHzZ3YrTVDN7DssRNQeWhZExiY79eEZNP4=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     bison
     flex
@@ -34,6 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of the example scripts
     gtk3
     gtk-layer-shell
     vte

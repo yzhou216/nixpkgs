@@ -50,10 +50,11 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     asciidoc
     cmake
-    lmdbxx
     pkg-config
     qt6Packages.wrapQtAppsHook
   ];
@@ -66,6 +67,7 @@ stdenv.mkDerivation (finalAttrs: {
     libevent
     libsecret
     lmdb
+    lmdbxx
     mtxclient
     nlohmann_json
     olm

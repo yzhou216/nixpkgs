@@ -17,6 +17,7 @@ buildGoModule (finalAttrs: {
   };
 
   vendorHash = "sha256-fnjgSVefNqfjV5AU7fOWClkcxGv/jRW/iyaNjuXtJSA=";
+  __structuredAttrs = true;
 
   subPackages = [ "cmd/kubectl-kuttl" ];
 

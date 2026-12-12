@@ -25,6 +25,7 @@ stdenv.mkDerivation rec {
     qt6.qtbase
     qt6.qt5compat
   ];
+  strictDeps = true;
 
   meta = {
     description = "Tool that helps simplify the build process for developing projects across multiple platforms";

@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   fetchYarnDeps,
   makeWrapper,
   fixup-yarn-lock,
@@ -25,11 +26,16 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-++MqWIUntXQwOYpgAJ3nhAtZ5nxmEreioVHQokYkw7w=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     makeWrapper
     fixup-yarn-lock
     yarn
   ];
+
+  # Shebang of node_modules/open/xdg-open
+  buildInputs = [ bashNonInteractive ];
 
   configurePhase = ''
     runHook preConfigure

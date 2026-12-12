@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitLab,
+  bashNonInteractive,
   pkg-config,
   libxext,
   libx11,
@@ -20,11 +21,14 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-HqPD0RQU42lWk8IzEAMbDhwGKvZPkbgdwVJh09Dhp2Y=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     makeWrapper
   ];
   buildInputs = [
+    bashNonInteractive # Shebang of xtoys
     imlib2
     libx11
     libxext

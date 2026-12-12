@@ -1,6 +1,7 @@
 {
   lib,
   bc,
+  bashNonInteractive,
   coreutils,
   cups,
   dbus,
@@ -84,6 +85,7 @@
       ];
 
       buildInputs = [
+        bashNonInteractive # Shebangs of the installed CUPS filters and driverless-fax
         cups
         ghostscript
         libcupsfilters

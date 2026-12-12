@@ -67,6 +67,13 @@ stdenv.mkDerivation {
     "PREFIX_TROFF=${placeholder "troff"}"
   ];
 
+  # bin/ssam is a plan9 rc script and its shebang names the plan9port paths,
+  # so point it at the rc that 9base installs itself.
+  postFixup = ''
+    substituteInPlace $out/bin/ssam \
+      --replace-fail '#!/usr/local/plan9/bin/rc' "#!$out/bin/rc"
+  '';
+
   outputs = [
     "out"
     "man"

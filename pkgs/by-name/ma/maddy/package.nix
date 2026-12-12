@@ -22,6 +22,7 @@ buildGoModule (finalAttrs: {
   };
 
   vendorHash = "sha256-C37OlonhH/aKTdixEhfcEQBkSVk2mz0w9HyDDuEQARU=";
+  __structuredAttrs = true;
 
   tags = [ "libpam" ];
 

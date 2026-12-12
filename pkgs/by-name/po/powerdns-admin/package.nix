@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   yarn-berry_4-fetcher,
   nixosTests,
   writeText,
@@ -132,7 +133,12 @@ in
 stdenv.mkDerivation {
   inherit pname version src;
 
+  strictDeps = true;
+
   nativeBuildInputs = [ python.pkgs.wrapPython ];
+
+  # Shebang of the wrapped bin/powerdns-admin
+  buildInputs = [ bashNonInteractive ];
 
   pythonPath = pythonDeps;
 

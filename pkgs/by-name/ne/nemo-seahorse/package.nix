@@ -29,8 +29,11 @@ stdenv.mkDerivation (finalAttrs: {
 
   sourceRoot = "${finalAttrs.src.name}/nemo-seahorse";
 
+  strictDeps = true;
+
   nativeBuildInputs = [
-    glib
+    glib # glib-compile-schemas
+    gnupg # gpg version check
     meson
     pkg-config
     ninja
@@ -45,7 +48,6 @@ stdenv.mkDerivation (finalAttrs: {
     libcryptui
     gcr_3
     libnotify
-    gnupg
   ];
 
   postInstall = ''

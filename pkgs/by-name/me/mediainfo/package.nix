@@ -27,6 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
     libmediainfo
     zlib
   ];
+  strictDeps = true;
 
   sourceRoot = "MediaInfo/Project/GNU/CLI";
 

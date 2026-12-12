@@ -17,6 +17,8 @@ stdenvNoCC.mkDerivation rec {
     url = "https://github.com/adobe-fonts/source-sans/archive/${version}R.zip";
     hash = "sha256-1Savijgq3INuUN89MR0t748HOuGseXVw5Kd4hYwuVas=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   installPhase = ''
     runHook preInstall

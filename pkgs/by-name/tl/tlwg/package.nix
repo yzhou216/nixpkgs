@@ -18,12 +18,13 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-suA6jdCgvvWjfHkQhPRE87jm4U/72Acb+U+/O1tDsbI=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     autoconf-archive
+    fontforge
   ];
-
-  buildInputs = [ fontforge ];
 
   meta = {
     description = "Collection of Thai scalable fonts available under free licenses";

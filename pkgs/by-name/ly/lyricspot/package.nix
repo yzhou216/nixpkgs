@@ -22,6 +22,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = [ makeWrapper ];
 
+  buildInputs = [
+    python3 # Shebangs of bin/.lyricspot-wrapped
+  ];
+
   installPhase = ''
     mkdir -p $out/bin
     cp lyricspot.py $out/bin/lyricspot

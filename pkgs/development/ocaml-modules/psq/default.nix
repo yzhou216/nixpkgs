@@ -18,6 +18,7 @@ buildDunePackage (finalAttrs: {
     url = "https://github.com/pqwy/psq/releases/download/v${finalAttrs.version}/psq-${finalAttrs.version}.tbz";
     hash = "sha256-QgBfUz6r50sXme4yuJBWVM1moivtSvK9Jmso2EYs00Q=";
   };
+  __structuredAttrs = true;
 
   propagatedBuildInputs = [ seq ];
 

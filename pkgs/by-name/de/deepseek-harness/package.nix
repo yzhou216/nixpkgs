@@ -10,6 +10,7 @@
   pnpm_11,
   pnpmBuildHook,
   pnpmConfigHook,
+  python3,
   runCommand,
   nix-update-script,
   testers,
@@ -63,6 +64,10 @@ stdenv.mkDerivation (finalAttrs: {
     pnpmBuildHook
     pnpm_11
     makeBinaryWrapper
+  ];
+
+  buildInputs = [
+    python3 # Shebang of libexec/dsh/.agents/skills/record-browser-gif/scripts/encode_gif.py
   ];
 
   preBuild = ''

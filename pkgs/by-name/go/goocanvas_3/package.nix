@@ -53,6 +53,7 @@ stdenv.mkDerivation (finalAttrs: {
     gtk3
     glib
   ];
+  strictDeps = true;
 
   env = {
     PKG_CONFIG_GOBJECT_INTROSPECTION_1_0_GIRDIR = "$(dev)/share/gir-1.0";

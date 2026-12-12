@@ -28,6 +28,7 @@ stdenv.mkDerivation {
     zlib
     zstd
   ];
+  strictDeps = true;
 
   cmakeFlags = [
     (lib.cmakeBool "BUILD_SHARED_LIBS" (!stdenv.hostPlatform.isStatic))

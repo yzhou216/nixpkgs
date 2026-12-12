@@ -29,6 +29,8 @@ stdenv.mkDerivation (finalAttrs: {
     rev = "9c0c1bffc9c0f1cb2044115149a5ecb1652803f8";
     hash = "sha256-kdGUAbdlS736iB9oGo46HLK3ne3BV4LmUv/3fliyQBA=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   fetch = lib.getExe (writeShellApplication {
     name = "linuxhw-edid-fetch";

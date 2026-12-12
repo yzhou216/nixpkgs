@@ -8,6 +8,7 @@
   yarnInstallHook,
   nodejs,
   nix-update-script,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -29,12 +30,18 @@ stdenv.mkDerivation (finalAttrs: {
   yarnBuildScript = "prettier";
   yarnBuildFlags = "src/commands.js";
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     yarnConfigHook
     yarnBuildHook
     yarnInstallHook
     # Needed for executing package.json scripts
     nodejs
+  ];
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of the vendored chokidar-2, doipjs and ltx scripts
   ];
 
   passthru.updateScript = nix-update-script { };

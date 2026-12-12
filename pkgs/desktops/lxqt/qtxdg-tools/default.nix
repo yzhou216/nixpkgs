@@ -33,6 +33,7 @@ stdenv.mkDerivation rec {
     qtbase
     qtsvg
   ];
+  strictDeps = true;
 
   passthru.updateScript = gitUpdater { };
 

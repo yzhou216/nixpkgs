@@ -5,6 +5,7 @@
   stdenv,
   fetchurl,
   pkg-config,
+  gettext,
   glib,
   libxml2,
   gnutls,
@@ -41,8 +42,11 @@ let
       "devdoc"
     ];
 
+    strictDeps = true;
+
     nativeBuildInputs = [
       pkg-config
+      gettext
       gtk-doc
       docbook_xsl
       docbook_xml_dtd_412
@@ -50,6 +54,7 @@ let
     ];
     buildInputs = [
       glib
+      gtk-doc # Looked for with pkg-config
       libxml2
       gsasl
       libidn

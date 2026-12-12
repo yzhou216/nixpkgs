@@ -1,6 +1,7 @@
 {
   lib,
   buildGoModule,
+  bashNonInteractive,
   fetchFromGitHub,
   runtimeShell,
   installShellFiles,
@@ -33,7 +34,10 @@ buildGoModule (finalAttrs: {
 
   nativeBuildInputs = [ installShellFiles ];
 
-  buildInputs = [ ncurses ];
+  buildInputs = [
+    bashNonInteractive # Shebangs of bin/fzf-tmux
+    ncurses
+  ];
 
   ldflags = [
     "-s"

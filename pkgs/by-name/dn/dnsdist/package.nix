@@ -48,12 +48,19 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
+  # net-snmp-config is looked up in PATH by configure
+  preConfigure = ''
+    export NET_SNMP_LIBS="$(${lib.getDev net-snmp}/bin/net-snmp-config --netsnmp-agent-libs)"
+  '';
+
   # Avoid embedding /nix/store paths
   postConfigure = ''
     sed -i -E \
       '/PKG_CONFIG_PATH=/ s#/nix/store/[0-9a-z]{32}-#/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-#g' \
       config.h
   '';
+
+  strictDeps = true;
 
   nativeBuildInputs = [
     cargo
@@ -98,6 +105,7 @@ stdenv.mkDerivation (finalAttrs: {
     "--disable-dependency-tracking"
     "--enable-unit-tests"
     "--enable-systemd"
+    "ac_cv_path_SYSTEMCTL=${lib.getExe' systemd "systemctl"}"
     "--with-boost=${boost.dev}"
   ];
 

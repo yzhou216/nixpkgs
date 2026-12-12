@@ -35,6 +35,8 @@ stdenv.mkDerivation rec {
     })
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
 
   propagatedBuildInputs = [ gmp ];
@@ -64,6 +66,11 @@ stdenv.mkDerivation rec {
 
   postInstall = ''
     wrapProgram $out/bin/mkcl --prefix PATH : "${gcc}/bin" --set-default LANG "C.UTF-8"
+  '';
+
+  # mkcl-config runs on the build platform
+  postFixup = ''
+    patchShebangs --build $out/bin/mkcl-config
   '';
 
   enableParallelBuilding = true;

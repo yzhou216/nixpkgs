@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchurl,
   pkg-config,
   xorgproto,
@@ -27,6 +28,7 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [ pkg-config ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of bin/x11perfcomp
     xorgproto
     libx11
     libxext

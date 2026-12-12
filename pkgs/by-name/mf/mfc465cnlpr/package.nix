@@ -2,6 +2,7 @@
   stdenv,
   lib,
   fetchurl,
+  bashNonInteractive,
   dpkg,
   makeWrapper,
   coreutils,
@@ -25,9 +26,16 @@ stdenv.mkDerivation rec {
     dpkg-deb -x $src $out
   '';
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     dpkg
     makeWrapper
+  ];
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of setupPrintcapij and the lpd filter scripts
   ];
 
   dontBuild = true;

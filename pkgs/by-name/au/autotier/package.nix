@@ -3,6 +3,7 @@
   lib,
   fetchFromGitHub,
   fetchpatch,
+  bashNonInteractive,
   pkg-config,
   rocksdb,
   boost,
@@ -50,6 +51,7 @@ stdenv.mkDerivation (finalAttrs: {
   env.EXTRA_CFLAGS = "-std=c++20 -fno-char8_t";
 
   buildInputs = [
+    bashNonInteractive # Shebang of autotier-init-dirs
     rocksdb
     boost
     fuse3
@@ -57,6 +59,8 @@ stdenv.mkDerivation (finalAttrs: {
     onetbb
     liburing
   ];
+
+  strictDeps = true;
 
   nativeBuildInputs = [
     pkg-config

@@ -25,6 +25,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
       rm -rf $out/usr/share/doc
     '';
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   dontFixup = true;
 

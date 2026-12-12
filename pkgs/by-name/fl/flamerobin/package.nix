@@ -21,12 +21,17 @@ stdenv.mkDerivation (finalAttrs: {
 
   enableParallelBuilding = true;
 
+  strictDeps = true;
   nativeBuildInputs = [ cmake ];
 
   buildInputs = [
     wxwidgets_3_2
     boost
     firebird
+  ];
+
+  cmakeFlags = [
+    "-DwxWidgets_CONFIG_EXECUTABLE=${lib.getExe' (lib.getDev wxwidgets_3_2) "wx-config"}"
   ];
 
   meta = {

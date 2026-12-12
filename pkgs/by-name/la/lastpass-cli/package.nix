@@ -2,6 +2,7 @@
   stdenv,
   lib,
   fetchFromGitHub,
+  bashNonInteractive,
   asciidoc,
   cmake,
   docbook_xsl,
@@ -25,6 +26,8 @@ stdenv.mkDerivation rec {
     sha256 = "sha256-ZMdjY5YmKNWQ07oFAnnw/fRKIzlnTvxH0qkQtDsSbU0=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     asciidoc
     cmake
@@ -33,6 +36,7 @@ stdenv.mkDerivation rec {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of git-credential-lastpass
     bash-completion
     curl
     openssl

@@ -30,6 +30,7 @@ buildGoModule {
   vendorHash = "sha256-wkLoaR46l+jCm3TJDflcuI2hDvluoH2o5lLIqtrVRqo=";
 
   nativeBuildInputs = [ installShellFiles ];
+  __structuredAttrs = true;
 
   # Install shell completions so long as we can run the binary to do so. This means that
   # when cross compiling we may not be able to generate shell completions.

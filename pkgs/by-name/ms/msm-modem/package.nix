@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitLab,
+  bashNonInteractive,
   meson,
   ninja,
   nix-update-script,
@@ -29,6 +30,10 @@ stdenv.mkDerivation (finalAttrs: {
     meson
     ninja
     makeWrapper
+  ];
+
+  buildInputs = [
+    bashNonInteractive # Shebang of libexec/msm-modem-uim-selection
   ];
 
   mesonFlags = [

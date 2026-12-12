@@ -15,6 +15,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   cargoHash = "sha256-BggbiGvGRjX9u4lvAq4z3ZmWk/hN0fPADAu0R2mK8XE=";
+  __structuredAttrs = true;
 
   # swc depends on nightly features
   env.RUSTC_BOOTSTRAP = 1;

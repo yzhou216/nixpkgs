@@ -33,7 +33,11 @@ stdenv.mkDerivation (finalAttrs: {
 
   configureFlags = [
     "--with-ipv6"
+    # Ruby to embed, otherwise searched in PATH
+    "--with-ruby=${lib.getExe ruby}"
   ];
+
+  strictDeps = true;
 
   nativeBuildInputs = [
     perl

@@ -40,6 +40,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     makeBinaryWrapper
     copyDesktopItems
   ];
+  strictDeps = true;
+  __structuredAttrs = true;
 
   installPhase = ''
     runHook preInstall

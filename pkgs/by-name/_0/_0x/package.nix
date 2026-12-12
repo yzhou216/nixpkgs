@@ -15,6 +15,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   cargoHash = "sha256-TCpJz/ZIOFiEvjQzrSnUASPOHbqD8GYy3IpozFGat/g=";
+  __structuredAttrs = true;
 
   meta = {
     homepage = "https://github.com/mcy/0x";

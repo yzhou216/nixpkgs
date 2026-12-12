@@ -29,6 +29,8 @@ stdenv.mkDerivation (finalAttrs: {
     touch cmake/FindALGLIB.cmake
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config

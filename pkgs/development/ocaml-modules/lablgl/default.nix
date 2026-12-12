@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchFromGitHub,
   ocaml,
   findlib,
@@ -29,6 +30,7 @@ stdenv.mkDerivation rec {
   buildInputs = [
     libglut
     camlp-streams
+    bashNonInteractive # Shebang of bin/lablglut
   ];
   propagatedBuildInputs = [
     libGLU

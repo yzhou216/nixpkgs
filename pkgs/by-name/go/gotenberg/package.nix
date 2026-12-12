@@ -81,9 +81,12 @@ buildGoModule (finalAttrs: {
     "-X github.com/gotenberg/gotenberg/v9/cmd.Version=${finalAttrs.version}"
   ];
 
-  checkInputs = [
+  nativeCheckInputs = [
     chromium
     libreoffice-unwrapped
+  ];
+
+  checkInputs = [
     lok
     mktemp
   ];

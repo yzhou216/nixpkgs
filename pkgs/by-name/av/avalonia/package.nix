@@ -88,6 +88,9 @@ stdenvNoCC.mkDerivation (
       };
 
       postPatch = ''
+        # npm sources $stdenv/setup to patch shebangs of git dependencies
+        export stdenv
+
         patchShebangs build.sh
 
         substituteInPlace src/Avalonia.X11/ICELib.cs \
@@ -174,6 +177,7 @@ stdenvNoCC.mkDerivation (
         runHook postConfigure
       '';
 
+      strictDeps = true;
       nativeBuildInputs = [
         nodejs
         dotnet-sdk

@@ -63,6 +63,7 @@ buildGoModule rec {
     makeWrapper
   ];
   buildInputs = [ rtloader ] ++ lib.optionals withSystemd [ systemdLibs ];
+  __structuredAttrs = true;
 
   proxyVendor = true;
 

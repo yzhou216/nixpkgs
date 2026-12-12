@@ -16,6 +16,7 @@ buildGoModule (finalAttrs: {
   };
 
   vendorHash = "sha256-yQien8v7Ru+JWLou9QfyKZAR2ENMHO2aF2vzuWyQcjY=";
+  __structuredAttrs = true;
 
   ldflags = [
     # Fix protobuf errors https://github.com/tenable/terrascan/pull/1703/files

@@ -31,6 +31,7 @@ buildGoModule (finalAttrs: {
   excludedPackages = [ "hack/release_notes" ];
 
   nativeBuildInputs = [ installShellFiles ];
+  __structuredAttrs = true;
 
   doCheck = false; # requires docker, container-diff (unpackaged yet)
 

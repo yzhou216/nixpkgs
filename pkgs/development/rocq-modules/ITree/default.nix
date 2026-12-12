@@ -31,6 +31,7 @@ mkCoqDerivation {
   release."4.0.0".hash = "sha256:0h5rhndl8syc24hxq1gch86kj7mpmgr89bxp2hmf28fd7028ijsm";
   release."3.2.0".hash = "sha256-10ckCAqSQ0I3CZKlSllI1obOgWVxDagTd7eyhrl1xpE=";
   releaseRev = v: "${v}";
+  strictDeps = true;
   propagatedBuildInputs = [
     ExtLib
     paco

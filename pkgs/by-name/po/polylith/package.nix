@@ -46,6 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
     runHook postInstallCheck
   '';
 
+  strictDeps = true;
   __structuredAttrs = true;
 
   meta = {

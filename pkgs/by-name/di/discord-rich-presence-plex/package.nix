@@ -32,6 +32,8 @@ buildGoModule {
   subPackages = [ "server/main" ];
   env.GOEXPERIMENT = "jsonv2";
   vendorHash = "sha256-B1XHMqyih3eBlRsU6s5HcGv9WY8OcXj2yGwB2jpP9HI=";
+  __structuredAttrs = true;
+
   preBuild = ''
     mkdir -p web/dist
     cp -r ${webAssets}/* web/dist/

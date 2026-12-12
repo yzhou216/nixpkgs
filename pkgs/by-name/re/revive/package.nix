@@ -25,6 +25,7 @@ buildGoModule (finalAttrs: {
   };
 
   vendorHash = "sha256-zZWhcj8ZS0zUg3X43F+Umcw8NlUKrm/CXAedKchpuYE=";
+  __structuredAttrs = true;
 
   # Only build the revive package at the root.
   subPackages = [ "." ];

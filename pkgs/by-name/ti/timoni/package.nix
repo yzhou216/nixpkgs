@@ -24,6 +24,7 @@ buildGo127Module (finalAttrs: {
 
   subPackages = [ "cmd/timoni" ];
   nativeBuildInputs = [ installShellFiles ];
+  __structuredAttrs = true;
 
   # Some tests require running Kubernetes instance
   doCheck = false;

@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   which,
   curl,
   makeWrapper,
@@ -30,7 +31,11 @@ stdenv.mkDerivation rec {
 
   dontBuild = true;
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
+
+  buildInputs = [ bashNonInteractive ]; # Shebang of bin/sbt
 
   installPhase = ''
     runHook preInstall

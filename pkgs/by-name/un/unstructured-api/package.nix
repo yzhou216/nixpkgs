@@ -2,6 +2,7 @@
   lib,
   stdenvNoCC,
   fetchFromGitHub,
+  bashNonInteractive,
   python3,
   makeWrapper,
   nix-update-script,
@@ -160,6 +161,11 @@ stdenvNoCC.mkDerivation {
     rev = version;
     hash = "sha256-+OAq1cOpv/w2pF2SwP6ByvH8NNaPqOKK/rxclROuHS0=";
   };
+
+  strictDeps = true;
+
+  # Shebangs of lib/scripts/app-start.sh and the other lib/scripts helpers
+  buildInputs = [ bashNonInteractive ];
 
   nativeBuildInputs = [ makeWrapper ];
 

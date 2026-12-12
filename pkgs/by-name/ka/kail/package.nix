@@ -22,6 +22,7 @@ buildGoModule (finalAttrs: {
   };
 
   vendorHash = "sha256-u6/LsLphaqYswJkAuqgrgknnm+7MnaeH+kf9BPcdtrc=";
+  __structuredAttrs = true;
 
   meta = {
     description = "Kubernetes log viewer";

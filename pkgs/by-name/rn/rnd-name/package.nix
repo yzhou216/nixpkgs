@@ -19,6 +19,7 @@ buildGoModule {
   };
 
   vendorHash = null;
+  __structuredAttrs = true;
 
   passthru.updateScript = nix-update-script { };
 

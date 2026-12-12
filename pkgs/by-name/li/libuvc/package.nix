@@ -30,6 +30,7 @@ stdenv.mkDerivation {
   ];
 
   buildInputs = [ libusb1 ];
+  strictDeps = true;
 
   meta = {
     homepage = "https://libuvc.github.io/libuvc/";

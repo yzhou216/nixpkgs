@@ -15,6 +15,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   cargoHash = "sha256-zMQw3Q9t6JSMDt7xHMGTgAu9LW6MhG+Rrjpp5IEs/qQ=";
+  __structuredAttrs = true;
 
   meta = {
     description = "Rust tool to monitor Nix processes";

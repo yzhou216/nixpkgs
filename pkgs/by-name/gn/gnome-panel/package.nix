@@ -75,6 +75,7 @@ stdenv.mkDerivation (finalAttrs: {
     polkit
     systemdLibs
   ];
+  strictDeps = true;
 
   configureFlags = [
     "--enable-eds"

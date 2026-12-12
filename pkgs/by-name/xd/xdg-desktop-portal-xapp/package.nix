@@ -7,6 +7,7 @@
   pkg-config,
   wrapGAppsNoGuiHook,
   cinnamon-desktop,
+  gdk-pixbuf,
   glib,
   gtk3,
   gsettings-desktop-schemas,
@@ -26,7 +27,11 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-5gJmWj15jUVGhCf8jOl/eXHVisFdegbbx6pqz6btNTM=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
+    gdk-pixbuf # Setup hook for GDK_PIXBUF_MODULE_FILE
+    glib # Setup hook for GSETTINGS_SCHEMAS_PATH
     meson
     ninja
     pkg-config

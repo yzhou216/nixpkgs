@@ -50,6 +50,7 @@ buildGoModule (finalAttrs: {
   ];
 
   nativeBuildInputs = [ installShellFiles ];
+  __structuredAttrs = true;
 
   preBuild = ''
     mkdir -p webui/dist

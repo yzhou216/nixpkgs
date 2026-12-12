@@ -24,6 +24,7 @@ stdenv.mkDerivation rec {
     pkg-config
     gettext
   ];
+  strictDeps = true;
 
   passthru = {
     updateScript = gnome.updateScript {

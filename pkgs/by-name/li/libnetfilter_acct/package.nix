@@ -17,6 +17,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = [ pkg-config ];
   buildInputs = [ libmnl ];
+  strictDeps = true;
 
   outputs = [
     "out"

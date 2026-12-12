@@ -72,6 +72,9 @@ in
 runCommand mathlib__archive.name
   {
     nativeBuildInputs = [ leangz-raw ];
+    strictDeps = true;
+    __structuredAttrs = true;
+
     inherit (mathlib__archive) pname version;
     passthru = {
       inherit mathlib__archive;

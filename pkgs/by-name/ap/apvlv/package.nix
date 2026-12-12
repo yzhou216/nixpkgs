@@ -49,6 +49,8 @@ stdenv.mkDerivation (finalAttrs: {
     "-DAPVLV_WITH_OFFICE=OFF"
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     copyDesktopItems

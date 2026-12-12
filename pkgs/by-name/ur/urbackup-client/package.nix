@@ -2,6 +2,7 @@
   stdenv,
   lib,
   fetchzip,
+  bashNonInteractive,
   wxwidgets_3_2,
   zlib,
   zstd,
@@ -23,7 +24,10 @@ stdenv.mkDerivation (finalAttrs: {
       blockalign_src/crc.cpp
   '';
 
+  strictDeps = true;
+
   buildInputs = [
+    bashNonInteractive # Shebangs of installed scripts
     wxwidgets_3_2
     zlib
     zstd
@@ -31,6 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   configureFlags = [
     "--enable-embedded-cryptopp"
+    "--with-wx-config=${lib.getExe' (lib.getDev wxwidgets_3_2) "wx-config"}"
   ];
 
   enableParallelBuilding = true;

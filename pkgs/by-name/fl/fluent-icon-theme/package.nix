@@ -39,9 +39,12 @@ lib.checkListOfEnum "${pname}: available color variants"
       hash = "sha256-qAKNAbmSfVuzUGDJGVU0QF3LMc5tRzAy+l0ZwEXaJ28=";
     };
 
+    strictDeps = true;
+
     nativeBuildInputs = [
       gtk3
       jdupes
+      hicolor-icon-theme # Setup hook symlinks inherited parent icon themes
     ];
 
     buildInputs = [ hicolor-icon-theme ];

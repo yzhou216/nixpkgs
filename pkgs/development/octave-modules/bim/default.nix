@@ -17,6 +17,8 @@ buildOctavePackage rec {
     hash = "sha256-nK/VZ+thMuMU5RBiNYpzylOuVxKbcfSyrXZfka5+g4I=";
   };
 
+  strictDeps = true;
+
   requiredOctavePackages = [
     fpl
     msh

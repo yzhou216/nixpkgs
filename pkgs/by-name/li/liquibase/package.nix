@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   nix-update-script,
   testers,
   jre,
@@ -34,8 +35,14 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-uwhjjXDd3Wr4zKbgMxSFdvghS1mWgxsfiGTrNSj0z84=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [ makeWrapper ];
-  buildInputs = [ jre ];
+  buildInputs = [
+    bashNonInteractive # Shebang of the generated liquibase script
+    jre
+  ];
 
   sourceRoot = ".";
 

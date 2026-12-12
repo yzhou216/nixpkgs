@@ -39,6 +39,7 @@ rustPlatform.buildRustPackage {
     ++ lib.optionals stdenv.hostPlatform.isDarwin [
       libiconv
     ];
+  __structuredAttrs = true;
 
   postInstall = lib.optionalString canRunGitGr ''
     manpages=$(mktemp -d)

@@ -36,6 +36,8 @@ stdenv.mkDerivation (finalAttrs: {
     ./autogen.sh
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     pkg-config
@@ -56,6 +58,10 @@ stdenv.mkDerivation (finalAttrs: {
     ncurses
     alsa-lib
     fftw
+  ];
+
+  configureFlags = [
+    "--with-wxconfig-path=${lib.getExe' (lib.getDev wxwidgets_3_2) "wx-config"}"
   ];
 
   # see https://bugs.gentoo.org/925275

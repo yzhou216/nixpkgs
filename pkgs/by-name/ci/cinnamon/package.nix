@@ -1,5 +1,6 @@
 {
   atk,
+  bashNonInteractive,
   cacert,
   dbus,
   cinnamon-control-center,
@@ -97,6 +98,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   buildInputs = [
     atk
+    bashNonInteractive # Shebangs of cinnamon2d, cinnamon-settings and other scripts
     cacert
     cinnamon-control-center
     cinnamon-desktop
@@ -140,6 +142,8 @@ stdenv.mkDerivation (finalAttrs: {
     gnome-online-accounts
     glib-networking # for goa
   ];
+
+  strictDeps = true;
 
   nativeBuildInputs = [
     gobject-introspection

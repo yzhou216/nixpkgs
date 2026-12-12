@@ -43,6 +43,7 @@ buildGoModule (finalAttrs: {
 
   nativeBuildInputs = [ makeWrapper ];
   buildInputs = [ libxcrypt ];
+  __structuredAttrs = true;
 
   postInstall = ''
     wrapProgram $out/bin/agent --prefix PATH : ${lib.makeBinPath [ openssh ]}

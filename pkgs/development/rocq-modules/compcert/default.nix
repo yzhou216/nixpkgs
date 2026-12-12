@@ -70,6 +70,7 @@ let
     };
 
     strictDeps = true;
+    __structuredAttrs = true;
 
     nativeBuildInputs = with coq.ocamlPackages; [
       makeWrapper

@@ -15,6 +15,8 @@ stdenv.mkDerivation {
     rev = "c1894b50488c6ba75e33734d6b3d4a3397ac1fb5";
     hash = "sha256-sqGKUbv8OCWAs7Rxe2H6+xHQJivBkGM7K13GdNuPVd8=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   postPatch = ''
     substituteInPlace Makefile \

@@ -56,7 +56,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
     setuptools-scm
   ];
 
-  strictDeps = false;
   preConfigure = ''
     substituteInPlace meson_install.sh \
       --replace "/usr/bin/env sh" "sh"

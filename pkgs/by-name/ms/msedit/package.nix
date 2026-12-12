@@ -40,6 +40,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     icu76
     zstd
   ];
+  __structuredAttrs = true;
 
   # https://github.com/microsoft/edit/blob/f8bea2be191d00baa2a4551817541ea3f8c5b03e/src/icu.rs#L834
   # Required for Ctrl+F searching to work

@@ -23,6 +23,7 @@ stdenv.mkDerivation (finalAttrs: {
     zlib
     openssl
   ];
+  strictDeps = true;
 
   meta = {
     description = "Tool and library to extract CAB files from InstallShield installers";

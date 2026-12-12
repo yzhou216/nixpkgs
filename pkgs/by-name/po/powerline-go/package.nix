@@ -16,6 +16,7 @@ buildGoModule (finalAttrs: {
   };
 
   vendorHash = "sha256-W7Lf9s689oJy4U5sQlkLt3INJwtvzU2pot3EFimp7Jw=";
+  __structuredAttrs = true;
 
   ldflags = [
     "-X github.com/justjanne/powerline-go/powerline.Version=${finalAttrs.version}"

@@ -1,4 +1,5 @@
 {
+  bashNonInteractive,
   cmake,
   fetchFromGitHub,
   lib,
@@ -16,7 +17,11 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-TWE/5rsCCfoKDAy9i9YDRiUXVnqAX7I08Oq6QgCbzaY=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ cmake ];
+  # Shebang of pcm-bw-histogram
+  buildInputs = [ bashNonInteractive ];
   enableParallelBuilding = true;
 
   meta = {

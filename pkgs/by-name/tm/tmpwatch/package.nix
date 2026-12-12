@@ -13,6 +13,8 @@ stdenv.mkDerivation (finalAttrs: {
     url = "https://releases.pagure.org/tmpwatch/tmpwatch-${finalAttrs.version}.tar.bz2";
     sha256 = "1m5859ngwx61l1i4s6fja2avf1hyv6w170by273w8nsin89825lk";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   configureFlags = [ "--with-fuser=${psmisc}/bin/fuser" ];
 

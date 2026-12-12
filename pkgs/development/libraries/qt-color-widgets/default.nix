@@ -29,6 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     qtbase
   ];
+  strictDeps = true;
 
   meta = {
     homepage = "https://gitlab.com/mattbas/Qt-Color-Widgets";

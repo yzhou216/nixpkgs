@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   gfortran,
   blas,
   lapack,
@@ -16,9 +17,12 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-hx9VavQDp8LOag8C8Vz4WlcnY+CT0mZY66xVxKtHL8g=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ gfortran ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of jags
     blas
     lapack
   ];

@@ -30,6 +30,7 @@ stdenv.mkDerivation (finalAttrs: {
     cmake
     validatePkgConfig
   ];
+  strictDeps = true;
 
   meta = {
     description = "ROS-independent package for logging that seamlessly pipes into rosconsole/rosout for ROS-dependent packages";

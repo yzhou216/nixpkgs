@@ -3,6 +3,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   cmake,
   pkg-config,
   fuse3,
@@ -32,11 +33,16 @@ stdenv.mkDerivation (finalAttrs: {
       --replace '/usr/local/include/osxfuse/fuse' '${lib.getDev fuse3}/include/fuse'
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
   ];
-  buildInputs = [ fuse3 ];
+  buildInputs = [
+    bashNonInteractive # Shebangs of mount.unionfs and mount.unionfs-fuse
+    fuse3
+  ];
 
   # Put the unionfs mount helper in place as mount.unionfs-fuse. This makes it
   # possible to do:

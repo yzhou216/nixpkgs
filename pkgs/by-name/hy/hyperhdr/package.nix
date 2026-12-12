@@ -38,9 +38,12 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-si39Q5XaZHGAFEU2sqU60+5kPYVPnTAoPaiyWD1Dlvs=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoAddDriverRunpath
     cmake
+    flatbuffers # flatc
     pkg-config
     qt6Packages.wrapQtAppsHook
   ];

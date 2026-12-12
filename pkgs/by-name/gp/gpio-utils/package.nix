@@ -9,6 +9,9 @@ stdenv.mkDerivation {
   version = linux.version;
 
   inherit (linux) src;
+  strictDeps = true;
+  __structuredAttrs = true;
+
   makeFlags = linux.commonMakeFlags ++ [
     "CC=${stdenv.cc.targetPrefix}cc"
   ];

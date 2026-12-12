@@ -22,6 +22,7 @@ stdenv.mkDerivation (finalAttrs: {
     expat
     zlib
   ];
+  strictDeps = true;
 
   enableParallelBuilding = true;
 

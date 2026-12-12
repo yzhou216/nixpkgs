@@ -24,6 +24,8 @@ stdenv.mkDerivation rec {
     ./remove-Werror.patch
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     qt6.qmake
     pkg-config

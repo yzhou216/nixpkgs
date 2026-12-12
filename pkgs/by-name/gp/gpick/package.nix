@@ -44,15 +44,17 @@ stdenv.mkDerivation (finalAttrs: {
     sed '1i#include <boost/version.hpp>' -i source/dynv/Types.cpp
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
+    ragel
     wrapGAppsHook3
   ];
 
   buildInputs = [
     boost
-    ragel
     lua
   ];
 

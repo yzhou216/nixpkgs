@@ -40,8 +40,11 @@ stdenv.mkDerivation (finalAttrs: {
 
   ];
 
+  strictDeps = true;
+
   buildInputs = [
     libsForQt5.qtbase
+    libsForQt5.qtsvg
     zlib
     libjpeg_turbo
     libpng

@@ -2,6 +2,7 @@
   stdenv,
   lib,
   fetchFromGitHub,
+  bashNonInteractive,
   gobject-introspection,
   makeWrapper,
   wrapGAppsHook3,
@@ -45,6 +46,8 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-8q7OP9imTaoxqNgDOcVmvGSb5Sra0JtPOtZPo7zgkHM=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     gobject-introspection
     makeWrapper
@@ -58,6 +61,7 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optional translationSupport gettext;
 
   buildInputs = [
+    bashNonInteractive # Shebang of exaile
     iconTheme
     gtk3
   ]

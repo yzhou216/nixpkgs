@@ -1,6 +1,7 @@
 {
   lib,
   asciidoc,
+  bashNonInteractive,
   coreutils,
   cryptsetup,
   curl,
@@ -49,15 +50,22 @@ stdenv.mkDerivation (finalAttrs: {
     "-Dpkcs11=disabled"
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     asciidoc
     makeWrapper
     meson
     ninja
     pkg-config
+    # Programs that meson.build looks for to install the pins and run the tests
+    cryptsetup
+    curl
+    tpm2-tools
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of installed scripts
     cryptsetup
     curl
     jansson
@@ -72,11 +80,6 @@ stdenv.mkDerivation (finalAttrs: {
     "out"
     "man"
   ];
-
-  # TODO: investigate how to prepare the dependencies so that they can be found
-  # while setting strictDeps as true. This will require studying the dark
-  # corners of cross-compilation in Nixpkgs...
-  strictDeps = false;
 
   # Since 2018-07-11, upstream relies on a hardcoded /bin/cat. See:
   # https://github.com/latchset/clevis/issues/61

@@ -2,6 +2,7 @@
   gccStdenv,
   lib,
   pkgs,
+  bashNonInteractive,
   git,
   openssl,
   autoconf,
@@ -53,6 +54,8 @@ gccStdenv.mkDerivation rec {
       ;
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     git
     autoconf
@@ -61,7 +64,10 @@ gccStdenv.mkDerivation rec {
   # TODO: if/when we can get all the library packages we depend on to have static versions,
   # we could use something like (makeStaticLibraries openssl) to enable creation
   # of statically linked binaries by gsc.
-  buildInputs = [ openssl ];
+  buildInputs = [
+    bashNonInteractive # Shebangs of gambdoc, gambvcs and the gambuild-* scripts
+    openssl
+  ];
 
   # TODO: patch gambit's source so it has the full path to sed, grep, fgrep? Is there more?
   # Or wrap relevant programs to add a suitable PATH ?

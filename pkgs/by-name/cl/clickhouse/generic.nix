@@ -8,6 +8,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   llvmPackages_22,
   fetchFromGitHub,
   fetchpatch,
@@ -124,7 +125,11 @@ llvmStdenv.mkDerivation (finalAttrs: {
     rustPlatform.cargoSetupHook
   ];
 
-  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ libiconv ];
+  buildInputs = [
+    # Shebangs of bin/chdig and bin/clickhouse-chdig
+    bashNonInteractive
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [ libiconv ];
 
   dontCargoSetupPostUnpack = true;
 

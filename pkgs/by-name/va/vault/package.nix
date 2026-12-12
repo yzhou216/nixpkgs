@@ -31,6 +31,7 @@ buildGoModule (finalAttrs: {
     installShellFiles
     makeWrapper
   ];
+  __structuredAttrs = true;
 
   tags = [ "vault" ];
 

@@ -18,6 +18,7 @@ stdenv.mkDerivation {
   nativeBuildInputs = [
     cmake
   ];
+  strictDeps = true;
 
   preConfigure = ''
     sed -e 's|''${prefix}/@CMAKE_INSTALL_LIBDIR@|@CMAKE_INSTALL_FULL_LIBDIR@|g' \

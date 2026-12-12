@@ -32,6 +32,7 @@ let
         rev = version;
         inherit repo sha256;
       };
+      strictDeps = true;
 
       inherit nativeBuildInputs postPatch;
 

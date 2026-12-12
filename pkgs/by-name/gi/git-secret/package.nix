@@ -3,6 +3,7 @@
   lib,
   fetchFromGitHub,
   makeWrapper,
+  bashNonInteractive,
   git,
   gnupg,
   gawk,
@@ -20,10 +21,15 @@ stdenv.mkDerivation {
     hash = "sha256-SN6Xpkc8bd1yuvUMlKaXb5M1ts1JxZynVa5GHBKyOjw=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     makeWrapper
     installShellFiles
   ];
+
+  # Shebang of git-secret
+  buildInputs = [ bashNonInteractive ];
 
   installPhase =
     let

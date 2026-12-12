@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   openssl,
   perl,
 }:
@@ -17,7 +18,10 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-PF2K2A49c5djQqSO7ZLFyBwPZaJRK58qZTFpY7n+Z0w=";
   };
 
+  strictDeps = true;
+
   buildInputs = [
+    bashNonInteractive # Shebangs of tmux-xpanes and xpanes
     openssl
     perl
   ];

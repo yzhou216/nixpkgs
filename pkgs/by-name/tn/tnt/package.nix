@@ -15,6 +15,7 @@ stdenv.mkDerivation {
   };
 
   nativeBuildInputs = [ unzip ];
+  strictDeps = true;
 
   installPhase = ''
     mkdir -p $out/include

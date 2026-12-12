@@ -33,6 +33,8 @@ stdenv.mkDerivation (finalAttrs: {
   src = fetchurl {
     inherit url hash;
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   sourceRoot = ".";
   dontBuild = true;

@@ -28,6 +28,9 @@ stdenv.mkDerivation rec {
     # fix error "The LOCATION property may not be read from target" and ensure proper linking of Qt modules so build don't fail
     ./fix-cmake-qt-linking-and-location.patch
   ];
+
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     gcc-arm-embedded

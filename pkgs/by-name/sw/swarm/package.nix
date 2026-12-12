@@ -14,6 +14,8 @@ stdenv.mkDerivation {
     rev = "4b36ed83c8fbb074f2dc5777fe1c0ab4d73cc7d9";
     sha256 = "18zwlwsiiksivjpg6agmbmg0zsw2fl9475ss66b6pgcsya2q4afs";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   installPhase = ''
     install -Dm755 Src/swarm $out/bin/swarm

@@ -15,6 +15,7 @@
   webkitgtk_4_1,
   elementary-gtk-theme,
   elementary-icon-theme,
+  hicolor-icon-theme,
   folks,
   glib-networking,
   granite,
@@ -43,7 +44,10 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
+    hicolor-icon-theme # XDG_ICON_DIRS for the wrapper
     libxml2
     meson
     ninja

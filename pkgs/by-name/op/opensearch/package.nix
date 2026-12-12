@@ -1,4 +1,5 @@
 {
+  bashNonInteractive,
   coreutils,
   fetchurl,
   gnugrep,
@@ -19,11 +20,14 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     hash = "sha256-0d6TQU1LTE983CsYbaK4fNuC86VAx23XD2xR6y2NuHw=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     makeBinaryWrapper
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of the bin scripts
     jre_headless
   ];
 

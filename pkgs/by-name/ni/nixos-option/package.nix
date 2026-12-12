@@ -1,5 +1,6 @@
 {
   lib,
+  bashNonInteractive,
   coreutils,
   installShellFiles,
   jq,
@@ -18,10 +19,15 @@ stdenvNoCC.mkDerivation {
 
   src = ./nixos-option.sh;
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     installShellFiles
     makeWrapper
   ];
+
+  # Shebang of nixos-option
+  buildInputs = [ bashNonInteractive ];
 
   env = {
     nixosOptionNix = "${./nixos-option.nix}";

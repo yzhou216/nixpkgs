@@ -26,6 +26,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   strictDeps = true;
+  __structuredAttrs = true;
 
   buildInputs = [ libbacktrace ];
 
@@ -101,7 +102,7 @@ stdenv.mkDerivation (finalAttrs: {
 
     export NIX_CFLAGS_COMPILE_FOR_BUILD+=' -DGENERATOR_FILE=1'
 
-    "$sourceRoot/../gcc/configure" $topLevelConfigureFlags
+    "$sourceRoot/../gcc/configure" "''${topLevelConfigureFlags[@]}"
 
     make \
       config.h

@@ -1,6 +1,7 @@
 {
   lib,
   fetchFromGitHub,
+  bashNonInteractive,
   replaceVars,
   udev,
   stdenv,
@@ -30,6 +31,7 @@ stdenv.mkDerivation {
   };
 
   buildInputs = [
+    bashNonInteractive # Shebang of ckb-next-dev-detect
     udev
     qt6.qtbase
     zlib
@@ -40,6 +42,8 @@ stdenv.mkDerivation {
     wayland-protocols
   ]
   ++ lib.optional withPulseaudio libpulseaudio;
+
+  strictDeps = true;
 
   nativeBuildInputs = [
     qt6.wrapQtAppsHook

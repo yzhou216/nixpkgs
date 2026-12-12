@@ -23,6 +23,9 @@ stdenv.mkDerivation (finalAttrs: {
     fmt_9
     libusb1
   ];
+  strictDeps = true;
+  __structuredAttrs = true;
+
   dontBuild = true;
   installPhase = ''
     runHook preInstall

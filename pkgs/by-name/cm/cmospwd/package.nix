@@ -12,6 +12,8 @@ stdenv.mkDerivation (finalAttrs: {
     url = "https://www.cgsecurity.org/cmospwd-${finalAttrs.version}.tar.bz2";
     hash = "sha256-8pbSl5eUsKa3JrgK/JLk0FnGXcJhKksJN3wWiDPYYvQ=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   makeFlags = [ "CC:=$(CC)" ];
 

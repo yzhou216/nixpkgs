@@ -77,6 +77,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   dontWrapGApps = true;
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     ninja

@@ -24,11 +24,14 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-awBFV+lJMEjOtfqE+0S5BMFuI77YhQ3CExbnxEJHo1A=";
   };
 
-  nativeBuildInputs = [ pkg-config ];
-
-  buildInputs = [
+  strictDeps = true;
+  nativeBuildInputs = [
+    pkg-config
     flex
     bison
+  ];
+
+  buildInputs = [
     libmhash
     zlib
     acl

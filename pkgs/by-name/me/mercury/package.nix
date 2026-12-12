@@ -10,6 +10,7 @@
   beamPackages,
   makeWrapper,
   readline,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation rec {
@@ -21,12 +22,18 @@ stdenv.mkDerivation rec {
     sha256 = "sha256-WCY52JUw3WU5w68BuEH2guZVTDylwJvhJOeJ18pLK1g=";
   };
 
-  nativeBuildInputs = [ makeWrapper ];
-  buildInputs = [
-    gcc
+  strictDeps = true;
+
+  nativeBuildInputs = [
+    makeWrapper
     flex
     bison
     texinfo
+    openjdk8_headless # javac for the java grade
+  ];
+  buildInputs = [
+    bashNonInteractive # Shebangs of mmc, mgnuc, ml and other scripts
+    gcc
     openjdk8_headless
     beamPackages.erlang
     readline

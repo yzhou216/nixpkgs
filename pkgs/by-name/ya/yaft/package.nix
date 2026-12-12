@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   ncurses,
 }:
 
@@ -21,7 +22,15 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "0l1ig8wm545kpn4l7186rymny83jkahnjim290wsl7hsszfq1ckd";
   };
 
-  buildInputs = [ ncurses ];
+  strictDeps = true;
+
+  nativeBuildInputs = [
+    ncurses # tic
+  ];
+
+  buildInputs = [
+    bashNonInteractive # Shebang of bin/yaft_wall
+  ];
 
   installFlags = [
     "PREFIX=$(out)"

@@ -47,11 +47,15 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-I1CNyWjLRTuVQcIBvRkg/dg4VhPeNkp9B/Fq3KnqcNs=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoPatchelfHook
     autoreconfHook
     bison
     flex
+    libgcrypt # AM_PATH_LIBGCRYPT
+    libgpg-error # AM_PATH_GPG_ERROR
     libtool
     gperf
     pkg-config

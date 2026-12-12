@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  perl,
   autoconf-archive,
   autoreconfHook,
   mate-common,
@@ -49,6 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
     dconf
     mate-desktop
     pcre2
+    perl # Shebang of bin/mate-terminal.wrapper
     vte
   ];
 

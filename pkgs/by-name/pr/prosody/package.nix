@@ -54,7 +54,12 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-r3q8c4D8WFyor/nml+apk1pWxJuxQX9XJZ3CqLHSReE=";
   };
 
-  nativeBuildInputs = [ makeWrapper ];
+  strictDeps = true;
+
+  nativeBuildInputs = [
+    makeWrapper
+    openssl # Generates example certificates
+  ];
 
   buildInputs = [
     luaEnv

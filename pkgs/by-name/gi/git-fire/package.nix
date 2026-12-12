@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchFromGitHub,
 }:
 
@@ -10,6 +11,10 @@ stdenv.mkDerivation {
 
   strictDeps = true;
   __structuredAttrs = true;
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of bin/git-fire
+  ];
 
   src = fetchFromGitHub {
     owner = "qw3rtman";

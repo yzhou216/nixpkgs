@@ -26,11 +26,16 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   patches = [ ./nagios.patch ];
-  nativeBuildInputs = [ unzip ];
+
+  strictDeps = true;
+
+  nativeBuildInputs = [
+    perl
+    unzip
+  ];
 
   buildInputs = [
     php
-    perl
     gd
     libpng
     openssl

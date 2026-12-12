@@ -15,6 +15,7 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   buildInputs = [ elf-header ];
+  strictDeps = true;
 
   preBuild = ''
     sed -i Makefile \

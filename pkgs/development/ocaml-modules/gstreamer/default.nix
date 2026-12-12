@@ -21,6 +21,8 @@ buildDunePackage (finalAttrs: {
 
   nativeBuildInputs = [ pkg-config ];
   buildInputs = [ dune-configurator ];
+  __structuredAttrs = true;
+
   propagatedBuildInputs = [
     glib.dev
     gst_all_1.gstreamer.dev

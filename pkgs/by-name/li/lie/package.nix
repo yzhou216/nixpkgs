@@ -34,8 +34,11 @@ stdenv.mkDerivation {
     sha256 = "07lbj75qqr4pq1j1qz8fyfnmrz1gnk92lnsshxycfavxl5zzdmn4";
   };
 
+  strictDeps = true;
+
+  nativeBuildInputs = [ bison ];
+
   buildInputs = [
-    bison
     readline
   ];
 

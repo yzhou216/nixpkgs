@@ -37,6 +37,7 @@ buildDunePackage {
       }
       ."${version}";
   };
+  __structuredAttrs = true;
 
   propagatedBuildInputs = [
     ppxlib

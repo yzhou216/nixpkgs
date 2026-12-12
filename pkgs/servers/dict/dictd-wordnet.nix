@@ -11,10 +11,17 @@ stdenv.mkDerivation rec {
   version = "542";
   pname = "dict-db-wordnet";
 
-  buildInputs = [
+  strictDeps = true;
+
+  # python3 and faketime generate the dictd index at build time, the wordnet
+  # data files are read through their store path
+  nativeBuildInputs = [
     python3
-    wordnet
     libfaketime
+  ];
+
+  buildInputs = [
+    wordnet
   ];
   convert = ./wordnet_structures.py;
 

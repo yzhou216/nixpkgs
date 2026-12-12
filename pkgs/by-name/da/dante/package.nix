@@ -3,6 +3,7 @@
   stdenv,
   fetchurl,
   fetchpatch,
+  bashNonInteractive,
   autoreconfHook,
   pam,
   libkrb5,
@@ -24,8 +25,11 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-GXPHcy8fnwpMDM8sHORix8JQYLJWQ+qQ+bmPU6gT+uw=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ autoreconfHook ];
   buildInputs = [
+    bashNonInteractive # Shebang of socksify
     pam
     libkrb5
     cyrus_sasl
@@ -33,14 +37,19 @@ stdenv.mkDerivation (finalAttrs: {
     libxcrypt
   ];
 
-  configureFlags =
+  configureFlags = [
+    # GSSAPI flags, otherwise krb5-config is searched in PATH
+    "--with-krb5-config=${lib.getExe' (lib.getDev libkrb5) "krb5-config"}"
+  ]
+  ++ (
     if !stdenv.hostPlatform.isDarwin then
       [ "--with-libc=libc.so.6" ]
     else
       [
         "--with-libc=libc${stdenv.hostPlatform.extensions.sharedLibrary}"
         "CFLAGS=-std=gnu17"
-      ];
+      ]
+  );
 
   dontAddDisableDepTrack = stdenv.hostPlatform.isDarwin;
 

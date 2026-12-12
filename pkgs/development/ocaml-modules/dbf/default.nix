@@ -24,6 +24,8 @@ buildDunePackage (finalAttrs: {
   };
 
   buildInputs = [ ppx_cstruct ];
+  __structuredAttrs = true;
+
   propagatedBuildInputs = [
     rresult
     cstruct-unix

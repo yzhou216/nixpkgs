@@ -12,6 +12,8 @@ buildOctavePackage rec {
     url = "mirror://sourceforge/octave/${pname}-${version}.tar.gz";
     hash = "sha256-QYfrKr7GnFc1Un/j1qJbIBD8zt4Zn+VW4kJnftmRz0M=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   meta = {
     homepage = "https://gnu-octave.github.io/packages/cgi/";

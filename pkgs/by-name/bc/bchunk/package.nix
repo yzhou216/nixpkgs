@@ -15,6 +15,8 @@ stdenv.mkDerivation (finalAttrs: {
     tag = "release/${finalAttrs.version}";
     hash = "sha256-wFhBRLRwyC7FrGzadbssqLI9/UwfxBmFfOetaFJgsCo=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   makeFlags = lib.optionals stdenv.cc.isClang [
     "CC=${stdenv.cc.targetPrefix}cc"

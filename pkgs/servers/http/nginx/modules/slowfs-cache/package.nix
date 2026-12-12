@@ -14,6 +14,8 @@ mkNginxPlugin (finalAttrs: {
     tag = finalAttrs.version;
     hash = "sha256-uddV7vlc7SqnRp5L36+yr6wGylNjwxsq/kNzdgVQ378=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   meta = {
     description = "Adds ability to cache static files";

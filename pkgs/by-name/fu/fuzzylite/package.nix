@@ -33,6 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
     cmake
     ninja
   ];
+  strictDeps = true;
 
   cmakeFlags = [
     "-DFL_BUILD_TESTS:BOOL=OFF"

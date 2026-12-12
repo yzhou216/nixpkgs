@@ -34,6 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
     makeBinaryWrapper
     php.unwrapped
   ];
+  strictDeps = true;
 
   env.USE_ZEND = 1;
 

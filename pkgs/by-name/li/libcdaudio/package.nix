@@ -13,6 +13,13 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "1fsy6dlzxrx177qc877qhajm9l4g28mvh06h2l15rxy4bapzknjz";
   };
 
+  strictDeps = true;
+
+  # libcdaudio-config runs on the build platform
+  postFixup = ''
+    patchShebangs --build $out/bin/libcdaudio-config
+  '';
+
   meta = {
     description = "Portable library for controlling audio CDs";
     mainProgram = "libcdaudio-config";

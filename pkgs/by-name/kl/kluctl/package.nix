@@ -35,6 +35,7 @@ buildGoModule (finalAttrs: {
     installShellFiles
     makeWrapper
   ];
+  __structuredAttrs = true;
 
   # Depends on docker
   doCheck = false;

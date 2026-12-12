@@ -12,6 +12,8 @@ stdenv.mkDerivation (finalAttrs: {
     url = "https://monocypher.org/download/monocypher-${finalAttrs.version}.tar.gz";
     hash = "sha256-jMm8NBpmJJAW25vXDpFC2NCu+ZRZc3RLGsBdvFXY7mY=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   installFlags = [ "PREFIX=$(out)" ];
 

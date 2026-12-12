@@ -46,6 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
     libnabo
     yaml-cpp
   ];
+  strictDeps = true;
 
   cmakeFlags = [
     (lib.cmakeFeature "EIGEN_INCLUDE_DIR" "${eigen}/include/eigen3")

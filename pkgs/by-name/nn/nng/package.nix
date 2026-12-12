@@ -26,6 +26,7 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optionals mbedtlsSupport [ mbedtls ];
 
   buildInputs = lib.optionals mbedtlsSupport [ mbedtls ];
+  strictDeps = true;
 
   cmakeFlags = [
     "-G Ninja"

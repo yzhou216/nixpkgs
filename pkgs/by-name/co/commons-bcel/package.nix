@@ -12,6 +12,8 @@ stdenv.mkDerivation (finalAttrs: {
     url = "mirror://apache/commons/bcel/binaries/bcel-${finalAttrs.version}-bin.tar.gz";
     hash = "sha256-YsHxaof4iI63FGueFTVun7mvzRqOb1nrTDbgMgPkOrw=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   installPhase = ''
     tar xf ${finalAttrs.src}

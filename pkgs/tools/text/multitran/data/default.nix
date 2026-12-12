@@ -17,6 +17,8 @@ stdenv.mkDerivation {
     url = "mirror://sourceforge/multitran/multitran-data.tar.bz2";
     sha256 = "9c2ff5027c2fe72b0cdf056311cd7543f447feb02b455982f20d4a3966b7828c";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   patchPhase = ''
     sed -i -e 's@\$(DESTDIR)/usr@'$out'@' Makefile

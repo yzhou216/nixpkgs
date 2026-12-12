@@ -14,6 +14,8 @@ stdenv.mkDerivation (finalAttrs: {
     rev = "v${finalAttrs.version}";
     sha256 = "sha256-uXL0RO9P+NYSZ0xCv91KzjHOJJI500YUT8IJkFS86pE=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   makeFlags = [
     "DESTDIR=${placeholder "out"}"

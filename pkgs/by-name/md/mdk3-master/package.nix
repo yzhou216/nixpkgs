@@ -15,6 +15,8 @@ stdenv.mkDerivation (finalAttrs: {
     rev = "1bf2bd31b79560aa99fc42123f70f36a03154b9e";
     hash = "sha256-Jxyv7aoL8l9M7JheazJ+/YqfkDcSNx3ARNhx3G5Y+cM=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   runtimeDependencies = [ wirelesstools ];
 

@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchFromGitHub,
   autoreconfHook,
   automake,
@@ -29,6 +30,8 @@ stdenv.mkDerivation {
     sha256 = "sha256-ijJYppWuEYcb2RLVsvGHu+7YRp027MNDDcqxSKLHORU=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     automake
@@ -43,6 +46,7 @@ stdenv.mkDerivation {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of the xcircuit launcher and tkcon.tcl
     cairo
     ghostscript
     libsm

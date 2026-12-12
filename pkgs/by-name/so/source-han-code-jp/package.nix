@@ -12,6 +12,8 @@ stdenvNoCC.mkDerivation rec {
     url = "https://github.com/adobe-fonts/source-han-code-jp/archive/${version}R.zip";
     hash = "sha256-ljO/1/CaE9Yj+AN5xxlIr30/nV/axGQPO0fGACAZGCQ=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   installPhase = ''
     runHook preInstall

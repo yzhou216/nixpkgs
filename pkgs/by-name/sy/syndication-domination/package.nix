@@ -28,6 +28,10 @@ stdenv.mkDerivation {
     meson
     ninja
     pkg-config
+  ]
+  ++ lib.optionals enablePython [
+    # meson runs python3 to build the bindings
+    python3Packages.python
   ];
 
   buildInputs = [
@@ -36,9 +40,13 @@ stdenv.mkDerivation {
     html-tidy
   ]
   ++ lib.optionals enablePython [
+    # The python hook puts pybind11 on PYTHONPATH only for the interpreter in the same list, and meson
+    # imports it (modules = [ "pybind11" ])
     python3Packages.python
     python3Packages.pybind11
   ];
+
+  strictDeps = true;
 
   mesonFlags = [
     (lib.mesonBool "TO_JSON_BINARY" true)

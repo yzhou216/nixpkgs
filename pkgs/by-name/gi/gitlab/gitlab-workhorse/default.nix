@@ -24,6 +24,8 @@ buildGoModule (finalAttrs: {
 
   vendorHash = "sha256-CeKCuEREgW1Pjo2HHpUNKN2L/DJBbp35pRJiEbNrrPc=";
   buildInputs = [ git ];
+  __structuredAttrs = true;
+
   ldflags = [ "-X main.Version=${finalAttrs.version}" ];
   doCheck = false;
   prodyVendor = true;

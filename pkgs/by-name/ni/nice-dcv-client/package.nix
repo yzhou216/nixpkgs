@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   autoPatchelfHook,
   replaceVars,
   wrapGAppsHook4,
@@ -34,6 +35,9 @@ stdenv.mkDerivation {
     sha256 = "sha256-r9FNZEa2fIQjcJdMFm7XDLgBh3kEbLktw4blZl4Syvk=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     autoPatchelfHook
     wrapGAppsHook4
@@ -45,6 +49,7 @@ stdenv.mkDerivation {
   '';
 
   buildInputs = [
+    bashNonInteractive # Shebang of dcvviewer
     cups
     cyrus_sasl
     gdk-pixbuf

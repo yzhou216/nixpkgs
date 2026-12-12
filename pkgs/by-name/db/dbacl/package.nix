@@ -1,4 +1,5 @@
 {
+  bashNonInteractive,
   fetchurl,
   lib,
   stdenv,
@@ -12,6 +13,11 @@ stdenv.mkDerivation (finalAttrs: {
     url = "https://www.lbreyer.com/gpl/dbacl-${finalAttrs.version}.tar.gz";
     sha256 = "0224g6x71hyvy7jikfxmgcwww1r5lvk0jx36cva319cb9nmrbrq7";
   };
+
+  strictDeps = true;
+
+  # Shebangs of the mail scripts and the testsuite
+  buildInputs = [ bashNonInteractive ];
 
   meta = {
     homepage = "https://dbacl.sourceforge.net/";

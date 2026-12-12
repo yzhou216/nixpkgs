@@ -14,6 +14,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     tag = finalAttrs.version;
     hash = "sha256-jcSfKCKgmDA26cMHXUjI9+SCG+Ui+B8z4C8UUd6paWs=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   dontBuild = true;
   installPhase = ''

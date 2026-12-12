@@ -21,6 +21,7 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   nativeBuildInputs = kernel.moduleBuildDependencies;
+  strictDeps = true;
 
   # package requires -Wno-format which collides with -Wformat-security
   env.NIX_CFLAGS_COMPILE = "-Wno-format-security";

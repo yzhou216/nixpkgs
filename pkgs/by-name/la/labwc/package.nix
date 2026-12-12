@@ -18,6 +18,7 @@
   pkg-config,
   scdoc,
   stdenv,
+  bashNonInteractive,
   versionCheckHook,
   wayland,
   wayland-protocols,
@@ -62,6 +63,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of bin/lab-sensible-terminal
     cairo
     glib
     libdrm

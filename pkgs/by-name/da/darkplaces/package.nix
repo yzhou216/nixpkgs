@@ -19,6 +19,8 @@ stdenv.mkDerivation {
     hash = "sha256-/xbQhQZveRCSnotZz3Wbw+9VwNC+kqoEJ7GuNZTpkLA=";
   };
 
+  strictDeps = true;
+
   buildInputs = [
     zlib
     libjpeg
@@ -30,6 +32,8 @@ stdenv.mkDerivation {
     substituteInPlace makefile.inc \
       --replace-fail '$(SDLCONFIG_STATICLIBS)' '$(SDLCONFIG_LIBS)'
   '';
+
+  makeFlags = [ "SDL_CONFIG=${lib.getExe' (lib.getDev SDL2) "sdl2-config"}" ];
 
   buildFlags = [ "release" ];
 

@@ -3,7 +3,9 @@
   stdenvNoCC,
   fetchFromGitHub,
   adwaita-icon-theme,
+  bashNonInteractive,
   gtk3,
+  hicolor-icon-theme,
   xdg-utils,
   nix-update-script,
 }:
@@ -22,9 +24,16 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     patchShebangs install.sh
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     gtk3
     xdg-utils
+    hicolor-icon-theme # Setup hook symlinks inherited parent icon themes
+  ];
+
+  buildInputs = [
+    bashNonInteractive # Shebang of _extras/custom_folder_icons.sh
   ];
 
   propagatedBuildInputs = [

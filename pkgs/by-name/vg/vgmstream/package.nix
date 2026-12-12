@@ -34,10 +34,11 @@ stdenv.mkDerivation (finalAttrs: {
 
   outputs = [ "out" ] ++ lib.optional audaciousSupport "audacious";
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
-    gtk3
   ];
 
   buildInputs = [
@@ -47,7 +48,10 @@ stdenv.mkDerivation (finalAttrs: {
     libao
     speex
   ]
-  ++ lib.optional audaciousSupport audacious-bare;
+  ++ lib.optionals audaciousSupport [
+    audacious-bare
+    gtk3
+  ];
 
   preConfigure = ''
     substituteInPlace cmake/dependencies/audacious.cmake \

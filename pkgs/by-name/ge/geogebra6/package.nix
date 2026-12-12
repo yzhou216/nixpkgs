@@ -6,6 +6,7 @@
   electron,
   makeWrapper,
   geogebra,
+  bashNonInteractive,
 }:
 let
   pname = "geogebra";
@@ -49,9 +50,15 @@ let
     dontConfigure = true;
     dontBuild = true;
 
+    strictDeps = true;
+
     nativeBuildInputs = [
       unzip
       makeWrapper
+    ];
+
+    buildInputs = [
+      bashNonInteractive # Shebangs of the bundled ffi-napi and ref-napi scripts
     ];
 
     unpackPhase = ''

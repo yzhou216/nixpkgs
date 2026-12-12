@@ -19,6 +19,7 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [
     cmake
   ];
+  strictDeps = true;
 
   meta = {
     description = "Header-only C++ library for JSON Schema validation, with support for many popular parsers";

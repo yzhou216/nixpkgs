@@ -47,6 +47,7 @@ buildGoModule (finalAttrs: {
   ++ lib.optionals canGenerateShellCompletions [
     writableTmpDirAsHomeHook # Workaround for permission issue in shell completion
   ];
+  __structuredAttrs = true;
 
   postInstall = lib.optionalString canGenerateShellCompletions ''
     installShellCompletion --cmd vela \

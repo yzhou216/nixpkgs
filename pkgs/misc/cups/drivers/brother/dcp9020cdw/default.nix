@@ -13,6 +13,7 @@
   gnugrep,
   which,
   gawk,
+  bashNonInteractive,
 }:
 
 let
@@ -86,6 +87,7 @@ in
       hash = "sha256-OmD1UWZ1V2QpnmZTZ7QpgNDnoyYYV3PDfZDctHGo2BM=";
     };
 
+    strictDeps = true;
     nativeBuildInputs = [
       dpkg
       makeWrapper
@@ -95,6 +97,7 @@ in
       ghostscript
       a2ps
       gawk
+      bashNonInteractive # Shebang of cupswrapperdcp9020cdw
     ];
     unpackPhase = "dpkg-deb -x $src $out";
 

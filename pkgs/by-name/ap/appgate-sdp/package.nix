@@ -12,6 +12,7 @@
   dpkg,
   expat,
   fetchurl,
+  bashNonInteractive,
   gdk-pixbuf,
   glib,
   gtk3,
@@ -111,7 +112,11 @@ stdenv.mkDerivation (finalAttrs: {
   dontConfigure = true;
   dontBuild = true;
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   buildInputs = [
+    bashNonInteractive # Shebangs of the resolver and firewall scripts
     python3
     python3.pkgs.dbus-python
   ];

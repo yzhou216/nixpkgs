@@ -44,6 +44,8 @@ stdenv.mkDerivation (finalAttrs: {
   };
   sourceRoot = "${finalAttrs.src.name}/projects/rocsparse";
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     # no ninja, it buffers console output and nix times out long periods of no output
@@ -53,6 +55,9 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    # cmake package configs, found through CMAKE_PREFIX_PATH
+    rocm-cmake
+    clr
     rocprim
     rocblas
   ]

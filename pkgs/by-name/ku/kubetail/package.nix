@@ -2,6 +2,7 @@
   stdenv,
   fetchFromGitHub,
   lib,
+  bashNonInteractive,
   installShellFiles,
   makeWrapper,
   kubectl,
@@ -18,10 +19,15 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-iCZoK9is3Zpew0q61ZpG/OK3RLU4Fb6XCh7eVaVrTEY=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     installShellFiles
     makeWrapper
   ];
+
+  # Shebang of kubetail
+  buildInputs = [ bashNonInteractive ];
 
   installPhase = ''
     install -Dm755 kubetail "$out/bin/kubetail"

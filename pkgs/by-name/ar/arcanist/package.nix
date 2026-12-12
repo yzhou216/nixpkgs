@@ -1,4 +1,5 @@
 {
+  bashNonInteractive,
   bison,
   cacert,
   fetchFromGitHub,
@@ -46,9 +47,14 @@ stdenv.mkDerivation {
   strictDeps = true;
   __structuredAttrs = true;
 
-  # python3 stays in buildInputs so patchShebangs resolves the
-  # arcanoid.py shebang; php also runs at build time (xhpast codegen).
-  buildInputs = [ python3 ];
+  # python3, php and bashNonInteractive are host inputs so patchShebangs
+  # resolves the installed .php and .sh shebangs; php and python3 also run
+  # at build time (xhpast codegen and arcanoid.py).
+  buildInputs = [
+    python3
+    php # Shebangs of libexec/arcanist/bin/arc and the other .php scripts
+    bashNonInteractive # Shebang of libexec/arcanist/scripts/repository/binary_safe_diff.sh
+  ];
 
   nativeBuildInputs = [
     bison

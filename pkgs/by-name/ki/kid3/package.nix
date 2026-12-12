@@ -49,6 +49,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-zndrh95PfzXMUiO8hcFsdsKvuSmLGnP6eVc4vhZQN7s=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     docbook_xml_dtd_45

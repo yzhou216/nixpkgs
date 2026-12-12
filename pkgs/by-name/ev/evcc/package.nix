@@ -47,6 +47,7 @@ buildGo127Module rec {
     nodejs
     npmHooks.npmConfigHook
   ];
+  __structuredAttrs = true;
 
   overrideModAttrs = _: {
     nativeBuildInputs = [

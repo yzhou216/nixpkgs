@@ -20,6 +20,7 @@ buildGoModule (finalAttrs: {
   subPackages = [ "cmd/gomarkdoc" ];
 
   vendorHash = "sha256-gCuYqk9agH86wfGd7k6QwLUiG3Mv6TrEd9tdyj8AYPs=";
+  __structuredAttrs = true;
 
   # Tests call gomarkdoc's main() directly, which reads GOFLAGS from the
   # environment. nixpkgs sets GOFLAGS=-mod=vendor, but gomarkdoc's own flag

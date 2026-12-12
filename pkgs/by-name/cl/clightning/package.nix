@@ -45,6 +45,8 @@ stdenv.mkDerivation (finalAttrs: {
     find "$sourceRoot" -exec touch -h -d @1 {} +
   '';
 
+  strictDeps = true;
+
   # when building on darwin we need cctools to provide the correct libtool
   # as libwally-core detects the host as darwin and tries to add the -static
   # option to libtool, also we have to add the modified gsed package.
@@ -53,6 +55,7 @@ stdenv.mkDerivation (finalAttrs: {
     autogen
     automake
     gettext
+    jq
     libtool
     lowdown-unsandboxed
     protobuf
@@ -71,7 +74,6 @@ stdenv.mkDerivation (finalAttrs: {
     libsodium
     sqlite
     zlib
-    jq
   ];
 
   # this causes some python trouble on a darwin host so we skip this step.

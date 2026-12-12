@@ -94,6 +94,8 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     blueprint-compiler
     docbook-xsl-nons

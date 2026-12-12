@@ -26,6 +26,7 @@ tcl.mkTclDerivation (finalAttrs: {
   buildInputs = [
     bashNonInteractive
   ];
+  strictDeps = true;
 
   propagatedBuildInputs = lib.optionals withGui [
     tclPackages.tcllib

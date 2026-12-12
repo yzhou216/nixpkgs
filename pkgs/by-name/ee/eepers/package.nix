@@ -24,10 +24,11 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail "assets/" "$out/assets/"
   '';
 
-  buildInputs = [
-    gnat
-    raylib
-  ];
+  strictDeps = true;
+
+  nativeBuildInputs = [ gnat ];
+
+  buildInputs = [ raylib ];
 
   buildPhase = ''
     runHook preBuild

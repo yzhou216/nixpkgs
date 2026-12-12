@@ -40,6 +40,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-vj9m8iXSe6n6AU8H6DFpKF2ooFGw6KtxA9iAZrOb3T4=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     gfortran
@@ -78,6 +80,10 @@ stdenv.mkDerivation (finalAttrs: {
     "-DENABLE_BUILD_SHARED=ON"
     "-DENABLE_BUILD_DYNAMIC=ON"
     "-DENABLE_OPENMP=ON"
+    # FindFLTK misses the Xft, Xinerama and fontconfig libraries that
+    # fltk-config lists.  fltk-config is installed in fltk's out output; the
+    # bin output only holds the examples.
+    (lib.cmakeFeature "FLTK_CONFIG_SCRIPT" "${fltk}/bin/fltk-config")
   ];
 
   doCheck = true;

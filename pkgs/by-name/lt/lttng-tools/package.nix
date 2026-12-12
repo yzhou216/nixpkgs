@@ -39,6 +39,7 @@ stdenv.mkDerivation rec {
     libxml2
     kmod
   ];
+  strictDeps = true;
 
   enableParallelBuilding = true;
 

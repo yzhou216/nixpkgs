@@ -22,16 +22,20 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-qkXu3W6umAlSVlTXaQT/UmC3gzVt6BVy4EZzLBYI94s=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     makeWrapper
   ]
   ++ (with qt6Packages; [
     qmake
-    qt5compat
     wrapQtAppsHook
   ]);
 
-  buildInputs = [ perlPackages.perl ];
+  buildInputs = [
+    perlPackages.perl
+    qt6Packages.qt5compat
+  ];
 
   postPatch = ''
     substituteInPlace scripts/scripts.pro \

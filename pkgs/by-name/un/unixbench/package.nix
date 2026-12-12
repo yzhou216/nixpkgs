@@ -5,6 +5,7 @@
   makeWrapper,
   pandoc,
   installShellFiles,
+  bashNonInteractive,
   perl,
   libxext,
   libx11,
@@ -46,6 +47,7 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail @coreutils@ "${coreutils}"
   '';
 
+  strictDeps = true;
   nativeBuildInputs = [
     makeWrapper
     pandoc
@@ -53,6 +55,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of pgms/multi.sh and pgms/tst.sh
     perl
   ]
   ++ lib.optionals withGL [

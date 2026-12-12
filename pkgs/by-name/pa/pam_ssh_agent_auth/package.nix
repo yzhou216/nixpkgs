@@ -28,15 +28,17 @@ stdenv.mkDerivation rec {
     sha256 = "ETFpIaWQnlYG8ZuDG2dNjUJddlvibB4ukHquTFn3NZM=";
   };
 
-  # Required because of fix-configure.patch
+  strictDeps = true;
+
   nativeBuildInputs = [
+    # Required because of fix-configure.patch
     autoreconfHook
+    perl # pod2man
   ];
 
   buildInputs = [
     pam
     openssl
-    perl
   ];
 
   patches =

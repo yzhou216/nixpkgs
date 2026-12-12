@@ -51,6 +51,7 @@ buildGo127Module {
   excludedPackages = [ "/scripts/" ];
 
   vendorHash = "sha256-P3H5kESEd1X5tl0EQyIm680fKz/18KegoPBp1jb69vo=";
+  __structuredAttrs = true;
 
   # Tests open database fixtures in _docker for writing
   postUnpack = ''

@@ -2,6 +2,7 @@
   fetchurl,
   lib,
   stdenv,
+  bashNonInteractive,
   tokyocabinet,
   pkg-config,
 }:
@@ -15,8 +16,13 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "13xqcinhydqmh7231qlir6pymacjwcf98drybkhd9597kzxp1bs2";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ pkg-config ];
-  buildInputs = [ tokyocabinet ];
+  buildInputs = [
+    bashNonInteractive # Shebang of ttservctl
+    tokyocabinet
+  ];
 
   doCheck = false; # FIXME
 

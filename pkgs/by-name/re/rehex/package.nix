@@ -29,12 +29,20 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-X68wcKXtjHF8IaDM7qYEDFwxJwqG0cvpvSvyIgMd8kA=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
+    lua55Packages.lua # genwxbind.lua
+    lua55Packages.busted # Plugin Makefile requires it in PATH
     pkg-config
     which
     wrapGAppsHook3
     zip
   ]
+  ++ (with perlPackages; [
+    perl
+    TemplateToolkit
+  ])
   ++ lib.optionals stdenv.hostPlatform.isDarwin [ libicns ];
 
   buildInputs = [
@@ -42,24 +50,21 @@ stdenv.mkDerivation (finalAttrs: {
     capstone
     jansson
     libunistring
+    lua55Packages.lua
     wxwidgets_3_2
   ]
-  ++ (with lua55Packages; [
-    lua
-    busted
-  ])
-  ++ (with perlPackages; [
-    perl
-    TemplateToolkit
-  ])
   ++ lib.optionals stdenv.hostPlatform.isLinux [ gtk3 ];
 
   makeFlags = [
     "prefix=${placeholder "out"}"
+    "WX_CONFIG=${lib.getExe' (lib.getDev wxwidgets_3_2) "wx-config"}"
     "BOTAN_PKG=botan-3"
     "CXXSTD=-std=c++20"
   ]
-  ++ lib.optionals stdenv.hostPlatform.isDarwin [ "-f Makefile.osx" ];
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+    "-f"
+    "Makefile.osx"
+  ];
 
   env = lib.optionalAttrs stdenv.hostPlatform.isDarwin {
     NIX_LDFLAGS = "-liconv";

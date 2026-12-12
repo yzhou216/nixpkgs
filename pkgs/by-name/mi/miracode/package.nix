@@ -15,6 +15,8 @@ stdenvNoCC.mkDerivation {
     url = "https://github.com/IdreesInc/Miracode/releases/download/v${version}/Miracode.ttf";
     hash = "sha256-Q+/D/TPlqOt779qYS/dF7ahEd3Mm4a4G+wdHB+Gutmo=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   dontUnpack = true;
   dontConfigure = true;

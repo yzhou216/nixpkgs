@@ -3,6 +3,7 @@
   rustPlatform,
   fetchFromGitHub,
   pkg-config,
+  bashNonInteractive,
   libdrm,
   versionCheckHook,
   nix-update-script,
@@ -24,7 +25,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoHash = "sha256-zlAVGLGnub2Gc0Bkzb5GU9NBAJ2YWLhIG8JOa+1wHx8=";
 
   nativeBuildInputs = [ pkg-config ];
-  buildInputs = [ libdrm ];
+  buildInputs = [
+    libdrm
+    bashNonInteractive # Shebang of bin/cyan-skillfish-performance-mode
+  ];
 
   env.CYAN_SKILLFISH_GOVERNOR_VERSION = finalAttrs.version;
 

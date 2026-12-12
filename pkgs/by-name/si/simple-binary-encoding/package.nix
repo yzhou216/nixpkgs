@@ -22,6 +22,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-keugtaDoOsE8tiZNveFFeuFDJERTD78stVIIiGsrBC8=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     gradle_9
     htmlq
@@ -52,7 +54,7 @@ stdenv.mkDerivation (finalAttrs: {
   installPhase = ''
     runHook preInstall
 
-    for output in $outputs; do
+    for output in $(getAllOutputNames); do
       if [[ "$output" != "out" ]]; then
         mkdir -p "''${!output}"/share/sbe
         cp "sbe-$output"/build/libs/*.jar "''${!output}/share/sbe"

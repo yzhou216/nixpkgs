@@ -19,6 +19,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-rtxwHYT1EebmjpwSy4mBEkVTXgXt4N91DB/HSXrWK3c=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     qt6.qmake
     qt6.wrapQtAppsHook

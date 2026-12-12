@@ -15,6 +15,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     hash = "sha256-dw6Pi+aB7uK65H0HL7q1vYnM5Dp0D+kG+ZIaiv8VH5I=";
   };
 
+  strictDeps = true;
+
   postPatch = ''
     patchShebangs ntpstat
   '';

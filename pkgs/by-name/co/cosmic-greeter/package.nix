@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   rustPlatform,
   libcosmicAppHook,
   cmake,
@@ -64,6 +65,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of bin/cosmic-greeter-start
     cosmic-randr
     dav1d
     libinput

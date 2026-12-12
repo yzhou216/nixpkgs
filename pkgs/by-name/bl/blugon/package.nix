@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   python3,
   libx11,
   libxrandr,
@@ -18,7 +19,10 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "1i67v8jxvavgax3dwvns200iwwdcvgki04liq0x64q52lg0vrh7m";
   };
 
+  strictDeps = true;
+
   buildInputs = [
+    bashNonInteractive # Shebang of the tty backend
     python3
     libx11
     libxrandr

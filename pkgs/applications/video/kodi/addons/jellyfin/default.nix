@@ -8,6 +8,7 @@
   dateutil,
   typing_extensions,
   websocket,
+  bashNonInteractive,
 }:
 let
   python = kodi.pythonPackages.python.withPackages (p: with p; [ pyyaml ]);
@@ -24,7 +25,13 @@ buildKodiAddon rec {
     hash = "sha256-TWDhCOe4EO2HJ/Px+en2++YWniiw4Y+vU3sQtxOvT8U=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ python ];
+
+  buildInputs = [
+    bashNonInteractive # Shebang of dev-tools/blacken.sh
+  ];
 
   # ZIP does not support timestamps before 1980 - https://bugs.python.org/issue34097
   patches = [ ./no-strict-zip-timestamp.patch ];

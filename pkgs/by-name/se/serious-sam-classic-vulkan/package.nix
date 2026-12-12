@@ -19,4 +19,6 @@ serious-sam-classic.overrideAttrs (oldAttrs: {
     vulkan-loader
     libx11.dev
   ];
+  strictDeps = true;
+
 })

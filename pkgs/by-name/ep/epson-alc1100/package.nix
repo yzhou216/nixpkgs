@@ -33,7 +33,11 @@ stdenv.mkDerivation {
     ./ppd.patch
   ];
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
+    cups # cups-config, run by configure
     dpkg
     makeWrapper
   ];

@@ -36,6 +36,8 @@ stdenv.mkDerivation (finalAttrs: {
       if [[ -f MD5SUMS ]]; then cp MD5SUMS "$out"; fi
     ''
   );
+  strictDeps = true;
+  __structuredAttrs = true;
 
   outputs = [
     "out"

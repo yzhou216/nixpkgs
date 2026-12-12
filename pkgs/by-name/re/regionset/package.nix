@@ -15,6 +15,8 @@ stdenv.mkDerivation {
     url = "http://linvdr.org/download/regionset/regionset-${version}.tar.gz";
     sha256 = "1fgps85dmjvj41a5bkira43vs2aiivzhqwzdvvpw5dpvdrjqcp0d";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   prePatch = ''
     substituteInPlace regionset.8 \

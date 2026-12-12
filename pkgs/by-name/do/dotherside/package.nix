@@ -31,6 +31,8 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
+  strictDeps = true;
+
   buildInputs = [
     libsForQt5.qtbase
     libsForQt5.qtquickcontrols2

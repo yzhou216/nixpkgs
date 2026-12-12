@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   fetchpatch,
+  bashNonInteractive,
   pkg-config,
   libuuid,
   libsodium,
@@ -68,6 +69,8 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail 'std::process::Command::new("modprobe")' 'std::process::Command::new("${lib.getExe' kmod "modprobe"}")'
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     cargo
@@ -81,6 +84,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of the initramfs hook and the DKMS scripts
     libaio
     keyutils
     lz4

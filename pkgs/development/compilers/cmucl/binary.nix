@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   installShellFiles,
 }:
 
@@ -34,9 +35,14 @@ stdenv.mkDerivation (finalAttrs: {
     "man"
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     installShellFiles
   ];
+
+  # Shebangs of lib/cmucl/lib/config, lib/cmucl/lib/linker.sh and lib/cmucl/sample-wrapper
+  buildInputs = [ bashNonInteractive ];
 
   dontConfigure = true;
   dontBuild = true;

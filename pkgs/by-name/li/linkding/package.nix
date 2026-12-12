@@ -1,5 +1,6 @@
 {
   lib,
+  bashNonInteractive,
   buildNpmPackage,
   fetchFromGitHub,
   fetchurl,
@@ -107,6 +108,10 @@ python.pkgs.buildPythonApplication (finalAttrs: {
   optional-dependencies = {
     postgres = with python.pkgs; [ psycopg ];
   };
+
+  buildInputs = [
+    bashNonInteractive # Shebang of bin/linkding-bootstrap, written in postInstall
+  ];
 
   dontCheckRuntimeDeps = true;
 

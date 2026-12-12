@@ -38,6 +38,7 @@ buildGoModule (finalAttrs: {
     writableTmpDirAsHomeHook
     installShellFiles
   ];
+  __structuredAttrs = true;
 
   postInstall = ''
     # force go to build for build arch rather than host arch during cross-compiling

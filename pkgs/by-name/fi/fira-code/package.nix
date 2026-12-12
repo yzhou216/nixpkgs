@@ -20,6 +20,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   preInstall = "cd ${lib.optionalString useVariableFont "variable_"}ttf";
 
   nativeBuildInputs = [ installFonts ];
+  strictDeps = true;
+  __structuredAttrs = true;
 
   meta = {
     homepage = "https://github.com/tonsky/FiraCode";

@@ -22,13 +22,17 @@ stdenv.mkDerivation (finalAttrs: {
     fetchSubmodules = true;
   };
 
-  nativeBuildInputs = [ pkg-config ];
+  strictDeps = true;
+
+  nativeBuildInputs = [
+    pkg-config
+    cpio
+  ];
   buildInputs = [
     cairo
     libx11
     lv2
     libsndfile
-    cpio
   ];
 
   installFlags = [ "PREFIX=$(out)" ];

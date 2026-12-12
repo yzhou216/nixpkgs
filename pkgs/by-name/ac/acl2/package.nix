@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   callPackage,
   fetchFromGitHub,
   fetchpatch,
@@ -77,9 +78,23 @@ stdenv.mkDerivation (finalAttrs: {
     find . -type f -newer "$src" -execdir touch -r "$src" {} +
   '';
 
-  nativeBuildInputs = lib.optional certifyBooks makeWrapper;
+  strictDeps = true;
+
+  nativeBuildInputs = lib.optionals certifyBooks [
+    makeWrapper
+    # Tools that run while the community books are certified
+    which
+    perl
+    hostname
+    glucose
+    minisat
+    abc-verifier
+    z3
+    (python3.withPackages (ps: [ ps.z3-solver ]))
+  ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of saved_acl2 and the other scripts
     # ACL2 itself only needs a Common Lisp compiler/interpreter:
     sbcl
   ]

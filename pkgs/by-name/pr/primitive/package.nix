@@ -16,6 +16,7 @@ buildGoModule {
     hash = "sha256-stKb3tPP/pgHTfdyTmWwVj/hLjOHtFpvJxXgBhhWgPQ=";
   };
   vendorHash = "sha256-I3rhP87QJJxNM9D7JYo3BjG/1PhsDWbnK/NJTf4aqmI=";
+  __structuredAttrs = true;
 
   patches = [
     (fetchpatch {

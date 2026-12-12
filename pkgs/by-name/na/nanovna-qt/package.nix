@@ -25,6 +25,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   patches = [ ./fix-build.patch ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     libtool

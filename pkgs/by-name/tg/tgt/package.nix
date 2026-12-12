@@ -2,6 +2,7 @@
   stdenv,
   lib,
   fetchFromGitHub,
+  bashNonInteractive,
   libxslt,
   libaio,
   systemdLibs,
@@ -24,6 +25,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-e7rI8/WQl1L78l2Nk9ajomRucPwsSqZ7fLSHSw11jeY=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     libxslt
     docbook_xsl
@@ -31,6 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of tgt-setup-lun
     systemdLibs
     libaio
   ];

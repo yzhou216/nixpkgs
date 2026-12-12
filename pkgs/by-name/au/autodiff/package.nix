@@ -24,12 +24,17 @@ stdenv.mkDerivation (finalAttrs: {
     cmakeBuildDir=alt_build
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
+    python3Packages.distutils # Runs setup.py build
+  ];
+
+  buildInputs = [
     eigen
-    catch2_3
+    catch2_3 # Tests are always configured
     python3Packages.pybind11
-    python3Packages.distutils
   ];
 
   postPatch =

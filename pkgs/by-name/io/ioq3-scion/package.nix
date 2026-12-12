@@ -13,6 +13,8 @@ ioquake3.overrideAttrs (old: {
     pan-bindings
     libsodium
   ];
+  strictDeps = true;
+
   src = fetchFromGitHub {
     owner = "lschulz";
     repo = "ioq3-scion";

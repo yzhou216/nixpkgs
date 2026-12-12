@@ -13,6 +13,8 @@ stdenvNoCC.mkDerivation rec {
     url = "https://github.com/psb1558/Junicode-font/releases/download/v${version}/Junicode_${version}.zip";
     hash = "sha256-fAhK6IAw1UL0Q2CusNmN+LedySZnBrfUAHMQJoHTRl4=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   outputs = [
     "out"

@@ -36,6 +36,7 @@ buildGo127Module (finalAttrs: {
   ];
 
   nativeBuildInputs = [ installShellFiles ];
+  strictDeps = true;
 
   nativeCheckInputs = [
     git

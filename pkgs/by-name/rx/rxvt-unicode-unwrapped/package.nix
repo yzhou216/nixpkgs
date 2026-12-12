@@ -64,12 +64,17 @@ stdenv.mkDerivation {
     sha256 = "qqE/y8FJ/g8/OR+TMnlYD3Spb9MS1u0GuP8DwtRmcug=";
   };
 
-  nativeBuildInputs = [ pkg-config ];
+  strictDeps = true;
+
+  nativeBuildInputs = [
+    pkg-config
+    ncurses # tic, required to build the terminfo file
+  ]
+  ++ lib.optional perlSupport perl; # Builds the embedded perl extension
   buildInputs = [
     libx11
     libxt
     libxft
-    ncurses # required to build the terminfo file
     fontconfig
     freetype
     libxrender

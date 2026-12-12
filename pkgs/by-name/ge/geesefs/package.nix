@@ -21,6 +21,7 @@ buildGoModule {
   # hashes differ per architecture otherwise.
   proxyVendor = true;
   vendorHash = "sha256-VwqpiWdUa32dkoltgGxk+3hV9y6z6B0szIaWNLSx3Rs=";
+  __structuredAttrs = true;
 
   subPackages = [ "." ];
 

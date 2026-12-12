@@ -3,6 +3,7 @@
   fetchFromGitHub,
   stdenvNoCC,
   unstableGitUpdater,
+  bashNonInteractive,
 }:
 
 stdenvNoCC.mkDerivation (finalAttrs: {
@@ -15,6 +16,12 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     rev = "858f2abc645f0e459e468e98122470ce20b16b30";
     hash = "sha256-i8Rgze+tQhbE+nl+JSj09ILXeUvf6MOS9Eqsuqis1n0=";
   };
+
+  strictDeps = true;
+
+  buildInputs = [
+    bashNonInteractive # Shebang of share/rime-data/.scripts/check.sh
+  ];
 
   installPhase = ''
     runHook preInstall

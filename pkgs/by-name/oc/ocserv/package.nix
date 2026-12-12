@@ -19,6 +19,7 @@
   pam,
   libxcrypt,
   oath-toolkit,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -32,14 +33,18 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-CaMUQd4J4g9gPWfJyUqO+IVFE1O3LjiODxFkDXSm9io=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     gperf
+    ipcalc # Required by configure for the test suite
     pkg-config
+    protobufc # protoc-c
     ronn
   ];
   buildInputs = [
-    ipcalc
+    bashNonInteractive # Shebang of ocserv-fw
     nettle
     gnutls
     libev

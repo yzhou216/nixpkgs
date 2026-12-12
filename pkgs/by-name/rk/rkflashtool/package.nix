@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   coreutils,
   libusb1,
   makeWrapper,
@@ -25,13 +26,18 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail "pkg-config" "$PKG_CONFIG"
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     makeWrapper
     pkg-config
     udevCheckHook
   ];
 
-  buildInputs = [ libusb1 ];
+  buildInputs = [
+    bashNonInteractive # Shebangs of the rk* scripts
+    libusb1
+  ];
 
   makeFlags = [
     "CROSSPREFIX=${stdenv.cc.targetPrefix}"

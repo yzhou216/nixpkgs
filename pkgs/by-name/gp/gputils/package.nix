@@ -13,6 +13,8 @@ stdenv.mkDerivation (finalAttrs: {
     url = "mirror://sourceforge/gputils/gputils-${finalAttrs.version}.tar.bz2";
     sha256 = "sha256-j7iCCzHXwffHdhQcyzxPBvQK+RXaY3QSjXUtHu463fI=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   patches = [
     (fetchDebianPatch {

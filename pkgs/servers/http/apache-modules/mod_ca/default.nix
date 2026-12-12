@@ -29,6 +29,7 @@ stdenv.mkDerivation rec {
     openldap
     openssl
   ];
+  strictDeps = true;
 
   # Note that configureFlags and installFlags are inherited by
   # the various submodules.

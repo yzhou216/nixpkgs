@@ -26,6 +26,8 @@ stdenv.mkDerivation (finalAttrs: {
     patchShebangs .
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     makeWrapper

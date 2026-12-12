@@ -12,6 +12,7 @@ buildGoModule (finalAttrs: {
   version = "1.8.0";
 
   vendorHash = "sha256-H2IakJKaX/LzD+vzkGWK9YuCKvBfnKCZT6bm1zDaWeY=";
+  __structuredAttrs = true;
 
   doCheck = false;
 

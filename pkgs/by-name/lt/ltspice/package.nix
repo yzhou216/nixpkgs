@@ -2,6 +2,7 @@
   lib,
   stdenvNoCC,
   fetchurl,
+  bashNonInteractive,
   msitools,
   icoutils,
   imagemagick,
@@ -19,11 +20,18 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   dontUnpack = true;
   dontConfigure = true;
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     msitools
     icoutils
     imagemagick
     copyDesktopItems
+  ];
+
+  buildInputs = [
+    bashNonInteractive # Shebang of ltspice.sh
   ];
 
   postPatch = ''

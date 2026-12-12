@@ -23,7 +23,7 @@ let
     "5" = qt5;
     "6" = qt6;
   };
-  inherit (qtVersionDictionary.${___qtVersion}) qttools wrapQtAppsHook;
+  inherit (qtVersionDictionary.${___qtVersion}) qttools qtwayland wrapQtAppsHook;
 in
 assert lib.elem ___qtVersion [
   "5"
@@ -56,7 +56,9 @@ stdenv.mkDerivation (finalAttrs: {
     minizip
     qttools
     x264
-  ];
+  ]
+  # Wayland QPA plugin: wrapQtAppsHook does not pick it up from qtbase propagation under strictDeps
+  ++ lib.optional stdenv.hostPlatform.isLinux qtwayland;
 
   cmakeFlags = [ "-DGLVND=1" ];
 

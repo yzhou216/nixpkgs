@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   makeWrapper,
   blobtools,
   dhtbsign,
@@ -34,7 +35,13 @@ stdenv.mkDerivation {
     ./0002-Do-not-change-directory.patch
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of the aik scripts
+  ];
 
   postPatch = ''
     substituteInPlace {cleanup,repackimg,unpackimg}.sh \

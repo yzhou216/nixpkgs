@@ -3,6 +3,7 @@
   stdenv,
   fetchgit,
   autoreconfHook,
+  bashNonInteractive,
   pkg-config,
   cmocka,
   acl,
@@ -23,19 +24,22 @@ stdenv.mkDerivation rec {
     hash = "sha256-+2wHGgwWzjj3DRbU82MLvrwB7AtgMg+7m+0MwPE4V1o=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     pkg-config
-  ]
-  ++ lib.optional doCheck cmocka;
+  ];
   buildInputs = [
     acl
+    bashNonInteractive # Shebangs of mount.ubifs, flash_eraseall and test scripts
     libuuid
     lzo
     util-linux
     zlib
     zstd
   ];
+  checkInputs = [ cmocka ];
 
   postPatch = ''
     substituteInPlace ubifs-utils/mount.ubifs \

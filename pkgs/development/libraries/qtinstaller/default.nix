@@ -14,6 +14,7 @@ stdenv.mkDerivation rec {
     qtdeclarative
     qttools
   ];
+  strictDeps = true;
   nativeBuildInputs = [ qmake ];
 
   version = "2.0.3";

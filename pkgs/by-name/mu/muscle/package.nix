@@ -14,6 +14,8 @@ gccStdenv.mkDerivation rec {
     rev = version;
     hash = "sha256-NpnJziZXga/T5OavUt3nQ5np8kJ9CFcSmwyg4m6IJsk=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   sourceRoot = "${src.name}/src";
 

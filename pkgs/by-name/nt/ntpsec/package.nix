@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchurl,
   asciidoctor,
   bison,
@@ -48,6 +49,7 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optionals withDocs [ asciidoctor ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of bin/ntpleapfetch
     libcap
     openssl
     pps-tools

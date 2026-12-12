@@ -15,6 +15,8 @@ stdenv.mkDerivation {
     rev = "3399d89305b6560e27e70aff4ad9fb403dedf947";
     hash = "sha256-USEffVcakaAbilqijJmpro92ujvxbglcXxyBlntMxaI=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   postPatch = ''
     substituteInPlace Makefile --replace "install -m" "install -Dm"

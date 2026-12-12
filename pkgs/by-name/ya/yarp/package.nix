@@ -18,6 +18,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-psXd+7BqK8/OvK459i3m2+0rwYgi0bu7bgaLXgL3xmo=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ cmake ];
   buildInputs = [
     ace

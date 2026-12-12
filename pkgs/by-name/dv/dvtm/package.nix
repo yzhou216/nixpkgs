@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchurl,
   ncurses,
   # if you prefer a custom config, write the config.h in dvtm.config.h
@@ -39,7 +40,10 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   nativeBuildInputs = [ ncurses ];
-  buildInputs = [ ncurses ];
+  buildInputs = [
+    bashNonInteractive # Shebang of bin/dvtm-status
+    ncurses
+  ];
 
   # 'tic' does not reliably create the target directory, so we make it first
   preInstall = ''

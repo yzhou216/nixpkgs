@@ -17,6 +17,7 @@ buildGoModule (finalAttrs: {
   };
 
   vendorHash = "sha256-Zo4lAV/1TIblTbFrZcwvVecvAAgX+8N6OmdeNyI6Ja0=";
+  __structuredAttrs = true;
 
   ldflags = [
     "-X github.com/nats-io/nats-kafka/server/core.Version=v${finalAttrs.version}"

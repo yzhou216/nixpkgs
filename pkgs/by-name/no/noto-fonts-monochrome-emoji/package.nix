@@ -16,6 +16,8 @@ stdenvNoCC.mkDerivation {
     hash = "sha256-qVFU4uZius8oFPJCIL9ek2YdS3jru5mmTHp2L9RIXfg=";
     sparseCheckout = [ "ofl/notoemoji" ];
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   installPhase = ''
     runHook preInstall

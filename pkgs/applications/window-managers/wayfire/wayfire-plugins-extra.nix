@@ -53,6 +53,7 @@ stdenv.mkDerivation (finalAttrs: {
     libxcb-wm
     gtkmm3
   ];
+  strictDeps = true;
 
   mesonFlags = [
     (lib.mesonBool "enable_filters" withFiltersPlugin)

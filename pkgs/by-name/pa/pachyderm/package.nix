@@ -16,6 +16,7 @@ buildGoModule (finalAttrs: {
   };
 
   vendorHash = "sha256-+4vegNCaDWaGwhEyk5msCuydC5IvQuGEatc1U1CZRjc=";
+  __structuredAttrs = true;
 
   subPackages = [ "src/server/cmd/pachctl" ];
 

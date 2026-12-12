@@ -21,6 +21,7 @@ stdenv.mkDerivation (finalAttrs: {
   hardeningDisable = [ "pic" ];
 
   nativeBuildInputs = kernel.moduleBuildDependencies;
+  strictDeps = true;
 
   # Allow changing BASEDIR with -C
   postPatch = ''

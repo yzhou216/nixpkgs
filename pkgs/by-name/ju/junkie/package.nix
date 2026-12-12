@@ -4,6 +4,7 @@
   fetchFromGitHub,
   fetchpatch,
   autoreconfHook,
+  bashNonInteractive,
   pkg-config,
   libpcap,
   guile,
@@ -39,13 +40,17 @@ stdenv.mkDerivation (finalAttrs: {
     sed -i '10i#undef IP_DONTFRAG' include/junkie/proto/ip.h
   '';
 
+  strictDeps = true;
+
   buildInputs = [
+    bashNonInteractive # Shebang of juncli
     libpcap
     guile
     openssl
   ];
   nativeBuildInputs = [
     autoreconfHook
+    guile # guile-config and guild
     pkg-config
   ];
   configureFlags = [

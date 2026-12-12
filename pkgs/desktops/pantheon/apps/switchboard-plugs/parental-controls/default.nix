@@ -80,6 +80,7 @@ stdenv.mkDerivation (finalAttrs: {
     switchboard
     systemdLibs
   ];
+  strictDeps = true;
 
   mesonFlags = [
     # For /var/lib/pantheon-parental-controls/daemon.conf

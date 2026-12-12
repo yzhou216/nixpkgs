@@ -44,6 +44,8 @@ stdenv.mkDerivation (finalAttrs: {
       "'src' / '${stdenv.hostPlatform.rust.cargoShortTarget}' / rust_target / meson.project_name(),"
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     blueprint-compiler
     cargo

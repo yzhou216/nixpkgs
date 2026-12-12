@@ -1,4 +1,5 @@
 {
+  bashNonInteractive,
   desktop-file-utils,
   fetchurl,
   gjs,
@@ -49,6 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of bin/.gnome-extensions-app-wrapped
     gjs
     gtk4
     libadwaita

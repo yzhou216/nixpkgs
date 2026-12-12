@@ -46,6 +46,8 @@ mkCoqDerivation {
   release."0.9.4".hash = "sha256:1y66pamgsdxlq2w1338lj626ln70cwj7k53hxcp933g8fdsa4hp0";
   releaseRev = v: "v${v}";
 
+  strictDeps = true;
+
   propagatedBuildInputs = [ stdlib ];
 
   meta = {

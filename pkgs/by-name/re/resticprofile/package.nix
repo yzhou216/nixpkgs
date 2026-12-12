@@ -39,6 +39,7 @@ buildGoModule (finalAttrs: {
   ];
 
   nativeBuildInputs = [ installShellFiles ];
+  __structuredAttrs = true;
 
   preCheck = ''
     rm batt/battery_test.go # tries to get battery data

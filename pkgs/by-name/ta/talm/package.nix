@@ -22,6 +22,7 @@ buildGoModule (finalAttrs: {
   vendorHash = "sha256-jDp1WVETDbCtSq+v0BrIiTqoR2cnmI7JXdy5ydnt5wA=";
 
   nativeBuildInputs = [ installShellFiles ];
+  __structuredAttrs = true;
 
   # go.mod requires 1.25.6 but nixpkgs has 1.25.5
   preBuild = ''

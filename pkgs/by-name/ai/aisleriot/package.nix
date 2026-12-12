@@ -26,6 +26,7 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-AeYEzXAJo2wMXxVCSpBORvg2LDBrpfa8cfrIpedGO/A=";
   };
 
+  strictDeps = true;
   nativeBuildInputs = [
     wrapGAppsHook3
     meson
@@ -42,6 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
     librsvg
     guile
     libcanberra-gtk3
+    libxml2 # svgcrush
   ];
 
   prePatch = ''

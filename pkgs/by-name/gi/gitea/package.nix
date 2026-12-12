@@ -49,6 +49,7 @@ buildGo127Module (finalAttrs: {
   subPackages = [ "." ];
 
   nativeBuildInputs = [ makeWrapper ];
+  strictDeps = true;
 
   tags = lib.optionals sqliteSupport [
     "sqlite"

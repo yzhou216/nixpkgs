@@ -13,6 +13,8 @@ mkCoqDerivation {
   repo = "coq-parsec";
   owner = "liyishuai";
 
+  strictDeps = true;
+
   propagatedBuildInputs = [
     ceres
     ExtLib

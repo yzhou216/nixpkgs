@@ -73,6 +73,7 @@ stdenv.mkDerivation (finalAttrs: {
   ]
   ++ lib.optionals enablePostScript [ libspectre ]
   ++ lib.optionals enableXps [ libgxps ];
+  strictDeps = true;
 
   configureFlags =
     [ ]

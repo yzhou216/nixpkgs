@@ -3,6 +3,7 @@
   stdenv,
   fetchurl,
   autoreconfHook,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -19,7 +20,13 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail '/usr/bin/sg_' "$out/bin/sg_"
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [ autoreconfHook ];
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of the scsi_* and rescan-scsi-bus.sh scripts
+  ];
 
   outputs = [
     "out"

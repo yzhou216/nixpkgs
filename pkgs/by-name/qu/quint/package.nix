@@ -3,6 +3,7 @@
   stdenv,
   rustPlatform,
   fetchFromGitHub,
+  bashNonInteractive,
   nodejs,
   makeWrapper,
   jre,
@@ -97,7 +98,12 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "quint";
   inherit version src;
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
+
+  # Shebang of apalache-mc
+  buildInputs = [ bashNonInteractive ];
 
   dontBuild = true;
 

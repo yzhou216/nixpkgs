@@ -26,15 +26,19 @@ stdenv.mkDerivation {
     hash = "sha256-yiqi9Fb3UM81iJtpU+Mg71BB73injdkWCzbJGgor4ww=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
-    python3
-  ];
-  buildInputs = [
     gfortran
+  ]
+  # FindMPI needs the compiler wrappers
+  ++ lib.optional mpiSupport mpi;
+  buildInputs = [
     blas
     lapack
     petsc
+    python3
   ]
   ++ lib.optional mpiSupport mpi;
   cmakeFlags = lib.optional mpiSupport "-DENABLE_MPI=1";

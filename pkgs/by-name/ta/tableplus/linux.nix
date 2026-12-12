@@ -49,6 +49,8 @@ stdenv.mkDerivation (finalAttrs: {
     libxrender
     libxcb
   ];
+  strictDeps = true;
+  __structuredAttrs = true;
 
   unpackPhase = ''
     dpkg-deb -x $src .

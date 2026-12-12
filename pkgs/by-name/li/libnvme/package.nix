@@ -52,6 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
     systemd
     python3
   ];
+  strictDeps = true;
 
   mesonFlags = [
     "-Ddocs=man"

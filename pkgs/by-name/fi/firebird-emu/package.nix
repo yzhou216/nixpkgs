@@ -2,6 +2,7 @@
   stdenv,
   lib,
   fetchFromGitHub,
+  bashNonInteractive,
   qt5,
 }:
 stdenv.mkDerivation (finalAttrs: {
@@ -16,6 +17,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-ZptjlnOiF+hKuKYvBFJL95H5YQuR99d4biOco/MVEmE=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     qt5.wrapQtAppsHook
     qt5.qmake
@@ -25,6 +28,7 @@ stdenv.mkDerivation (finalAttrs: {
     qt5.qtbase
     qt5.qtdeclarative
     qt5.qtquickcontrols
+    bashNonInteractive # Shebang of firebird-send
   ];
 
   postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''

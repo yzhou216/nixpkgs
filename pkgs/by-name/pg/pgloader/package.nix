@@ -35,17 +35,19 @@ stdenv.mkDerivation (finalAttrs: {
 
   sourceRoot = ".";
 
+  strictDeps = true;
+
   nativeBuildInputs = [
+    sbcl_2_4_6
+    sphinx
     git
     makeWrapper
     installShellFiles
   ];
 
   buildInputs = [
-    sbcl_2_4_6
     cacert
     sqlite
-    sphinx
     freetds
     libzip
     curl

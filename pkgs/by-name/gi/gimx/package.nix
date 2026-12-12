@@ -38,6 +38,17 @@ stdenv.mkDerivation (finalAttrs: {
   patches = [ ./conf.patch ];
   makeFlags = [ "build-core" ];
 
+  postPatch = ''
+    substituteInPlace core/Makefile shared/gimxconfigeditor/Makefile \
+      --replace-fail "xml2-config" "${lib.getExe' (lib.getDev libxml2) "xml2-config"}"
+    substituteInPlace core/Makefile \
+      --replace-fail "ncursesw5-config" "${lib.getExe' (lib.getDev ncurses5) "ncursesw5-config"}"
+    substituteInPlace shared/gimxdownloader/Makefile \
+      --replace-fail "curl-config" "${lib.getExe' (lib.getDev curl) "curl-config"}"
+  '';
+
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
   buildInputs = [
     curl

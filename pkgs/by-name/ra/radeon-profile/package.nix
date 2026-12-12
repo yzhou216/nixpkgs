@@ -12,6 +12,8 @@ stdenv.mkDerivation rec {
   pname = "radeon-profile";
   version = "20200824";
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     libsForQt5.qmake
     libsForQt5.wrapQtAppsHook

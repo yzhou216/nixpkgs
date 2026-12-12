@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchFromGitHub,
   oath-toolkit,
 }:
@@ -16,7 +17,12 @@ stdenv.mkDerivation {
     sha256 = "sha256-dmdZIuDZQLIF7T3crLKQeQ6bqZtb6Wd+Fd5Z7aY0Azc=";
   };
 
-  buildInputs = [ oath-toolkit ];
+  strictDeps = true;
+
+  buildInputs = [
+    bashNonInteractive # Shebang of lib/password-store/extensions/otp.bash
+    oath-toolkit
+  ];
 
   dontBuild = true;
 

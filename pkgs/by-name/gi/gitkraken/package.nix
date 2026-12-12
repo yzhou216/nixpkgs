@@ -4,6 +4,7 @@
   buildPackages,
   copyDesktopItems,
   fetchzip,
+  bashNonInteractive,
   makeDesktopItem,
   makeWrapper,
   adwaita-icon-theme,
@@ -160,6 +161,9 @@ let
       })
     ];
 
+    strictDeps = true;
+    __structuredAttrs = true;
+
     nativeBuildInputs = [
       copyDesktopItems
       # override doesn't preserve splicing https://github.com/NixOS/nixpkgs/issues/132651
@@ -167,6 +171,7 @@ let
       (buildPackages.wrapGAppsHook3.override { makeWrapper = buildPackages.makeShellWrapper; })
     ];
     buildInputs = [
+      bashNonInteractive # Shebangs of gkc, gitkraken.sh and the bundled helper scripts
       gtk3
       adwaita-icon-theme
     ];

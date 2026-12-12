@@ -18,6 +18,7 @@ buildGoModule rec {
   };
 
   vendorHash = "sha256-R0VbqZ13T+tpH9dRpMoYW7aRg08casYIZeNDdBZvoyc=";
+  __structuredAttrs = true;
 
   # dns-lookup is performed for the tests
   doCheck = false;

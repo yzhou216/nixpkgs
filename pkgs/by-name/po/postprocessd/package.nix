@@ -1,5 +1,6 @@
 {
   lib,
+  bashNonInteractive,
   fetchFromSourcehut,
   libexif,
   libjpeg,
@@ -36,6 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of the share/megapixels/postprocessor.d wrappers
     libexif
     libjpeg
     libraw

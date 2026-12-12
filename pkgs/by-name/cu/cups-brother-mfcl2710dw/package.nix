@@ -12,6 +12,7 @@
   coreutils,
   gnugrep,
   which,
+  bashNonInteractive,
 }:
 let
   arches = [
@@ -36,7 +37,12 @@ stdenv.mkDerivation (finalAttrs: {
     makeWrapper
     autoPatchelfHook
   ];
-  buildInputs = [ perl ];
+  buildInputs = [
+    perl
+    bashNonInteractive # Shebang of setupPrintcap
+  ];
+
+  strictDeps = true;
 
   dontUnpack = true;
 

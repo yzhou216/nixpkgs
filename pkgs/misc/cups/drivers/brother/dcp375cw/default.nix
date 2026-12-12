@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   cups,
   dpkg,
   gnused,
@@ -86,11 +87,15 @@ in
       hash = "sha256-miVXKLWV0mZ7LK+dDTMrZ34aaCmj7B7W1OkApEBpzy0=";
     };
 
+    strictDeps = true;
+    __structuredAttrs = true;
+
     nativeBuildInputs = [
       dpkg
       makeWrapper
     ];
     buildInputs = [
+      bashNonInteractive # Shebang of cupswrapperdcp375cw
       cups
       ghostscript
       a2ps

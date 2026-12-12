@@ -4,6 +4,7 @@
   stdenv,
   makeWrapper,
   gitUpdater,
+  bashNonInteractive,
   cdrtools,
   coreutils,
   curl,
@@ -83,10 +84,15 @@ stdenv.mkDerivation (finalAttrs: {
       quickemu
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     makeWrapper
     installShellFiles
   ];
+
+  # Shebangs of quickemu, quickget and quickreport
+  buildInputs = [ bashNonInteractive ];
 
   installPhase = ''
     runHook preInstall

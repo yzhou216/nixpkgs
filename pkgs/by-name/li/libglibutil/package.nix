@@ -29,6 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     glib
   ];
+  strictDeps = true;
 
   postPatch = ''
     # Fix pkg-config name for cross-compilation

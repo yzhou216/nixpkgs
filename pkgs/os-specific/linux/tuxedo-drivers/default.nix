@@ -36,6 +36,8 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   buildInputs = [ pahole ];
+  strictDeps = true;
+
   nativeBuildInputs = [
     kmod
     udevCheckHook

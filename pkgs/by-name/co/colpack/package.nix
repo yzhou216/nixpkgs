@@ -18,6 +18,7 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   nativeBuildInputs = [ autoreconfHook ];
+  strictDeps = true;
 
   configureFlags = [
     "--enable-openmp=${lib.boolToYesNo stdenv.hostPlatform.isLinux}"

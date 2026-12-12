@@ -45,6 +45,8 @@ stdenv.mkDerivation (finalAttrs: {
     ./0002-support-webkitgtk-41.patch
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [ pkg-config ];
 
   buildInputs = [
@@ -112,6 +114,11 @@ stdenv.mkDerivation (finalAttrs: {
   ";
 
   enableParallelBuilding = true;
+
+  # wx-config runs on the build platform
+  postFixup = ''
+    patchShebangs --build $out/lib/wx/config
+  '';
 
   passthru = {
     inherit compat28 compat30 unicode;

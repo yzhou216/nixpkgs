@@ -50,6 +50,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-7dX4ObWiFACy22+4N8kz6vgo/XyM3fyiV3trYLThv9E=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cargo-tauri.hook
     jq

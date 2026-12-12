@@ -3,6 +3,7 @@
   rustPlatform,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   atk,
   autoconf,
   automake,
@@ -100,6 +101,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     darwin.sigtool
   ];
   buildInputs = [
+    bashNonInteractive # Shebang of libexec/gpclient/vpnc-script
     glib
     glib-networking
     gmp

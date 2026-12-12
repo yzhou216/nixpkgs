@@ -35,11 +35,16 @@ stdenv.mkDerivation {
     hash = "sha256-jdcGGTqr3f3Xnp6thYmASQYiZh9nagLUTmlFnJ5Hqmc=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     installShellFiles
     makeWrapper
     qt5.wrapQtAppsHook
   ];
+
+  # Qt platform plugins for the wrapper
+  buildInputs = [ qt5.qtbase ];
 
   dontWrapQtApps = true;
 

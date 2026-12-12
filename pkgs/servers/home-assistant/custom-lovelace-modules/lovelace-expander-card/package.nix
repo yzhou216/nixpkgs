@@ -33,6 +33,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     pnpm
     nodejs
   ];
+  strictDeps = true;
 
   # Upstream tries to get the version via git; since Nix' fetchers don't give us
   # the .git directory this'll fail, so we provide it manually

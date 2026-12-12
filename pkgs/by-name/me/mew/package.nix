@@ -7,6 +7,7 @@
   pkg-config,
 
   # buildInputs
+  bashNonInteractive,
   fcft,
   libxkbcommon,
   pixman,
@@ -25,11 +26,14 @@ stdenv.mkDerivation {
     hash = "sha256-u0TBWPBOdXNYwuwn9U1xqJsUShyOz9MIP1CNozcxbzg=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of mew-run
     fcft
     libxkbcommon
     pixman

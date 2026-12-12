@@ -27,7 +27,13 @@ stdenv.mkDerivation {
 
   dontAddPrefix = true;
 
-  wafConfigureFlags = [ "-T release" ] ++ lib.optionals stdenv.buildPlatform.is64bit [ "-8" ];
+  strictDeps = true;
+
+  wafConfigureFlags = [
+    "-T"
+    "release"
+  ]
+  ++ lib.optionals stdenv.buildPlatform.is64bit [ "-8" ];
 
   wafInstallFlags = [ "--destdir=${placeholder "out"}" ];
 

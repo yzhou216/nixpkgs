@@ -17,6 +17,7 @@ buildGoModule (finalAttrs: {
   };
 
   vendorHash = "sha256-Oq5S3zlhryG22dM03ymEtammorrdg+TGNcml2/21OEY=";
+  __structuredAttrs = true;
 
   sourceRoot = "${finalAttrs.src.name}/src";
 

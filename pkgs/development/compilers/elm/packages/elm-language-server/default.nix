@@ -15,6 +15,7 @@ buildNpmPackage (finalAttrs: {
     tag = finalAttrs.version;
     hash = "sha256-S+g5I7HlVvs1Z5xR9uJdZcTCreufEq/nujtJXY6y53o=";
   };
+  __structuredAttrs = true;
 
   npmDepsHash = "sha256-jItCa+WRWpI3qWPvz/XcqpIHAGmtp+BLAFUJ0YQk194=";
 

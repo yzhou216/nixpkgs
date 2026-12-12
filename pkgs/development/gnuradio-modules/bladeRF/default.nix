@@ -28,7 +28,6 @@ mkDerivation {
 
   buildInputs = [
     boost
-    doxygen
     gmp
     gnuradio
     libbladeRF
@@ -46,11 +45,14 @@ mkDerivation {
   nativeBuildInputs = [
     cmake
     pkg-config
+    doxygen # docs target is part of ALL
   ]
   ++ lib.optionals (gnuradio.hasFeature "python-support") [
     python.pkgs.mako
     python.pkgs.pygccxml
   ];
+
+  strictDeps = true;
 
   meta = {
     description = "GNU Radio source and sink blocks for bladeRF devices";

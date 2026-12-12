@@ -1,6 +1,7 @@
 {
   stdenv,
   lib,
+  bashNonInteractive,
   fetchFromGitHub,
   wget,
   makeWrapper,
@@ -20,6 +21,10 @@ stdenv.mkDerivation {
   strictDeps = true;
 
   nativeBuildInputs = [ makeWrapper ];
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of bin/.ipfetch-wrapped
+  ];
 
   postPatch = ''
     patchShebangs --host ipfetch-wget

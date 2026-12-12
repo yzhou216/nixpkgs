@@ -16,6 +16,7 @@ buildGoModule (finalAttrs: {
   };
 
   vendorHash = "sha256-r1E2ZxLLVcZEZd8iih3SJhkjfUeN48NWuZbxgwxCpYE=";
+  __structuredAttrs = true;
 
   preCheck = ''
     # the e2e test breaks the sandbox, so let's skip that

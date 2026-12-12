@@ -20,6 +20,7 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   strictDeps = true;
+  __structuredAttrs = true;
 
   # Manually generate lexer.c to avoid triggering the broken ylwrap logic
   preBuild = ''

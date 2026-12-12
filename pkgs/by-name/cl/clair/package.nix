@@ -23,6 +23,7 @@ buildGoModule (finalAttrs: {
   nativeBuildInputs = [
     makeWrapper
   ];
+  __structuredAttrs = true;
 
   subPackages = [
     "cmd/clair"

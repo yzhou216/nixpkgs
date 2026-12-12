@@ -16,6 +16,7 @@ buildGoModule (finalAttrs: {
   };
 
   vendorHash = "sha256-NJO/eankcoM9FsYz7jop1tY0ueeNyVG2TEip5F46haI=";
+  __structuredAttrs = true;
 
   meta = {
     description = "Tool to audit AWS infrastructure for misconfiguration or potential security issues";

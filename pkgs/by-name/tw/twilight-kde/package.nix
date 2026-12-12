@@ -15,6 +15,8 @@ stdenvNoCC.mkDerivation {
     rev = "a5fc50a040693a53472d83d2d47e964d2cf2bcd3";
     hash = "sha256-b9//jWOD9TPOBPIDl/66j6wsWvo82h6wsee0JoQcBD0=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   postPatch = ''
     patchShebangs install.sh

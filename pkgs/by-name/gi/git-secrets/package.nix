@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   makeWrapper,
+  bashNonInteractive,
   git,
   coreutils,
 }:
@@ -18,7 +19,12 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "10lnxg0q855zi3d6804ivlrn6dc817kilzdh05mmz8a0ccvm2qc7";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
+
+  # Shebang of git-secrets
+  buildInputs = [ bashNonInteractive ];
 
   dontBuild = true;
 

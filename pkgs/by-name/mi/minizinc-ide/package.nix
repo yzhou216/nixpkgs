@@ -29,6 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
     fetchSubmodules = true;
   };
 
+  strictDeps = true;
   nativeBuildInputs = [
     qt6.qmake
     makeWrapper

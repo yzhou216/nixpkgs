@@ -19,6 +19,8 @@ stdenv.mkDerivation rec {
     sha256 = "sha256-KcivAoPV/4TihVkwYgq3bWWhG5E8enVSD3bhObl++I0=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     # Using cmake instead of the also-supported qmake because ddcui's qmake
     # file is not currently written to support PREFIX installations.

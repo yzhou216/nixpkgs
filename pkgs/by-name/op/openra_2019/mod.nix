@@ -38,6 +38,8 @@ stdenv.mkDerivation (
 
     sourceRoot = ".";
 
+    strictDeps = true;
+
     postUnpack = ''
       mv ${engineSourceName} ${modSourceName}
       cd ${modSourceName}

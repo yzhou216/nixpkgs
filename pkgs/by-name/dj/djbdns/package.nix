@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   glibc,
   dns-root-data,
   nixosTests,
@@ -25,6 +26,11 @@ stdenv.mkDerivation {
     url = "https://cr.yp.to/djbdns/djbdns-${version}.tar.gz";
     sha256 = "0j3baf92vkczr5fxww7rp1b7gmczxmmgrqc8w2dy7kgk09m85k9w";
   };
+
+  strictDeps = true;
+
+  # Shebang of bin/dnstracesort
+  buildInputs = [ bashNonInteractive ];
 
   patches = [
     ./hier.patch

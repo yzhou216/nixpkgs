@@ -43,6 +43,7 @@ stdenv.mkDerivation rec {
     pkg-config
     python3
   ];
+  strictDeps = true;
 
   meta = {
     description = "Library to easily check a domain against the Chromium HSTS Preload list";

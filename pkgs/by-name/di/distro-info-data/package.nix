@@ -15,6 +15,8 @@ stdenv.mkDerivation (finalAttrs: {
     tag = "debian/${finalAttrs.version}";
     hash = "sha256-4/DAT+YoNpoQo+eYUHFi+5vqHFRX2DvboLL1OcISEQE=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   makeFlags = [ "PREFIX=$(out)" ];
 

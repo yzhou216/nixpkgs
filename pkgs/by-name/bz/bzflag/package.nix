@@ -24,6 +24,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-gy9nRAMk+XGEnCVzweUB8JPzgRyBWflPSAoNAcwrV5k=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     pkg-config
@@ -38,6 +40,8 @@ stdenv.mkDerivation (finalAttrs: {
     ncurses
     c-ares
   ];
+
+  configureFlags = [ "--with-libcurl=${lib.getDev curl}" ];
 
   meta = {
     description = "Multiplayer 3D Tank game";

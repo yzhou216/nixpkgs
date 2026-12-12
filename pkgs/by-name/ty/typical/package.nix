@@ -24,6 +24,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   nativeBuildInputs = [
     installShellFiles
   ];
+  __structuredAttrs = true;
 
   preCheck = ''
     export NO_COLOR=true

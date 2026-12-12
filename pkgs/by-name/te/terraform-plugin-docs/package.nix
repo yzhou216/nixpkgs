@@ -21,6 +21,7 @@ buildGoModule (finalAttrs: {
   };
 
   vendorHash = "sha256-+D3JwUpLJ6gZAkTFO0fQAFpl0OCp36HMbWES/+lK+9g=";
+  __structuredAttrs = true;
 
   nativeBuildInputs = [ makeWrapper ];
 

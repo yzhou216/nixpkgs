@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   jre,
   makeWrapper,
   makeDesktopItem,
@@ -17,11 +18,16 @@ stdenv.mkDerivation rec {
     hash = "sha256-w+sT1C4eeidVTNyS5q8tnHQgQ+frJSL0+A//XbbYNcY=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     makeWrapper
     copyDesktopItems
     gnused
   ];
+
+  # Shebangs of worldpainter and wpscript
+  buildInputs = [ bashNonInteractive ];
 
   outputs = [ "out" ];
 

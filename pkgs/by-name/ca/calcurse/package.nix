@@ -3,6 +3,7 @@
   pkg-config,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   ncurses,
   gettext,
   python3,
@@ -20,12 +21,14 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   buildInputs = [
+    bashNonInteractive # Shebang of calcurse-upgrade
     pkg-config
     ncurses
     gettext
     python3
     python3Packages.wrapPython
   ];
+  strictDeps = true;
   nativeBuildInputs = [ makeWrapper ];
 
   postInstall = ''

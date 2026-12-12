@@ -40,6 +40,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     zstd
     bzip2
   ];
+  __structuredAttrs = true;
 
   env = {
     OPENSSL_NO_VENDOR = true;

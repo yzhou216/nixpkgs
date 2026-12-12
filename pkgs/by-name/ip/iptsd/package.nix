@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   cmake,
   meson,
   ninja,
@@ -29,6 +30,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-NoqHESTMXyIC9K2ZLzau8ZTdGxPW6Jsh0Y/9bQzcqtI=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     meson
@@ -40,6 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
   dontUseCmakeConfigure = true;
 
   buildInputs = [
+    bashNonInteractive # Shebangs of the iptsd-* scripts
     cairomm_1_0
     cli11
     eigen

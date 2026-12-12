@@ -41,6 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
     gupnp-av
     gupnp-dlna
   ];
+  strictDeps = true;
 
   mesonFlags = [
     # Sphinx docs not installed, do not depend on sphinx

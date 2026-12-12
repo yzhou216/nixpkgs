@@ -25,6 +25,8 @@ stdenv.mkDerivation {
     ./cmake.patch
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     copyDesktopItems

@@ -23,6 +23,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = [ cmake ];
   buildInputs = [ libusb1 ];
+  strictDeps = true;
 
   meta = {
     description = "USB programmer for downloading and uploading firmware to/from USB devices";

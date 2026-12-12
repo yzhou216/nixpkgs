@@ -10,6 +10,7 @@ buildDunePackage {
   pname = "nottui-lwt";
 
   inherit (lwd) version src;
+  __structuredAttrs = true;
 
   propagatedBuildInputs = [
     lwt

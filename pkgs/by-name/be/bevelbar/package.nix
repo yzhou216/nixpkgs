@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   pkg-config,
   libx11,
   libxft,
@@ -18,9 +19,12 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-XGnvpPNonMVCaMgSqJIiklBMLam/k4XLHUrgnhxoxNI=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ pkg-config ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of the bevelbar-widget scripts
     libx11
     libxft
     libxrandr

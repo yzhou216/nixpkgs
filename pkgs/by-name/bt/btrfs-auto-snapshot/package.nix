@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   makeWrapper,
   coreutils,
   getopt,
@@ -26,7 +27,12 @@ stdenv.mkDerivation rec {
 
   dontBuild = true;
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
+
+  # Shebang of btrfs-auto-snapshot
+  buildInputs = [ bashNonInteractive ];
 
   installPhase = ''
     install -Dm755 btrfs-auto-snapshot $out/bin/btrfs-auto-snapshot

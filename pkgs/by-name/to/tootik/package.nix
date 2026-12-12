@@ -25,6 +25,7 @@ buildGo127Module (finalAttrs: {
   subPackages = [ "cmd/tootik" ];
 
   nativeBuildInputs = [ openssl ];
+  strictDeps = true;
 
   preBuild = ''
     go generate ./migrations

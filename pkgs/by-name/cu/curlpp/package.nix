@@ -22,7 +22,13 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [ curl ];
+  strictDeps = true;
   nativeBuildInputs = [ cmake ];
+
+  # curlpp-config runs on the build platform
+  postFixup = ''
+    patchShebangs --build $out/bin/curlpp-config
+  '';
 
   meta = {
     homepage = "https://www.curlpp.org/";

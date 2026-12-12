@@ -34,6 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
     libosmo-netif
     libosmoabis
   ];
+  strictDeps = true;
 
   enableParallelBuilding = true;
 

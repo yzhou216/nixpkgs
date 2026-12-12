@@ -22,6 +22,7 @@ stdenv.mkDerivation (finalAttrs: {
     autoreconfHook
     ronn
   ];
+  strictDeps = true;
 
   patches = [
     (fetchpatch {

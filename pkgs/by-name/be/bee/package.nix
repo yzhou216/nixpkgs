@@ -2,6 +2,7 @@
   lib,
   fetchFromGitHub,
   buildGoModule,
+  bashNonInteractive,
 }:
 
 buildGoModule (finalAttrs: {
@@ -18,6 +19,8 @@ buildGoModule (finalAttrs: {
   vendorHash = "sha256-8tTZxn7c5qjdCdJESbpCVHPCKepe4xqb3rtQMYAokjM=";
 
   subPackages = [ "cmd/bee" ];
+
+  buildInputs = [ bashNonInteractive ]; # Shebang of bin/bee-get-addr
 
   ldflags = [
     "-s"

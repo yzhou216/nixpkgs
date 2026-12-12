@@ -27,6 +27,8 @@ stdenv.mkDerivation {
   nativeBuildInputs = lib.optional stdenv.hostPlatform.isDarwin fixDarwinDylibNames;
 
   buildInputs = [ oracle-instantclient ] ++ lib.optionals stdenv.hostPlatform.isLinux [ libaio ];
+  strictDeps = true;
+  __structuredAttrs = true;
 
   dontPatchELF = true;
   makeFlags = [

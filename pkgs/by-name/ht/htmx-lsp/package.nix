@@ -17,6 +17,7 @@ rustPlatform.buildRustPackage {
   };
 
   cargoHash = "sha256-Z3t9MJ56k5MYNLLyrKpT8WeWc1+N4IhdhIgxsqjefCc=";
+  __structuredAttrs = true;
 
   passthru.updateScript = unstableGitUpdater { };
 

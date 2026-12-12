@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchurl,
   gettext,
   jdk8,
@@ -30,6 +31,10 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [
     gettext
     jdk8
+  ];
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of bin/DBusCall, bin/DBusDaemon, bin/DBusViewer, bin/CreateInterface and bin/ListDBus
   ];
 
   # I'm too lazy to build the documentation

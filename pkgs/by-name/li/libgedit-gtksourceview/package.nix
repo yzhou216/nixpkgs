@@ -58,6 +58,7 @@ stdenv.mkDerivation (finalAttrs: {
     libgedit-gfls
     libxml2
   ];
+  strictDeps = true;
 
   propagatedBuildInputs = [
     # Required by libgedit-gtksourceview-300.pc

@@ -2,6 +2,7 @@
   stdenv,
   lib,
   fetchFromGitHub,
+  bashNonInteractive,
   jdk11,
   makeDesktopItem,
   makeWrapper,
@@ -34,7 +35,10 @@ stdenv.mkDerivation rec {
     wrapGAppsHook3
   ];
 
-  buildInputs = [ jdk11 ];
+  buildInputs = [
+    bashNonInteractive # Shebang of bin/structorizer
+    jdk11
+  ];
 
   postPatch = ''
     substituteInPlace structorizer.sh --replace "\$DIR/Structorizer.app/Contents/Java/Structorizer.jar" "$out/share/java/structorizer.jar"

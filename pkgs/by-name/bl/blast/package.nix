@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   buildPackages,
   fetchurl,
   zlib,
@@ -10,6 +11,7 @@
   gawk,
   coreutils,
   curl,
+  python3,
   sqlite,
   llvmPackages,
 }:
@@ -98,9 +100,11 @@ stdenv.mkDerivation (finalAttrs: {
   # perl is necessary in buildInputs so that installed perl scripts get patched
   # correctly
   buildInputs = [
+    bashNonInteractive # Shebangs of bin/get_species_taxids.sh
     coreutils
     perl
     gawk
+    python3 # Shebangs of bin/cleanup-blastdb-volumes.py and bin/windowmasker_2.2.22_adapter.py
     zlib
     bzip2
     sqlite

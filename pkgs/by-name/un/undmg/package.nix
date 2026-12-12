@@ -31,6 +31,7 @@ stdenv.mkDerivation {
     lzfse
     xz
   ];
+  strictDeps = true;
 
   setupHook = ./setup-hook.sh;
 

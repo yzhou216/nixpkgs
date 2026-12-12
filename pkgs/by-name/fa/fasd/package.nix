@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation {
@@ -14,6 +15,11 @@ stdenv.mkDerivation {
     rev = "d58aaf42213463e49a0d704ad598026947f7404e";
     hash = "sha256-XLlS+EsjTCI5oTdHuIwiNEXiEgaO6lLgA25bm55sve0=";
   };
+
+  strictDeps = true;
+
+  # Shebang of bin/fasd
+  buildInputs = [ bashNonInteractive ];
 
   installPhase = ''
     PREFIX=$out make install

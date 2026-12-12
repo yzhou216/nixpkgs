@@ -15,6 +15,8 @@ stdenv.mkDerivation {
     rev = "554e60bf52e3fa931661b9414189a92bb8f69d78";
     hash = "sha256-HOiAwzQYxboEpwE38OxbETZLNoX77+lDLH7DzywqIUg=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   patchPhase = ''
     sed -i 's/port = 1234/port = ${port}/g' main.c

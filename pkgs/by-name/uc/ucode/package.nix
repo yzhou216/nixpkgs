@@ -38,6 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     json_c
   ];
+  strictDeps = true;
 
   nativeBuildInputs = [
     cmake

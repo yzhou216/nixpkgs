@@ -12,6 +12,8 @@ gccStdenv.mkDerivation (finalAttrs: {
     url = "https://dl.suckless.org/tools/ii-${finalAttrs.version}.tar.gz";
     hash = "sha256-T2evzSCMB5ObiKrb8hSXpwKtCgf5tabOhh+fOf/lQls=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   makeFlags = [ "CC:=$(CC)" ];
 

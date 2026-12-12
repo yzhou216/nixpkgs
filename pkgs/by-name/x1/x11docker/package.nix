@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   makeWrapper,
+  bashNonInteractive,
   nx-libs,
   xrandr,
   xinit,
@@ -34,7 +35,10 @@ stdenv.mkDerivation (finalAttrs: {
     tag = "v${finalAttrs.version}";
     hash = "sha256-mOxPNT6psRBTuTrMgASBTBr3dZzCSxanSkHKF84lmO8=";
   };
+  strictDeps = true;
   nativeBuildInputs = [ makeWrapper ];
+  # Shebang of the wrapped x11docker
+  buildInputs = [ bashNonInteractive ];
 
   dontBuild = true;
 

@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchurl,
   cmake,
   espeak-ng,
@@ -109,6 +110,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of bin/calibre-uninstall
     espeak-ng
     ffmpeg
     fontconfig

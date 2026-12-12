@@ -54,6 +54,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     sqlite
     zstd
   ];
+  __structuredAttrs = true;
 
   nativeInstallCheckInputs = [
     protobuf

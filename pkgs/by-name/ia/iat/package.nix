@@ -12,6 +12,8 @@ stdenv.mkDerivation (finalAttrs: {
     url = "mirror://sourceforge/iat.berlios/iat-${finalAttrs.version}.tar.gz";
     hash = "sha256-sl1X/eKKArLYfNSf0UeLA5rb2DY1GHmmVP6hTCd2SyE=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   meta = {
     description = "Tool for detecting the structure of many types of CD/DVD images";

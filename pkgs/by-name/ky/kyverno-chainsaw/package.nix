@@ -30,6 +30,7 @@ buildGoModule (finalAttrs: {
   ];
 
   nativeBuildInputs = [ installShellFiles ];
+  __structuredAttrs = true;
 
   doCheck = false; # requires running kubernetes
 

@@ -36,6 +36,8 @@ stdenv.mkDerivation rec {
     hash = "sha256-G7NuqFBTleUYW9b7EhmdLVl8XCnqwcmXqgpWYNA3r3Q=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     wrapGAppsHook4
     pkg-config
@@ -43,6 +45,7 @@ stdenv.mkDerivation rec {
     rustc
     cargo
     ninja
+    sassc
     rustPlatform.cargoSetupHook
     udevCheckHook
   ];
@@ -54,7 +57,6 @@ stdenv.mkDerivation rec {
     libpulseaudio
     dbus
     udev
-    sassc
   ];
 
   patches = [

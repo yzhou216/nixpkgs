@@ -38,6 +38,8 @@ stdenv.mkDerivation rec {
     webkitgtk_4_1
   ]
   ++ runtimeDependencies;
+  strictDeps = true;
+  __structuredAttrs = true;
 
   runtimeDependencies = map lib.getLib [
     curl

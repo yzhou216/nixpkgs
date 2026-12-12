@@ -48,6 +48,7 @@ buildNpmPackage {
   npmDepsHash = "sha256-eBc3l/9th329DU/Geg3tOYp/+i7kxb9qzmOSqcdMKdk=";
 
   nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [ copyDesktopItems ];
+  __structuredAttrs = true;
 
   npmBuildScript = "gulp";
   npmBuildFlags = [ "app:package" ];

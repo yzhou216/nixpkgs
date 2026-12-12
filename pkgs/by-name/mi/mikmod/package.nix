@@ -16,9 +16,15 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-IUwQqjAZgHoesmsscJWS9j28wAtymFqoak+3rDzYuQE=";
   };
 
+  strictDeps = true;
+
   buildInputs = [
     libmikmod
     ncurses
+  ];
+
+  configureFlags = [
+    "LIBMIKMOD_CONFIG=${lib.getExe' (lib.getDev libmikmod) "libmikmod-config"}"
   ];
 
   meta = {

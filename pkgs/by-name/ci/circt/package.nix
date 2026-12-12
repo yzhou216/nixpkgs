@@ -38,6 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
   requiredSystemFeatures = [ "big-parallel" ];
 
   __structuredAttrs = true;
+  strictDeps = true;
 
   nativeBuildInputs = [
     cmake

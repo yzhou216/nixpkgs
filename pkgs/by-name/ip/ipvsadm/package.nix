@@ -3,6 +3,7 @@
   stdenv,
   fetchurl,
   pkg-config,
+  bashNonInteractive,
   libnl,
   popt,
   gnugrep,
@@ -21,8 +22,11 @@ stdenv.mkDerivation (finalAttrs: {
     substituteInPlace Makefile --replace "-lnl" "$(pkg-config --libs libnl-genl-3.0)"
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [ pkg-config ];
   buildInputs = [
+    bashNonInteractive # Shebangs of ipvsadm-restore, ipvsadm-save and the init script
     libnl
     popt
   ];

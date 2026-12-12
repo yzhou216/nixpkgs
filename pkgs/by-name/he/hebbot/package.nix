@@ -37,6 +37,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   buildInputs = [
     openssl
   ];
+  __structuredAttrs = true;
 
   env = {
     OPENSSL_NO_VENDOR = 1;

@@ -1,4 +1,5 @@
 {
+  bashNonInteractive,
   fetchzip,
   lib,
   stdenv,
@@ -16,7 +17,12 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-U2sorMLLFcYV9dRX64uHR+eUu92ZmxhYgOK4CBsL5YE=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
+
+  # Shebang of opt/bin/gremlin-console
+  buildInputs = [ bashNonInteractive ];
 
   installPhase = ''
     runHook preInstall

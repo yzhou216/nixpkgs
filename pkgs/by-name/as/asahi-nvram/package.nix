@@ -15,6 +15,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   cargoHash = "sha256-Syc4QgKUJM37FW3JQqVNN9WEMFwCSoo/BaI55k2HFRY=";
+  __structuredAttrs = true;
+
   cargoDepsName = finalAttrs.pname;
 
   passthru = {

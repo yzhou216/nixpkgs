@@ -13,6 +13,7 @@ buildDunePackage (finalAttrs: {
     url = "https://github.com/mirage/mirage-bootvar/releases/download/v${finalAttrs.version}/mirage-bootvar-${finalAttrs.version}.tbz";
     hash = "sha256-EuXvtt2nap3B7jY7nYMenOqamLTQruyFJ8K2tRZ4Bq0=";
   };
+  __structuredAttrs = true;
 
   doCheck = true;
   checkInputs = [ ounit2 ];

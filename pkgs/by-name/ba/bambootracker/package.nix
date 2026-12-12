@@ -57,6 +57,8 @@ stdenv.mkDerivation (finalAttrs: {
       --replace 'equals(QT_MAJOR_VERSION, 5):lessThan(QT_MINOR_VERSION, 12)' 'if(true)'
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
   ]

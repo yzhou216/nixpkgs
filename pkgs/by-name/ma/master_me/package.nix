@@ -21,10 +21,14 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-eesMXxRcCgzhSQ+WUqM00EuKYhFxysjH+RWKHKGYzUM=";
   };
 
-  nativeBuildInputs = [ pkg-config ];
+  strictDeps = true;
+
+  nativeBuildInputs = [
+    pkg-config
+    python3 # res2c.py
+  ];
   buildInputs = [
     libGL
-    python3
   ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [
     libx11

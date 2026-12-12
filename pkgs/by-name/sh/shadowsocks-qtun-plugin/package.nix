@@ -16,6 +16,7 @@ rustPlatform.buildRustPackage {
   };
 
   cargoHash = "sha256-iIqN25t9GxQ4jC5NtpOuDztdS+mCnEh7oDJXm9PivOo=";
+  __structuredAttrs = true;
 
   meta = {
     description = "Yet another SIP003 plugin based on IETF-QUIC";

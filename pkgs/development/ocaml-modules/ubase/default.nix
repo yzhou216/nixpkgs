@@ -16,6 +16,7 @@ buildDunePackage rec {
     tag = version;
     hash = "sha256-zmYjWEk0r1h87RczCJu2tYlS79F/pAiBt16BplPmA7c=";
   };
+  __structuredAttrs = true;
 
   doCheck = true;
 

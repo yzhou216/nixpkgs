@@ -63,6 +63,8 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     doxygen
@@ -96,6 +98,11 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   doCheck = true;
+
+  # visp-config runs on the build platform
+  postFixup = ''
+    patchShebangs --build $out/bin/visp-config
+  '';
 
   meta = {
     description = "Open Source Visual Servoing Platform";

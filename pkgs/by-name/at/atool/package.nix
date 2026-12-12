@@ -17,9 +17,12 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "aaf60095884abb872e25f8e919a8a63d0dabaeca46faeba87d12812d6efc703b";
   };
 
+  strictDeps = true;
   buildInputs = [ perl ];
   nativeBuildInputs = [ copyDesktopItems ];
   configureScript = "${bash}/bin/bash configure";
+  # Host perl for the shebang of atool
+  configureFlags = [ "PERL=${lib.getExe perl}" ];
 
   desktopItems = [
     (makeDesktopItem {

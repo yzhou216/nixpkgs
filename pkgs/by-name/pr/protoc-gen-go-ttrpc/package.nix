@@ -17,6 +17,7 @@ buildGoModule (finalAttrs: {
 
   proxyVendor = true;
   vendorHash = "sha256-78pZHRAdvl0ZQib4GVEsgLWZIfgSpneRh+Qh5xd6/ZY=";
+  __structuredAttrs = true;
 
   subPackages = [ "cmd/protoc-gen-go-ttrpc" ];
 

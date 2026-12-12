@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   pkg-config,
   curl,
   gpgme,
@@ -23,12 +24,15 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-3vDW6VtBBr4HTA/OWgyqDo1zfyH+Mfvu8ViFl7rTlmY=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     autoreconfHook
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of opkg-key, opkg-check-config and the intercept scripts
     curl
     gpgme
     libarchive

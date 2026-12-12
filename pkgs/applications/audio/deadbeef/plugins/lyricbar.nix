@@ -6,6 +6,7 @@
   deadbeef,
   gtkmm3,
   libxmlxx3,
+  gettext,
 }:
 
 stdenv.mkDerivation {
@@ -19,7 +20,12 @@ stdenv.mkDerivation {
     sha256 = "108hx5530f4xm8p9m2bk79nq7jkhcj39ad3vmxb2y6h6l2zv5kwl";
   };
 
-  nativeBuildInputs = [ pkg-config ];
+  strictDeps = true;
+
+  nativeBuildInputs = [
+    pkg-config
+    gettext # msgfmt
+  ];
   buildInputs = [
     deadbeef
     gtkmm3

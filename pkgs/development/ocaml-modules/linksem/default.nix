@@ -18,11 +18,15 @@ stdenv.mkDerivation rec {
     hash = "sha256-7/YfDK3TruKCckMzAPLRrwBkHRJcX1S+AzXHWRxkZPA=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     findlib
     ocaml
+    lem # Generates the OCaml sources from the .lem files
   ];
 
+  # lem.mk also needs lem in OCAMLPATH (ocamlfind query lem)
   propagatedBuildInputs = [ lem ];
 
   createFindlibDestdir = true;

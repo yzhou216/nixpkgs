@@ -21,7 +21,9 @@ stdenv.mkDerivation rec {
     hash = "sha256-Hn5AKrz4RmlOuncZklvwlcI+8zpeZgIgHHS2ymCUQDU=";
   };
 
-  buildInputs = [
+  strictDeps = true;
+
+  nativeBuildInputs = [
     emacs
     ghostscript
     (texliveBasic.withPackages (ps: [

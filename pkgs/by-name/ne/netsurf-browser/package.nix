@@ -60,8 +60,11 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-wopiau/uQo0FOxP4i1xECSIkWXZSLRLq8TfP0y0gHLI=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     makeWrapper
+    nsgenbind
     perlPackages.HTMLParser
     perlPackages.perl
     pkg-config
@@ -100,7 +103,6 @@ stdenv.mkDerivation (finalAttrs: {
     libsvgtiny
     libutf8proc
     libwapcaplet
-    nsgenbind
   ]
   ++ lib.optionals (uilib == "framebuffer") [
     expat

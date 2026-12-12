@@ -1,5 +1,6 @@
 {
   lib,
+  bashNonInteractive,
   buildDunePackage,
   ocaml,
   alcotest,
@@ -21,6 +22,7 @@ buildDunePackage {
   buildInputs = [
     atd
     re
+    bashNonInteractive # Shebangs of bin/atdgen-cppo and bin/cppo-json
   ];
 
   propagatedBuildInputs = [ atdgen-runtime ];

@@ -3,6 +3,7 @@
   lib,
   fetchFromGitHub,
   makeWrapper,
+  bashNonInteractive,
   xdotool,
   fzf,
   imagemagick,
@@ -21,7 +22,12 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "0g3i2k6n2yhp88rrcf0hp6ils7836db7hx73hw9qnpcbmckz0i4w";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
+
+  # Shebang of fontpreview
+  buildInputs = [ bashNonInteractive ];
 
   preInstall = "mkdir -p $out/bin";
 

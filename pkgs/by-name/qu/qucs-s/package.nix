@@ -2,6 +2,7 @@
   stdenv,
   lib,
   fetchFromGitHub,
+  bashNonInteractive,
   flex,
   bison,
   libx11,
@@ -47,6 +48,8 @@ stdenv.mkDerivation (finalAttrs: {
     done
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     flex
     bison
@@ -62,6 +65,7 @@ stdenv.mkDerivation (finalAttrs: {
       qtsvg
     ]
     ++ [
+      bashNonInteractive # Shebangs of qucs_mkdigilib, qucs_run_hdl and qucs_run_verilog
       gperf
       adms
     ]

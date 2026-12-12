@@ -1,4 +1,5 @@
 {
+  bashNonInteractive,
   cacert,
   dpkg,
   fetchurl,
@@ -48,7 +49,8 @@ stdenv.mkDerivation {
   srcs = lib.mapAttrsToList (_: src: fetchurl { inherit (src) url sha256; }) sources;
 
   unpackPhase = ''
-    for src in $srcs; do
+    concatTo debs srcs
+    for src in "''${debs[@]}"; do
       dpkg-deb -x "$src" .
     done
   '';
@@ -60,7 +62,12 @@ stdenv.mkDerivation {
 
   dontWrapGApps = true;
 
-  buildInputs = libraries;
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  buildInputs = libraries ++ [
+    bashNonInteractive # Shebangs of the share/doc/*/usbtest scripts
+  ];
 
   installPhase = ''
     runHook preInstall

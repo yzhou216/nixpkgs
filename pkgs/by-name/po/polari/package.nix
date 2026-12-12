@@ -71,6 +71,8 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail "/app/libexec/telepathy-idle" "${telepathy-idle}/libexec/telepathy-idle"
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     meson
     ninja

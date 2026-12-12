@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -13,6 +14,11 @@ stdenv.mkDerivation (finalAttrs: {
     url = "mirror://sourceforge/project/gofish/gofish/${finalAttrs.version}/gofish-${finalAttrs.version}.tar.gz";
     sha256 = "0br5nvlna86k4ya4q13gz0i7nlmk225lqmpfiqlkldxkr473kf0s";
   };
+
+  strictDeps = true;
+
+  # Shebang of bin/check-files
+  buildInputs = [ bashNonInteractive ];
 
   meta = {
     description = "Lightweight Gopher server";

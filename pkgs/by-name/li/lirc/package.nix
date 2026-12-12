@@ -83,6 +83,9 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    # Provides the python-3.14 pkg-config file so configure enables the
+    # Python bindings; under strictDeps the native pythonEnv is not visible
+    pythonEnv
     alsa-lib
     systemdLibs
     libusb-compat-0_1

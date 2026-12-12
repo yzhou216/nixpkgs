@@ -22,6 +22,7 @@ maven.buildMavenPackage rec {
   mvnParameters = "package assembly:single -Dmaven.test.skip=true";
 
   nativeBuildInputs = [ makeWrapper ];
+  strictDeps = true;
 
   installPhase = ''
     runHook preInstall

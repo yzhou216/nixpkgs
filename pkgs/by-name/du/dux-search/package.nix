@@ -28,6 +28,7 @@ buildGo127Module (finalAttrs: {
   ];
 
   nativeBuildInputs = [ installShellFiles ];
+  strictDeps = true;
 
   postInstall = ''
     install -Dm744 ./assets/dsearch.service $out/lib/systemd/user/dsearch.service

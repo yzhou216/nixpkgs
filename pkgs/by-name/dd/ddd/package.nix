@@ -25,6 +25,8 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail 'debuggerCommand:' 'debuggerCommand: ${gdb}/bin/gdb'
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     imagemagick
   ]

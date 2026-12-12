@@ -32,12 +32,17 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     hash = "sha256-FbwciSGn/W8xQhTU2rHdYIX01wUAqcgY67za8n5AMcM=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     nodejs-slim
     pnpmConfigHook
     pnpmBuildHook
     pnpm
   ];
+
+  # Shebang of dist/index.js
+  buildInputs = [ nodejs-slim ];
 
   # remove unnecessary files
   preInstall = ''

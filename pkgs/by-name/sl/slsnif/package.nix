@@ -12,6 +12,8 @@ stdenv.mkDerivation (finalAttrs: {
     url = "mirror://sourceforge/slsnif/slsnif-${finalAttrs.version}.tar.gz";
     sha256 = "0gn8c5hj8m3sywpwdgn6w5xl4rzsvg0z7d2w8dxi6p152j5b0pii";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   patches = [
     ./fix-gcc15.patch

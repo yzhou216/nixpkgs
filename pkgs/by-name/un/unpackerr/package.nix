@@ -19,6 +19,7 @@ buildGo127Module (finalAttrs: {
   };
 
   vendorHash = "sha256-qrBqpsmej/voXLmD9uOd2UJ2EZMEybrIWMFVg4pUcLQ=";
+  __structuredAttrs = true;
 
   excludedPackages = [ "init/config" ];
 

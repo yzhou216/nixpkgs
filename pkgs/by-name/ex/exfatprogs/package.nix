@@ -5,6 +5,7 @@
   pkg-config,
   autoreconfHook,
   file,
+  bashNonInteractive,
   util-linux,
 }:
 
@@ -19,6 +20,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-cS4yOt8tazRp2+gAGKh9dk3FxkuelQnkeZZWWrDDGhs=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     autoreconfHook
@@ -26,6 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of exfat-uctbl2bin.sh
     util-linux
   ];
 

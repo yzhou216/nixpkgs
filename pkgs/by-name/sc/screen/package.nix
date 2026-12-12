@@ -36,6 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
     libxcrypt
     pam
   ];
+  strictDeps = true;
 
   outputs = [
     "out"

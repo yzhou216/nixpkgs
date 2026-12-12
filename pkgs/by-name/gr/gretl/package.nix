@@ -2,8 +2,11 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   curl,
   fftw,
+  gettext,
+  glib,
   gmp,
   gnuplot,
   gtk3,
@@ -31,7 +34,6 @@ stdenv.mkDerivation (finalAttrs: {
     curl
     fftw
     gmp
-    gnuplot
     gtk3
     gtksourceview3
     json-glib
@@ -41,9 +43,16 @@ stdenv.mkDerivation (finalAttrs: {
     openblas
     readline
   ]
-  ++ lib.optionals stdenv.cc.isClang [ llvmPackages.openmp ];
+  ++ lib.optionals stdenv.cc.isClang [ llvmPackages.openmp ]
+  # Shebang of the gretl launcher script
+  ++ lib.optional (lib.meta.availableOn stdenv.hostPlatform bashNonInteractive) bashNonInteractive;
+
+  strictDeps = true;
 
   nativeBuildInputs = [
+    gettext
+    glib # glib-compile-resources
+    gnuplot # Checked by configure
     pkg-config
   ];
 

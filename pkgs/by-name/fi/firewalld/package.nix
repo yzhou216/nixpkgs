@@ -5,6 +5,7 @@
   fetchpatch2,
   autoconf,
   automake,
+  bashNonInteractive,
   docbook_xml_dtd_42,
   docbook-xsl-nons,
   glib,
@@ -99,6 +100,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of the installed lib/firewalld/xmlschema/check.sh
     glib
     ipset
     iptables
@@ -118,9 +120,13 @@ stdenv.mkDerivation (finalAttrs: {
     ./autogen.sh
   '';
 
-  ac_cv_path_MODPROBE = lib.getExe' kmod "modprobe";
-  ac_cv_path_RMMOD = lib.getExe' kmod "rmmod";
-  ac_cv_path_SYSCTL = lib.getExe' sysctl "sysctl";
+  # With __structuredAttrs the mkDerivation attributes are not exported to the
+  # configure environment.  The cached paths therefore must be given via env.
+  env = {
+    ac_cv_path_MODPROBE = lib.getExe' kmod "modprobe";
+    ac_cv_path_RMMOD = lib.getExe' kmod "rmmod";
+    ac_cv_path_SYSCTL = lib.getExe' sysctl "sysctl";
+  };
 
   configureFlags = [
     "--with-iptables=${lib.getExe' iptables "iptables"}"

@@ -14,6 +14,8 @@ stdenv.mkDerivation (finalAttrs: {
     rev = "6a7006c4c9726d302e54ccd6d85a718e03a11d5a";
     hash = "sha256-AduW2+MhRFxHGXySziuz/IK8cLAjBjUMr62JmUyAiJA=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   postInstall = ''
     mkdir -p "$out/itgmania/Themes/ITG3Encore"

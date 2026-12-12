@@ -550,9 +550,12 @@ stdenv.mkDerivation rec {
   ]
   ++ defaultShellUtils;
 
+  strictDeps = true;
+
   # when a command can’t be found in a bazel build, you might also
   # need to add it to `defaultShellPath`.
   nativeBuildInputs = [
+    bashWithDefaultShellUtils # Shebangs patched by patchShebangs in postPatch
     installShellFiles
     makeWrapper
     python3

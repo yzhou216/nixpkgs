@@ -4,6 +4,7 @@
   fetchurl,
   fetchpatch,
   fetchzip,
+  bashNonInteractive,
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "figlet";
@@ -14,6 +15,11 @@ stdenv.mkDerivation (finalAttrs: {
     url = "ftp://ftp.figlet.org/pub/figlet/program/unix/figlet-${finalAttrs.version}.tar.gz";
     sha256 = "sha256-v4jED9Dwd9qycS9U+NOayVLk6fLhiC8Rlb6eXkJXQX0=";
   };
+
+  strictDeps = true;
+
+  # Shebangs of bin/figlist and bin/showfigfonts
+  buildInputs = [ bashNonInteractive ];
 
   contributed = fetchzip {
     url = "ftp://ftp.figlet.org/pub/figlet/fonts/contributed.tar.gz";

@@ -2,6 +2,7 @@
   lib,
   stdenvNoCC,
   fetchurl,
+  bashNonInteractive,
   dpkg,
   autoPatchelfHook,
   makeWrapper,
@@ -34,12 +35,18 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "mfcl5750dw";
   version = "3.5.1-1";
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     dpkg
     makeWrapper
     autoPatchelfHook
   ];
-  buildInputs = [ perl ];
+  buildInputs = [
+    bashNonInteractive # Shebang of setupPrintcap
+    perl
+  ];
 
   src = fetchurl {
     url = "https://download.brother.com/welcome/dlf102614/mfcl5750dwcupswrapper-${finalAttrs.version}.i386.deb";

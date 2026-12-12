@@ -26,6 +26,7 @@ buildDotnetModule (finalAttrs: {
   dotnet-sdk = dotnet-sdk_10;
   dotnet-runtime = dotnet-sdk_10.aspnetcore;
 
+  strictDeps = true;
   nativeBuildInputs = [
     npmHooks.npmConfigHook
     nodejs

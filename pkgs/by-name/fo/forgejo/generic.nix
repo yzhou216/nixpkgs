@@ -75,6 +75,7 @@ buildGoModule rec {
   nativeBuildInputs = [
     makeWrapper
   ];
+  __structuredAttrs = true;
 
   nativeCheckInputs = [
     git

@@ -10,6 +10,7 @@ buildGoModule rec {
   version = "0.7.0";
 
   vendorHash = "sha256-4hsQ1417jLNOAqGkfCkzrmEtYR4YLLW2j0CiJtPg6GI=";
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "prometheus-community";

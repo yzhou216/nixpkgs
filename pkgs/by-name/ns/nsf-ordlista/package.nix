@@ -10,6 +10,8 @@ stdenvNoCC.mkDerivation {
     url = "https://www2.scrabbleforbundet.no/wp-content/uploads/2025/09/nsf2025.zip";
     hash = "sha256-dqfHjD7F/lVR/n7NSzzYlLz3suE96JsUCPlpf/kCUew=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   installPhase = ''
     runHook preInstall

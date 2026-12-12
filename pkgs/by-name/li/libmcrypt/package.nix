@@ -24,7 +24,10 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
-  buildInputs = lib.optional stdenv.hostPlatform.isDarwin cctools;
+  strictDeps = true;
+
+  # For nmedit, called by libtool
+  nativeBuildInputs = lib.optional stdenv.hostPlatform.isDarwin cctools;
 
   configureFlags =
     lib.optionals disablePosixThreads [ "--disable-posix-threads" ]
@@ -38,6 +41,11 @@ stdenv.mkDerivation (finalAttrs: {
     "-Wno-implicit-function-declaration"
     "-Wno-implicit-int"
   ];
+
+  # libmcrypt-config runs on the build platform
+  postFixup = ''
+    patchShebangs --build $out/bin/libmcrypt-config
+  '';
 
   meta = {
     description = "Replacement for the old crypt() package and crypt(1) command, with extensions";

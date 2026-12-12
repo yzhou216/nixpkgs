@@ -1,5 +1,6 @@
 {
   acpica-tools,
+  bashNonInteractive,
   bc,
   coreutils,
   fetchFromGitHub,
@@ -50,7 +51,11 @@ stdenv.mkDerivation {
     substituteInPlace s0ix-selftest-tool.sh --replace-fail '"$DIR"/turbostat' 'turbostat'
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
+  # Shebang of s0ix-selftest-tool
+  buildInputs = [ bashNonInteractive ];
   dontConfigure = true;
   dontBuild = true;
 

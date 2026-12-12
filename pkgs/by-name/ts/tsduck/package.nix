@@ -13,6 +13,7 @@
   qpdf,
   udevCheckHook,
   # build deps
+  bashNonInteractive,
   curl,
   glibcLocales,
   jdk,
@@ -33,6 +34,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-Wiy59XEvyz9nDCZ+bCuBLVBH4ETFUnMArWi32jtmSKI=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     asciidoctor
     doxygen
@@ -51,7 +54,9 @@ stdenv.mkDerivation (finalAttrs: {
     librist
     openssl
     srt
-  ];
+  ]
+  # Shebang of tsconfig
+  ++ lib.optional (lib.meta.availableOn stdenv.hostPlatform bashNonInteractive) bashNonInteractive;
 
   enableParallelBuilding = true;
 

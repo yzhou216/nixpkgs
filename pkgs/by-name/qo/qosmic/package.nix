@@ -51,6 +51,8 @@ stdenv.mkDerivation (finalAttrs: {
       --replace "install_icons install_desktop" ""
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     libsForQt5.qmake
     libsForQt5.wrapQtAppsHook

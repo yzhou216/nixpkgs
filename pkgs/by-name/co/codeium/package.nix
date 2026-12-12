@@ -41,6 +41,8 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   nativeBuildInputs = [ gzip ] ++ lib.optionals stdenv.hostPlatform.isLinux [ autoPatchelfHook ];
+  strictDeps = true;
+  __structuredAttrs = true;
 
   dontUnpack = true;
   dontConfigure = true;

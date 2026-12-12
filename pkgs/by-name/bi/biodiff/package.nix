@@ -20,6 +20,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoHash = "sha256-1/FNMXzEQB4LM57+SccUjJ31rYB46DO8AQYQBn6B7zg=";
 
   buildInputs = [ wfa2-lib ];
+  __structuredAttrs = true;
 
   # default statically links wfa2
   buildNoDefaultFeatures = true;

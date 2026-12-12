@@ -87,6 +87,9 @@ stdenv.mkDerivation (finalAttrs: {
     done
   '';
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     cmake
     libsForQt5.qttools
@@ -110,6 +113,9 @@ stdenv.mkDerivation (finalAttrs: {
     libsForQt5.qtquickcontrols
     libsForQt5.qtquickcontrols2
     libsForQt5.qtsvg
+    # wrapQtAppsHook only sees this native propagation without strictDeps, so
+    # the Wayland QPA plugins would otherwise be missing from QT_PLUGIN_PATH
+    libsForQt5.qtwayland
     libsForQt5.qtx11extras
     libsodium
     libuv

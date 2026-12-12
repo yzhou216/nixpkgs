@@ -8,6 +8,7 @@
   ninja,
   pkg-config,
   wrapGAppsHook3,
+  bashNonInteractive,
   glib,
   gtk3,
   libxfce4ui,
@@ -34,6 +35,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-4sUNlabWp6WpBlePVFHejq/+TXiJYSQTnZFp5B258Wc=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     gettext
     gobject-introspection
@@ -44,6 +47,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of bin/xfce4-panel-profiles
     glib
     gtk3
     libxfce4ui
@@ -53,6 +57,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   mesonFlags = [
     "-Dpython-path=${lib.getExe pythonEnv}"
+    # Runtime check looks for python3 and its modules in PATH
+    "-Dcheck-runtime-dependencies=false"
   ];
 
   passthru.updateScript = gitUpdater { rev-prefix = "xfce4-panel-profiles-"; };

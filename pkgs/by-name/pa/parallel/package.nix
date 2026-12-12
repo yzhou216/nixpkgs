@@ -2,6 +2,7 @@
   fetchurl,
   lib,
   stdenv,
+  bashNonInteractive,
   perl,
   makeWrapper,
   procps,
@@ -31,6 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
     perl
   ];
   buildInputs = [
+    bashNonInteractive # Shebangs of the env_parallel and parset scripts
     perl
     procps
   ];

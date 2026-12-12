@@ -2,7 +2,7 @@
   lib,
   stdenvNoCC,
   fetchFromGitHub,
-  bash,
+  bashNonInteractive,
   iotools,
   makeWrapper,
 }:
@@ -20,7 +20,11 @@ stdenvNoCC.mkDerivation (finalAttrs: {
 
   dontBuild = true;
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
+  # Shebang of psb_status
+  buildInputs = [ bashNonInteractive ];
 
   installPhase = ''
     runHook preInstall

@@ -25,6 +25,7 @@ stdenv.mkDerivation {
   '';
 
   buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ libiconv ];
+  strictDeps = true;
 
   doCheck = true;
 

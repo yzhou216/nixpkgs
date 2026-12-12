@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   makeWrapper,
   autoPatchelfHook,
   libx11,
@@ -69,6 +70,9 @@ stdenv.mkDerivation {
     })
   ];
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     autoPatchelfHook
     makeWrapper
@@ -77,6 +81,7 @@ stdenv.mkDerivation {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of Tropics
     stdenv.cc.cc
     libx11
     libxext

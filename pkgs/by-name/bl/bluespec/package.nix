@@ -5,11 +5,13 @@
   fetchurl,
   autoconf,
   automake,
+  bashNonInteractive,
   fontconfig,
   libx11,
   perl,
   flex,
   bison,
+  gperf,
   pkg-config,
   tcl,
   tk,
@@ -139,15 +141,21 @@ stdenv.mkDerivation rec {
     if [[ $NIX_BUILD_CORES -gt 8 ]]; then export GHCJOBS=8; else export GHCJOBS=$NIX_BUILD_CORES; fi
   '';
 
-  buildInputs = yices.buildInputs ++ [
+  buildInputs = [
+    gmp-static # Static libgmp.a for libyices on Darwin, must precede gmp
+  ]
+  ++ yices.buildInputs
+  ++ [
+    bashNonInteractive # Shebangs of the launchers in bin and the scripts in lib
     fontconfig
     libx11 # tcltk
     tcl
     tk
-    which
     libxft
     zlib
   ];
+
+  strictDeps = true;
 
   nativeBuildInputs = [
     automake
@@ -155,10 +163,12 @@ stdenv.mkDerivation rec {
     bison
     flex
     ghcWithPackages
+    gperf
     perl
     pkg-config
     tcl
     makeBinaryWrapper
+    which
   ]
   ++ lib.optionals withDocs [
     texliveFull
@@ -233,7 +243,6 @@ stdenv.mkDerivation rec {
   checkTarget = if withSuiteCheck then "check-suite-parallel" else "check-smoke";
 
   nativeCheckInputs = [
-    gmp-static
     iverilog
   ]
   ++ lib.optionals withSuiteCheck [

@@ -30,6 +30,7 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     zlib
   ];
+  strictDeps = true;
 
   patches = [
     ./fix-sysconfdir.patch

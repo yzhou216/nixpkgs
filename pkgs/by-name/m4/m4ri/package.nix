@@ -21,6 +21,7 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [
     autoreconfHook
   ];
+  strictDeps = true;
 
   meta = {
     homepage = "https://malb.bitbucket.io/m4ri/";

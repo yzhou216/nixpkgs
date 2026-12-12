@@ -41,6 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
     zlib
     xmlsec
   ];
+  strictDeps = true;
 
   outputs = [
     "out"

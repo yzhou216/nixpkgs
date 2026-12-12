@@ -4,6 +4,7 @@
   fetchFromGitHub,
   unstableGitUpdater,
   fetchurl,
+  bashNonInteractive,
   pkg-config,
   cmake,
   libcbor,
@@ -46,6 +47,8 @@ stdenv.mkDerivation rec {
     hash = "sha256-UpxRzn24v1vigMFlofVU+YOzKrkxCu2Pk5iktqFgNO8=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     cmake
@@ -56,6 +59,7 @@ stdenv.mkDerivation rec {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of fido2-manage
     libcbor
     openssl
     zlib

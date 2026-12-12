@@ -54,6 +54,7 @@ stdenv.mkDerivation (finalAttrs: {
     udev
     libgbm
   ];
+  strictDeps = true;
 
   depsBuildBuild = [ pkg-config ];
 

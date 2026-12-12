@@ -1,5 +1,6 @@
 {
   autoreconfHook,
+  bashNonInteractive,
   dbus,
   fetchpatch,
   fetchurl,
@@ -29,12 +30,15 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     pkg-config
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of the oddjobd init script and sanity.sh
     dbus
     libxml2
     pam

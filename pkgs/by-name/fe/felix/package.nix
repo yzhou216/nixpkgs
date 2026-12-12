@@ -11,6 +11,9 @@ stdenv.mkDerivation (finalAttrs: {
     url = "mirror://apache/felix/org.apache.felix.main.distribution-${finalAttrs.version}.tar.gz";
     sha256 = "sha256-N9mbkIzMkMV2RLONv15EiosJxMU9iEJvwPWEauPIEe8=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
+
   buildCommand = ''
     tar xfvz $src
     cd felix-framework-*

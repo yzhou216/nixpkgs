@@ -8,6 +8,7 @@
   pnpmConfigHook,
   makeWrapper,
   nodejs,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -35,14 +36,18 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-t8IblXOfW8C8m1LPFhi3CtWYqkgIZLcUj0oz8z9GXAU=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pnpmConfigHook
     pnpm_12
     makeWrapper
+    nodejs # Runs the pnpm build
   ];
 
   buildInputs = [
     nodejs
+    bashNonInteractive # Shebangs of scripts in node_modules
   ];
 
   buildPhase = ''

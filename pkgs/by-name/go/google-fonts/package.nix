@@ -18,6 +18,9 @@ stdenvNoCC.mkDerivation {
     "adobeBlank"
   ];
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "google";
     repo = "fonts";
@@ -65,7 +68,7 @@ stdenvNoCC.mkDerivation {
       ''
     else
       ''
-        for font in $fonts; do
+        for font in "''${fonts[@]}"; do
           find . \( -name "$font-*.ttf" -o -name "$font[*.ttf" -o -name "$font.ttf" \) -exec install -m 444 -Dt $dest '{}' +
         done
       ''

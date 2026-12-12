@@ -17,6 +17,8 @@ stdenvNoCC.mkDerivation rec {
       hash = "sha256-ffYvfEGMoIJKVEcs2XzhDrq++SkTbQOVvb6X9q+uyu8=";
       stripRoot = false;
     };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   # Exclude files in ZxProto/. The fonts are identical, with only the filenames changed.:
   # https://github.com/0xType/0xProto/pull/112

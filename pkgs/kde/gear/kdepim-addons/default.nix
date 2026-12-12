@@ -1,6 +1,7 @@
 {
   mkKdeDerivation,
   sources,
+  bashNonInteractive,
   pkg-config,
   rustPlatform,
   cargo,
@@ -30,6 +31,7 @@ mkKdeDerivation rec {
   ];
 
   extraBuildInputs = [
+    bashNonInteractive # Shebangs of bin/kmail_antivir.sh, bin/kmail_clamav.sh, bin/kmail_fprot.sh and bin/kmail_sav.sh
     discount
     corrosion
     alpaka

@@ -2,6 +2,7 @@
   stdenv,
   lib,
   fetchFromGitHub,
+  bashNonInteractive,
   jq,
   nix,
   makeWrapper,
@@ -18,7 +19,12 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-Jh0Zk+g0pEbNopADEtqvrnhrl83rlNFHpn3Zhz4s+VM=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
+
+  # Shebangs of the terranix scripts
+  buildInputs = [ bashNonInteractive ];
 
   installPhase = ''
     mkdir -p $out/{bin,core,modules,lib}

@@ -13,6 +13,7 @@
   libftdi1,
   libusb1,
   libsndfile,
+  protobuf_21,
   fftw,
   libgpiod,
   versionCheckHook,
@@ -30,11 +31,14 @@ stdenv.mkDerivation rec {
     hash = "sha256-NRJDQ+j6kc+WirBUUsal90YDPYnp9Q5HuqtSL5bWWco=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     ninja
     pkg-config
     udevCheckHook
+    qt6.qttools # lrelease and lupdate for translate.sh
     qt6.wrapQtAppsHook
   ];
   buildInputs = [
@@ -44,6 +48,7 @@ stdenv.mkDerivation rec {
     libftdi1
     libusb1
     libsndfile
+    protobuf_21 # Required by libola.pc
     fftw
   ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [ libgpiod ]

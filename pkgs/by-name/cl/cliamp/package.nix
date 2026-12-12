@@ -50,6 +50,7 @@ buildGoModule (finalAttrs: {
   ++ lib.optionals stdenv.hostPlatform.isLinux [
     alsa-lib
   ];
+  __structuredAttrs = true;
 
   # macOS limits Unix socket paths to 104 bytes; use a shorter TMPDIR.
   preCheck = lib.optionalString stdenv.hostPlatform.isDarwin ''

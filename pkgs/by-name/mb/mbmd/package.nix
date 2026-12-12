@@ -29,6 +29,7 @@ buildGoModule {
   ];
 
   vendorHash = "sha256-L816AQmyL6ZctKgImbU/cAYSQkQhxuhvtr4SyjPKMFs=";
+  __structuredAttrs = true;
 
   env.CGO_ENABLED = 0; # NOTE: Pure Go
 

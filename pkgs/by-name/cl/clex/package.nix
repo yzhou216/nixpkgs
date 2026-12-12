@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   ncurses,
 }:
 
@@ -14,7 +15,12 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-3Y3ayJEy9pHLTUSeXYeekTVdopwKLZ8vVcVarLIFnpM=";
   };
 
-  buildInputs = [ ncurses ];
+  strictDeps = true;
+
+  buildInputs = [
+    bashNonInteractive # Shebang of cfg-clex
+    ncurses
+  ];
 
   enableParallelBuilding = true;
 

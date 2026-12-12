@@ -35,6 +35,7 @@ stdenv.mkDerivation {
     openssl
     readline
   ];
+  strictDeps = true;
 
   configureFlags = [ "--disable-registry-download" ];
 

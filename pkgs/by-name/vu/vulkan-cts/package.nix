@@ -4,6 +4,7 @@
   fetchFromGitHub,
   fetchurl,
   runCommand,
+  bashNonInteractive,
   cmake,
   ffmpeg,
   glslang,
@@ -73,6 +74,7 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   buildInputs = [
+    bashNonInteractive # Shebangs of gen_spv.sh and gen_spvasm.sh in archive-dir
     ffmpeg
     libdrm
     libffi
@@ -88,6 +90,8 @@ stdenv.mkDerivation (finalAttrs: {
     wayland-protocols
     zlib
   ];
+
+  strictDeps = true;
 
   nativeBuildInputs = [
     cmake

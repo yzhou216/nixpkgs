@@ -5,6 +5,7 @@
   gitUpdater,
   nixosTests,
   testers,
+  bashNonInteractive,
   boost,
   cmake,
   cmake-extras,
@@ -61,6 +62,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of bin/mediascanner-watcher
     boost
     cmake-extras
     dbus

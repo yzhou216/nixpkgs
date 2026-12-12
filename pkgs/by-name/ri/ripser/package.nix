@@ -31,6 +31,7 @@ stdenv.mkDerivation {
   };
 
   buildInputs = lib.optional useGoogleHashmap sparsehash;
+  strictDeps = true;
 
   buildFlags = [
     "-std=c++11"

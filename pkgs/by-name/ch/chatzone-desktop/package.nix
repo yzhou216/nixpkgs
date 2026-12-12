@@ -26,6 +26,8 @@ stdenvNoCC.mkDerivation {
     copyDesktopItems
     makeWrapper
   ];
+  strictDeps = true;
+  __structuredAttrs = true;
 
   desktopItems = [
     (makeDesktopItem {

@@ -141,6 +141,7 @@ llvmPackages.stdenv.mkDerivation (finalAttrs: {
     uclibc = chosenKleeuClibc;
   };
 
+  strictDeps = true;
   __structuredAttrs = true;
 
   meta = {

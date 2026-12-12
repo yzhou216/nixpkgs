@@ -29,7 +29,12 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail "scm_memory_error(func_name)" "scm_report_out_of_memory ()"
   '';
 
-  nativeBuildInputs = [ pkg-config ];
+  strictDeps = true;
+
+  nativeBuildInputs = [
+    pkg-config
+    guile # GUILE_PROGS in configure
+  ];
 
   # Note: Glib support is optional, but it's quite useful (e.g., it's used by
   # Guile-GNOME).
@@ -44,6 +49,11 @@ stdenv.mkDerivation (finalAttrs: {
   env.NIX_CFLAGS_COMPILE = "-Wno-error=deprecated-declarations";
 
   doCheck = true;
+
+  # g-wrap-config runs on the build platform
+  postFixup = ''
+    patchShebangs --build $out/bin/g-wrap-config
+  '';
 
   meta = {
     description = "Wrapper generator for Guile";

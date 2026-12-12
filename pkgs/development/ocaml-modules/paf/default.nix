@@ -29,6 +29,7 @@ buildDunePackage (finalAttrs: {
     url = "https://github.com/dinosaure/paf-le-chien/releases/download/${finalAttrs.version}/paf-${finalAttrs.version}.tbz";
     hash = "sha256-0q07gZpzUyDoWlA4m/P+EGSvvVKAZ7RwVkpOziqzG2M=";
   };
+  __structuredAttrs = true;
 
   minimalOCamlVersion = "4.08";
 

@@ -37,6 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
     uriparser
     zlib
   ];
+  strictDeps = true;
 
   makeFlags = [
     "prefix=$(out)"

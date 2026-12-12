@@ -20,6 +20,8 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-r0oDA5wMS2bkKCgM7C+WxUahGvJm7NUA/iUNu2uZJPE=";
   };
 
+  strictDeps = true;
+
   buildInputs = [
     gtk3
     glib
@@ -38,6 +40,11 @@ stdenv.mkDerivation (finalAttrs: {
   depsBuildBuild = [
     buildPackages.stdenv.cc
   ];
+
+  # xmedcon-config runs on the build platform
+  postFixup = ''
+    patchShebangs --build $out/bin/.xmedcon-config-wrapped
+  '';
 
   meta = {
     description = "Open source toolkit for medical image conversion";

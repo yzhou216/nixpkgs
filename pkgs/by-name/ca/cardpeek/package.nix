@@ -4,6 +4,7 @@
   fetchFromGitHub,
   pkg-config,
   autoreconfHook,
+  gdk-pixbuf,
   glib,
   gtk3,
   pcsclite,
@@ -39,9 +40,13 @@ stdenv.mkDerivation {
       --replace-fail 'PCSC_HEADERS=`ls -d /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/*.sdk/System/Library/Frameworks/PCSC.framework/Versions/Current/Headers/ | sort | head -1`' 'PCSC_HEADERS=$SDKROOT/System/Library/Frameworks/PCSC.framework/Versions/Current/Headers'
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     autoreconfHook
+    gdk-pixbuf # gdk-pixbuf-pixdata
+    glib # glib-compile-resources
   ];
   buildInputs = [
     glib

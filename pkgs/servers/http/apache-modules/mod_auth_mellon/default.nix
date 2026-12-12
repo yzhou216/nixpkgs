@@ -2,6 +2,7 @@
   lib,
   stdenv,
   apacheHttpd,
+  bashNonInteractive,
   autoconf,
   automake,
   autoreconfHook,
@@ -35,8 +36,11 @@ stdenv.mkDerivation rec {
     autoconf
     automake
   ];
+  strictDeps = true;
+
   buildInputs = [
     apacheHttpd
+    bashNonInteractive # Shebang of bin/mellon_create_metadata.sh
     curl
     glib
     lasso

@@ -55,6 +55,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     openssl
     zstd
   ];
+  __structuredAttrs = true;
 
   env = {
     LIBSSH2_SYS_USE_PKG_CONFIG = 1;

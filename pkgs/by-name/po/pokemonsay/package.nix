@@ -2,6 +2,7 @@
   lib,
   stdenvNoCC,
   fetchFromGitHub,
+  bashNonInteractive,
   cowsay,
   coreutils,
   findutils,
@@ -17,6 +18,11 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     tag = "v${finalAttrs.version}";
     hash = "sha256-MHR9rr/dIQF0POLHAXgd2JaIPu+QqwFbDpwSWbSsWQA=";
   };
+
+  strictDeps = true;
+
+  # Shebangs of bin/pokemonsay and bin/pokemonthink
+  buildInputs = [ bashNonInteractive ];
 
   postPatch = ''
     substituteInPlace pokemonsay.sh \

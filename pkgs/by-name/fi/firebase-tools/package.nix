@@ -34,6 +34,7 @@ buildNpmPackage (finalAttrs: {
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     xcbuild
   ];
+  __structuredAttrs = true;
 
   env.PUPPETEER_SKIP_DOWNLOAD = true;
 

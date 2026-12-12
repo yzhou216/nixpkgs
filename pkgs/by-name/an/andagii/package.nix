@@ -16,6 +16,8 @@ stdenvNoCC.mkDerivation {
   };
 
   nativeBuildInputs = [ installFonts ];
+  strictDeps = true;
+  __structuredAttrs = true;
 
   meta = {
     homepage = "http://www.i18nguy.com/unicode/unicode-font.html";

@@ -21,9 +21,15 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "2ea99950804078190e1cc2a76d4740e3fdd5395a9043db3f3fe86bf2477d3a7d";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     makeWrapper
     perlEnv
+  ];
+
+  buildInputs = [
+    perlEnv # Shebang of regpg
   ];
 
   postPatch = ''

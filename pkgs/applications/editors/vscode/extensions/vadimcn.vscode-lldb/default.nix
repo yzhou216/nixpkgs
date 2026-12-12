@@ -115,6 +115,8 @@ stdenv.mkDerivation {
     codelldb-types
     codelldb-launch
   ];
+  strictDeps = true;
+  __structuredAttrs = true;
 
   patches = [ ./patches/cmake-build-extension-only.patch ];
 

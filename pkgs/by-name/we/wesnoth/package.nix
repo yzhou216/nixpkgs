@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   cmake,
   pkg-config,
   python3,
@@ -83,6 +84,7 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optionals stdenv.hostPlatform.isDarwin [ makeBinaryWrapper ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of share/wesnoth/data/tools/unit_tree/update-wmlunits
     pango
     gettext
     boost

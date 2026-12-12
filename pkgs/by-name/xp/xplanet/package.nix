@@ -32,6 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
     libjpeg
     netpbm
   ];
+  strictDeps = true;
 
   patches = [
     (fetchpatch {

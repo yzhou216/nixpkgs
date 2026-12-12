@@ -19,11 +19,14 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "1qfwv8bgc9pyfh3d40bvyr9n7sjc2na61481693wwww640lm0f9f";
   };
 
-  preConfigure = "patchShebangs .";
-
   configureFlags = [ "--enable-cli" ];
 
-  nativeBuildInputs = [ makeWrapper ];
+  strictDeps = true;
+
+  nativeBuildInputs = [
+    makeWrapper
+    ruby # Runs configure
+  ];
 
   buildInputs = [
     cddiscid

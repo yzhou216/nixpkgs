@@ -19,6 +19,8 @@ stdenv.mkDerivation rec {
   };
 
   nativeBuildInputs = [ rpmextract ];
+  strictDeps = true;
+  __structuredAttrs = true;
 
   installPhase = ''
     rpmextract plugins/imagescan-plugin-networkscan-${version}-*.x86_64.rpm

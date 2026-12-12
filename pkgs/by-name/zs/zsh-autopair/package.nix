@@ -14,6 +14,8 @@ stdenv.mkDerivation rec {
     rev = "449a7c3d095bc8f3d78cf37b9549f8bb4c383f3d";
     hash = "sha256-3zvOgIi+q7+sTXrT+r/4v98qjeiEL4Wh64rxBYnwJvQ=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   installPhase = ''
     install -D autopair.zsh $out/share/zsh/${pname}/autopair.zsh

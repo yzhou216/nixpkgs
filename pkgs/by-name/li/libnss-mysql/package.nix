@@ -19,13 +19,18 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-/oeUe94NfOzKrHhiIEW0cMXP5pAqPHulRO82JwPrv5I=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     which
   ];
   buildInputs = [ libmysqlclient ];
 
-  configureFlags = [ "--sysconfdir=/etc" ];
+  configureFlags = [
+    "--sysconfdir=/etc"
+    "--with-mysql=${lib.getExe' (lib.getDev libmysqlclient) "mysql_config"}"
+  ];
   installFlags = [ "sysconfdir=$(out)/etc" ];
   postInstall = ''
     rm -r $out/etc

@@ -1,9 +1,13 @@
 {
+  bashNonInteractive,
   mkKdeDerivation,
   qtsvg,
 }:
 mkKdeDerivation {
   pname = "kde-cli-tools";
 
-  extraBuildInputs = [ qtsvg ];
+  extraBuildInputs = [
+    bashNonInteractive # Shebangs of bin/kinfo and libexec/kf6/kdeeject
+    qtsvg
+  ];
 }

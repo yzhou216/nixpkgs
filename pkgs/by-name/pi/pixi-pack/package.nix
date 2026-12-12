@@ -28,6 +28,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     openssl
     zstd
   ];
+  __structuredAttrs = true;
 
   nativeBuildInputs = [ pkg-config ];
 

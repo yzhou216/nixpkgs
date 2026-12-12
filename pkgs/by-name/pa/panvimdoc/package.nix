@@ -2,6 +2,7 @@
   lib,
   fetchFromGitHub,
   stdenvNoCC,
+  bashNonInteractive,
   pandoc,
   vim,
   neovim-unwrapped,
@@ -20,7 +21,11 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     hash = "sha256-fr7OEeVNhxbNAMJYlyhMnle+HPPPv7HVRWMadkyi4z4=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
+  # Shebang of panvimdoc.sh
+  buildInputs = [ bashNonInteractive ];
 
   buildPhase = ''
     runHook preBuild

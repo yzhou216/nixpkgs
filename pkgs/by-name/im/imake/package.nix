@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchurl,
   fetchpatch,
   replaceVars,
@@ -45,7 +46,10 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = [ pkg-config ];
 
-  buildInputs = [ xorgproto ];
+  buildInputs = [
+    bashNonInteractive # Shebangs of bin/ccmakedep, bin/cleanlinks, bin/makeg, bin/mergelib, bin/mkdirhier, bin/mkhtmlindex, bin/xmkmf
+    xorgproto
+  ];
 
   configureFlags = [
     "ac_cv_path_RAWCPP=${stdenv.cc.targetPrefix}cpp"

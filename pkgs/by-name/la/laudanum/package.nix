@@ -2,6 +2,7 @@
   lib,
   stdenvNoCC,
   fetchFromGitHub,
+  bashNonInteractive,
 }:
 
 stdenvNoCC.mkDerivation {
@@ -14,6 +15,12 @@ stdenvNoCC.mkDerivation {
     rev = "50e1c09d5f23b446c20ecec652c64f9622348364";
     hash = "sha256-Od/ciCQ5QM4b/u9nizHosj/zte2pdifO8IDZkrcmIeI=";
   };
+
+  strictDeps = true;
+
+  buildInputs = [
+    bashNonInteractive # Shebang of share/laudanum/jsp/makewar.sh
+  ];
 
   installPhase = ''
     runHook preInstall

@@ -69,6 +69,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   dontUseCmakeConfigure = true;
 
+  strictDeps = true;
+
   propagatedBuildInputs = [
     python
     gtk3

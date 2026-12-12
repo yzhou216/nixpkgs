@@ -31,6 +31,14 @@ stdenv.mkDerivation (finalAttrs: {
   # fails with configure: error: C compiler cannot create executables
   makeFlags = lib.optionals stdenv.hostPlatform.isLinux [ "CXXFLAGS=-std=gnu++17" ];
 
+  # Host cddlib programs, which configure looks up in PATH
+  configureFlags = [
+    "CDD=${lib.getExe' cddlib "scdd_gmp"}"
+    "REDCHECK=${lib.getExe' cddlib "redcheck_gmp"}"
+  ];
+
+  strictDeps = true;
+
   buildInputs = [
     gmp
     ntl

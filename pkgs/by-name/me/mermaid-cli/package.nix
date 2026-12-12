@@ -12,6 +12,7 @@ in
 buildNpmPackage {
   pname = "mermaid-cli";
   inherit version;
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "mermaid-js";
@@ -32,7 +33,11 @@ buildNpmPackage {
 
   npmBuildScript = "prepare";
 
-  makeWrapperArgs = lib.lists.optional (lib.meta.availableOn stdenv.hostPlatform chromium) "--set PUPPETEER_EXECUTABLE_PATH '${lib.getExe chromium}'";
+  makeWrapperArgs = lib.optionals (lib.meta.availableOn stdenv.hostPlatform chromium) [
+    "--set"
+    "PUPPETEER_EXECUTABLE_PATH"
+    (lib.getExe chromium)
+  ];
 
   passthru = {
     updateScript = nix-update-script { };

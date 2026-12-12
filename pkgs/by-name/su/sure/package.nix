@@ -3,6 +3,7 @@
   lib,
   bundlerEnv,
   fetchFromGitHub,
+  nodejs,
   ruby_3_4,
   stdenv,
   tailwindcss_4,
@@ -52,6 +53,7 @@ stdenv.mkDerivation rec {
   ];
 
   buildInputs = [
+    nodejs # Shebangs of bin/tokens.mjs
     rubyEnv.wrappedRuby
   ];
 

@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   callPackage,
   fetchurl,
   cmake,
@@ -55,6 +56,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of bin/btest-*, bin/zeek-config, bin/spicy-build and share/btest/scripts/*
     broker
     civetweb
     curl

@@ -15,7 +15,9 @@ stdenvNoCC.mkDerivation rec {
     sha256 = "14r8fri4byyzavzdifpga6118hxqjwpzd11xxj28s16zxcanq16m";
   };
 
-  buildInputs = [
+  strictDeps = true;
+
+  nativeBuildInputs = [
     xcursorgen
   ];
 

@@ -85,6 +85,8 @@ stdenv.mkDerivation (finalAttrs: {
       webkitgtk_4_1
     ]
   );
+  strictDeps = true;
+  __structuredAttrs = true;
 
   autoPatchelfIgnoreMissingDeps = [
     "libjvm.so"

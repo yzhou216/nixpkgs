@@ -26,7 +26,12 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-oejZkDWc6cDM4861EW/Qz3LJVSiWl2aJhkDKbKLbqNQ=";
   };
 
-  nativeBuildInputs = [ pkg-config ];
+  strictDeps = true;
+
+  nativeBuildInputs = [
+    pkg-config
+    gettext # msgfmt
+  ];
 
   buildInputs = [
     libxinerama
@@ -44,6 +49,8 @@ stdenv.mkDerivation (finalAttrs: {
     alsa-lib
     udev
   ];
+
+  configureFlags = [ "FLTK_CONFIG=${lib.getExe' (lib.getDev fltk_1_3) "fltk-config"}" ];
 
   env.CXXFLAGS = lib.concatStringsSep " " (
     lib.optionals stdenv.cc.isClang [

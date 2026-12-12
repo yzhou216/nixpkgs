@@ -24,9 +24,10 @@ stdenv.mkDerivation (finalAttrs: {
     fetchSubmodules = true;
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
-    kdePackages.extra-cmake-modules
     (python3.withPackages (
       pp: with pp; [
         pyyaml
@@ -38,6 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    kdePackages.extra-cmake-modules
     libsForQt5.qtbase
     libsForQt5.qtquickcontrols2
     SDL

@@ -3,6 +3,8 @@
   stdenv,
   fetchFromGitHub,
   nix-update-script,
+  gettext,
+  glib,
   meson,
   ninja,
   pkg-config,
@@ -25,7 +27,11 @@ stdenv.mkDerivation rec {
     hash = "sha256-HECK+IEUAKJ4F1TotTHF84j4BYS6EZdAtLBoM401+mw=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
+    gettext
+    glib # glib-compile-schemas
     meson
     ninja
     pkg-config

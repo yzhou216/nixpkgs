@@ -50,6 +50,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   makeFlags = [ "DESTDIR=${placeholder "out"}" ];
 
+  strictDeps = true;
+
   buildInputs = [
     libbsd
     readline

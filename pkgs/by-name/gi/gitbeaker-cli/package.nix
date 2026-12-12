@@ -29,6 +29,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-UuZ38Bw7wjbEwDrPCnoVBvI6sidJePJmKG80PVMmBCo=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     nodejs
     pnpm
@@ -36,6 +38,9 @@ stdenv.mkDerivation (finalAttrs: {
     gnutar
     gnused
   ];
+
+  # Shebang of dist/index.mjs
+  buildInputs = [ nodejs ];
 
   buildPhase = ''
     runHook preBuild

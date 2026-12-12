@@ -17,6 +17,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   patches = [ ./no-chown-while-installing.patch ];
 
+  strictDeps = true;
+
   buildInputs = [
     libopensmtpd
     openssl
@@ -24,8 +26,9 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = [ mandoc ];
 
+  makefile = "Makefile.gnu";
+
   makeFlags = [
-    "-f Makefile.gnu"
     "HAVE_ED25519=1"
     "DESTDIR=$(out)"
     "LOCALBASE="

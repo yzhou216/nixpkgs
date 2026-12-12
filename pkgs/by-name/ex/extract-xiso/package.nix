@@ -16,7 +16,9 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-LvPSyCD8moyV3BLLuMWrXt83CIY/oNNGxoRLt836YIo=";
   };
 
-  buildInputs = [ cmake ];
+  strictDeps = true;
+
+  nativeBuildInputs = [ cmake ];
 
   doCheck = true;
 

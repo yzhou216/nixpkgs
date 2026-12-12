@@ -59,6 +59,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   buildInputs = lib.optionals (!stdenv.hostPlatform.isDarwin) [ openssl ];
 
   cargoHash = "sha256-BrWN4rXTFHXj5aDvdn55ThSAF+NqMbUg7LnQcrapI0U=";
+  __structuredAttrs = true;
 
   nativeCheckInputs = [
     nodejs

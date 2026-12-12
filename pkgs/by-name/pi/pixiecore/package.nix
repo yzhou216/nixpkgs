@@ -26,6 +26,7 @@ buildGoModule rec {
   };
 
   vendorHash = "sha256-3cVGDAZWhmZ1byvjoRodSWMNHCpNujDOAVQKHNntHR8=";
+  __structuredAttrs = true;
 
   patches = [
     # part of https://github.com/danderson/netboot/pull/144

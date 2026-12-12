@@ -13,6 +13,8 @@ stdenv.mkDerivation (finalAttrs: {
     url = "https://ftp.netfilter.org/pub/ebtables/ebtables-${finalAttrs.version}.tar.gz";
     sha256 = "0apxgmkhsk3vxn9q3libxn3dgrdljrxyy4mli2gk49m7hi3na7xp";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   # Fix build with linux-headers 7.3
   patches = [

@@ -5,6 +5,7 @@
   zlib,
   htslib,
   perl,
+  python3,
   nix-update-script,
   ncurses ? null,
 }:
@@ -30,6 +31,8 @@ stdenv.mkDerivation (finalAttrs: {
     zlib
     ncurses
     htslib
+    perl # Shebangs of the bin/*.pl scripts
+    python3 # Shebang of bin/seq_cache_populate.py
   ];
 
   preConfigure = lib.optionalString stdenv.hostPlatform.isStatic ''

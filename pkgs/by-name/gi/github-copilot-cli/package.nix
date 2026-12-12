@@ -8,6 +8,7 @@
   libsecret,
   makeBinaryWrapper,
   bash,
+  bashNonInteractive,
   nodejs,
   versionCheckHook,
 }:
@@ -40,11 +41,18 @@ stdenv.mkDerivation (finalAttrs: {
     makeBinaryWrapper
   ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [ autoPatchelfHook ];
-  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
-    stdenv.cc.cc.lib
-    glib
-    libsecret
-  ];
+  buildInputs =
+    lib.optionals stdenv.hostPlatform.isLinux [
+      stdenv.cc.cc.lib
+      glib
+      libsecret
+    ]
+    ++ [
+      # Both platforms: the bundled node_modules scripts keep their shebangs
+      bashNonInteractive
+    ];
+
+  strictDeps = true;
   sourceRoot = "package";
   dontStrip = true;
   # computer.node requires GUI/media libraries (X11, pipewire, libei, libjpeg,

@@ -12,6 +12,8 @@ stdenv.mkDerivation rec {
     url = "https://download.serviio.org/releases/${pname}-${version}-linux.tar.gz";
     sha256 = "sha256-ssi2fKbAMizr5eLAMng+G25ui3v98zCNWzMg7uLgGas=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   installPhase = ''
     mkdir -p $out

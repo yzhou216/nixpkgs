@@ -14,6 +14,8 @@ stdenv.mkDerivation {
     rev = "62ef688db7a6535ce11e66c8c93ab64a1bb09484";
     sha256 = "1sj7a77isc2jmh7gw2naw9l9366kjx6jb909h7spj7daxdwvji8f";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   preConfigure = ''
     makeFlags=( "PREFIX=$out" )

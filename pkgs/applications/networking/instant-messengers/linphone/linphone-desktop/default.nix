@@ -92,6 +92,7 @@ stdenv.mkDerivation (finalAttrs: {
     python3Packages.six
   ];
 
+  strictDeps = true;
   nativeBuildInputs = [
     cmake
     qt6Packages.qttools

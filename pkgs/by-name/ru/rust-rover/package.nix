@@ -1,5 +1,6 @@
 {
   # keep-sorted start
+  bashNonInteractive,
   expat,
   fetchurl,
   fsnotifier,
@@ -36,11 +37,15 @@ jetbrains.mkJetBrainsProduct {
     else
       null;
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [ jetbrains.sharedLibsHook ];
 
   buildInputs =
     lib.optionals stdenv.hostPlatform.isLinux [
       # keep-sorted start
+      bashNonInteractive # Shebangs of the launcher scripts and the bundled gdb scripts
       libxcrypt-legacy
       openssl
       python3

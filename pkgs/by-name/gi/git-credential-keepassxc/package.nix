@@ -20,6 +20,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   cargoHash = "sha256-/LPyvFM394VwSZ3j0VOfXrs4zq5IMdRo02jzQIwkO7o=";
+  __structuredAttrs = true;
 
   buildFeatures =
     [ ]

@@ -19,6 +19,8 @@ buildGoModule (finalAttrs: {
   };
 
   vendorHash = "sha256-ICbtL6O1Kbig2WgbLCVSSe9MbIrYWmxYn4M2R5mwv/c=";
+  __structuredAttrs = true;
+
   subPackages = [ "cmd/goatcounter" ];
   modRoot = ".";
 

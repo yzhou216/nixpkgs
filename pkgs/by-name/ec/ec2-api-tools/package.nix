@@ -5,6 +5,7 @@
   unzip,
   makeWrapper,
   jre,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation rec {
@@ -20,6 +21,11 @@ stdenv.mkDerivation rec {
     makeWrapper
     unzip
   ];
+  buildInputs = [
+    bashNonInteractive # Shebangs of the bundled tool scripts
+  ];
+
+  strictDeps = true;
 
   installPhase = ''
     d=$out/libexec/ec2-api-tools

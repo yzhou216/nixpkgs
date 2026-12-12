@@ -8,6 +8,8 @@ stdenvNoCC.mkDerivation {
   pname = "uiua386";
 
   inherit (uiua) src version;
+  strictDeps = true;
+  __structuredAttrs = true;
 
   installPhase = ''
     runHook preInstall

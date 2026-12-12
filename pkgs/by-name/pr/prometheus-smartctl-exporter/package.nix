@@ -18,6 +18,7 @@ buildGoModule (finalAttrs: {
   };
 
   vendorHash = "sha256-Grw8k8nSJYBWQCfSf9HSNjIuyk2UIUaRoFQYtnG8668=";
+  __structuredAttrs = true;
 
   postPatch = ''
     substituteInPlace main.go README.md \

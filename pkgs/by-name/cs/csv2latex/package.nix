@@ -12,6 +12,8 @@ stdenv.mkDerivation (finalAttrs: {
     url = "http://brouits.free.fr/csv2latex/csv2latex-${finalAttrs.version}.tar.gz";
     sha256 = "sha256-k1vQyrVJmfaJ7jVaoW2dkPD7GO8EoDqJY5m8O2U/kYw=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   installPhase = ''
     mkdir -p $out/bin

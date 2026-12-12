@@ -66,8 +66,12 @@ mkRocqDerivation rec {
   # NOTE: the server opam package name still uses coq for Rocq < 9.4
   opam-name = if versionLessThan version defaultVersion "9.4" then "coqide-server" else pname;
 
+  strictDeps = true;
+
   buildInputs = [
     rocq-core
+    # dune finds the findlib library required by rocq-runtime in OCAMLPATH
+    rocq-core.ocamlPackages.findlib
   ];
 
   doCheck = true;

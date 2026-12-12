@@ -17,6 +17,8 @@ stdenv.mkDerivation {
     rev = "v${version}";
     hash = "sha256-x3zzcdvhJpodsmdjqB4t5mkVW22V3wqHLOun0KRBzUI=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   outputHashMode = "recursive";
   outputHash = "sha256-7BQmDJBo7rzv0rgfRiUAR3HvKkUHQ6x0umhBRhAAyzM=";

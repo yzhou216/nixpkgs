@@ -25,9 +25,12 @@ stdenv.mkDerivation (finalAttrs: {
 
   patches = [ ./darwin-build.patch ]; # https://github.com/juddmon/jpilot/pull/59
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     intltool
+    libgcrypt # AM_PATH_LIBGCRYPT and libgcrypt-config
     pkg-config
     wrapGAppsHook3
   ];

@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   caddy,
   asciidoctor,
   file,
@@ -27,7 +28,11 @@ stdenv.mkDerivation (finalAttrs: {
   server = "${caddy}/bin/caddy";
   linkcheck = "${linkchecker}/bin/linkchecker";
 
+  strictDeps = true;
   nativeBuildInputs = [ asciidoctor ];
+
+  # Shebangs of share/styx-src/scripts/run-tests and update-doc
+  buildInputs = [ bashNonInteractive ];
 
   outputs = [
     "out"
@@ -59,7 +64,12 @@ stdenv.mkDerivation (finalAttrs: {
     cp -r src/doc/highlight $out/share/doc/styx/
     cp -r src/doc/imgs $out/share/doc/styx/
 
-    substituteAllInPlace $out/bin/styx
+    substituteInPlace $out/bin/styx \
+      --subst-var shell \
+      --subst-var src \
+      --subst-var version \
+      --subst-var linkcheck \
+      --subst-var server
     substituteAllInPlace $out/share/doc/styx/index.html
     substituteAllInPlace $out/share/doc/styx/styx-themes.html
     substituteAllInPlace $out/share/doc/styx/library.html

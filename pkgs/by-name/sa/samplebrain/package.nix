@@ -31,6 +31,8 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = with libsForQt5; [
     qmake
     wrapQtAppsHook

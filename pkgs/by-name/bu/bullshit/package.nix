@@ -2,6 +2,7 @@
   lib,
   stdenvNoCC,
   fetchFromGitHub,
+  bashNonInteractive,
   gawk,
   nix-update-script,
 }:
@@ -15,6 +16,11 @@ stdenvNoCC.mkDerivation {
     rev = "d65e4bbbea76bb752842c2c464154a7b417783fa";
     hash = "sha256-sqtQDaWtfhn9XYRsF8lVLHYb+7o9Hf7rLKsX6dw3Sh4=";
   };
+
+  strictDeps = true;
+
+  # Shebang of bin/bullshit
+  buildInputs = [ bashNonInteractive ];
 
   installPhase = ''
     runHook preInstall

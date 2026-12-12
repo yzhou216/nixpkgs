@@ -27,6 +27,14 @@
   mesa,
 }:
 
+let
+  python = python3.withPackages (
+    ps: with ps; [
+      mako
+      numpy
+    ]
+  );
+in
 stdenv.mkDerivation {
   pname = "piglit";
   version = "0-unstable-2026-11-09";
@@ -40,7 +48,6 @@ stdenv.mkDerivation {
   };
 
   buildInputs = [
-    glslang
     libffi
     libgbm
     libglut
@@ -52,12 +59,7 @@ stdenv.mkDerivation {
     libxrender
     libxcb
     libxkbcommon
-    (python3.withPackages (
-      ps: with ps; [
-        mako
-        numpy
-      ]
-    ))
+    python
     vulkan-loader
     waffle
     wayland
@@ -65,11 +67,15 @@ stdenv.mkDerivation {
     wayland-scanner
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
+    glslang
     makeWrapper
     ninja
     pkg-config
+    python # Mako and NumPy checks
   ];
 
   # Find data dir: piglit searches for the data directory in some places, however as it is wrapped,

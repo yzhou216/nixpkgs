@@ -22,6 +22,7 @@ buildGoModule rec {
   };
 
   vendorHash = "sha256-wXgAmZEXdM4FcMCQbAs+ydXshCAMu7nl/yVv/3sqaXE=";
+  __structuredAttrs = true;
 
   patches = [
     # fix build with Go 1.21 - https://github.com/trezor/trezord-go/pull/300

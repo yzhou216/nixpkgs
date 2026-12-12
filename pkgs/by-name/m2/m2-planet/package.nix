@@ -15,6 +15,8 @@ stdenv.mkDerivation (finalAttrs: {
     rev = "Release_${finalAttrs.version}";
     hash = "sha256-4wT4HMtos1zKsASfNMsgh3CeLiPSO0/PYgGMSdtVFFg=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   # Don't use vendored M2libc
   postPatch = ''

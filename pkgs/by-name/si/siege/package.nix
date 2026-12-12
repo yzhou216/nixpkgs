@@ -4,6 +4,7 @@
   fetchurl,
   openssl,
   zlib,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -25,9 +26,12 @@ stdenv.mkDerivation (finalAttrs: {
       CFLAGS = "-Wno-int-conversion";
     };
 
+  strictDeps = true;
+
   buildInputs = [
     openssl
     zlib
+    bashNonInteractive # Shebangs of bombardment and siege.config
   ];
 
   prePatch = ''

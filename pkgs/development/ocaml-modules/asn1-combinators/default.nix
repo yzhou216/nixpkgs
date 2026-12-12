@@ -17,6 +17,7 @@ buildDunePackage (finalAttrs: {
     url = "https://github.com/mirleft/ocaml-asn1-combinators/releases/download/v${finalAttrs.version}/asn1-combinators-${finalAttrs.version}.tbz";
     hash = "sha256-9NFZqL2nw7GGpIAUSOh5zO0TZ5nGiuxR+zc85OEoSxE=";
   };
+  __structuredAttrs = true;
 
   propagatedBuildInputs = [ ptime ];
 

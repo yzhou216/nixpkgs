@@ -23,6 +23,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   patches = [ ./bloodspilot-sdl-window-fix.patch ];
 
+  strictDeps = true;
+
   buildInputs = [
     libx11
     SDL
@@ -33,6 +35,8 @@ stdenv.mkDerivation (finalAttrs: {
     expat
     zlib
   ];
+
+  configureFlags = [ "SDL_CONFIG=${lib.getExe' (lib.getDev SDL) "sdl-config"}" ];
 
   env.NIX_LDFLAGS = "-lX11";
 

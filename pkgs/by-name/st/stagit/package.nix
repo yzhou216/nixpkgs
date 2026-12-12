@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   libgit2,
   fetchgit,
 }:
@@ -17,7 +18,12 @@ stdenv.mkDerivation (finalAttrs: {
 
   makeFlags = [ "PREFIX=$(out)" ];
 
-  buildInputs = [ libgit2 ];
+  strictDeps = true;
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of the example scripts
+    libgit2
+  ];
 
   meta = {
     description = "Git static site generator";

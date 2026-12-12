@@ -78,6 +78,8 @@ mkCoqDerivation {
       ]
       null;
 
+  strictDeps = true;
+
   propagatedBuildInputs = [
     mathcomp.algebra
     mathcomp.ssreflect

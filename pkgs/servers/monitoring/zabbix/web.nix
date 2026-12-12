@@ -16,6 +16,8 @@ import ./versions.nix (
       inherit hash;
     };
 
+    strictDeps = true;
+
     phpConfig = writeText "zabbix.conf.php" ''
       <?php
         return require(getenv('ZABBIX_CONFIG'));

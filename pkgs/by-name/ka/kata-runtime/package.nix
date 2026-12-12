@@ -3,6 +3,7 @@
   buildGoModule,
   callPackage,
   fetchFromGitHub,
+  bashNonInteractive,
   lib,
   nix-update-script,
   qemu_kvm,
@@ -45,6 +46,9 @@ buildGoModule rec {
   sourceRoot = "${src.name}/src/runtime";
 
   vendorHash = "sha256-HAWobIcqwHL7jgawpOk1ZNx6vG8NApF5Nn60eZ9Fc1c=";
+
+  # Shebang of bin/kata-collect-data.sh
+  buildInputs = [ bashNonInteractive ];
 
   makeFlags = [
     "PREFIX=${placeholder "out"}"

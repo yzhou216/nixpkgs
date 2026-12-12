@@ -3,6 +3,7 @@
   stdenv,
   fetchurl,
   makeWrapper,
+  bashNonInteractive,
   perl,
   libassuan,
   libgcrypt,
@@ -44,10 +45,17 @@ stdenv.mkDerivation rec {
 
   postPatch = ''
     sed -i "s,/usr/bin/env,${coreutils}/bin/env," src/share/ma/update_users
+    # Host config scripts, which are not on PATH with strictDeps
+    substituteInPlace Makefile \
+      --replace-fail "libassuan-config" "${lib.getExe' (lib.getDev libassuan) "libassuan-config"}" \
+      --replace-fail "libgcrypt-config" "${lib.getExe' (lib.getDev libgcrypt) "libgcrypt-config"}"
   '';
+
+  strictDeps = true;
 
   nativeBuildInputs = [ makeWrapper ];
   buildInputs = [
+    bashNonInteractive # Shebangs of installed scripts
     perl
     libassuan
     libgcrypt

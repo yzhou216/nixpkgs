@@ -28,6 +28,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bash # Shebangs of bin/.guile-lsp-server-wrapped
     guile
   ];
 

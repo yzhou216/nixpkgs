@@ -17,6 +17,8 @@ stdenv.mkDerivation rec {
   };
 
   buildInputs = [ python3 ];
+  strictDeps = true;
+  __structuredAttrs = true;
 
   installPhase = ''
     mkdir -p $out/bin

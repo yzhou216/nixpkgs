@@ -28,6 +28,8 @@ stdenv.mkDerivation (finalAttrs: {
     ./bash-5-or-greater.patch
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     texinfo # maninfo
@@ -44,6 +46,8 @@ stdenv.mkDerivation (finalAttrs: {
     # wants to point where bash expects dbg-main
     # for now point to self
     "--with-dbg-main=${placeholder "out"}/share/bashdb/bashdb-main.inc"
+    # Bash that runs bashdb, otherwise searched in PATH
+    "--with-bash=${lib.getExe bash}"
   ];
 
   passthru.updateScript = nix-update-script { };

@@ -22,6 +22,8 @@ stdenv.mkDerivation (finalAttrs: {
     nukeReferences
   ]
   ++ kernel.moduleBuildDependencies;
+  strictDeps = true;
+
   hardeningDisable = [
     "pic"
     "format"

@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   pkg-config,
   meson,
   ninja,
@@ -46,6 +47,8 @@ stdenv.mkDerivation (finalAttrs: {
     ./preserve-existing-gi-typelib-path.patch
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     wrapGAppsHook3
@@ -57,9 +60,11 @@ stdenv.mkDerivation (finalAttrs: {
     meson
     ninja
     gobject-introspection
+    python3 # Byte compilation in meson_compile_python.py
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of the bin scripts
     # from meson.build
     gtk3
     glib

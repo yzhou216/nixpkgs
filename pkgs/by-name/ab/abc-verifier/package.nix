@@ -19,6 +19,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = [ cmake ];
   buildInputs = [ readline ];
+  strictDeps = true;
 
   cmakeFlags = [
     # This prevents CMake from trying to download googletest during the build

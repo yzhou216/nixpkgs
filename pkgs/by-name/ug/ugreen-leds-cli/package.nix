@@ -15,6 +15,9 @@ stdenv.mkDerivation (finalAttrs: {
     tag = "v${finalAttrs.version}";
     hash = "sha256-eSTOUHs4y6n4cacpjQAp4JIfyu40aBJEMsvuCN6RFZc=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
+
   sourceRoot = "${finalAttrs.src.name}/cli";
 
   passthru.updateScript = nix-update-script { };

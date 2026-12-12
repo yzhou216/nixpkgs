@@ -26,6 +26,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   '';
 
   cargoHash = "sha256-Le0rVPHgtEbB3UjqUXn3NWthI2cVGH28qZSJz0o6Vlg=";
+  __structuredAttrs = true;
 
   env.OPENSSL_NO_VENDOR = 1;
 

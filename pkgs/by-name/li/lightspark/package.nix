@@ -35,9 +35,12 @@ stdenv.mkDerivation (finalAttrs: {
     sed -i 's/SET(ETCDIR "\/etc")/SET(ETCDIR "etc")/g' CMakeLists.txt
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     cmake
+    nasm
   ];
 
   buildInputs = [
@@ -52,7 +55,6 @@ stdenv.mkDerivation (finalAttrs: {
     libjpeg
     pango
     xz
-    nasm
     llvm
     glibmm_2_4
   ];

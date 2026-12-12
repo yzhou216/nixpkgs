@@ -36,10 +36,14 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
-  ];
+  ]
+  ++ lib.optionals gtkSupport [ wrapGAppsHook3 ]
+  ++ lib.optionals qtSupport [ qt5.wrapQtAppsHook ];
   buildInputs = [
     libevdev
     libxtst
@@ -47,12 +51,13 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optionals gtkSupport [
     gtk3
     glib
-    wrapGAppsHook3
   ]
   ++ lib.optionals fltkSupport [ fltk ]
-  ++ lib.optionals qtSupport [
-    qt5.qtbase
-    qt5.wrapQtAppsHook
+  ++ lib.optionals qtSupport [ qt5.qtbase ];
+
+  cmakeFlags = lib.optionals fltkSupport [
+    (lib.cmakeBool "FLTK_SKIP_FLUID" true)
+    (lib.cmakeFeature "FLTK_CONFIG_SCRIPT" (lib.getExe' fltk "fltk-config"))
   ];
 
   meta = {

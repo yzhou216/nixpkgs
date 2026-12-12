@@ -19,14 +19,16 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-eYDQ6iHVV1WUFFdyHGnbqGIjE9CrhHzh0jP7amjoDSE=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     python3
+    ruby
   ];
   buildInputs = [
     boost183
     libuuid
-    ruby
   ];
 
   patches = [

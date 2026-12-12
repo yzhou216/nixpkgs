@@ -42,6 +42,7 @@ buildGo127Module (finalAttrs: {
   ];
 
   nativeBuildInputs = [ installShellFiles ];
+  strictDeps = true;
 
   postInstall = ''
     install -Dm644 $src/assets/dev.duxlabs.calendar.desktop \

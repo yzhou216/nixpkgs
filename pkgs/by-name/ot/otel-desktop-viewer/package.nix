@@ -36,6 +36,7 @@ buildGoModule (finalAttrs: {
   ];
 
   buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ apple-sdk ];
+  __structuredAttrs = true;
 
   nativeInstallCheckInputs = [ versionCheckHook ];
   doInstallCheck = true;

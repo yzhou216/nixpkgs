@@ -210,6 +210,7 @@ stdenv.mkDerivation rec {
 
   dontWrapGApps = true;
 
+  strictDeps = true;
   nativeBuildInputs = [
     wrapGAppsHook3
     qt6Packages.wrapQtAppsHook

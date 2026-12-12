@@ -12,6 +12,7 @@
   python3,
   wrapGAppsHook3,
   yt-dlp,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -42,6 +43,8 @@ stdenv.mkDerivation (finalAttrs: {
       --replace /usr/lib/hypnotix/hypnotix.py $out/lib/hypnotix/hypnotix.py
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     gettext
     gobject-introspection
@@ -52,6 +55,7 @@ stdenv.mkDerivation (finalAttrs: {
   dontWrapGApps = true;
 
   buildInputs = [
+    bashNonInteractive # Shebang of the hypnotix launcher script
     xapp
     python3 # for patchShebangs
   ];

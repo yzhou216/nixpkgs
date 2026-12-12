@@ -59,6 +59,8 @@ stdenv.mkDerivation (finalAttrs: {
     substituteInPlace UI/NativeApp.cpp --replace /usr/share $out/share
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     copyDesktopItems

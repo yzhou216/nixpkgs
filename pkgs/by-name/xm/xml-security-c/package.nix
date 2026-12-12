@@ -41,6 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
     xercesc
     openssl
   ];
+  strictDeps = true;
 
   passthru.updateScript = gitUpdater { };
 

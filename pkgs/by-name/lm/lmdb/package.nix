@@ -37,6 +37,7 @@ stdenv.mkDerivation rec {
   ];
 
   buildInputs = lib.optional stdenv.hostPlatform.isWindows windows.pthreads;
+  strictDeps = true;
 
   makeFlags = [
     "prefix=$(out)"

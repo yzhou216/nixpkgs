@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   autoreconfHook,
   pkg-config,
   testers,
@@ -32,9 +33,15 @@ stdenv.mkDerivation (finalAttrs: {
     rm .gitignore
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     pkg-config
+  ];
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of bz3cat, bz3grep and the other scripts
   ];
 
   configureFlags = [

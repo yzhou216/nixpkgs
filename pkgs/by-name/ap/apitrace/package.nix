@@ -40,6 +40,8 @@ stdenv.mkDerivation (finalAttrs: {
     libsForQt5.qtbase
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config

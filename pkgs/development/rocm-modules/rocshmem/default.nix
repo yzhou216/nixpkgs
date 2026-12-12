@@ -26,13 +26,22 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-7TiUABwCVPvosoLdR8zN+QGiX+OD7iD+HKMLnGMmRYA=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     rocm-cmake
     clr
+  ]
+  # mpicxx for FindMPI; without it USE_EXTERNAL_MPI is quietly dropped
+  ++ lib.optionals useMpi [
+    mpi
   ];
 
   buildInputs = [
+    # cmake package configs, found through CMAKE_PREFIX_PATH
+    rocm-cmake
+    clr
     rocm-runtime
   ]
   ++ lib.optionals useMpi [

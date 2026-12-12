@@ -47,6 +47,8 @@ stdenv.mkDerivation (finalAttrs: {
     ./gcc15-compat.patch
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     pkg-config

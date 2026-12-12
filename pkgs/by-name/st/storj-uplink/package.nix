@@ -18,6 +18,7 @@ buildGoModule (finalAttrs: {
   subPackages = [ "cmd/uplink" ];
 
   vendorHash = "sha256-yKqUus5dcE2k588E8xKMIwcdQnmocuDmFh3wcue0IwA=";
+  __structuredAttrs = true;
 
   ldflags = [
     "-s"

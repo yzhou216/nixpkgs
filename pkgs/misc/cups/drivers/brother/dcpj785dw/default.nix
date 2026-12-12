@@ -14,6 +14,7 @@
   which,
   gawk,
   pkgsi686Linux,
+  bashNonInteractive,
 }:
 
 let
@@ -40,7 +41,9 @@ in
       ghostscript
       a2ps
       gawk
+      bashNonInteractive # Shebangs of setupPrintcapij, filterdcpj785dw and psconvertij2
     ];
+    strictDeps = true;
     unpackPhase = "dpkg-deb -x $src $out";
 
     installPhase = ''

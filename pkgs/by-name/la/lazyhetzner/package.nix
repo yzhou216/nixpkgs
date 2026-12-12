@@ -26,6 +26,7 @@ buildGoModule (finalAttrs: {
   };
 
   vendorHash = "sha256-g+HWDhMNrPUsszmosClthEHS60Cp7zjt+50Jt9zqfTE=";
+  __structuredAttrs = true;
 
   ldflags = [
     "-s"

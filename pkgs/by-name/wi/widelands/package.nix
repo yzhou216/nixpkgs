@@ -10,6 +10,7 @@ stdenvNoCC.mkDerivation {
   inherit (widelands-unwrapped) version;
 
   dontUnpack = true;
+  strictDeps = true;
   __structuredAttrs = true;
 
   nativeBuildInputs = [ makeBinaryWrapper ];

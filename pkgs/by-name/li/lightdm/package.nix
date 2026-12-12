@@ -53,6 +53,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-/p5/V2KNRkm1cP9/Ld3crfAxAdHYc2mFyNl1rV6QXr0=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     gettext
@@ -77,6 +79,7 @@ stdenv.mkDerivation (finalAttrs: {
     libxklavier
     pam
     polkit
+    vala # For vapigen.pc and share/vala/Makefile.vapigen
   ]
   ++ lib.optional withQt5 qt5.qtbase
   ++ lib.optional withQt6 qt6.qtbase;
@@ -99,7 +102,11 @@ stdenv.mkDerivation (finalAttrs: {
   dontWrapQtApps = true;
 
   preConfigure =
-    lib.optionalString withQt6 ''
+    lib.optionalString withQt5 ''
+      # See m4/qt-validate-moc.m4 for how moc is found.
+      export PATH=${lib.getDev buildPackages.qt5.qtbase}/bin:$PATH
+    ''
+    + lib.optionalString withQt6 ''
       # See m4/qt-validate-moc.m4 for how moc is found.
       export PATH=${buildPackages.qt6Packages.qtbase}/libexec:$PATH
     ''

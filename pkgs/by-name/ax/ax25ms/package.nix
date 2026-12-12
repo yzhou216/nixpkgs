@@ -29,12 +29,16 @@ stdenv.mkDerivation {
     libax25
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     which
     pkg-config
     autoconf
     libtool
     automake
+    protobuf # protoc
+    grpc # grpc_cpp_plugin
   ];
 
   preConfigure = ''

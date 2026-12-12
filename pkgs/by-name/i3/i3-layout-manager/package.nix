@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchFromGitHub,
   vim,
   makeWrapper,
@@ -41,6 +42,10 @@ stdenv.mkDerivation {
   };
 
   nativeBuildInputs = [ makeWrapper ];
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of bin/.layout_manager-wrapped
+  ];
 
   dontBuild = true;
 

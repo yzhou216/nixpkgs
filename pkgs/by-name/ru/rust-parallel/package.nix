@@ -22,7 +22,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-DRGIzRectmZibUobnxP3yNq1fhldjXGHBfFkGzi5mwU=";
 
-  checkInputs = [ bashNonInteractive ];
+  nativeCheckInputs = [ bashNonInteractive ];
 
   # Some test require the output of tracing which for some reason hides info if RUST_LOG is set to "" which it is by default
   logLevel = "info";

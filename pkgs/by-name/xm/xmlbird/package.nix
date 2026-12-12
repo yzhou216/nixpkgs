@@ -26,6 +26,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [ glib ];
+  strictDeps = true;
 
   postPatch = ''
     substituteInPlace configure \

@@ -33,6 +33,8 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "1kjsbwr08k1kzaan555zjk37r3l5qhpgrvjb1p57dnygk2g3hsm2";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     appstream-glib
     desktop-file-utils

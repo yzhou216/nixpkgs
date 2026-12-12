@@ -43,6 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
     pipewire
     libgbm
   ];
+  strictDeps = true;
 
   meta = {
     description = "Utility program for screen recording of wlroots-based compositors";

@@ -55,6 +55,9 @@ stdenv.mkDerivation {
     mv data $sourceRoot
   '';
 
+  nativeBuildInputs = [ clang ]; # Makefile builds with clang++
+
+  strictDeps = true;
   buildInputs = [
     openal
     curl
@@ -64,7 +67,6 @@ stdenv.mkDerivation {
     SDL2
     SDL2_image
     zlib
-    clang
   ];
 
   env.NIX_CFLAGS_COMPILE = toString [

@@ -18,6 +18,7 @@ buildGoModule rec {
 
   sourceRoot = "${src.name}/cmd/builder";
   vendorHash = "sha256-xPv0tM6WexmF/+JqPPlWBOJRhRxo0nE21xv/S4OZlm0=";
+  __structuredAttrs = true;
 
   env.CGO_ENABLED = 0;
   ldflags = [
@@ -28,7 +29,7 @@ buildGoModule rec {
 
   # Some tests download new dependencies for a modified go.mod. Nix doesn't allow network access so skipping.
   checkFlags = [
-    "-skip TestGenerateAndCompile|TestReplaceStatementsAreComplete|TestVersioning|TestRunInit"
+    "-skip=TestGenerateAndCompile|TestReplaceStatementsAreComplete|TestVersioning|TestRunInit"
   ];
 
   passthru.updateScript = ./update.sh;

@@ -74,6 +74,8 @@ stdenv.mkDerivation {
       --replace-fail '@OCR_ENGINE_GETROTATE@' $out/libexec/epsonscan2-ocr/ocr-engine-getrotate
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
   ]

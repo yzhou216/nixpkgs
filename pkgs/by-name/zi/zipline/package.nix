@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   pnpm_10,
   fetchPnpmDeps,
   pnpmConfigHook,
@@ -52,10 +53,12 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   buildInputs = [
+    bashNonInteractive # Shebangs of the node_modules/.bin shims
     openssl
     vips
   ];
 
+  strictDeps = true;
   nativeBuildInputs = [
     pnpmConfigHook
     pnpm'

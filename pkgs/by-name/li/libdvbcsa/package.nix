@@ -12,6 +12,8 @@ stdenv.mkDerivation (finalAttrs: {
     url = "https://get.videolan.org/libdvbcsa/${finalAttrs.version}/libdvbcsa-${finalAttrs.version}.tar.gz";
     sha256 = "4db78af5cdb2641dfb1136fe3531960a477c9e3e3b6ba19a2754d046af3f456d";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   doCheck = true;
 

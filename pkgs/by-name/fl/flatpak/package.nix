@@ -6,6 +6,7 @@
   bison,
   bubblewrap,
   buildPackages,
+  bashNonInteractive,
   bzip2,
   coreutils,
   curl,
@@ -204,6 +205,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of the systemd environment generators and the wrapped triggers
     appstream
     curl
     fuse3

@@ -45,6 +45,7 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail 'OSSIM_GIT_REVISION_NUMBER "UNKNOWN"' 'OSSIM_GIT_REVISION_NUMBER "${finalAttrs.version}"'
   '';
 
+  strictDeps = true;
   nativeBuildInputs = [
     cmake
     makeWrapper
@@ -74,6 +75,11 @@ stdenv.mkDerivation (finalAttrs: {
       wrapProgram $binary \
         --prefix LD_LIBRARY_PATH ":" $out/lib
     done
+  '';
+
+  # ossim-config runs on the build platform
+  postFixup = ''
+    patchShebangs --build $out/bin/.ossim-config-wrapped
   '';
 
   meta = {

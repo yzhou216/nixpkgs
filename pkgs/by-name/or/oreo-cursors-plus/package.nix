@@ -28,6 +28,8 @@ stdenvNoCC.mkDerivation {
     inkscape
     xcursorgen
   ];
+  strictDeps = true;
+  __structuredAttrs = true;
 
   # './cursors.conf' contains definitions of cursor variations to generate.
   configurePhase = ''

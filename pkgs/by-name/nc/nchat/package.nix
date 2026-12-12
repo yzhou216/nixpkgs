@@ -58,6 +58,8 @@ stdenv.mkDerivation {
     ./fix-darwin.patch
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     gperf

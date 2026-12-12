@@ -14,6 +14,8 @@ stdenvNoCC.mkDerivation {
     tag = "GNOME-50";
     hash = "sha256-KwW4Hzp+0TqFU1ygPURNbbT+ZzQN7eocn2R4IJFmNZQ=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   installPhase = ''
     mkdir -p "$out/share/gnome-shell/extensions"

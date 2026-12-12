@@ -216,6 +216,8 @@ stdenv.mkDerivation rec {
     ++ optionals withScripting (extraPythonPackages python.pkgs)
     ++ addonsDrvs;
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ] ++ optionals withScripting [ python.pkgs.wrapPython ];
 
   buildInputs = optionals withJava [ jre ];
@@ -319,7 +321,7 @@ stdenv.mkDerivation rec {
       # wrap each of the directly usable tools
       (map (
         tool:
-        "makeWrapper ${base}/${bin}/${tool} $out/bin/${tool} $makeWrapperArgs"
+        "makeWrapper ${base}/${bin}/${tool} $out/bin/${tool} \${makeWrapperArgs[*]}"
         + optionalString withScripting " --set PYTHONPATH \"$program_PYTHONPATH\""
         + optionalString withJava " --set JAVA_HOME \"${jre}\""
       ) tools)

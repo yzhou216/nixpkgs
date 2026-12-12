@@ -7,6 +7,8 @@
   meson,
   ninja,
   pkg-config,
+  bashNonInteractive,
+  python3,
   wrapGAppsHook4,
   feedbackd,
   gtk4,
@@ -68,6 +70,8 @@ stdenv.mkDerivation (finalAttrs: {
     libmegapixels
     libpulseaudio
     libxrandr
+    bashNonInteractive # Shebangs of share/megapixels/movie.sh and postprocess.sh
+    python3 # Shebang of libexec/megapixels/mpegize.py
     zbar
   ];
 

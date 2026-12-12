@@ -5,6 +5,7 @@
   stdenv,
   gnutls,
   glib,
+  libgcrypt,
   pkg-config,
   check,
   libotr,
@@ -24,7 +25,12 @@ stdenv.mkDerivation rec {
     sha256 = "0zhhcbcr59sx9h4maf8zamzv2waya7sbsl7w74gbyilvy93dw5cz";
   };
 
-  nativeBuildInputs = [ pkg-config ] ++ lib.optional doCheck check;
+  strictDeps = true;
+
+  nativeBuildInputs = [
+    pkg-config
+    libgcrypt # libgcrypt-config
+  ];
 
   buildInputs = [
     gnutls
@@ -58,6 +64,7 @@ stdenv.mkDerivation rec {
   ];
 
   doCheck = !enableLibPurple; # Checks fail with libpurple for some reason
+  checkInputs = [ check ];
   checkPhase = ''
     # check flags set VERBOSE=y which breaks the build due overriding a command
     make check

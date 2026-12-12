@@ -41,6 +41,8 @@ stdenv.mkDerivation (finalAttrs: {
   };
   sourceRoot = "${finalAttrs.src.name}/projects/hipcub";
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     rocm-cmake
@@ -48,6 +50,9 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    # cmake package configs, found through CMAKE_PREFIX_PATH
+    rocm-cmake
+    clr
     rocprim
   ]
   ++ lib.optionals buildTests [

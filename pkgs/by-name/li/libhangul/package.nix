@@ -27,6 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
     autoreconfHook
     pkg-config
   ];
+  strictDeps = true;
 
   meta = {
     description = "Core algorithm library for Korean input routines";

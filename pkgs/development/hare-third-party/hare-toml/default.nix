@@ -22,6 +22,7 @@ stdenv.mkDerivation (finalAttrs: {
     scdoc
     hareHook
   ];
+  strictDeps = true;
 
   makeFlags = [ "PREFIX=${placeholder "out"}" ];
 

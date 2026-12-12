@@ -16,6 +16,7 @@ buildGoModule (finalAttrs: {
     hash = "sha256-wttBw3AKHkPCgoxnaxI8IZSPuw2xLoCK/9joAYFWPM8=";
   };
   vendorHash = "sha256-W7hc+U+rJZgXzcYoUHTG29j2xvJ/xTbBgDaiO7CVGnk=";
+  __structuredAttrs = true;
 
   installPhase = ''
     runHook preInstall

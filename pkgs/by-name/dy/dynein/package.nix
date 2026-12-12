@@ -33,6 +33,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     openssl
     zstd
   ];
+  __structuredAttrs = true;
 
   preBuild = ''
     export CMAKE=${lib.getDev cmake}/bin/cmake

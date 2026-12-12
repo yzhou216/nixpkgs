@@ -16,6 +16,13 @@
   gitUpdater,
 }:
 
+let
+  pythonEnv = python3.withPackages (p: [
+    p.dbus-python
+    p.pygobject3
+    p.pexpect
+  ]);
+in
 stdenv.mkDerivation (finalAttrs: {
   pname = "catfish";
   version = "4.20.1";
@@ -28,22 +35,21 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-mTAunc1GJLkSu+3oWD5+2sCQemWdVsUURlP09UkbVyw=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     gobject-introspection
     meson
     ninja
     pkg-config
+    pythonEnv # Modules checked by python.find_installation
     wrapGAppsHook3
   ];
 
   buildInputs = [
     glib
     gtk3
-    (python3.withPackages (p: [
-      p.dbus-python
-      p.pygobject3
-      p.pexpect
-    ]))
+    pythonEnv
     xfconf
   ];
 

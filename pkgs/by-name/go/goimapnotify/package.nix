@@ -18,6 +18,7 @@ buildGoModule (finalAttrs: {
   };
 
   vendorHash = null;
+  __structuredAttrs = true;
 
   postPatch = ''
     for f in internal/util/command.go internal/util/command_test.go; do

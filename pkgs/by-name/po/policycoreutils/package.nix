@@ -3,6 +3,7 @@
   stdenv,
   fetchurl,
   fetchpatch,
+  bashNonInteractive,
   gettext,
   libsepol,
   libselinux,
@@ -38,11 +39,14 @@ stdenv.mkDerivation (finalAttrs: {
     substituteInPlace newrole/Makefile --replace /usr/share /share
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     gettext
     pkg-config
   ];
   buildInputs = [
+    bashNonInteractive # Shebang of fixfiles
     libsepol
     libselinux
     libsemanage

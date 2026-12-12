@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   makeBinaryWrapper,
+  bashNonInteractive,
   gradle,
   jdk25,
   llvmPackages,
@@ -19,10 +20,15 @@ stdenv.mkDerivation {
     hash = "sha256-RAK7A0BCFaYe/q1nCdvXk091bhSj9DKxg2uQfABk4eo=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     gradle
     makeBinaryWrapper
   ];
+
+  # Shebang of opt/jextract/bin/jextract
+  buildInputs = [ bashNonInteractive ];
 
   gradleFlags = [
     "-Pllvm_home=${lib.getLib llvmPackages.libclang}"

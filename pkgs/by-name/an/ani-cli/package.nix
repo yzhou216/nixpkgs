@@ -1,5 +1,6 @@
 {
   fetchFromGitHub,
+  bashNonInteractive,
   makeWrapper,
   stdenvNoCC,
   lib,
@@ -37,6 +38,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   };
 
   nativeBuildInputs = [ makeWrapper ];
+  buildInputs = [
+    bashNonInteractive # Shebang of bin/ani-cli
+  ];
   runtimeInputs = [
     gnugrep
     gnused

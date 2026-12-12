@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   libx11,
   libxcrypt,
   fetchFromGitHub,
@@ -29,7 +30,10 @@ stdenv.mkDerivation (finalAttrs: {
     substituteInPlace tests/Makedefs --replace-fail "/bin/echo" "${coreutils}/bin/echo"
   '';
 
+  strictDeps = true;
+
   buildInputs = [
+    bashNonInteractive # Shebangs of the compiled Icon programs in bin
     libxcrypt
     # compression
     zlib

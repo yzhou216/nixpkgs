@@ -16,6 +16,7 @@ buildGoModule (finalAttrs: {
   };
 
   vendorHash = "sha256-iQtb3zNa57nB6x4InVPw7FCmW7XPw5yuz0OcfASXPD8=";
+  __structuredAttrs = true;
 
   meta = {
     description = "Expressive, simple, dynamic programming language";

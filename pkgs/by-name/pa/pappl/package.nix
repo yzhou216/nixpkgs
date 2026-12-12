@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   avahi,
+  bashNonInteractive,
   cups,
   gnutls,
   libjpeg,
@@ -30,11 +31,14 @@ stdenv.mkDerivation (finalAttrs: {
     "dev"
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of pappl-makeresheader
     cups
     libjpeg
     libpng

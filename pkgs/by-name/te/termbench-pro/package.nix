@@ -26,6 +26,7 @@ stdenv.mkDerivation {
     fmt
     (glaze.override { enableSSL = false; })
   ];
+  strictDeps = true;
 
   installPhase = ''
     runHook preInstall

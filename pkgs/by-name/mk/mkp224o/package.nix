@@ -19,6 +19,7 @@ stdenv.mkDerivation rec {
     rev = "v${version}";
     sha256 = "sha256-OL3xhoxIS1OqfVp0QboENFdNH/e1Aq1R/MFFM9LNFbQ=";
   };
+  strictDeps = true;
 
   buildCommand =
     let

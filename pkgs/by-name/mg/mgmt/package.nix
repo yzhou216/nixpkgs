@@ -38,6 +38,7 @@ buildGo126Module (finalAttrs: {
     libvirt
     libxml2
   ];
+  strictDeps = true;
 
   nativeBuildInputs = [
     gotools

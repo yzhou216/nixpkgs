@@ -2,6 +2,7 @@
   stdenv,
   lib,
   fetchFromGitHub,
+  bashNonInteractive,
   makeWrapper,
   apk-tools,
   coreutils,
@@ -27,7 +28,12 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-U3eJ9wOxxbC9gEDBMXanBmEy0x6YBSsXXf6U5nzVoZ8=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
+
+  # Shebang of alpine-make-vm-image
+  buildInputs = [ bashNonInteractive ];
 
   dontBuild = true;
   makeFlags = [ "PREFIX=$(out)" ];

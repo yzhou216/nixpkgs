@@ -56,6 +56,7 @@ stdenv.mkDerivation rec {
     switchboard
     touchegg
   ];
+  strictDeps = true;
 
   passthru = {
     updateScript = nix-update-script { };

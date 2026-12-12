@@ -26,6 +26,7 @@ buildGoModule (finalAttrs: {
   sourceRoot = "${finalAttrs.src.name}/backend";
 
   vendorHash = "sha256-Cm/YWyByIaLgF/AVVo94kCQFncZlHafNP5aRA58rcDM=";
+  __structuredAttrs = true;
 
   env.CGO_ENABLED = 0;
   ldflags = [

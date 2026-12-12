@@ -38,6 +38,13 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-CeSK7GrE7ew+3vNwGrif0O7Gxn92SH07Um8k8KzYmgk=";
   };
 
+  strictDeps = true;
+
+  depsBuildBuild = [
+    # To find native scdoc
+    pkg-config
+  ];
+
   nativeBuildInputs = [
     makeBinaryWrapper
     meson
@@ -68,6 +75,9 @@ stdenv.mkDerivation (finalAttrs: {
   })
   ++ (lib.mapAttrsToList lib.mesonOption {
     "python-bin" = python.interpreter;
+    "sh-bin" = lib.getExe' bash "sh";
+    "waitpid-bin" = lib.getExe' util-linux "waitpid";
+    "whiptail-bin" = lib.getExe' newt "whiptail";
   });
 
   postInstall =

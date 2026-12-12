@@ -80,25 +80,26 @@ stdenv.mkDerivation rec {
     forceFetchGit = true;
   };
 
+  strictDeps = true;
   nativeBuildInputs = [
     meson
     ninja
-    phosh
     pkg-config
     wayland-scanner
     wrapGAppsHook4
     glib.dev
     gobject-introspection
     appstream
+    desktop-file-utils
   ];
 
   buildInputs = [
-    desktop-file-utils
     feedbackd
     gtk4
     libadwaita
     lm_sensors
     phoc
+    phosh
     wayland-protocols
     json-glib
     gsound

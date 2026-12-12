@@ -2,6 +2,7 @@
   lib,
   multiStdenv,
   fetchurl,
+  bashNonInteractive,
 }:
 
 multiStdenv.mkDerivation rec {
@@ -12,6 +13,11 @@ multiStdenv.mkDerivation rec {
     url = "mirror://sourceforge/statifier/statifier-${version}.tar.gz";
     sha256 = "03lzkla6knjhh186b43cac410x2fmhi28pkmzb3d211n3zp5i9y8";
   };
+
+  strictDeps = true;
+
+  # Shebangs of bin/statifier and the sh scripts in lib/statifier
+  buildInputs = [ bashNonInteractive ];
 
   phaseNames = [
     "patchPhase"

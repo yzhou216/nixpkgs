@@ -29,6 +29,9 @@ stdenv.mkDerivation {
   version = versionMetadata.version;
 
   src = fetchurl { inherit (fetchForSystem) url hash; };
+  strictDeps = true;
+  __structuredAttrs = true;
+
   dontUnpack = true;
 
   installPhase = ''

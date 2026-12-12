@@ -1,6 +1,7 @@
 {
   lib,
   buildDunePackage,
+  bashNonInteractive,
   atdgen,
   atdgen-runtime,
   re,
@@ -29,6 +30,8 @@ buildDunePackage {
     re
     pastel
   ];
+
+  buildInputs = [ bashNonInteractive ]; # Shebang of bin/refmterr
 
   meta = {
     description = "Error formatter tool for Reason and OCaml. Takes raw error output from compiler and converts to pretty output";

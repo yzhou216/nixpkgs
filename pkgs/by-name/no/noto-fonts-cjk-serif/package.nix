@@ -21,6 +21,8 @@ stdenvNoCC.mkDerivation rec {
       "Serif/Variable/OTC"
     ];
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   installPhase =
     let

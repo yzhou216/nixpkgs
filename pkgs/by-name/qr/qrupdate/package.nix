@@ -49,21 +49,23 @@ stdenv.mkDerivation (finalAttrs: {
 
   doCheck = true;
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     which
     gfortran
+  ];
+
+  buildInputs = [
+    blas
+    lapack
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     # work around for `ld: file not found: @rpath/libquadmath.0.dylib`
     # when linking C examples against libgfortran, see
     # https://github.com/NixOS/nixpkgs/pull/370526
     gfortran.cc
-  ];
-
-  buildInputs = [
-    blas
-    lapack
   ];
 
   nativeCheckInputs = [

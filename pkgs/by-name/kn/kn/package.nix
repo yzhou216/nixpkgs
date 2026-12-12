@@ -25,6 +25,7 @@ buildGoModule (finalAttrs: {
   subPackages = [ "cmd/kn" ];
 
   nativeBuildInputs = [ installShellFiles ];
+  __structuredAttrs = true;
 
   ldflags = [ "-X knative.dev/client/pkg/commands/version.Version=v${finalAttrs.version}" ];
 

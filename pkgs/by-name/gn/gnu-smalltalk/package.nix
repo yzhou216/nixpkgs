@@ -3,6 +3,8 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
+  gnused,
   pkg-config,
   libtool,
   zip,
@@ -51,12 +53,19 @@ stdenv.mkDerivation (finalAttrs: {
   enableParallelBuilding = true;
   env.NIX_CFLAGS_COMPILE = "-std=gnu99";
 
+  strictDeps = true;
+
   # The dependencies and their justification are explained at
   # http://smalltalk.gnu.org/download
-  nativeBuildInputs = [ pkg-config ];
-  buildInputs = [
-    libtool
+  nativeBuildInputs = [
+    pkg-config
     zip
+  ]
+  ++ lib.optional emacsSupport emacs;
+  buildInputs = [
+    bashNonInteractive # Shebangs of gst-config and vfs scripts
+    gnused # Shebangs of examples/*.sed
+    libtool
     libffi
     libsigsegv-shared
     readline
@@ -65,8 +74,7 @@ stdenv.mkDerivation (finalAttrs: {
     cairo
     SDL
     sqlite
-  ]
-  ++ lib.optional emacsSupport emacs;
+  ];
 
   configureFlags = [ "--enable-gtk=no" ] ++ lib.optionals (!emacsSupport) [ "--without-emacs" ];
 

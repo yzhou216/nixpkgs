@@ -114,9 +114,13 @@ stdenv.mkDerivation (finalAttrs: {
     cmake
     pkg-config
     git
+    python3 # generators run by the build
+    protobuf_33 # protoc
     wrapQtAppsHook
     wrapGAppsHook3
   ];
+
+  strictDeps = true;
 
   buildInputs = [
     qtbase

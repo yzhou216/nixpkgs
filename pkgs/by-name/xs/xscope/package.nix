@@ -21,10 +21,13 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-9ZmmV41PKv+WFL9I4D9NTfNVTsazCijZMMmDFSvXMlg=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     pkg-config
     util-macros
+    xtrans # xtrans.m4
   ];
 
   buildInputs = [

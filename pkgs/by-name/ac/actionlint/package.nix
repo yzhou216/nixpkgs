@@ -29,6 +29,7 @@ buildGoModule (finalAttrs: {
     ronn
     installShellFiles
   ];
+  __structuredAttrs = true;
 
   postInstall = ''
     ronn --roff man/actionlint.1.ronn

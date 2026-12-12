@@ -27,6 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
     autoreconfHook
     asciidoctor
   ];
+  strictDeps = true;
 
   separateDebugInfo = true;
 

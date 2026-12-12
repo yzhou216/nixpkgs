@@ -8,6 +8,7 @@
   libqalculate,
   muparser,
   libarchive,
+  libxml2,
   python3Packages,
   nix-update-script,
   pkg-config,
@@ -25,9 +26,14 @@ stdenv.mkDerivation (finalAttrs: {
     fetchSubmodules = true;
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
+    libxml2 # xmllint, run by albert-macros.cmake
+    python3Packages.python # Interpreter, looked for by pybind11
     qt6.wrapQtAppsHook
   ];
 

@@ -22,6 +22,8 @@ stdenv.mkDerivation {
   flatSrc = s.flatSrc;
   blcSrc = s.blcSrc;
 
+  strictDeps = true;
+
   installPhase = ''
     runHook preInstall
 

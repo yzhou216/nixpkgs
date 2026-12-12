@@ -30,6 +30,7 @@ buildNpmPackage (finalAttrs: {
     xcodebuild
     desktopToDarwinBundle
   ];
+  __structuredAttrs = true;
 
   npmDepsHash = "sha256-FvM5l2xsuXXuoCAfLv7Ekkzv8UBGjXgkyWEk4KPEIxw=";
 

@@ -3,6 +3,7 @@
   stdenv,
   fetchurl,
   autoconf,
+  bashNonInteractive,
   bison,
   file,
   perl,
@@ -34,6 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
     pkg-config
   ];
   buildInputs = [
+    bashNonInteractive # Shebangs of bin/a2ps-lpr-wrapper, bin/card, bin/fixps, bin/lp2 and bin/pdiff
     boehmgc
     gperf
     libpaper

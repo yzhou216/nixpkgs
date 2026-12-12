@@ -14,6 +14,7 @@
   python3,
   stdenv,
   which,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation rec {
@@ -27,7 +28,12 @@ stdenv.mkDerivation rec {
     hash = "sha256-HMWnXpEKPxpBeg088cWNHn4uRE5GnNM1SjV7rouzVXQ=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
+
+  # Shebang of check_ssl_cert
+  buildInputs = [ bashNonInteractive ];
 
   makeFlags = [
     "DESTDIR=$(out)/bin"

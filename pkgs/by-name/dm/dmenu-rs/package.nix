@@ -11,6 +11,7 @@
   rustPlatform,
 
   # buildInputs
+  bashNonInteractive,
   expat,
   fontconfig,
   libxft,
@@ -48,6 +49,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-05Ia+GHeL8PzOwR7H+NEVhKJVMPhlIaQLwGfvwOAl0g=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cargo
     m4
@@ -55,19 +58,21 @@ stdenv.mkDerivation (finalAttrs: {
     python3
     rustPlatform.bindgenHook
     rustPlatform.cargoSetupHook
+  ]
+  # Looked up in PATH by the dependency checks of the plugin build scripts
+  ++ lib.optionals enablePlugins [
+    aspell
+    xclip
+    xdg-utils
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of dmenu_path and dmenu_run
     expat
     fontconfig
     libxft
     libxinerama
     libxcb
-  ]
-  ++ lib.optionals enablePlugins [
-    aspell
-    xclip
-    xdg-utils
   ];
 
   # The dmenu-rs repository does not include a Cargo.lock because of its

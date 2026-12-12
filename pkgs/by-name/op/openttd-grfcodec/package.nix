@@ -27,6 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   buildInputs = [ boost ];
+  strictDeps = true;
 
   nativeBuildInputs = [
     cmake

@@ -27,6 +27,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-Iq/JOz4EIgcGS5bsGxau0IWuFFv46mlAMWTRIHvYyng=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     autoreconfHook
@@ -40,6 +42,9 @@ stdenv.mkDerivation (finalAttrs: {
     miniupnpc
     libevent
     zeromq
+  ];
+
+  nativeCheckInputs = [
     unixtools.hexdump
     python3
   ];

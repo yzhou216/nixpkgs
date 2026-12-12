@@ -15,6 +15,7 @@ buildNpmPackage rec {
   };
 
   npmDepsHash = "sha256-GNXQLOTuu+7QWjx1Y+eaAon70jj7XC3p5a7z7qJOB+Q=";
+  __structuredAttrs = true;
 
   dontNpmBuild = true;
 

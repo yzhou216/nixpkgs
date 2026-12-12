@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchurl,
   vulkan-headers,
   vulkan-tools,
@@ -51,6 +52,8 @@ stdenv.mkDerivation rec {
     cargo
     clang
     cmake
+    # The Makefile reads `ffmpeg -version` to enable the i-vid and o-vid modules
+    ffmpeg
     glslang
     llvm
     llvmPackages.openmp
@@ -62,6 +65,7 @@ stdenv.mkDerivation rec {
 
   buildInputs = [
     alsa-lib
+    bashNonInteractive # Shebangs of lib/vkdt/exiftool, lib/vkdt/vkdt-gallery and lib/vkdt/vkdt-noise-profile
     exiv2
     ffmpeg
     freetype

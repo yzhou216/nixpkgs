@@ -4,6 +4,7 @@
   fetchFromGitiles,
   pkg-config,
   makeBinaryWrapper,
+  bashNonInteractive,
   libuuid,
   openssl,
   libyaml,
@@ -25,12 +26,14 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-qifGCywhtwmgSh0d7ZL+xJu8WE1BilWlsCuVhX2luV4=";
   };
 
+  strictDeps = true;
   nativeBuildInputs = [
     pkg-config
     makeBinaryWrapper
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of chromeos-tpm-recovery, tpm-nvsize and other scripts
     libuuid
     libyaml
     openssl

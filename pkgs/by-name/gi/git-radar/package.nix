@@ -1,4 +1,5 @@
 {
+  bashNonInteractive,
   coreutils-prefixed,
   lib,
   makeWrapper,
@@ -17,7 +18,12 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "0c3zp8s4w7m4s71qgwk1jyfc8yzw34f2hi43x1w437ypgabwg81j";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
+
+  # Shebangs of git-radar, fetch.sh and prompt.bash
+  buildInputs = [ bashNonInteractive ];
 
   dontBuild = true;
 

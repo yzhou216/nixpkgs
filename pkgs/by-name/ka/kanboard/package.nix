@@ -18,6 +18,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     tag = "v${finalAttrs.version}";
     hash = "sha256-iI9Dyno1s9P9t7IxfDs5gQUl9yFyu2taXvKY0WnF2Q0=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   # CVE-2026-56774 / NIXPKGS-2026-2001: scope remember-me session removal to
   # the owning user so a session row can only be deleted by its owner.

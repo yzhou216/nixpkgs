@@ -60,6 +60,7 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optionals enablePython [
     python3Packages.pybind11
   ];
+  strictDeps = true;
 
   cmakeFlags = [
     (lib.cmakeBool "BUILD_SHARED_LIBS" enableShared)

@@ -12,6 +12,8 @@ stdenv.mkDerivation (finalAttrs: {
     url = "https://fondu.sourceforge.net/fondu_src-${finalAttrs.version}.tgz";
     sha256 = "152prqad9jszjmm4wwqrq83zk13ypsz09n02nrk1gg0fcxfm7fr2";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   postConfigure = lib.optionalString stdenv.hostPlatform.isDarwin ''
     substituteInPlace Makefile --replace /System/Library/Frameworks/CoreServices.framework/CoreServices "-framework CoreServices"

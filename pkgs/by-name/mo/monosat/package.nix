@@ -69,6 +69,8 @@ let
       gmp
       jdk8
     ];
+    strictDeps = true;
+    __structuredAttrs = true;
 
     cmakeFlags = [
       (lib.cmakeBool "BUILD_STATIC" false)

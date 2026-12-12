@@ -39,6 +39,7 @@ buildGo127Module (finalAttrs: {
   doCheck = false;
 
   nativeBuildInputs = [ installShellFiles ];
+  strictDeps = true;
 
   postInstall =
     let

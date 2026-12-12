@@ -6,6 +6,7 @@
   meson,
   ninja,
   xxd,
+  gawk,
   gettext,
   gtk4,
   lcms2,
@@ -53,6 +54,8 @@ stdenv.mkDerivation (finalAttrs: {
     patchShebangs .
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     gettext
@@ -84,6 +87,7 @@ stdenv.mkDerivation (finalAttrs: {
     libwebp
     openexr
     cfitsio
+    gawk # Shebang of geocode-parameters.awk
   ];
 
   postInstall = ''

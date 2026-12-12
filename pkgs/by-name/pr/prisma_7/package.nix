@@ -2,6 +2,7 @@
   lib,
   fetchFromGitHub,
   stdenv,
+  bashNonInteractive,
   nodejs,
   pnpm_11,
   prisma-engines_7,
@@ -24,6 +25,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-hqYjtgr6fAGg44PkEy5XsnMmTrvoQ/JQWySEdCNu5oA=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     nodejs
     pnpmConfigHook
@@ -32,6 +35,9 @@ stdenv.mkDerivation (finalAttrs: {
     moreutils
     pnpm_11
   ];
+
+  # Shebangs of node_modules/.bin shims and other shell scripts in node_modules
+  buildInputs = [ bashNonInteractive ];
 
   pnpmDeps = fetchPnpmDeps {
     inherit (finalAttrs) pname version src;

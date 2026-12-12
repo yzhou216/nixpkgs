@@ -17,9 +17,14 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "18ilzr9sbal1j8p1d94ilm1j5blac5cngvcvjpdmgmpw6diy2ldf";
   };
 
+  strictDeps = true;
+
+  nativeBuildInputs = [
+    groff # nroff
+  ];
+
   buildInputs = [
     ncurses
-    groff
   ];
 
   configurePhase = ''

@@ -43,13 +43,16 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     autoreconfHook
     bison
     flex
     perl # for pod2man
-  ];
+  ]
+  ++ plugins.nativeBuildInputs;
 
   buildInputs = [
     libtool

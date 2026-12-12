@@ -11,6 +11,8 @@ stdenv.mkDerivation (finalAttrs: {
     url = "https://research.cs.wisc.edu/mist/safefile/releases/safefile-${finalAttrs.version}.tar.gz";
     sha256 = "1y0gikds2nr8jk8smhrl617njk23ymmpxyjb2j1xbj0k82xspv78";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   meta = {
     description = "File open routines to safely open a file when in the presence of an attack";

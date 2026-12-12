@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchzip,
+  bashNonInteractive,
   jre,
   makeWrapper,
 }:
@@ -15,7 +16,11 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-j9TEilijqgIiD0GbJfGKkU1FLio9aTopIi1v8QT1b+A=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
+  # Shebang of kaitai-struct-compiler
+  buildInputs = [ bashNonInteractive ];
 
   installPhase = ''
     install -D $src/bin/kaitai-struct-compiler $out/bin/kaitai-struct-compiler

@@ -14,6 +14,8 @@ stdenv.mkDerivation (finalAttrs: {
     rev = "proxychains-${finalAttrs.version}";
     sha256 = "083xdg6fsn8c2ns93lvy794rixxq8va6jdf99w1z0xi4j7f1nyjw";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   patches = [
     # https://github.com/NixOS/nixpkgs/issues/136093

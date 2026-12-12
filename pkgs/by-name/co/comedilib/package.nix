@@ -3,6 +3,7 @@
   lib,
   fetchFromGitHub,
   autoreconfHook,
+  bashNonInteractive,
   flex,
   bison,
   xmlto,
@@ -25,6 +26,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-3Hl6CHRvSzpNXXT6Z8RRbKKM/DS46+eORF9uYXgT2k0=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     flex
@@ -36,6 +39,10 @@ stdenv.mkDerivation (finalAttrs: {
     python3
     perl
     udevCheckHook
+  ];
+
+  buildInputs = [
+    bashNonInteractive # Shebang of etc/pcmcia/comedi
   ];
 
   preConfigure = ''

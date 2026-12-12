@@ -18,9 +18,13 @@ stdenv.mkDerivation (finalAttrs: {
 
   sourceRoot = "${finalAttrs.src.name}/libdockapp";
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     pkg-config
+    font-util # m4 macros for configure.ac
+    mkfontdir
   ];
 
   buildInputs = [
@@ -28,7 +32,6 @@ stdenv.mkDerivation (finalAttrs: {
     libxext
     libxpm
     font-util
-    mkfontdir
   ];
 
   # There is a bug on --with-font

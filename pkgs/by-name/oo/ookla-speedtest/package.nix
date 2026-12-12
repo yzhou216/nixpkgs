@@ -39,6 +39,8 @@ stdenv.mkDerivation {
 
   src =
     srcs.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+  strictDeps = true;
+  __structuredAttrs = true;
 
   sourceRoot = ".";
 

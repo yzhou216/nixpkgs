@@ -14,6 +14,8 @@ mkNginxPlugin (finalAttrs: {
     tag = finalAttrs.version;
     hash = "sha256-8veZP516oC7TESO368ZsZreetbDt+1eTcamk7P1kWjU=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   meta = {
     description = "Handle file uploads using multipart/form-data encoding and resumable uploads";

@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   ffmpeg,
   imagemagick,
   makeWrapper,
@@ -19,7 +20,12 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "0sb9vpiadrq8g4ag828h8mvq01fg0306j0wjwkxdmwfqync1128l";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
+
+  # Shebang of gopro
+  buildInputs = [ bashNonInteractive ];
 
   installPhase = ''
     runHook preInstall

@@ -12,6 +12,8 @@ stdenv.mkDerivation (finalAttrs: {
     url = "mirror://gnu/datamash/datamash-${finalAttrs.version}.tar.gz";
     sha256 = "sha256-84Lr2gNlDdZ5Fh91j5wKbMkpMhNDjUp3qO2jJarLh9I=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   meta = {
     description = "Command-line program which performs basic numeric,textual and statistical operations on input textual data files";

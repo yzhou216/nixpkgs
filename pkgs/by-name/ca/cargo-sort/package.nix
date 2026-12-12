@@ -16,6 +16,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   cargoHash = "sha256-XnllAeHV2fDsGQgegaM93C6NwhamQ4qQGa8NRGARxGA=";
+  __structuredAttrs = true;
 
   meta = {
     description = "Tool to check that your Cargo.toml dependencies are sorted alphabetically";

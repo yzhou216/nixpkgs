@@ -16,6 +16,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   cargoHash = "sha256-Co8mzfZJRUCBSEXr65vWbQUtmXZSN1AMgLID/Zo9BVc=";
+  __structuredAttrs = true;
 
   meta = {
     description = "Rust utility to extract UEFI IFR data into human-readable text";

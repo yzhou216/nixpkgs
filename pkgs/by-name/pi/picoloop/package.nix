@@ -21,6 +21,8 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "0i8j8rgyha3ara6d4iis3wcimszf2csxdwrm5yq0wyhg74g7cvjd";
   };
 
+  strictDeps = true;
+
   buildInputs = [
     libpulseaudio
     SDL2
@@ -33,7 +35,10 @@ stdenv.mkDerivation (finalAttrs: {
 
   sourceRoot = "${finalAttrs.src.name}/picoloop";
 
-  makeFlags = [ "-f Makefile.PatternPlayer_debian_RtAudio_sdl20" ];
+  makeFlags = [
+    "-f"
+    "Makefile.PatternPlayer_debian_RtAudio_sdl20"
+  ];
 
   env.NIX_CFLAGS_COMPILE = toString [ "-I${lib.getInclude SDL2}/include/SDL2" ];
 

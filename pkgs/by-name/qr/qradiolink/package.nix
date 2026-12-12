@@ -84,6 +84,7 @@ gnuradio.pkgs.mkDerivation rec {
     thrift
     gnuradio.unwrapped.python.pkgs.thrift
   ];
+  strictDeps = true;
   nativeBuildInputs = [
     pkg-config
     protobuf

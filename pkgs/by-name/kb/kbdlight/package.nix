@@ -14,6 +14,8 @@ stdenv.mkDerivation (finalAttrs: {
     rev = "v${finalAttrs.version}";
     sha256 = "1f08aid1xrbl4sb5447gkip9lnvkia1c4ap0v8zih5s9w8v72bny";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   preConfigure = ''
     substituteInPlace Makefile \

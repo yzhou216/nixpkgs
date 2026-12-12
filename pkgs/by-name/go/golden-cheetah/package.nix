@@ -54,6 +54,8 @@ stdenv.mkDerivation (finalAttrs: {
       libusb-compat-0_1
       zlib
     ];
+  strictDeps = true;
+
   nativeBuildInputs = [
     bison
     flex

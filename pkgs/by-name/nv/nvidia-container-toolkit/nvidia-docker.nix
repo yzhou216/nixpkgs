@@ -2,6 +2,7 @@
   stdenv,
   lib,
   fetchFromGitHub,
+  bashNonInteractive,
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "nvidia-docker";
@@ -13,6 +14,11 @@ stdenv.mkDerivation (finalAttrs: {
     rev = "v${finalAttrs.version}";
     hash = "sha256-kHzwFnN/DbpOe1sYDJkrRMxXE1bMiyuCPsbPGq07M9g=";
   };
+
+  strictDeps = true;
+
+  # Shebang of bin/nvidia-docker
+  buildInputs = [ bashNonInteractive ];
 
   buildPhase = ''
     mkdir bin

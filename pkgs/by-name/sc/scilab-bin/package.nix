@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   makeWrapper,
   undmg,
   autoPatchelfHook,
@@ -127,6 +128,7 @@ let
 
     buildInputs = [
       alsa-lib
+      bashNonInteractive # Shebangs of the bin/ launcher scripts
       stdenv.cc.cc
       libgbm
       zlib

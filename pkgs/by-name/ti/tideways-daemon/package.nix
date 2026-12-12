@@ -15,6 +15,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   src =
     finalAttrs.passthru.sources.${stdenvNoCC.hostPlatform.system}
       or (throw "Unsupported platform for tideways-cli: ${stdenvNoCC.hostPlatform.system}");
+  strictDeps = true;
+  __structuredAttrs = true;
 
   installPhase = ''
     runHook preInstall

@@ -18,6 +18,8 @@ buildGhidraScripts {
     rev = "99f2a8644a29479618f51e2d4e28f10ba5e9ac48";
     hash = "sha256-aElx0mp66/OHQRfXwTkqdLL0gT2T/yL00bOobYleME8=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   postPatch = ''
     # Replace subprocesses with store versions

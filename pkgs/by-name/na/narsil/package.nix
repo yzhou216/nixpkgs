@@ -24,6 +24,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   passthru.updateScript = nix-update-script { };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ autoreconfHook ];
   buildInputs = [
     ncurses
@@ -37,7 +39,10 @@ stdenv.mkDerivation (finalAttrs: {
 
   enableParallelBuilding = true;
 
-  configureFlags = lib.optional enableSdl2 "--enable-sdl2";
+  configureFlags = lib.optionals enableSdl2 [
+    "--enable-sdl2"
+    "SDL2_CONFIG=${lib.getExe' (lib.getDev SDL2) "sdl2-config"}"
+  ];
 
   installFlags = [ "bindir=$(out)/bin" ];
 

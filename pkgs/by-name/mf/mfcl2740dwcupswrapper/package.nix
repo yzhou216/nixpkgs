@@ -24,6 +24,8 @@ stdenv.mkDerivation rec {
     dpkg
     makeWrapper
   ];
+  strictDeps = true;
+  __structuredAttrs = true;
 
   unpackPhase = "dpkg-deb -x $src $out";
 

@@ -4,6 +4,7 @@
   fetchFromGitHub,
   unstableGitUpdater,
   replaceVars,
+  gettext,
   meson,
   ninja,
   pkg-config,
@@ -33,7 +34,10 @@ stdenv.mkDerivation {
     })
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
+    gettext
     meson
     ninja
     pkg-config

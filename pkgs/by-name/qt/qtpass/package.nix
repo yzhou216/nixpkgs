@@ -35,6 +35,8 @@ stdenv.mkDerivation (finalAttrs: {
     qt6Packages.qtsvg
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     makeWrapper
   ]

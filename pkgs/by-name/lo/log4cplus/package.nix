@@ -19,6 +19,7 @@ stdenv.mkDerivation (finalAttrs: {
   enableParallelBuilding = true;
 
   strictDeps = true;
+  __structuredAttrs = true;
 
   meta = {
     homepage = "http://log4cplus.sourceforge.net/";

@@ -9,6 +9,7 @@ buildDunePackage {
   pname = "multicore-magic-dscheck";
 
   inherit (multicore-magic) src version;
+  __structuredAttrs = true;
 
   propagatedBuildInputs = [
     dscheck

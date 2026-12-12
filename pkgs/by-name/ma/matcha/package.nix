@@ -33,6 +33,7 @@ buildGoLatestModule (finalAttrs: {
   buildInputs =
     lib.optionals stdenv.hostPlatform.isLinux [ pcsclite ]
     ++ lib.optionals stdenv.hostPlatform.isDarwin [ apple-sdk_15 ];
+  strictDeps = true;
 
   subPackages = [ "." ];
 

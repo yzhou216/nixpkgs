@@ -18,12 +18,17 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-YfNjWVcSTiTfqrhAlWpQlG3LL25m2CE6ECBJu60a2GE=";
   };
 
-  nativeBuildInputs = [ pkg-config ];
+  strictDeps = true;
+
+  nativeBuildInputs = [
+    pcre2 # pcre2-config
+    perl
+    pkg-config
+  ];
   buildInputs = [
     courier-unicode
     libidn2
     pcre2
-    perl
   ];
 
   patches = [ ./maildrop.configure.hack.patch ]; # for building in chroot

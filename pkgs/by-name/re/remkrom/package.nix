@@ -16,6 +16,7 @@ rustPlatform.buildRustPackage {
   };
 
   cargoHash = "sha256-H+SZ+aUQReFJiN2MQHxaI0/bM1sXaSFVlIhedCKBQ0M=";
+  __structuredAttrs = true;
 
   meta = {
     description = "Reimplementation of mkrom in Rust";

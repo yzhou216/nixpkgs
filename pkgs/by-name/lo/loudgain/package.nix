@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   cmake,
   pkg-config,
   ffmpeg,
@@ -36,11 +37,14 @@ stdenv.mkDerivation (finalAttrs: {
     ./support-ffmpeg-7.patch
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
   ];
   buildInputs = [
+    bashNonInteractive # Shebang of rgbpm
     ffmpeg
     libebur128
     libresample

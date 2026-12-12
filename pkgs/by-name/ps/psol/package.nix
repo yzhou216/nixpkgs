@@ -12,6 +12,8 @@ stdenvNoCC.mkDerivation rec {
     url = "https://dl.google.com/dl/page-speed/psol/${version}-x64.tar.gz";
     hash = "sha256-3zujyPxU4ThF0KHap6bj2YMSbCORKFG7+Lo1vmRqQ08=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   installPhase = ''
     runHook preInstall

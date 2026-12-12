@@ -73,6 +73,8 @@ stdenv.mkDerivation (finalAttrs: {
     pango
     qt6.qtbase
   ];
+  strictDeps = true;
+  __structuredAttrs = true;
 
   installPhase = ''
     runHook preInstall

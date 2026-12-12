@@ -1,4 +1,5 @@
 {
+  bashNonInteractive,
   coreutils,
   dpkg,
   fetchurl,
@@ -23,9 +24,16 @@ stdenv.mkDerivation rec {
     hash = "sha256-CXYo6ISUr0hFiHRVRnXbJ/21dK/2NUrCt2bnzQuHOXI=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     dpkg
     makeWrapper
+  ];
+
+  buildInputs = [
+    bashNonInteractive # Shebang of setupPrintcapij
   ];
 
   dontUnpack = true;

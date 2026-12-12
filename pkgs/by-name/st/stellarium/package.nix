@@ -46,6 +46,8 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail "\''${_qt_bin_dir}/../" "${qt6.qtmultimedia}/lib/qt-6/"
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     perl

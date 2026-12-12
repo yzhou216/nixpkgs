@@ -14,6 +14,8 @@ stdenv.mkDerivation {
     rev = "882735c6366fbe30149eea5cfd6d0ddff880f0e4"; # droped-lp1880058 on 2020-11-25
     sha256 = "sha256-Uv+Rr4V31DyaZFOj79Lpyfl3G6zVWShh20roI0AvMPU=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   buildPhase = ''
     patchelf \

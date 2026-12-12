@@ -24,6 +24,8 @@ stdenv.mkDerivation (finalAttrs: {
     patchShebangs build-aux/git-version-gen
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     # The files included in the release tarball require automake 1.16
     # specifically. Regenerating files with autoreconf allows using newer
@@ -36,6 +38,8 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [ git ];
+
+  configureFlags = [ "GIT=${lib.getExe git}" ];
 
   nativeCheckInputs =
     [ ]

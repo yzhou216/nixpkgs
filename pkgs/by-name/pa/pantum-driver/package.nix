@@ -35,6 +35,9 @@ stdenv.mkDerivation rec {
     libjpeg8
     cups
   ];
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     dpkg
     autoPatchelfHook

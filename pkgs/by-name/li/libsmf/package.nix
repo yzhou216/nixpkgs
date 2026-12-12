@@ -23,6 +23,7 @@ stdenv.mkDerivation (finalAttrs: {
     pkg-config
   ];
   buildInputs = [ glib ];
+  strictDeps = true;
 
   meta = {
     description = "C library for reading and writing Standard MIDI Files";

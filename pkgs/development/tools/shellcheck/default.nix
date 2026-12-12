@@ -32,6 +32,8 @@ let
     inherit (ShellCheck) meta src;
 
     nativeBuildInputs = [ pandoc ];
+    strictDeps = true;
+    __structuredAttrs = true;
 
     outputs = [
       "bin"

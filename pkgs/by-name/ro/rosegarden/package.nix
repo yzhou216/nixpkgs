@@ -42,6 +42,8 @@ stdenv.mkDerivation (finalAttrs: {
     substituteInPlace src/CMakeLists.txt --replace svnheader svnversion
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     makedepend

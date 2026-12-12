@@ -6,6 +6,7 @@
 
   # --- Runtime Dependencies ---
   bash,
+  bashNonInteractive,
   procps,
   iproute2,
   dnsmasq,
@@ -50,9 +51,14 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-OIwrpQCzzcCMrBLv0ufGOIrNUZcvrFzHctAA0w4xNV8=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     makeWrapper
   ];
+
+  # Shebang of lnxrouter
+  buildInputs = [ bashNonInteractive ];
 
   dontBuild = true;
 

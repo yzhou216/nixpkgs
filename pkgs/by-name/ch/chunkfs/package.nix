@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   perl,
   fuse3,
   pkg-config,
@@ -20,12 +21,15 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-HFv51ta2eNW9Qt9CUp2oTTlC8Lpwc1XKR/uYzMDfd88=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
+    perl # pod2man
     pkg-config
   ];
 
   buildInputs = [
-    perl
+    bashNonInteractive # Shebang of examples/writeoverlay.sh
     fuse3
   ];
 

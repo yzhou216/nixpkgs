@@ -21,6 +21,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-VoMr5Lxy6u/BA/9t65/S8AW41YU0FLp6eftYUVdoMjY=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     pkg-config
@@ -28,7 +30,10 @@ stdenv.mkDerivation (finalAttrs: {
 
     # used at *build* time only
     python3
-    udev
+  ];
+
+  buildInputs = [
+    udev # Only checked for by configure
   ];
 
   doInstallCheck = true;

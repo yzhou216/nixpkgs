@@ -2,6 +2,7 @@
   stdenv,
   lib,
   fetchFromGitHub,
+  bashNonInteractive,
   gettext,
   glib,
   glib-networking,
@@ -66,6 +67,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of the bin/clockenstein-* scripts
     glib
     glib-networking
     gsound

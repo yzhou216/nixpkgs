@@ -13,6 +13,9 @@ buildGhidraExtension (finalAttrs: {
     tag = finalAttrs.version;
     hash = "sha256-iwQA31FUr9pVnqyG29k455024R5uPfIMmN7EY3XfzOU=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
+
   preConfigure = ''
     cd lightkeeper
   '';

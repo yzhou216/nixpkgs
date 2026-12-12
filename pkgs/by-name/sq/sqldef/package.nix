@@ -18,6 +18,7 @@ buildGoModule (finalAttrs: {
   proxyVendor = true;
 
   vendorHash = "sha256-fTUaUDFY/Y6x5yhWfvyZLL4WWnuIuxdQdAQ9KZ3RAZQ=";
+  __structuredAttrs = true;
 
   ldflags = [
     "-s"

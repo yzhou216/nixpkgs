@@ -10,6 +10,7 @@
   which,
   docbook_xml_dtd_45,
   docbook_xsl,
+  glib,
   gtkmm3,
   libgig,
   libsndfile,
@@ -31,11 +32,14 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [
     autoconf
     automake
+    glib # AM_GLIB_GNU_GETTEXT macro for aclocal
     intltool
     libtool
     pkg-config
     which
   ];
+
+  strictDeps = true;
 
   buildInputs = [
     docbook_xml_dtd_45

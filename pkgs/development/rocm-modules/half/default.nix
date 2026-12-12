@@ -18,8 +18,15 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-If9O5BEeymsLN+C0drZsPSxEWXpJTxeDBGNHNXSumm4=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
+    rocm-cmake
+  ];
+
+  buildInputs = [
+    # ROCM cmake package config, found through CMAKE_PREFIX_PATH
     rocm-cmake
   ];
 

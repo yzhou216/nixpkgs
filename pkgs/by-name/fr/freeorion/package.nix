@@ -23,6 +23,9 @@
   libxslt,
 }:
 
+let
+  pythonEnv = python3.withPackages (p: with p; [ pycodestyle ]);
+in
 stdenv.mkDerivation (finalAttrs: {
   pname = "freeorion";
   version = "0.5.1.2";
@@ -39,7 +42,7 @@ stdenv.mkDerivation (finalAttrs: {
       enablePython = true;
       python = python3;
     })
-    (python3.withPackages (p: with p; [ pycodestyle ]))
+    pythonEnv
     SDL2
     freetype
     glew
@@ -54,11 +57,14 @@ stdenv.mkDerivation (finalAttrs: {
     zlib
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     doxygen
     graphviz
     makeWrapper
+    pythonEnv # Interpreter found by FindPython3
   ];
 
   # as of 0.5.0.1 FreeOrion doesn't work with "-DOpenGL_GL_PREFERENCE=GLVND"

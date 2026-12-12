@@ -3,6 +3,7 @@
   stdenv,
   fetchurl,
   gitUpdater,
+  bashNonInteractive,
   bison,
   cmake,
   pkg-config,
@@ -93,6 +94,7 @@ let
     '';
 
     buildInputs = [
+      bashNonInteractive # Shebangs of bin/mysqld_pre_systemd and the wrapped bin/ scripts
       boost
       (curl.override { inherit openssl; })
       icu

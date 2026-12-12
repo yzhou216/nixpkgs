@@ -25,6 +25,8 @@ stdenv.mkDerivation rec {
     hash = "sha256-M2vZqTMkob+WxUnCo4NDxS4pCVNleVBqkiiRp9nG/KA=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     gaucheBootstrap
     pkg-config

@@ -3,6 +3,7 @@
   lib,
   fetchFromGitHub,
   makeWrapper,
+  bashNonInteractive,
   img2pdf,
   zathura,
 }:
@@ -18,7 +19,12 @@ stdenvNoCC.mkDerivation {
     sha256 = "sha256-AnpOEgOBt2a9jtPNvfBnETGtc5Q1WBmSRFDvQB7uBE4=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
+
+  # Shebang of manga-cli
+  buildInputs = [ bashNonInteractive ];
 
   installPhase = ''
     runHook preInstall

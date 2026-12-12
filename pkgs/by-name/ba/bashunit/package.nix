@@ -34,6 +34,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
       --replace-fail "#!/usr/bin/env bash" "#!${lib.getExe bashInteractive}"
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     makeBinaryWrapper
     bashInteractive # needed for compgen in checkPhase

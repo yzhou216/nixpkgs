@@ -1,4 +1,5 @@
 {
+  bashNonInteractive,
   lib,
   stdenvNoCC,
   maven,
@@ -27,6 +28,10 @@ maven.buildMavenPackage {
   nativeBuildInputs = [
     libarchive
     makeWrapper
+  ];
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of bin/crate-node and bin/.crate-wrapped
   ];
 
   patches = [

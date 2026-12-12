@@ -16,10 +16,12 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "0yhj680zgk4dn4fi8j3apm72f3z2mjk12amf2a7p0lwn9iyh4a2z";
   };
 
-  buildInputs = [
+  nativeBuildInputs = [
     faust2jaqt
     faust2lv2
   ];
+
+  strictDeps = true;
 
   dontWrapQtApps = true;
 

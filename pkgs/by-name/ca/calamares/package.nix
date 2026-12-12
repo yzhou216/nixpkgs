@@ -15,6 +15,7 @@
   libpwquality,
   libxcrypt,
   parted,
+  python3,
   yaml-cpp,
 
   tzdata,
@@ -57,6 +58,8 @@ stdenv.mkDerivation (finalAttrs: {
     ./dont-create-users.patch
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     ninja
@@ -76,6 +79,7 @@ stdenv.mkDerivation (finalAttrs: {
     libxcrypt
     parted
     kdePackages.polkit-qt-1
+    python3 # Python job modules
     qt6.qtbase
     qt6.qttools
     yaml-cpp

@@ -14,6 +14,8 @@ buildKodiAddon rec {
     tag = "v${version}-August-update";
     hash = "sha256-3BR6HfKefuyybDv9c/ZkkZMRDyWNZWpftulXyUAD9nY=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   meta = {
     homepage = "https://github.com/osmc/skin.osmc";

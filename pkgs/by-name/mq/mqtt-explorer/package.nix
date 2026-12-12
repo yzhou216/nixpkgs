@@ -53,6 +53,8 @@ stdenv.mkDerivation rec {
     makeWrapper
   ]
   ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [ copyDesktopItems ];
+  strictDeps = true;
+  __structuredAttrs = true;
 
   env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
 

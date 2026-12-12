@@ -29,6 +29,7 @@ buildGoModule (finalAttrs: {
     go-md2man
     installShellFiles
   ];
+  __structuredAttrs = true;
 
   postBuild = ''
     sed -i '/SHELL= /d' Makefile

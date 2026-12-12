@@ -23,11 +23,14 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-+QYZ1YxpkC8u/1e58AQrRzeGEIP0dZIaMQ/sxhL8oBc=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     wrapGAppsNoGuiHook
     meson
     ninja
     pkg-config
+    gdk-pixbuf # Setup hook for GDK_PIXBUF_MODULE_FILE
   ];
 
   buildInputs = [

@@ -34,6 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
     ffmpeg
     zlib
   ];
+  strictDeps = true;
 
   # ffms includes a built-in vapoursynth plugin, see:
   # https://github.com/FFMS/ffms2#avisynth-and-vapoursynth-plugin

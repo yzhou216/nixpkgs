@@ -1,5 +1,6 @@
 {
   lib,
+  bashNonInteractive,
   callPackage,
   fetchurl,
   jdk_headless,
@@ -19,7 +20,12 @@ stdenvNoCC.mkDerivation (finalAttrs: {
 
   sourceRoot = ".";
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
+
+  # Shebangs of mvn, mvnDebug and mvnyjp
+  buildInputs = [ bashNonInteractive ];
 
   installPhase = ''
     runHook preInstall

@@ -7,6 +7,7 @@
   pkg-config,
   wrapGAppsHook4,
   gettext,
+  gobject-introspection,
   adwaita-icon-theme,
   glib,
   gtk4,
@@ -33,11 +34,14 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-1mCTw+nJ1w7RdCXfPCO31t1aYOq9Bki3EaXsHiiveD0=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     meson
     ninja
     pkg-config
     gettext
+    gobject-introspection
     wrapGAppsHook4
     itstool
   ];

@@ -29,12 +29,16 @@ stdenv.mkDerivation {
     ./openssl-header-c99-implicit-function-declaration.patch
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = with pkgs; [
-    openssl
     autoconf
     automake
   ];
-  buildInputs = with pkgs; [ libuecc ];
+  buildInputs = with pkgs; [
+    openssl
+    libuecc
+  ];
 
   meta = {
     description = "Create and manipulate ECC NISTP256 keypairs";

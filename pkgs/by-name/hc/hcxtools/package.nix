@@ -26,6 +26,7 @@ stdenv.mkDerivation (finalAttrs: {
     openssl
     zlib
   ];
+  strictDeps = true;
 
   makeFlags = [
     "PREFIX=${placeholder "out"}"

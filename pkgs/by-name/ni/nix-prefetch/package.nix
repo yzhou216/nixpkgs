@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   fetchpatch,
+  bashNonInteractive,
 
   # nativeBuildInputs
   asciidoc,
@@ -68,6 +69,8 @@ stdenv.mkDerivation (finalAttrs: {
       --subst-var-by bin $out/bin
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     asciidoc
     docbook_xml_dtd_45
@@ -76,6 +79,10 @@ stdenv.mkDerivation (finalAttrs: {
     libxml2
     libxslt
     makeWrapper
+  ];
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of main.sh and tests.sh
   ];
 
   dontConfigure = true;

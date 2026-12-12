@@ -34,10 +34,13 @@ stdenv.mkDerivation (finalAttrs: {
     "dev"
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     makeWrapper
     pkg-config
     autoreconfHook
+    imagemagick # Magick++-config, which configure calls by name
   ];
 
   env.LANG = "C";
@@ -46,6 +49,9 @@ stdenv.mkDerivation (finalAttrs: {
   preConfigure = ''
     touch doc/pstoedit.1 doc/pstoedit.pdf doc/pstoedit.htm
   '';
+
+  # Compiled-in name of the Ghostscript executable, which the wrapper puts on PATH
+  configureFlags = [ "GS=gs" ];
 
   # https://github.com/woglu/pstoedit/blob/v4.3/.github/workflows/c-cpp.yml#L21
   appendConfigureFlags = [

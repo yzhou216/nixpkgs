@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   cmake,
   llvmPackages_23,
   python3,
@@ -26,6 +27,8 @@ stdenv.mkDerivation rec {
     patchShebangs .
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = with llvmPackages; [
     cmake
     llvm.dev
@@ -36,6 +39,7 @@ stdenv.mkDerivation rec {
     libclang
     clang-unwrapped
     python3
+    bashNonInteractive # Shebang of the include-what-you-use wrapper
   ];
 
   clang = llvmPackages.clang;
@@ -49,7 +53,9 @@ stdenv.mkDerivation rec {
 
     mv $out/bin/include-what-you-use $out/bin/.include-what-you-use-unwrapped
     mv $out/bin/iwyu_tool.py $out/bin/.iwyu_tool.py-unwrapped
-    substituteAll ${./wrapper} $out/bin/include-what-you-use
+    substitute ${./wrapper} $out/bin/include-what-you-use \
+      --subst-var out \
+      --subst-var clang
     ln -s $out/bin/include-what-you-use $out/bin/iwyu_tool.py
     chmod +x $out/bin/include-what-you-use
     patchShebangs $out/bin/include-what-you-use

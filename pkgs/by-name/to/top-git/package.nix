@@ -4,6 +4,8 @@
   fetchFromGitHub,
   git,
   perl,
+  bashNonInteractive,
+  gawk,
 }:
 
 stdenv.mkDerivation rec {
@@ -19,9 +21,17 @@ stdenv.mkDerivation rec {
 
   makeFlags = [ "prefix=${placeholder "out"}" ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     perl
     git
+  ];
+
+  # Shebangs of tg, the tg-* commands and the awk scripts
+  buildInputs = [
+    bashNonInteractive
+    gawk
   ];
 
   postInstall = ''

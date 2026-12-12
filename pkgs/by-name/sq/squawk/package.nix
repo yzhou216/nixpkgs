@@ -11,6 +11,7 @@
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "squawk";
   version = "2.70.0";
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "sbdchd";
@@ -43,7 +44,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
 
   cargoBuildFlags = [
-    "-p squawk"
+    "-p"
+    "squawk"
   ];
 
   meta = {

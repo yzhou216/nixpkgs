@@ -29,6 +29,10 @@ stdenv.mkDerivation {
   nativeBuildInputs = [ makeWrapper ];
   nativeCheckInputs = [ shellcheck ];
 
+  buildInputs = [
+    bash # Shebang of bin/nmtrust
+  ];
+
   doCheck = true;
   checkPhase = ''
     runHook preCheck

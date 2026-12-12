@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   pkg-config,
+  bashNonInteractive,
   libnotify,
   gdk-pixbuf,
 }:
@@ -18,7 +19,10 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-mJDRhi7osW4hsNVx3soLYqN9crwU7+kQUolCjqehQT4=";
   };
 
+  strictDeps = true;
+
   buildInputs = [
+    bashNonInteractive # Shebang of et-status
     libnotify
     gdk-pixbuf
   ];

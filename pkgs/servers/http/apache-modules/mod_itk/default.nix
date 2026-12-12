@@ -18,13 +18,18 @@ stdenv.mkDerivation rec {
     sha256 = "sha256:1kzgd1332pgpxf489kr0vdwsaik0y8wp3q282d4wa5jlk7l877v0";
   };
 
-  nativeBuildInputs = [ pkg-config ];
+  # configure and the build look up apxs from PATH
+  nativeBuildInputs = [
+    pkg-config
+    apacheHttpd
+  ];
   buildInputs = [
     mod_ca
     apr
     aprutil
     apacheHttpd
   ];
+  strictDeps = true;
 
   installPhase = ''
     runHook preInstall

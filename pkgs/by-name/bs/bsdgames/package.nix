@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchurl,
   ncurses,
   openssl,
@@ -20,11 +21,18 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-Bm+SSu9sHF6pRvWI428wMCH138CTlEc48CXY7bxv/2A=";
   };
 
+  strictDeps = true;
+
+  nativeBuildInputs = [
+    bison
+    flex
+  ];
+
   buildInputs = [
+    bashNonInteractive # Shebangs of wtf, rot13, wargames and countmail
     ncurses
     openssl
-    flex
-    bison
+    flex # libfl
   ];
 
   patches = [

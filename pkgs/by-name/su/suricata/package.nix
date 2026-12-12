@@ -50,6 +50,8 @@ stdenv.mkDerivation (finalAttrs: {
     ./bpf_stubs_workaround.patch
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     clang
     llvm
@@ -118,6 +120,8 @@ stdenv.mkDerivation (finalAttrs: {
     "--with-libhs-libraries=${lib.getLib vectorscan}/lib"
     "--with-libnet-includes=${libnet}/include"
     "--with-libnet-libraries=${libnet}/lib"
+    # Shebang of suricata-update
+    "ac_cv_path_HAVE_PYTHON=${lib.getExe python3}"
   ]
   ++ lib.optional redisSupport "--enable-hiredis"
   ++ lib.optionals rustSupport [

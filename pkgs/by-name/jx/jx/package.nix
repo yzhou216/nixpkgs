@@ -21,6 +21,7 @@ buildGo126Module rec {
   };
 
   vendorHash = "sha256-Rupnzj1kw0den6O0RZ5Fg5pZWRsfLuor3ntAiQjfIn8=";
+  __structuredAttrs = true;
 
   subPackages = [ "cmd" ];
 

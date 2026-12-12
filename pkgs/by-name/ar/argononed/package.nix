@@ -22,9 +22,12 @@ stdenv.mkDerivation {
     patchShebangs configure
   '';
 
-  nativeBuildInputs = [ installShellFiles ];
+  strictDeps = true;
 
-  buildInputs = [ dtc ];
+  nativeBuildInputs = [
+    dtc
+    installShellFiles
+  ];
 
   installPhase = ''
     runHook preInstall

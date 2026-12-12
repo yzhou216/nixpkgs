@@ -2,6 +2,7 @@
   stdenv,
   lib,
   fetchurl,
+  bashNonInteractive,
   gnuplot,
 }:
 
@@ -33,6 +34,13 @@ stdenv.mkDerivation rec {
     url = "https://www.iozone.org/docs/Iozone_License.txt";
     hash = "sha256-O/8yztxKBI/UKs6vwv9mq16Rn3cf/UHpSxdVnAPVCYw=";
   };
+
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  buildInputs = [
+    bashNonInteractive # Shebang of gengnuplot.sh
+  ];
 
   preBuild = "pushd src/current";
   postBuild = "popd";

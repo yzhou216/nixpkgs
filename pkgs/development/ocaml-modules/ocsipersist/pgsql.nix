@@ -8,6 +8,7 @@
 buildDunePackage {
   pname = "ocsipersist-pgsql";
   inherit (ocsipersist) version src;
+  __structuredAttrs = true;
 
   propagatedBuildInputs = [
     logs

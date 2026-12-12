@@ -48,6 +48,12 @@ let
   ++ lib.optionals (lib.versionOlder version "1.12") [
     "compiler/codegen" # older versions' test was in lowercase
   ]
+  ++ lib.optionals (lib.versions.majorMinor version == "1.12") [
+    # With glibc >= 2.44, the prebuilt 1.12.7 segfaults on SIGINT instead of
+    # throwing InterruptException. Fixed upstream after 1.12.7, see
+    # https://github.com/JuliaLang/julia/pull/62777
+    "stress"
+  ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     # Test flaky on ofborg
     "FileWatching"

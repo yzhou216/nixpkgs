@@ -1,5 +1,6 @@
 {
   fetchFromGitHub,
+  fetchpatch,
   lib,
   postgresql,
   postgresqlBuildExtension,
@@ -15,6 +16,16 @@ postgresqlBuildExtension (finalAttrs: {
     tag = "v${finalAttrs.version}";
     hash = "sha256-7+DCSPAPhsokWDq/5IXNhd7jY6FfzxxUjlsg/VJeD3k=";
   };
+
+  patches = [
+    # Fix build with PostgreSQL 19
+    # https://github.com/arkhipov/temporal_tables/pull/84
+    (fetchpatch {
+      name = "temporal_tables-pg19.patch";
+      url = "https://github.com/arkhipov/temporal_tables/commit/584202e79ece58d46154904fd026837b54fe2d44.patch";
+      hash = lib.fakeHash;
+    })
+  ];
 
   meta = {
     description = "Temporal Tables PostgreSQL Extension";

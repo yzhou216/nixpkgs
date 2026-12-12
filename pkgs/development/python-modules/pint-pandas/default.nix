@@ -13,14 +13,14 @@
 
 buildPythonPackage rec {
   pname = "pint-pandas";
-  version = "0.7.1";
+  version = "0.8.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "hgrecco";
     repo = "pint-pandas";
     tag = version;
-    hash = "sha256-B8nxGetnYpA+Nuhe//D8n+5g7rPO90Mm1iWswJ0+mPc=";
+    hash = "sha256-z4LejSDIhOgwgBdwhATafWGOPbNHPhXjEuCdYzfH7TY=";
   };
 
   build-system = [

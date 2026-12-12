@@ -27,8 +27,17 @@ buildGoModule (finalAttrs: {
     export VOUCH_ROOT=$PWD
   '';
 
-  # TestClaimsHMAC requires network access to validate HMAC signatures
-  checkFlags = [ "-skip=TestClaimsHMAC" ];
+  checkFlags =
+    let
+      skippedTests = [
+        # requires network access to validate HMAC signatures
+        "TestClaimsHMAC"
+        # benchmark requiring a 95th percentile latency under 1 ms, which
+        # fails on busy builders
+        "TestValidateRequestHandlerPerf"
+      ];
+    in
+    [ "-skip=^${lib.concatStringsSep "$|^" skippedTests}$" ];
 
   meta = {
     homepage = "https://github.com/vouch/vouch-proxy";

@@ -2,6 +2,7 @@
   lib,
   buildPythonPackage,
   fetchFromGitHub,
+  fetchpatch,
   flit-core,
   pytestCheckHook,
   borgbackup,
@@ -28,6 +29,17 @@ buildPythonPackage rec {
     tag = "v${version}";
     hash = "sha256-b/nzAkWFOGPqr/cMX38WIQaOz7n+9d6gtMIgtFAd+yY=";
   };
+
+  patches = [
+    # Borg 1.4.5 no longer accepts a symbolic link as a source root, so
+    # upstream dropped the tests that rely on it
+    (fetchpatch {
+      name = "emborg-remove-symlink-tests.patch";
+      url = "https://github.com/KenKundert/emborg/commit/e4eccbf26bf6d29505c0c3e58b1126f72530a139.patch";
+      includes = [ "tests/test-cases.nt" ];
+      hash = lib.fakeHash;
+    })
+  ];
 
   nativeBuildInputs = [ flit-core ];
 

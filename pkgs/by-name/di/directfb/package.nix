@@ -57,6 +57,14 @@ stdenv.mkDerivation (finalAttrs: {
       url = "https://git.alpinelinux.org/aports/plain/community/directfb/fix-missing-basename.patch?id=bc049ae1bcf9ef3f66cd12a6fbb7ac4e917764b1";
       hash = "sha256-BX/C8+nh2fovHx8vKXFqKzBtfiTKUcW2BUCsaDIhodc=";
     })
+    # Fixes build with GCC 16, whose libstdc++ requires std::set comparators
+    # to be callable as const.
+    # https://github.com/deniskropp/DirectFB/issues/29
+    (fetchpatch {
+      name = "directfb-TaskManager-make-comparator-const.patch";
+      url = "https://git.openembedded.org/meta-openembedded/plain/meta-oe/recipes-graphics/directfb/directfb/0001-TaskManager-make-comparator-const.patch?id=b5900bb75dc283da18a3c9a5c750f5ff80df0ee7";
+      hash = lib.fakeHash;
+    })
   ];
 
   postPatch = ''

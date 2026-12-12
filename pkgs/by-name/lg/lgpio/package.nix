@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  fetchpatch,
   swig,
   # If we build the python packages, these two are not null
   buildPythonPackage ? null,
@@ -31,6 +32,18 @@ mkDerivation (finalAttrs: {
     tag = "v${finalAttrs.version}";
     hash = "sha256-92lLV+EMuJj4Ul89KIFHkpPxVMr/VvKGEocYSW2tFiE=";
   };
+
+  # SWIG 4.5 no longer defines the Python 2 compatibility macros that the
+  # typemaps use.  The patch touches only the Python bindings, so apply it only
+  # when building them.
+  patches = lib.optionals (pyProject == "PY_LGPIO") [
+    # https://github.com/joan2937/lg/pull/45
+    (fetchpatch {
+      name = "lgpio-swig-4.5.patch";
+      url = "https://github.com/joan2937/lg/commit/dc48771a3cca5fcd0ba7a4b2338ff8d911eebf1c.patch";
+      hash = lib.fakeHash;
+    })
+  ];
 
   nativeBuildInputs = lib.optionals (pyProject == "PY_LGPIO") [
     swig

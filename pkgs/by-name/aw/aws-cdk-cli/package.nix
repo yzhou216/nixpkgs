@@ -32,6 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-lTT7hO0dZxrUlmah7d9UQEIAt/STLoH0xZ3oxx2Vh5I=";
   };
 
+  strictDeps = true;
   nativeBuildInputs = [
     yarn-berry
     yarn-berry.yarnBerryConfigHook
@@ -43,6 +44,9 @@ stdenv.mkDerivation (finalAttrs: {
     diffutils
     unzip
   ];
+
+  # Shebang of bin/cdk, patched in postInstall
+  buildInputs = [ nodejs ];
 
   env = {
     NX_DISABLE_REMOTE_CACHE = "true";

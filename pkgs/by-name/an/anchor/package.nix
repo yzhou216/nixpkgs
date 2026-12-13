@@ -25,6 +25,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     oniguruma
     zstd
   ];
+  __structuredAttrs = true;
 
   env.RUSTONIG_SYSTEM_LIBONIG = true;
 

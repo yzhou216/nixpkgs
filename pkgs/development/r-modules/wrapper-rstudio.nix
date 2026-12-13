@@ -16,11 +16,15 @@ runCommand (rstudio.name + "-wrapper")
     preferLocalBuild = true;
     allowSubstitutes = false;
 
-    nativeBuildInputs = [ makeBinaryWrapper ];
+    strictDeps = true;
+
+    nativeBuildInputs = [
+      makeBinaryWrapper
+      R # Setup hook that collects R_LIBS_SITE from buildInputs
+    ];
     dontWrapQtApps = true;
 
     buildInputs = [
-      R
       rstudio
     ]
     ++ recommendedPackages

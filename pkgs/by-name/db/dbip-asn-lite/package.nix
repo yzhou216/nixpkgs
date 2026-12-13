@@ -11,6 +11,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     url = "https://download.db-ip.com/free/dbip-asn-lite-${finalAttrs.version}.mmdb.gz";
     hash = "sha256-NqjEUTaHfY30itNx3mycl8hh3t01YnfzDecwwW/A+Sg=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   dontUnpack = true;
 

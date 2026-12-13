@@ -15,6 +15,7 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   buildInputs = [ libmtsupport ];
+  strictDeps = true;
 
   patchPhase = ''
     sed -i -e 's@\$(DESTDIR)/usr@'$out'@' \

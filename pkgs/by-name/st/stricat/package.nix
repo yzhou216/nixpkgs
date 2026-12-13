@@ -12,6 +12,8 @@ stdenv.mkDerivation (finalAttrs: {
     url = "http://www.stribob.com/dist/stricat-${finalAttrs.version}.tgz";
     sha256 = "1axg8r4g5n5kdqj5013pgck80nni3z172xkg506vz4zx1zcmrm4r";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   buildFlags = [ "CC=${stdenv.cc.targetPrefix}cc" ];
 

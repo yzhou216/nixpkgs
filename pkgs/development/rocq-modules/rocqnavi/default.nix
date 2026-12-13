@@ -37,7 +37,10 @@ else
     };
     releaseRev = v: "rocqnavi." + v;
 
-    nativeBuildInputs =
+    strictDeps = true;
+
+    # OCaml libraries, found through OCAMLPATH
+    buildInputs =
       let
         ocamlpkgs = rocq-core.ocamlPackages;
       in

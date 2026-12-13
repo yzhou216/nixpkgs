@@ -2,6 +2,7 @@
   lib,
   stdenv,
   acl,
+  bashNonInteractive,
   cmake,
   dbus,
   fcitx5,
@@ -61,6 +62,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   buildInputs = [
     acl
+    bashNonInteractive # for the shebang of bin/.fcitx5-lotus-settings-wrapped
     dbus
     fcitx5
     kdePackages.extra-cmake-modules

@@ -25,13 +25,15 @@ stdenv.mkDerivation {
     hash = "sha256-42uB2HVJaEXgjA+/iUrML6biUOqj9b7mCQfSrj/nKvw=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     makeWrapper
     pkg-config
+    gdb # build.sh fails without gdb in PATH
   ];
   buildInputs = [
     libx11
-    gdb
   ]
   ++ lib.optional freetypeSupport freetype;
 

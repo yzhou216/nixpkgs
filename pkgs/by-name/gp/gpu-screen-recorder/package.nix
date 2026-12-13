@@ -2,6 +2,7 @@
   lib,
   stdenv,
   addDriverRunpath,
+  bashNonInteractive,
   dbus,
   fetchFromGitHub,
   fetchgit,
@@ -58,6 +59,7 @@ stdenv.mkDerivation (finalAttrs: {
     wayland-scanner
   ];
   buildInputs = [
+    bashNonInteractive # Shebangs of the share/gpu-screen-recorder/scripts helper scripts
     finalAttrs.passthru.ffmpeg
     libxcomposite
     libpulseaudio

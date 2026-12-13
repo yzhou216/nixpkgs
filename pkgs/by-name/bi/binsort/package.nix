@@ -12,6 +12,8 @@ stdenv.mkDerivation (finalAttrs: {
     url = "https://neoscientists.org/~tmueller/binsort/download/binsort-${finalAttrs.version}.tar.gz";
     hash = "sha256-l9T0LlDslxCgZYf8NrbsRly7bREOTGwptLteeg3TNRg=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   makeFlags = [
     "CC=${stdenv.cc.targetPrefix}cc"

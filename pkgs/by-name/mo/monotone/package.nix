@@ -1,6 +1,8 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
+  python3,
   fetchFromForgejo,
   botan3,
   boost,
@@ -77,6 +79,8 @@ stdenv.mkDerivation (finalAttrs: {
     texinfo
   ];
   buildInputs = [
+    bashNonInteractive # Shebangs of bin/mtnopt and monotone-mail-notify
+    python3 # Shebang of monotone-ciabot.py
     boost
     zlib
     botan3

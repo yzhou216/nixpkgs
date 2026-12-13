@@ -44,9 +44,6 @@ python3.pkgs.buildPythonApplication {
   # everything is very non-standard in this project
   dontBuild = true;
 
-  # https://discourse.nixos.org/t/packaging-mcomix3-python-gtk-missing-gsettings-schemas-issue/10190/2
-  strictDeps = false;
-
   installPhase = ''
     runHook preInstall
 

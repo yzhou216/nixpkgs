@@ -12,6 +12,8 @@ stdenv.mkDerivation (finalAttrs: {
     url = "mirror://sourceforge/joe-editor/joe-${finalAttrs.version}.tar.gz";
     sha256 = "sha256-aZWyjuINzbvLWkWkwRBkLcltZ3SK6idFDHTNtN0HzCA=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   patches = [ ./macos-fix.patch ];
 

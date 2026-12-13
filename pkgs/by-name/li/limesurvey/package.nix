@@ -5,6 +5,7 @@
   writeText,
   nixosTests,
   nix-update-script,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation rec {
@@ -17,6 +18,12 @@ stdenv.mkDerivation rec {
     tag = version;
     hash = "sha256-N+JODjMfWa7Z4mjvL8zAoXWwDAbqtNpHTWUV1o0hl2I=";
   };
+
+  strictDeps = true;
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of the vendored ocrad configure and check scripts
+  ];
 
   phpConfig = writeText "config.php" ''
     <?php

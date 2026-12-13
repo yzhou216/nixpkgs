@@ -55,6 +55,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-0898sWltJcgupef3xvazb6e2z9s/XrS8z1XRtdGsXzM=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     ninja
@@ -106,6 +108,9 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.cmakeBool "MULTIARC" withMultiArc)
     (lib.cmakeBool "NETROCKS" withNetRocks)
     (lib.cmakeBool "PYTHON" withPython)
+  ]
+  ++ lib.optionals withGUI [
+    (lib.cmakeFeature "wxWidgets_CONFIG_EXECUTABLE" "${lib.getExe' (lib.getDev wxwidgets_3_2) "wx-config"}")
   ]
   ++ lib.optionals withPython [
     (lib.cmakeFeature "VIRTUAL_PYTHON" "python")

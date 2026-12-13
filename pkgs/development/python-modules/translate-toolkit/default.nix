@@ -1,5 +1,6 @@
 {
   lib,
+  bashNonInteractive,
   buildPythonPackage,
   fetchFromGitHub,
 
@@ -54,6 +55,9 @@ buildPythonPackage (finalAttrs: {
   ];
 
   pythonRelaxDeps = [ "lxml" ];
+
+  # Shebangs of bin/pocommentclean, bin/pocompendium, bin/pomigrate2, bin/popuretext, bin/poreencode and bin/posplit
+  buildInputs = [ bashNonInteractive ];
 
   optional-dependencies = {
     chardet = [ charset-normalizer ];

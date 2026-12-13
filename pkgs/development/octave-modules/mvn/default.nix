@@ -12,6 +12,8 @@ buildOctavePackage rec {
     url = "mirror://sourceforge/octave/${pname}-${version}.tar.gz";
     hash = "sha256-r1oWuRy2uD7wW6YjIfwbipDI/n7nmk/IGbVhiztMhgM=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   meta = {
     homepage = "https://gnu-octave.github.io/packages/mvn/";

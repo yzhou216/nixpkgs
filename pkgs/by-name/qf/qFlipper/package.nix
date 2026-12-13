@@ -30,6 +30,8 @@ stdenv.mkDerivation {
     inherit hash;
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     libsForQt5.qmake

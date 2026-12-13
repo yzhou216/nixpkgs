@@ -35,6 +35,15 @@ stdenv.mkDerivation (finalAttrs: {
     };
   };
 
+  # The nodejs npm patch (node-npm-build-npm-package-logic.patch) sources
+  # $stdenv/setup to run patchShebangs on node_modules; stdenv is not exported
+  # with structuredAttrs
+  prePatch = ''
+    export stdenv
+  '';
+
+  strictDeps = true;
+
   nativeBuildInputs = [
     libarchive
     nodejs

@@ -44,6 +44,8 @@ stdenv.mkDerivation {
   buildInputs = [
     vst2-sdk
   ];
+  strictDeps = true;
+  __structuredAttrs = true;
 
   installPhase = ''
     runHook preInstall

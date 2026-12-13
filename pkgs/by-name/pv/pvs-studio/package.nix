@@ -37,6 +37,8 @@ stdenv.mkDerivation rec {
     installShellFiles
     makeWrapper
   ];
+  strictDeps = true;
+  __structuredAttrs = true;
 
   nativeRuntimeInputs = lib.makeBinPath (
     [

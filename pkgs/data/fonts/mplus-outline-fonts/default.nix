@@ -42,6 +42,7 @@ in
     };
 
     nativeBuildInputs = [ installFonts ];
+    strictDeps = true;
 
     meta = {
       description = "M+ Outline Fonts (GitHub release)";

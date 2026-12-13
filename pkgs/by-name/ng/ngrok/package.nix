@@ -31,6 +31,8 @@ stdenv.mkDerivation (finalAttrs: {
   inherit version;
 
   src = sources.${stdenv.hostPlatform.system};
+  strictDeps = true;
+  __structuredAttrs = true;
 
   sourceRoot = ".";
 

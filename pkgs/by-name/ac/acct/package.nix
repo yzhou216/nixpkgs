@@ -13,6 +13,8 @@ stdenv.mkDerivation (finalAttrs: {
     url = "mirror://gnu/acct/acct-${finalAttrs.version}.tar.gz";
     sha256 = "0gv6m8giazshvgpvwbng98chpas09myyfw1zr2y7hqxib0mvy5ac";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   doCheck = true;
 

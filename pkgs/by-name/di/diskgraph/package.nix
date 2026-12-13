@@ -14,6 +14,8 @@ stdenv.mkDerivation {
     rev = "9a515fc620a792d118763ea591c304792e511274";
     hash = "sha256-iL4u63/dGapOSK7AuV1FChDUcwsBOcx0TYAhcH9E+S0=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   makeFlags = [
     "PREFIX=${placeholder "out"}"

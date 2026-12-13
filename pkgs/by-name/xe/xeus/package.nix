@@ -20,12 +20,14 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-ZEvDcQWPCF40wRXYbrzzBgb6JDqAqH3Nt2v4VBgO/8Y=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
-    doctest
   ];
 
   buildInputs = [
+    doctest # XEUS_BUILD_TESTS is always on
     nlohmann_json
     libuuid
   ];

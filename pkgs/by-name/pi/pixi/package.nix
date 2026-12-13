@@ -40,6 +40,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     aws-lc
     zstd
   ];
+  __structuredAttrs = true;
 
   env = {
     LIBGIT2_NO_VENDOR = 1;

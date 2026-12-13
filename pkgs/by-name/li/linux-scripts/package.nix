@@ -4,6 +4,7 @@
   makeWrapper,
   stdenvNoCC,
 
+  bashNonInteractive,
   binutils,
   coreutils,
   gnugrep,
@@ -44,7 +45,11 @@ stdenvNoCC.mkDerivation {
   # from `linuxHeaders.
   src = linuxHeaders.src;
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
+  # Shebangs of extract-ikconfig and extract-vmlinux
+  buildInputs = [ bashNonInteractive ];
 
   dontConfigure = true;
   dontBuild = true;

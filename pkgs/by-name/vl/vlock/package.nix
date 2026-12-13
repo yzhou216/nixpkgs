@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   pam,
 }:
 
@@ -27,7 +28,12 @@ stdenv.mkDerivation (finalAttrs: {
     "ROOT_GROUP=root"
   ];
 
-  buildInputs = [ pam ];
+  strictDeps = true;
+
+  buildInputs = [
+    bashNonInteractive # Shebang of bin/vlock
+    pam
+  ];
 
   meta = {
     description = "Virtual console locking program";

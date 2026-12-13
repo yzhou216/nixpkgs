@@ -23,6 +23,7 @@ buildOctavePackage rec {
 
   octavePkgTestEnv.FONTCONFIG_FILE = makeFontsConf { fontDirectories = [ ]; };
 
+  strictDeps = true;
   __structuredAttrs = true;
 
   meta = {

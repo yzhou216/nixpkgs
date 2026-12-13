@@ -2,6 +2,7 @@
   lib,
   stdenvNoCC,
   fetchFromGitHub,
+  bashNonInteractive,
   hicolor-icon-theme,
   pantheon,
   kdePackages,
@@ -17,6 +18,16 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     tag = "v${finalAttrs.version}";
     hash = "sha256-+n+GN5sCcWTyAigtgyudliOTulP7ECoOCYdm01trokU=";
   };
+
+  strictDeps = true;
+
+  nativeBuildInputs = [
+    hicolor-icon-theme # Setup hook symlinks inherited parent icon themes
+  ];
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of scripts/*.sh
+  ];
 
   propagatedBuildInputs = [
     kdePackages.breeze-icons

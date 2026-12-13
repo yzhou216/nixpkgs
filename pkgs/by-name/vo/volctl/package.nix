@@ -34,6 +34,8 @@ python3Packages.buildPythonApplication rec {
   '';
 
   nativeBuildInputs = [
+    # glib-compile-schemas in preFixup
+    glib
     gobject-introspection
     wrapGAppsHook3
   ];
@@ -49,9 +51,6 @@ python3Packages.buildPythonApplication rec {
     pygobject3
     pyyaml
   ]);
-
-  # with strictDeps importing "gi.repository.Gtk" fails with "gi.RepositoryError: Typelib file for namespace 'Pango', version '1.0' not found"
-  strictDeps = false;
 
   # no tests included
   doCheck = false;

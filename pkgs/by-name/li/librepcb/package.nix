@@ -23,17 +23,21 @@ stdenv.mkDerivation rec {
     fetchSubmodules = true;
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     qt6.qttools
-    qt6.qtsvg
     qt6.wrapQtAppsHook
-    opencascade-occt
-    libGLU
     cargo
     rustc
   ];
-  buildInputs = [ qt6.qtbase ];
+  buildInputs = [
+    qt6.qtbase
+    qt6.qtsvg
+    opencascade-occt
+    libGLU
+  ];
 
   cargoDeps1 = rustPlatform.fetchCargoVendor {
     inherit src;

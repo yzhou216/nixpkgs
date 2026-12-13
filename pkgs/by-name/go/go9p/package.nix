@@ -16,6 +16,7 @@ buildGoModule (finalAttrs: {
   };
 
   vendorHash = "sha256-HupMxf8CXPhsnsQEnO1KsIJjY3l2jRJopQ2nVYhoYEE=";
+  __structuredAttrs = true;
 
   meta = {
     description = "Implementation of the 9p2000 protocol in Go";

@@ -2,6 +2,7 @@
   lib,
   stdenvNoCC,
   fetchFromGitHub,
+  bashNonInteractive,
   installShellFiles,
   ronn,
   nix-update-script,
@@ -17,10 +18,15 @@ stdenvNoCC.mkDerivation rec {
     hash = "sha256-Wz3+rRi6k7cNXPPBE8L39UOABxaL+E8nNSAeKNMOQMM=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     installShellFiles
     ronn
   ];
+
+  # Shebang of git-identity
+  buildInputs = [ bashNonInteractive ];
 
   buildPhase = ''
     runHook preBuild

@@ -3,6 +3,7 @@
   stdenv,
   fetchurl,
   makeWrapper,
+  bashNonInteractive,
   file,
   libpng,
   libjpeg,
@@ -17,7 +18,10 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "0ap7rcngffhdd57jw9j22arzkbrhwh0zpxhwbdfwl8fixlhmkpy7";
   };
 
+  strictDeps = true;
+
   buildInputs = [
+    bashNonInteractive # Shebang of 2ff
     libpng
     libjpeg
   ];

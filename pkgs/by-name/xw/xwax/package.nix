@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchurl,
   SDL,
   SDL_ttf,
@@ -39,7 +40,10 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail "exec ffmpeg" "exec ${lib.getExe ffmpeg}"
   '';
 
+  strictDeps = true;
+
   buildInputs = [
+    bashNonInteractive # Shebangs of xwax-import and xwax-scan
     # sdl
     SDL
     SDL_ttf

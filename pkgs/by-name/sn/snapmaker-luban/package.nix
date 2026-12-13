@@ -36,6 +36,7 @@
   gcc-unwrapped,
   udev,
   python311,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation rec {
@@ -73,7 +74,10 @@ stdenv.mkDerivation rec {
     nss
     (lib.getLib stdenv.cc.cc)
     python311
+    bashNonInteractive # Shebang of node_modules/watch/scripts/release.sh
   ];
+
+  strictDeps = true;
 
   libPath = lib.makeLibraryPath [
     stdenv.cc.cc

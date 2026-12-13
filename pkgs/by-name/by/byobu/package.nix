@@ -1,6 +1,7 @@
 {
   lib,
   autoreconfHook,
+  bashNonInteractive,
   bc,
   fetchFromGitHub,
   gettext,
@@ -35,6 +36,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   buildInputs = [
     perl # perl is needed for `lib/byobu/include/*` scripts
+    bashNonInteractive # Shebangs of the bin/ sh and bash scripts
+    python3 # Shebangs of bin/trustmux and bin/trustmuxd
     screen
     tmux
   ];

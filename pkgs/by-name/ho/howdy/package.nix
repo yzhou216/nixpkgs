@@ -21,6 +21,7 @@
   libevdev,
   pam,
   python3,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -68,6 +69,8 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     bzip2
     copyDesktopItems
@@ -81,6 +84,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of the launcher scripts and the bash completion
     fmt
     gettext
     gtk3

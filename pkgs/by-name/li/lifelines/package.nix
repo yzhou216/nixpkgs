@@ -21,15 +21,17 @@ stdenv.mkDerivation {
     sha256 = "sha256-G/Sj3E8K4QDR4fJcipCKTXpQU19LOfOeLBp5k7uPwk4=";
   };
 
+  strictDeps = true;
+
   buildInputs = [
     gettext
     libiconv
     ncurses
-    perl
   ];
   nativeBuildInputs = [
     autoreconfHook
     bison
+    perl
   ];
 
   postPatch = ''

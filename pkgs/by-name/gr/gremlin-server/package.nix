@@ -1,4 +1,5 @@
 {
+  bashNonInteractive,
   fetchzip,
   lib,
   stdenv,
@@ -16,7 +17,12 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-cS7R7Raz5tkrr5DNeW7jbEYDee2OgE4htTXJRnqXlqI=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
+
+  # Shebang of opt/bin/gremlin-server
+  buildInputs = [ bashNonInteractive ];
 
   # Note you'll want to prefix any commands with LOG_DIR, PID_DIR, and RUN_DIR
   # environment variables set to a writable director(y/ies).

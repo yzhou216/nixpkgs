@@ -22,9 +22,14 @@ stdenv.mkDerivation (finalAttrs: {
     fetchSubmodules = true;
   };
 
-  buildInputs = [
+  strictDeps = true;
+
+  nativeBuildInputs = [
     jdk_headless
     ant
+  ];
+
+  buildInputs = [
     saxon
   ];
 

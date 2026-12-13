@@ -53,9 +53,12 @@ lib.checkListOfEnum "colloid-icon-theme: scheme variants"
       hash = "sha256-JNnTcHIvRf9Ymox2POjatY2gYvkPD6+nd/cN48tC6X4=";
     };
 
+    strictDeps = true;
+
     nativeBuildInputs = [
       gtk3
       jdupes
+      hicolor-icon-theme # Setup hook symlinks inherited parent icon themes
     ];
 
     propagatedBuildInputs = [

@@ -23,6 +23,8 @@ stdenv.mkDerivation (finalAttrs: {
     kdePackages.qtbase
     bluez
   ];
+  strictDeps = true;
+  __structuredAttrs = true;
 
   nativeBuildInputs = [
     autoPatchelfHook

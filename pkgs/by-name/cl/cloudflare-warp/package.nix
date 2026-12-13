@@ -2,6 +2,7 @@
   stdenv,
   lib,
   autoPatchelfHook,
+  bashNonInteractive,
   versionCheckHook,
   desktop-file-utils,
   dbus,
@@ -70,21 +71,28 @@ stdenv.mkDerivation (finalAttrs: {
     desktop-file-utils
   ];
 
-  buildInputs = lib.optionals stdenv.hostPlatform.isLinux (
-    [
-      dbus
-      libpcap
-      openssl
-      nss
-      tpm2-tss
-      (lib.getLib stdenv.cc.cc)
-    ]
-    ++ lib.optionals (!headless) [
-      gtk3
-      libayatana-appindicator
-      webkitgtk_4_1
-    ]
-  );
+  buildInputs =
+    lib.optionals stdenv.hostPlatform.isLinux (
+      [
+        dbus
+        libpcap
+        openssl
+        nss
+        tpm2-tss
+        (lib.getLib stdenv.cc.cc)
+      ]
+      ++ lib.optionals (!headless) [
+        gtk3
+        libayatana-appindicator
+        webkitgtk_4_1
+      ]
+    )
+    ++ lib.optionals stdenv.hostPlatform.isDarwin [
+      bashNonInteractive # Shebang of uninstall.sh
+    ];
+
+  strictDeps = true;
+  __structuredAttrs = true;
 
   autoPatchelfIgnoreMissingDeps = [
     "libjvm.so"

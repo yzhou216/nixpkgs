@@ -19,6 +19,8 @@ buildKodiAddon {
     rev = "76d728bb51ad265a28d4945af99c7fa2626df624";
     hash = "sha256-i8plXt+Fu+O42JPo/FJI365IAUCNvWhREy2eZuG44lQ=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   propagatedBuildInputs = [
     steam

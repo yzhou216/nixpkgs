@@ -15,6 +15,7 @@
   qt6,
   man,
   asciidoctor,
+  bashNonInteractive,
   keyringBackends ?
     ps: with ps; [
       secretstorage
@@ -56,12 +57,15 @@ stdenv.mkDerivation {
 
   buildInputs = [
     python'
+    bashNonInteractive # Shebangs of backintime-qt and backintime-qt_polkit
     backintime-common
     qt6.qtbase
     qt6.qtwayland
     man
     asciidoctor
   ];
+
+  strictDeps = true;
 
   nativeBuildInputs = backintime-common.nativeBuildInputs or [ ] ++ [
     qt6.wrapQtAppsHook

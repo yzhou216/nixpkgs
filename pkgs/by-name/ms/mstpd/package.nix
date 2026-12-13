@@ -4,6 +4,7 @@
   fetchFromGitHub,
   fetchpatch,
   autoreconfHook,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -17,7 +18,11 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-G/QScCFUVw0+a3GiiIv7NuAlwNRc6k6USd5dckfeaGQ=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ autoreconfHook ];
+  # Shebangs of the mstpctl-utils scripts
+  buildInputs = [ bashNonInteractive ];
 
   configureFlags = [
     "--prefix=$(out)"

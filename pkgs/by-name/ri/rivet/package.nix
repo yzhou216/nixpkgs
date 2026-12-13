@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   fastjet,
   fastjet-contrib,
   ghostscript,
@@ -46,12 +47,18 @@ stdenv.mkDerivation rec {
     ]
   );
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     rsync
     makeWrapper
     pkg-config
+    python3 # configure requires a Python interpreter
   ];
   buildInputs = [
+    # Shebangs of rivet-build and rivet-config; bin only, since rivet-build
+    # embeds the include flags of all build inputs
+    (lib.getBin bashNonInteractive)
     graphicsmagick-imagemagick-compat
     hepmc3
     highfive

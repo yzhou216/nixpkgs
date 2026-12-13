@@ -38,6 +38,7 @@ buildGoModule (finalAttrs: {
 
   proxyVendor = true;
   vendorHash = "sha256-czFr9FPlE/m0KS8AiqVlj9uNIzxk1KHnKXbMiQxXMJI=";
+  __structuredAttrs = true;
 
   tags = [ "jsoniter" ];
 

@@ -22,6 +22,7 @@ stdenv.mkDerivation (finalAttrs: {
     flex
   ];
   buildInputs = [ libsepol ];
+  strictDeps = true;
 
   makeFlags = [
     "PREFIX=$(out)"

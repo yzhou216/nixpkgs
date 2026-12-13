@@ -43,9 +43,12 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-yL95w+Jd5I5R6r/qNihvAJ4MX2LMyS9ICZzJnLxHR4s=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pnpmConfigHook
     pnpm_11
+    nodejs # node for binding.gyp, node_modules shebangs and the pnpm build
     python3 # required to build sqlite3 bindings
     node-gyp # required to build sqlite3 bindings
     makeWrapper

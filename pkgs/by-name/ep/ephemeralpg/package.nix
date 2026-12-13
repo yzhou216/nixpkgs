@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   postgresql,
   getopt,
   makeWrapper,
@@ -13,7 +14,10 @@ stdenv.mkDerivation (finalAttrs: {
     url = "https://eradman.com/ephemeralpg/code/ephemeralpg-${finalAttrs.version}.tar.gz";
     hash = "sha256-IwAIJFW/ahDXGgINi4N9mG3XKw74JXK6+SLxGMZ8tS0=";
   };
+  strictDeps = true;
   nativeBuildInputs = [ makeWrapper ];
+  # Shebang of pg_tmp
+  buildInputs = [ bashNonInteractive ];
   installPhase = ''
     mkdir -p $out
     PREFIX=$out make install

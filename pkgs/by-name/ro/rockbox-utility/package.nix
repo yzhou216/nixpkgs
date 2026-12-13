@@ -21,6 +21,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-guNO11a0d30RexPEAAQGIgV9W17zgTjZ/LNz/oUn4HM=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     makeWrapper
     pkg-config

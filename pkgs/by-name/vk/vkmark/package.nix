@@ -34,6 +34,8 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail "vulkan_dep.get_pkgconfig_variable('prefix')" "'${vulkan-headers}'"
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     meson
     ninja
@@ -50,6 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
     libxcb-wm
     wayland
     wayland-protocols
+    wayland-scanner # Looked up without native: true
   ];
 
   passthru.updateScript = nix-update-script { };

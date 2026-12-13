@@ -12,6 +12,8 @@ stdenvNoCC.mkDerivation rec {
     url = "https://src.fedoraproject.org/repo/pkgs/ipw2200-firmware/ipw2200-fw-${version}.tgz/eaba788643c7cc7483dd67ace70f6e99/ipw2200-fw-${version}.tgz";
     hash = "sha256-xoGMEcGMwDDVX/g/ZLK62P7vSF53QvhPlKYdgRpiWL0=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   outputs = [
     "out"

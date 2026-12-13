@@ -54,6 +54,7 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     qtlocation
   ];
+  strictDeps = true;
 
   dontWrapQtApps = true; # library only
 

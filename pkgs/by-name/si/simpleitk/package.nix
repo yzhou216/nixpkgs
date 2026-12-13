@@ -20,9 +20,12 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-5nalcovrQGhHA2NxP/nhjHG2ZlYoVeM3yf+KHp1BPV4=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     swig
+    lua5_4 # Code generation
   ];
   buildInputs = [
     elastix

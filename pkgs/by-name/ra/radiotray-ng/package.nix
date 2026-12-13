@@ -59,11 +59,14 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-GYSacYKS0az5sqPqZhnuTZOT9NSzW+P9o5r5p0RhTtI=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
     wrapGAppsHook3
     makeWrapper
+    lsb-release # User agent
   ];
 
   buildInputs = [
@@ -77,7 +80,6 @@ stdenv.mkDerivation (finalAttrs: {
     libappindicator
     libnotify
     libxdg_basedir
-    lsb-release
     wxwidgets_3_2
     # for https gstreamer / libsoup
     glib-networking
@@ -108,12 +110,15 @@ stdenv.mkDerivation (finalAttrs: {
 
   cmakeFlags = [
     (lib.cmakeBool "BUILD_TESTS" finalAttrs.finalPackage.doCheck)
+    (lib.cmakeFeature "wxWidgets_CONFIG_EXECUTABLE" (
+      lib.getExe' (lib.getDev wxwidgets_3_2) "wx-config"
+    ))
   ];
 
   # 'wxFont::wxFont(int, int, int, int, bool, const wxString&, wxFontEncoding)' is deprecated
   env.NIX_CFLAGS_COMPILE = "-Wno-error=deprecated-declarations";
 
-  nativeCheckInputs = [ gtest ];
+  checkInputs = [ gtest ];
   doCheck = !stdenv.hostPlatform.isAarch64; # single failure that I can't explain
 
   preFixup = ''

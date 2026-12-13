@@ -18,6 +18,7 @@
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "espup";
   version = "0.19.0";
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "esp-rs";

@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   perl,
   openldap,
   pam,
@@ -28,8 +29,14 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-hSF4/cN8WweGqTT8mQx9L//IKs8ZsihL4gm5ZDHSWZI=";
   };
 
-  nativeBuildInputs = [ pkg-config ];
+  strictDeps = true;
+
+  nativeBuildInputs = [
+    perl # pod2man for the helper man pages
+    pkg-config
+  ];
   buildInputs = [
+    bashNonInteractive # Shebangs of basic_smb_auth.sh and url_fake_rewrite.sh
     perl
     openldap
     db
@@ -63,7 +70,7 @@ stdenv.mkDerivation (finalAttrs: {
   ) "--enable-linux-netfilter";
 
   doCheck = true;
-  nativeCheckInputs = [ cppunit ];
+  checkInputs = [ cppunit ];
   preCheck = ''
     # tests attempt to copy around "/bin/true" to make some things
     # no-ops but this doesn't work if our "true" is a multi-call

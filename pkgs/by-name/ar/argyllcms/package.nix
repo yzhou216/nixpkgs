@@ -147,6 +147,8 @@ stdenv.mkDerivation rec {
     libxau
     openssl
   ];
+  strictDeps = true;
+  __structuredAttrs = true;
 
   buildFlags = [ "all" ];
 

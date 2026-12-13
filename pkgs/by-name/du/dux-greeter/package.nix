@@ -41,6 +41,7 @@ buildGo127Module (finalAttrs: {
   nativeBuildInputs = [
     installShellFiles
   ];
+  strictDeps = true;
 
   postInstall = lib.optionalString (stdenvNoCC.buildPlatform.canExecute stdenvNoCC.hostPlatform) ''
     installShellCompletion --cmd dms-greeter \

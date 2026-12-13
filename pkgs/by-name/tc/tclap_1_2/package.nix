@@ -12,6 +12,8 @@ stdenv.mkDerivation rec {
     url = "mirror://sourceforge/tclap/${pname}-${version}.tar.gz";
     hash = "sha256-u2SfdtrjXo0Ny6S1Ks/U4GLXh+aoG0P3pLASdRUxZaY=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   meta = {
     homepage = "https://tclap.sourceforge.net/";

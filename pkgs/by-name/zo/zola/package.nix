@@ -35,6 +35,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     oniguruma
     zstd
   ];
+  __structuredAttrs = true;
 
   checkInputs = [
     cacert

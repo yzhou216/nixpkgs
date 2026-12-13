@@ -2,6 +2,8 @@
   stdenv,
   lib,
   fetchgit,
+  bashNonInteractive,
+  python3,
 }:
 
 stdenv.mkDerivation {
@@ -13,6 +15,14 @@ stdenv.mkDerivation {
     rev = "ec57d473064ed1732adb1897415b56f96fbd9382";
     hash = "sha256-hJOMa8c80T4/NC37NKM270LDHNqWK6NZfKvKnFno9TE=";
   };
+
+  strictDeps = true;
+
+  # Shebangs of the map tool scripts
+  buildInputs = [
+    bashNonInteractive
+    python3 # Shebangs of python/CFReputation/utils/gods2factions and python/dialog/dialogc.py
+  ];
 
   installPhase = ''
     runHook preInstall

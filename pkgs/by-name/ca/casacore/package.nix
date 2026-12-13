@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchFromGitHub,
   fetchpatch,
   cmake,
@@ -72,6 +73,7 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optional adios2Support casacorePackages.adios2;
 
   buildInputs = [
+    bashNonInteractive # Shebang of bin/measuresdata-update
     blas
     lapack
     casacorePackages.fftw

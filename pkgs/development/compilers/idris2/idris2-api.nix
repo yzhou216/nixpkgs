@@ -3,6 +3,9 @@ let
   inherit (idris2Packages) idris2 buildIdris;
   apiPkg = buildIdris {
     inherit (idris2.unwrapped) src version;
+    strictDeps = true;
+    __structuredAttrs = true;
+
     ipkgName = "idris2api";
     idrisLibraries = [ ];
     preBuild = ''

@@ -6,6 +6,7 @@
   makeWrapper,
   gawk,
   bash,
+  bashNonInteractive,
   getopt,
   procps,
   which,
@@ -42,9 +43,14 @@ stdenv.mkDerivation rec {
 
   pythonPath = with python3Packages; [ cassandra-driver ];
 
+  strictDeps = true;
   nativeBuildInputs = [ python3Packages.wrapPython ];
 
-  buildInputs = [ python3Packages.python ] ++ pythonPath;
+  buildInputs = [
+    bashNonInteractive # Shebangs of the bin and tools/bin scripts
+    python3Packages.python
+  ]
+  ++ pythonPath;
 
   installPhase = ''
     runHook preInstall

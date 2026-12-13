@@ -18,6 +18,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   cargoHash = "sha256-zNwlQ2CsDHQnFog59jKFAxVaNK0/8hUts6NRkFVKCGk=";
+  __structuredAttrs = true;
 
   buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
     libiconv

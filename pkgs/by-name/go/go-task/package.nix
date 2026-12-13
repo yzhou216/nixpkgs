@@ -22,6 +22,7 @@ buildGoModule (finalAttrs: {
   vendorHash = "sha256-R8PmZ40Y+HPM07iBYTLn48d+5Tw6aj7raL49Ow2iCB8=";
 
   nativeBuildInputs = [ installShellFiles ];
+  __structuredAttrs = true;
 
   subPackages = [ "cmd/task" ];
 

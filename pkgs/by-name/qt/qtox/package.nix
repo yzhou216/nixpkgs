@@ -52,6 +52,8 @@ stdenv.mkDerivation (finalAttrs: {
     sqlcipher
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config

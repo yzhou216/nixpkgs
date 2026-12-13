@@ -57,6 +57,7 @@ stdenv.mkDerivation (finalAttrs: {
     libxkbcommon
     libdecor
   ];
+  strictDeps = true;
 
   mesonFlags = [
     "-Degl=${if stdenv.hostPlatform.isDarwin then "disabled" else "auto"}"

@@ -27,6 +27,8 @@ stdenv.mkDerivation (
 
     src = engine.src;
 
+    strictDeps = true;
+
     postPatch = patchEngine "." version;
 
     configurePhase = ''

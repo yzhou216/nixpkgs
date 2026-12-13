@@ -41,6 +41,12 @@ stdenv.mkDerivation (finalAttrs: {
   ];
   sourceRoot = ".";
 
+  strictDeps = true;
+
+  nativeBuildInputs = [
+    perl # Digest check and perl -c of the compiler in install.sh
+  ];
+
   buildInputs = [
     coreutils
     iproute2

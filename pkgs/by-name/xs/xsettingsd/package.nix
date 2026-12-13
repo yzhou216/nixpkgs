@@ -24,6 +24,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [ libx11 ];
+  strictDeps = true;
 
   # we end up with symlinked unit files if we don't move them around ourselves
   postFixup = ''

@@ -42,6 +42,8 @@ stdenv.mkDerivation {
     '';
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     ensureNewerSourcesForZipFilesHook
     python3
@@ -67,7 +69,7 @@ stdenv.mkDerivation {
   dontAddPrefix = true;
 
   wafConfigureFlags = [
-    "-T release"
+    "--build-type=release"
   ]
   ++ lib.optionals buildServer [
     "-d"

@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchgit,
+  bashNonInteractive,
   makeWrapper,
   coreutils,
 }:
@@ -16,9 +17,14 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-BN/Ct1FRZjvpkRCPpRlXmjeRvrNnuJBXwwI1P2HCisc=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
 
-  buildInputs = [ coreutils ];
+  buildInputs = [
+    bashNonInteractive # Shebang of datefudge
+    coreutils
+  ];
 
   postPatch = ''
     substituteInPlace Makefile \

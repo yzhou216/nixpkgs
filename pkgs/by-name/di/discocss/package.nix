@@ -2,6 +2,7 @@
   stdenvNoCC,
   lib,
   fetchFromGitHub,
+  bashNonInteractive,
   discordAlias ? false,
   discord,
   makeWrapper,
@@ -20,7 +21,12 @@ stdenvNoCC.mkDerivation rec {
 
   dontBuild = true;
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
+
+  # Shebang of discocss
+  buildInputs = [ bashNonInteractive ];
 
   installPhase = ''
     install -Dm755 discocss $out/bin/discocss

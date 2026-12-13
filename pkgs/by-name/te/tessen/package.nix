@@ -2,6 +2,7 @@
   lib,
   stdenvNoCC,
   fetchFromSourcehut,
+  bashNonInteractive,
   makeWrapper,
   installShellFiles,
   wtype,
@@ -22,11 +23,16 @@ stdenvNoCC.mkDerivation rec {
     hash = "sha256-mVGsI1JBG7X8J7gqocdfxWuTVSZpxS23QPGHCUofvV8=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     makeWrapper
     installShellFiles
     scdoc
   ];
+
+  # Shebang of tessen
+  buildInputs = [ bashNonInteractive ];
 
   dontBuild = true;
 

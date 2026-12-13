@@ -1,5 +1,6 @@
 {
   # keep-sorted start
+  bashNonInteractive,
   fetchurl,
   fsnotifier,
   jetbrains,
@@ -41,8 +42,12 @@ jetbrains.mkJetBrainsProduct {
     ''--set M2 "${maven}/maven/bin"''
   ];
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
     # keep-sorted start
+    bashNonInteractive # Shebangs of the launcher scripts and the bundled Kotlin and Maven scripts
     lldb
     musl
     # keep-sorted end

@@ -25,7 +25,13 @@ stdenv.mkDerivation (finalAttrs: {
     ./included-files-updates.diff
   ];
 
-  nativeBuildInputs = [ autoreconfHook ];
+  strictDeps = true;
+
+  nativeBuildInputs = [
+    autoreconfHook
+    aalib # AM_PATH_AALIB
+    libmikmod # AM_PATH_LIBMIKMOD
+  ];
 
   buildInputs = [
     aalib
@@ -34,6 +40,11 @@ stdenv.mkDerivation (finalAttrs: {
     libxau
     libxdmcp
     libx11
+  ];
+
+  configureFlags = [
+    "AALIB_CONFIG=${lib.getExe' (lib.getDev aalib) "aalib-config"}"
+    "LIBMIKMOD_CONFIG=${lib.getExe' (lib.getDev libmikmod) "libmikmod-config"}"
   ];
 
   # regparm attribute is not supported by clang

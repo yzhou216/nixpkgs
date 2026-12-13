@@ -34,10 +34,10 @@ stdenv.mkDerivation {
     })
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
-    openssl
-    libplist
     pkg-config
     wrapGAppsHook3
   ];
@@ -45,6 +45,8 @@ stdenv.mkDerivation {
   buildInputs = [
     avahi
     avahi-compat
+    libplist
+    openssl
     gst_all_1.gstreamer
     gst_all_1.gst-plugins-base
     gst_all_1.gst-plugins-good

@@ -42,6 +42,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ++ lib.optionals stdenv.hostPlatform.isLinux [
     liburing
   ];
+  __structuredAttrs = true;
 
   env = {
     ZSTD_SYS_USE_PKG_CONFIG = true;

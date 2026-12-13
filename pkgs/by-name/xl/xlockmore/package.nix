@@ -1,6 +1,7 @@
 {
   stdenv,
   lib,
+  bashNonInteractive,
   fetchurl,
   pam ? null,
   libx11,
@@ -21,8 +22,11 @@ stdenv.mkDerivation rec {
     curlOpts = "--user-agent 'Mozilla/5.0'";
   };
 
+  strictDeps = true;
+
   # Optionally, it can use GTK.
   buildInputs = [
+    bashNonInteractive # Shebang of play.sh
     pam
     libx11
     libxext.dev

@@ -22,6 +22,7 @@ buildGoLatestModule (finalAttrs: {
 
   modRoot = "gopls";
   vendorHash = "sha256-YGB5qzoyU4I1yp9rxaE3KZLphTcn0DJRG/Z1WvP6pVM=";
+  __structuredAttrs = true;
 
   # https://github.com/golang/tools/blob/9ed98faa/gopls/main.go#L27-L30
   ldflags = [ "-X main.version=v${finalAttrs.version}" ];

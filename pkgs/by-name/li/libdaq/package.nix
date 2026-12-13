@@ -28,6 +28,7 @@ stdenv.mkDerivation (finalAttrs: {
     libpcap
     stdenv.cc.cc # libstdc++
   ];
+  strictDeps = true;
 
   outputs = [
     "lib"

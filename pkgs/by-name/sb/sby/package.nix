@@ -28,6 +28,8 @@ stdenv.mkDerivation (finalAttrs: {
     tag = "v${finalAttrs.version}";
     hash = "sha256-cWkqWYZfW+TEv796GsJvQ3P/TGswltFFEmHpA0IIcjE=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   postPatch = ''
     patchShebangs --build \

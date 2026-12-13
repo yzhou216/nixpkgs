@@ -1,4 +1,5 @@
 {
+  bashNonInteractive,
   lib,
   nixosTests,
   cloud-utils,
@@ -65,7 +66,10 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
     pkg-config
   ];
 
-  buildInputs = [ systemd ];
+  buildInputs = [
+    bashNonInteractive # Shebangs of bin/cloud-init-per and the wrapped libexec/cloud-init helpers
+    systemd
+  ];
 
   mesonFlags = [
     "--sysconfdir=${placeholder "out"}/etc"

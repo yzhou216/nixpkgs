@@ -65,6 +65,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   doCheck = true;
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     gettext
     gobject-introspection

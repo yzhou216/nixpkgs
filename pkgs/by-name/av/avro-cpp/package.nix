@@ -39,6 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
     cmake
     python3
   ];
+  strictDeps = true;
 
   propagatedBuildInputs = [
     boost

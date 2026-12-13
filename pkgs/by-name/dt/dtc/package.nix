@@ -1,5 +1,6 @@
 {
   stdenv,
+  bashNonInteractive,
   lib,
   fetchpatch2,
   fetchzip,
@@ -59,6 +60,8 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     meson
     ninja
@@ -71,7 +74,10 @@ stdenv.mkDerivation (finalAttrs: {
     swig
   ];
 
-  buildInputs = [ libyaml ];
+  buildInputs = [
+    libyaml
+    bashNonInteractive # Shebang of bin/dtdiff
+  ];
 
   postPatch = ''
     # Align the name with pypi

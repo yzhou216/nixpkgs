@@ -4,6 +4,7 @@
   fetchFromGitHub,
   gettext,
   bzip2,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -17,7 +18,13 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-5OTsYpN3uKqdr45cDkabPzt/3RnGCMElKodff3sgFEQ=";
   };
 
-  buildInputs = [ gettext ];
+  strictDeps = true;
+
+  nativeBuildInputs = [ gettext ];
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of sa1 and sa2
+  ];
 
   preConfigure = ''
     export PATH_CP=$(type -tp cp)

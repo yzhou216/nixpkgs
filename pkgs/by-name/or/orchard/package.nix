@@ -28,6 +28,7 @@ buildGoModule rec {
   vendorHash = "sha256-yFqYNfBHvUiBQ6OZlNq4aUBg48g8VnuIBYEAKKrb6Y4=";
 
   nativeBuildInputs = [ installShellFiles ];
+  __structuredAttrs = true;
 
   ldflags = [
     "-w"

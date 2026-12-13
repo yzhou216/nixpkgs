@@ -20,6 +20,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   cargoHash = "sha256-auwbpavF/WZQIE/htYXJ4di6xoRtXkBBkP/Bj4lFp6U=";
+  __structuredAttrs = true;
 
   cargoPatches = [
     # fixed upstream but unreleased

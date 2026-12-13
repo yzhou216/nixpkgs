@@ -29,6 +29,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   cargoHash = "sha256-wJDWJFutOvAVou4IpAunrHnUgYmodDliqrmPUai8pVo=";
+  __structuredAttrs = true;
 
   nativeCheckInputs = [ custom ];
 

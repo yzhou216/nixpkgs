@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitLab,
+  bashNonInteractive,
   nix-update-script,
   nwjs,
   wrapGAppsHook3,
@@ -18,7 +19,12 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-6WgP13JVOzYnYtCDH3qCQXT70X9j4yqlUb18FFf1aSY=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ wrapGAppsHook3 ];
+
+  # Shebang of gridtracker
+  buildInputs = [ bashNonInteractive ];
 
   postPatch = ''
     substituteInPlace Makefile \

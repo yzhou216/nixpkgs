@@ -26,6 +26,8 @@ buildGoModule (finalAttrs: {
     "-w"
   ];
   nativeBuildInputs = [ makeWrapper ];
+  __structuredAttrs = true;
+
   # The Go compiler is a runtime dependency of Pushup.
   allowGoReference = true;
   postInstall = ''

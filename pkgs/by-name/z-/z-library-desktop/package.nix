@@ -34,6 +34,8 @@ stdenv.mkDerivation (finalAttrs: {
     asar
   ]
   ++ lib.optional stdenv.hostPlatform.isDarwin darwin.autoSignDarwinBinariesHook;
+  strictDeps = true;
+  __structuredAttrs = true;
 
   buildPhase = ''
     runHook preBuild

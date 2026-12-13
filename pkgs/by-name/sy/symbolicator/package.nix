@@ -34,6 +34,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     rust-jemalloc-sys-unprefixed
     zstd
   ];
+  __structuredAttrs = true;
 
   env = {
     SYMBOLICATOR_GIT_VERSION = finalAttrs.src.rev;

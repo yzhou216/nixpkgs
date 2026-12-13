@@ -37,6 +37,8 @@ stdenv.mkDerivation (finalAttrs: {
     glib
     dbus
   ];
+  strictDeps = true;
+
   nativeCheckInputs = [ cmocka ];
 
   enableParallelBuilding = true;

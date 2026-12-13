@@ -40,8 +40,9 @@ stdenv.mkDerivation (finalAttrs: {
     ./1001-Clean-up-declarations-definitions-usage-of-0-argument-functions.patch
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
-    check
     docbook_xml_dtd_412
     docbook_xml_dtd_43
     docbook_xsl
@@ -56,6 +57,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   buildInputs = [
     glib
+    check # Tests are always built
     python3.pkgs.pygobject3
   ];
 

@@ -19,13 +19,15 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-IiePgDpaL/6XOpQsOn90clB6ST7F/37sztmHrC7Ysbw=";
   };
 
+  strictDeps = true;
   nativeBuildInputs = [
     pkg-config
     autoreconfHook
+    perl # Runs in configure
   ];
   buildInputs = [
     zlib
-    perl
+    perl # Shebangs of the installed Perl scripts
   ];
 
   meta = {

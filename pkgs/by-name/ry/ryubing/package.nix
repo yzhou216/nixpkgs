@@ -1,5 +1,6 @@
 {
   lib,
+  bashNonInteractive,
   buildDotnetModule,
   cctools,
   darwin,
@@ -42,12 +43,17 @@ buildDotnetModule rec {
     hash = "sha256-LhQaXxmj5HIgfmrsDN8GhhVXlXHpDO2Q8JtNLaCq0mk=";
   };
 
+  strictDeps = true;
   nativeBuildInputs =
     lib.optional stdenv.hostPlatform.isLinux wrapGAppsHook3
     ++ lib.optionals stdenv.hostPlatform.isDarwin [
       cctools
       darwin.sigtool
     ];
+
+  buildInputs = [
+    bashNonInteractive # Shebang of Ryujinx.sh
+  ];
 
   enableParallelBuilding = false;
 

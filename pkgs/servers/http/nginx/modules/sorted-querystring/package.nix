@@ -14,6 +14,8 @@ mkNginxPlugin (finalAttrs: {
     tag = finalAttrs.version;
     hash = "sha256-Rz5ylx1e/gukwphANc06m92xIJnpdtLdETYNzRkEy1w=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   meta = {
     description = "Expose querystring parameters sorted in a variable";

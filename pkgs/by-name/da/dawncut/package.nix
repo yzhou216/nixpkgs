@@ -15,6 +15,8 @@ stdenv.mkDerivation rec {
     }.taz";
     hash = "sha256-Ux4fDi7TXePisYAxCMDvtzLYOgxnbxQIO9QacTRrT6k=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   postPatch = ''
     substituteInPlace Makefile.architecture \

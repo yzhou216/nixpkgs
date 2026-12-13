@@ -1,4 +1,5 @@
 {
+  bashNonInteractive,
   coreutils,
   fetchFromSourcehut,
   file,
@@ -22,7 +23,12 @@ stdenv.mkDerivation (finalAttrs: {
     tag = finalAttrs.version;
     hash = "sha256-t/kh8pNPXvhXhZWJlFuH9aA9n5xUw+EsiJYe+ST4JKQ=";
   };
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
+
+  # Shebang of gen-oath-safe
+  buildInputs = [ bashNonInteractive ];
 
   dontBuild = true;
 

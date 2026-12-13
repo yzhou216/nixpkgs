@@ -13,6 +13,8 @@ stdenv.mkDerivation (finalAttrs: {
     rev = "a607e278182a3184c004c45c215aa22c15d6941d";
     hash = "sha256-N/HC1OJe1Oa66KFdbIwIcCbV4Fi6FPSi0+KAtKJSjds=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   patches = [
     # https://github.com/45Drives/lib45d/pull/5

@@ -17,7 +17,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     hash = "sha256-vmv3L5Fcq1GF/txqHV6pCT530SFKm0RpfGmI4BLGGp0=";
   };
 
-  buildInputs = [
+  strictDeps = true;
+
+  nativeBuildInputs = [
     python3
     uglify-js
   ];

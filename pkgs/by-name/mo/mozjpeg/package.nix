@@ -39,6 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
     zlib
     nasm
   ];
+  strictDeps = true;
 
   meta = {
     description = "Mozilla JPEG Encoder Project";

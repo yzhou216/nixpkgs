@@ -65,6 +65,8 @@ stdenv.mkDerivation {
     dbus-glib
     libxtst
   ];
+  strictDeps = true;
+  __structuredAttrs = true;
 
   runtimeDependencies = [
     curl

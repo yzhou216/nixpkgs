@@ -12,6 +12,8 @@ stdenv.mkDerivation (finalAttrs: {
     url = "https://dl.suckless.org/tools/sic-${finalAttrs.version}.tar.gz";
     hash = "sha256-MEePqz68dfLrXQjLtbL+3K9IkRbnWi3XGX4+nHM9ZdI=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   makeFlags = [ "CC:=$(CC)" ];
 

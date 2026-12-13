@@ -12,6 +12,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     url = "https://software.sil.org/downloads/r/gentium/Gentium-${finalAttrs.version}.zip";
     hash = "sha256-RBBecFdi/yyFfBk1CcQebOuAdKNUczpwOP52zVtbc2o=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   installPhase = ''
     runHook preInstall

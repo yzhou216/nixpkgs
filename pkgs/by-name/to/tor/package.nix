@@ -1,5 +1,6 @@
 {
   lib,
+  bashNonInteractive,
   callPackage,
   coreutils,
   gnugrep,
@@ -58,9 +59,12 @@ stdenv.mkDerivation (finalAttrs: {
     "geoip"
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [ pkg-config ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of torify
     libevent
     openssl
     zlib

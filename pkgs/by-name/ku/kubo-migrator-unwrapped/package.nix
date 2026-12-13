@@ -19,6 +19,7 @@ buildGoModule (finalAttrs: {
   sourceRoot = "${finalAttrs.src.name}/fs-repo-migrations";
 
   vendorHash = "sha256-/DqkBBtR/nU8gk3TFqNKY5zQU6BFMc3N8Ti+38mi/jk=";
+  __structuredAttrs = true;
 
   doCheck = false;
 

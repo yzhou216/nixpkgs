@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   bzip2,
   coreutils,
   gnutar,
@@ -21,10 +22,12 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "0js8spwjvw6kjxz1i072scd035fhiyazixvn84ibdnw8dx087gjv";
   };
 
+  strictDeps = true;
   nativeBuildInputs = [ makeWrapper ];
 
   # coreutils, gnutar are needed by nix for bootstrap
   buildInputs = [
+    bashNonInteractive # Shebangs of share/nix-bundle/*.sh
     bzip2
     coreutils
     gnutar

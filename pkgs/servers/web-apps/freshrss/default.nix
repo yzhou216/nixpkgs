@@ -5,6 +5,7 @@
   nixosTests,
   nix-update-script,
   php,
+  bashNonInteractive,
   writeText,
 }:
 
@@ -32,7 +33,11 @@ stdenvNoCC.mkDerivation rec {
       }
   '';
 
-  buildInputs = [ php ];
+  strictDeps = true;
+  buildInputs = [
+    bashNonInteractive # Shebangs of the cli/*.sh scripts
+    php
+  ];
 
   # There's nothing to build.
   dontBuild = true;

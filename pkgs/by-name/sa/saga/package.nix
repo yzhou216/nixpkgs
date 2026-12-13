@@ -56,6 +56,8 @@ stdenv.mkDerivation (finalAttrs: {
     dos2unix src/saga_core/saga_gui/res/org.saga_gis.saga_gui.desktop
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     dos2unix
@@ -102,6 +104,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   cmakeFlags = [
     (lib.cmakeBool "OpenMP_SUPPORT" (!stdenv.hostPlatform.isDarwin))
+    (lib.cmakeFeature "wxWidgets_CONFIG_EXECUTABLE" "${lib.getExe' (lib.getDev wxwidgets_3_2) "wx-config"}")
   ];
 
   meta = {

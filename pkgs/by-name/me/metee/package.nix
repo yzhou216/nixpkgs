@@ -16,6 +16,7 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   nativeBuildInputs = [ cmake ];
+  strictDeps = true;
 
   passthru.updateScript = nix-update-script { };
 

@@ -24,6 +24,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   qmakeFlags = [ "src/vokoscreenNG.pro" ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     qt6.qttools
     pkg-config

@@ -11,6 +11,8 @@ stdenvNoCC.mkDerivation {
     url = "https://torinak.com/font/7segment.ttf";
     hash = "sha256-zIjaEGDLR9ad192GH9pIU6/A3ZGAuR0oF3ZB3Ew3Xbs=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   dontUnpack = true;
 

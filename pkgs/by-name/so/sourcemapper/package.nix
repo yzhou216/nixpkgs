@@ -16,6 +16,7 @@ buildGoModule {
   };
 
   vendorHash = null;
+  __structuredAttrs = true;
 
   meta = {
     description = "Extract JavaScript source trees from Sourcemap files";

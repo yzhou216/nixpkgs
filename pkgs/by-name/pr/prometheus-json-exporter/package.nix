@@ -17,6 +17,7 @@ buildGoModule rec {
   };
 
   vendorHash = "sha256-xyRr78fkiKI9udQHqr/CBwhBts9zNTA3mhRDjGVsyZA=";
+  __structuredAttrs = true;
 
   passthru.tests = { inherit (nixosTests.prometheus-exporters) json; };
 

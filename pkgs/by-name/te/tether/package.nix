@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   nix-update-script,
   cmake,
   pkg-config,
@@ -51,6 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   buildInputs = [
     avahi
+    bashNonInteractive # Shebang of bin/tether-native-host
     ffmpeg
     glib
     gtk-layer-shell

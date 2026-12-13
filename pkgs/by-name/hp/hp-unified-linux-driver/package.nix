@@ -87,6 +87,7 @@ stdenv.mkDerivation {
   pname = "hp-unified-linux-driver";
   src = unpacked;
 
+  strictDeps = true;
   nativeBuildInputs = [ patchPpdFilesHook ];
 
   dontPatchELF = true;

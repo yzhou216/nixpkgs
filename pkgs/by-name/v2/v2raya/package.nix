@@ -72,6 +72,7 @@ buildGoModule {
   subPackages = [ "." ];
 
   nativeBuildInputs = [ makeWrapper ];
+  __structuredAttrs = true;
 
   preBuild = ''
     cp -a ${web} server/router/web

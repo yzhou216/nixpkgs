@@ -54,6 +54,7 @@ stdenv.mkDerivation (finalAttrs: {
     pango
     opencl-headers
   ];
+  strictDeps = true;
 
   meta = {
     description = "OCR engine";

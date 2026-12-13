@@ -20,6 +20,8 @@ stdenv.mkDerivation {
     sha256 = "134fq84896w5vp8vg4qg0ybpb466njibigyd7bqqm1xydr07qrgn";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ unzip ];
   buildInputs = [
     libxml2
@@ -32,6 +34,8 @@ stdenv.mkDerivation {
 
   patchPhase = ''
     substituteInPlace rarcrack.c --replace "file -i" "${file}/bin/file -i"
+    substituteInPlace Makefile \
+      --replace-fail "xml2-config" "${lib.getExe' (lib.getDev libxml2) "xml2-config"}"
   '';
 
   env.NIX_CFLAGS_COMPILE = "-Wno-error=incompatible-pointer-types";

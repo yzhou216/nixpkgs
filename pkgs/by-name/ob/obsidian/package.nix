@@ -88,6 +88,9 @@ let
       imagemagick
       asar
     ];
+    strictDeps = true;
+    __structuredAttrs = true;
+
     installPhase = ''
       runHook preInstall
       mkdir -p $out/bin

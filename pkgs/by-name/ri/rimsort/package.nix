@@ -6,6 +6,7 @@
   fetchFromGitHub,
   makeBinaryWrapper,
   nix-update-script,
+  bashNonInteractive,
 
   makeDesktopItem,
   copyDesktopItems,
@@ -61,6 +62,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   sourceRoot = "source";
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     makeBinaryWrapper
     copyDesktopItems
@@ -68,6 +71,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of build-appimage.sh and update.sh
     todds
     steamfiles
     qt6.qtbase

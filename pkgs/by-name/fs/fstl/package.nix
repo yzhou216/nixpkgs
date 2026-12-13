@@ -17,11 +17,15 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail 'Exec=fstl' 'Exec=${placeholder "out"}/bin/fstl'
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     libsForQt5.wrapQtAppsHook
     xdg-utils
   ];
+
+  buildInputs = [ libsForQt5.qtbase ];
 
   installPhase = lib.optionalString stdenv.hostPlatform.isDarwin ''
     runHook preInstall

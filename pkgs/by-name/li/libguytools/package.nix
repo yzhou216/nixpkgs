@@ -27,6 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
   dontWrapQtApps = true;
   buildInputs = [ libsForQt5.qtbase ];
+  strictDeps = true;
 
   postPatch = ''
     sed -i "/dpkg-buildflags/d" tools.pro

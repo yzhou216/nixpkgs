@@ -4,7 +4,10 @@
   fetchFromGitHub,
   qmake,
   qtbase,
+  qtsvg,
   qttools,
+  qtwayland,
+  stdenv,
   poppler,
 }:
 
@@ -21,6 +24,8 @@ mkDerivation rec {
 
   sourceRoot = "${src.name}/src-qt5";
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     qmake
     qttools
@@ -29,7 +34,11 @@ mkDerivation rec {
   buildInputs = [
     qtbase
     poppler
-  ];
+    qtsvg # SVG icon engine and image format plugins for the theme icons
+  ]
+  # Wayland QPA plugin: wrapQtAppsHook does not pick it up from qtbase
+  # propagation under strictDeps
+  ++ lib.optional stdenv.hostPlatform.isLinux qtwayland;
 
   postPatch = ''
     sed -i '1i\#include <memory>\' Renderer-poppler.cpp

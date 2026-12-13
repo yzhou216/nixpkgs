@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   autoPatchelfHook,
   makeDesktopItem,
   makeWrapper,
@@ -48,6 +49,9 @@ stdenv.mkDerivation {
 
   version = if edition != "" then "${edition}.${version}" else version;
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     autoPatchelfHook
     copyDesktopItems
@@ -55,6 +59,7 @@ stdenv.mkDerivation {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of the bundled mime and xdg-utils scripts
     curl
     glib
     gst_all_1.gstreamer

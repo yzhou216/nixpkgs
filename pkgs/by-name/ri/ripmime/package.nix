@@ -13,6 +13,8 @@ stdenv.mkDerivation (finalAttrs: {
     tag = "${finalAttrs.version}";
     hash = "sha256-D05cz10NTkgc+d3BzUvEkrmMGV/iw4r6m6tizc5TmaI=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   preInstall = ''
     sed -i Makefile -e "s@LOCATION=.*@LOCATION=$out@" -e "s@man/man1@share/&@"

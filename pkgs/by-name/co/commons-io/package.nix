@@ -12,6 +12,8 @@ stdenv.mkDerivation (finalAttrs: {
     url = "mirror://apache/commons/io/binaries/commons-io-${finalAttrs.version}-bin.tar.gz";
     hash = "sha256-DQ17WESs+TMizYkp7yG103LZdS8i+XqEkfFrlttoTm8=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   installPhase = ''
     tar xf ${finalAttrs.src}

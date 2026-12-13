@@ -50,6 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
     libxml2
     zlib
   ];
+  strictDeps = true;
 
   meta = {
     description = "Object-oriented class library for C++ application development";

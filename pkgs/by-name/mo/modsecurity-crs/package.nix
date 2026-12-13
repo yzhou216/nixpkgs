@@ -14,6 +14,8 @@ stdenv.mkDerivation (finalAttrs: {
     rev = "v${finalAttrs.version}";
     sha256 = "sha256-WDJW4K85YdHrw9cys3LrnZUoTxc0WhiuCW6CiC1cAbk=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   installPhase = ''
     install -D -m444 -t $out/rules ${finalAttrs.src}/rules/*.conf

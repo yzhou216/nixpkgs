@@ -33,6 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
     fftwFloat
     zlib
   ];
+  strictDeps = true;
 
   meta = {
     description = "DAB/DAB+ decoding library";

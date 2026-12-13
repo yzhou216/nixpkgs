@@ -18,7 +18,12 @@ stdenvNoCC.mkDerivation rec {
     sha256 = "1f32isq1xyn9b6p1nx5rssqgg9gw0jp9ld19860xk29fspmlfb8n";
   };
 
-  nativeBuildInputs = [ gtk3 ];
+  strictDeps = true;
+
+  nativeBuildInputs = [
+    gtk3
+    hicolor-icon-theme # Setup hook symlinks inherited parent icon themes
+  ];
 
   propagatedBuildInputs = [
     mint-x-icons

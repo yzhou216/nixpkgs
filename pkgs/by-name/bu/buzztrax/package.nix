@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   autoreconfHook,
+  gobject-introspection,
   gtk-doc,
   intltool,
   itstool,
@@ -35,8 +36,11 @@ stdenv.mkDerivation {
     touch AUTHORS
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
+    gobject-introspection
     gtk-doc
     intltool
     itstool

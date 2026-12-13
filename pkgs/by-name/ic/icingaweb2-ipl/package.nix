@@ -15,6 +15,8 @@ stdenvNoCC.mkDerivation rec {
     rev = "v${version}";
     hash = "sha256-rtaXcJGguVZrdH7y3Ex/hgb+5oC+rrkrhllYHMQr9ns=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   installPhase = ''
     mkdir -p "$out"

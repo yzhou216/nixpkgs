@@ -3,6 +3,7 @@
   stdenv,
   fetchFromCodeberg,
   autoreconfHook,
+  bashNonInteractive,
   freetype,
   fribidi,
   imlib2,
@@ -30,6 +31,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-hxfbEj7UxQ19xhetmdi0iyK6ceLUfUvAAyyTbNivlLQ=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     pkg-config
@@ -38,6 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
   env.CXXFLAGS = "-std=c++98";
 
   buildInputs = [
+    bashNonInteractive # Shebangs of hsetbg and inithack
     freetype
     fribidi
     imlib2

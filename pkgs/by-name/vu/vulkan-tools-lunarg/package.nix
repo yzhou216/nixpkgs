@@ -62,6 +62,8 @@ stdenv.mkDerivation (finalAttrs: {
     libxcb-wm
     qt6.qtbase
   ];
+  strictDeps = true;
+  __structuredAttrs = true;
 
   cmakeFlags = [
     "-DVULKAN_HEADERS_INSTALL_DIR=${vulkan-headers}"

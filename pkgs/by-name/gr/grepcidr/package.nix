@@ -12,6 +12,8 @@ stdenv.mkDerivation (finalAttrs: {
     url = "https://www.pc-tools.net/files/unix/grepcidr-${finalAttrs.version}.tar.gz";
     sha256 = "1yzpa1nigmmp4hir6377hrkpp0z6jnxgccaw2jbqgydbglvnm231";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   installFlags = [ "PREFIX=$(out)" ];
 

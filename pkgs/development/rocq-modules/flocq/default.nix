@@ -42,6 +42,8 @@ let
     release."2.6.1".hash = "sha256:0q5a038ww5dn72yvwn5298d3ridkcngb1dik8hdyr3xh7gr5qibj";
     releaseRev = v: "flocq-${v}";
 
+    strictDeps = true;
+
     nativeBuildInputs = [
       bash
       autoconf

@@ -45,6 +45,7 @@ stdenv.mkDerivation rec {
     libxml2
     gst_all_1.gst-plugins-base
   ];
+  strictDeps = true;
 
   mesonFlags = [
     "-Dgtk_doc=true"

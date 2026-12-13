@@ -1,6 +1,7 @@
 {
   stdenv,
   lib,
+  perl,
   fetchFromGitHub,
   fetchurl,
   ocaml,
@@ -39,6 +40,8 @@ stdenv.mkDerivation {
     ocaml
     findlib
   ];
+
+  buildInputs = [ perl ]; # Shebang of bin/dyp2gram
 
   strictDeps = true;
 

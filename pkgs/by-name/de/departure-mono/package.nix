@@ -13,6 +13,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     stripRoot = false;
     hash = "sha256-XYL76L266MKqClxfbPn/C6+x/vcs7AD56DtiDmQam2A=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   sourceRoot = "${finalAttrs.src.name}/DepartureMono-${finalAttrs.version}";
 

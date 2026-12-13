@@ -2,6 +2,8 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
+  coreutils,
   makeWrapper,
   pkg-config,
   which,
@@ -28,14 +30,19 @@ stdenv.mkDerivation (finalAttrs: {
 
   sourceRoot = "${finalAttrs.src.name}/src";
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     makeWrapper
     pkg-config
     which
     bison
+    gnuplot # Makefile enables plotting only if gnuplot is in PATH
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of scopen
+    coreutils # env in shebang of scopen
     gnuplot
     libxml2
     libzip

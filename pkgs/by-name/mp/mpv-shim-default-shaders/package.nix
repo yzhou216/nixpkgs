@@ -14,6 +14,8 @@ stdenv.mkDerivation rec {
     rev = "v${version}";
     sha256 = "sha256-lHFidCHBduvNBy1HGgqLDqZMJeLv3jfVWQ73Hlev7w8=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   installPhase = ''
     mkdir -p $out/share/${pname}

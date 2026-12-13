@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchFromGitHub,
   rustPlatform,
   cargo,
@@ -70,6 +71,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of bin/stratis-rootfs-setup and lib/systemd/stratis-fstab-setup
     glibc
     glibc.static
     dbus

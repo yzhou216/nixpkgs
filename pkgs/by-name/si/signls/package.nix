@@ -19,6 +19,7 @@ buildGoModule (finalAttrs: {
   buildInputs = [
     alsa-lib
   ];
+  __structuredAttrs = true;
 
   vendorHash = "sha256-reNMOb8QRJ+nMa7S2aM/f8wur0yeMDks2b6Skh6uTQQ=";
 

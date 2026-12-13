@@ -31,6 +31,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-JEwLn+SY6XcaQ9VhN8ARQaZc1zolgAJKfIqPggzV+sU=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     installShellFiles
     makeWrapper
@@ -41,7 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
     bashInteractive
   ];
 
-  checkInputs = [ getopt ];
+  nativeCheckInputs = [ getopt ];
 
   dontConfigure = true;
   dontBuild = true;
@@ -49,8 +51,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   # patch makefile and shebangs so checks can run
   patchPhase = ''
-    substituteInPlace Makefile --replace-fail '/bin:/usr/bin' '$${HOST_PATH}'
-    patchShebangs src/
+    substituteInPlace Makefile --replace-fail '/bin:/usr/bin' '$${PATH}'
+    patchShebangs --host src/
     patchShebangs approve
   '';
 

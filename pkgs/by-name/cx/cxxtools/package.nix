@@ -45,6 +45,8 @@ stdenv.mkDerivation (finalAttrs: {
       --replace '::getenv("TZDIR")' '"${tzdata}/share/zoneinfo"'
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
   ];
@@ -54,6 +56,11 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   enableParallelBuilding = true;
+
+  # cxxtools-config runs on the build platform
+  postFixup = ''
+    patchShebangs --build $out/bin/cxxtools-config
+  '';
 
   meta = {
     homepage = "https://github.com/maekitalo/cxxtools";

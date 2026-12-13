@@ -25,6 +25,7 @@ stdenv.mkDerivation rec {
     libevdev
     yaml-cpp
   ];
+  strictDeps = true;
 
   prePatch = ''
     substituteInPlace config.mk --replace \

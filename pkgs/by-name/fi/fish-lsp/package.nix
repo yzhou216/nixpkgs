@@ -1,4 +1,5 @@
 {
+  bashNonInteractive,
   fetchFromGitHub,
   fetchYarnDeps,
   fish,
@@ -30,6 +31,7 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-79uKP1wGIAFuCHFtm04XkJTaZxc/WaKFRiTflsPoF0M=";
   };
 
+  strictDeps = true;
   nativeBuildInputs = [
     yarnBuildHook
     yarnConfigHook
@@ -38,6 +40,10 @@ stdenv.mkDerivation (finalAttrs: {
     installShellFiles
     makeWrapper
     fish
+  ];
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of .husky hooks
   ];
 
   yarnBuildScript = "build:npm";

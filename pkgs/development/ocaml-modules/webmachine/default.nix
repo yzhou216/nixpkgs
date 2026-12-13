@@ -21,6 +21,7 @@ buildDunePackage rec {
     rev = version;
     hash = "sha256-3TlBQ42tzrIU2ySfYK67P6JKOSwV5VQRUgtLKWhY1g8=";
   };
+  __structuredAttrs = true;
 
   propagatedBuildInputs = [
     cohttp

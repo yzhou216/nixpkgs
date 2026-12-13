@@ -22,16 +22,18 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "1hany4bn93mac9qyz97r1l858d48zdvvmn3mabzr3441ivqr9j0a";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     ninja
     pkg-config
     meson
-    microsoft-gsl
   ];
 
   buildInputs = [
     boost
     libusb1
+    microsoft-gsl
   ];
 
   patches = [

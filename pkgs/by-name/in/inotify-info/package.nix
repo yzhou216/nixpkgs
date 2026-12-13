@@ -13,6 +13,8 @@ stdenv.mkDerivation (finalAttrs: {
     tag = "v${finalAttrs.version}";
     hash = "sha256-+snfRRdlQ1ODDD74FIDFiau2WPAtAP2fGLjS61GbRcY=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   buildFlags = [ "INOTIFYINFO_VERSION=v${finalAttrs.version}" ];
 

@@ -20,6 +20,8 @@ stdenv.mkDerivation {
     rev = "7b7bbc653c953772edffc2378cc0b2fe7632e1fa";
     hash = "sha256-94tHR4zLaXERQM2Eyy/S3DW/f0jGasA0i3FMF8I5tIo=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   patchPhase =
     let

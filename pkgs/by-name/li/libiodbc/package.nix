@@ -21,6 +21,8 @@ stdenv.mkDerivation (finalAttrs: {
     "--disable-libodbc"
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [ pkg-config ];
   buildInputs = lib.optionals useGTK [ gtk2 ];
 
@@ -30,6 +32,11 @@ stdenv.mkDerivation (finalAttrs: {
 
   preBuild = ''
     export NIX_LDFLAGS_BEFORE="-rpath $out/lib"
+  '';
+
+  # iodbc-config runs on the build platform
+  postFixup = ''
+    patchShebangs --build $out/bin/iodbc-config
   '';
 
   meta = {

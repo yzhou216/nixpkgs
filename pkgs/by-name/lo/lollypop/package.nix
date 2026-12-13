@@ -93,8 +93,6 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
     wrapPythonProgramsIn $out/libexec "$out $propagatedBuildInputs"
   '';
 
-  strictDeps = false;
-
   # Produce only one wrapper using wrap-python passing
   # gappsWrapperArgs to wrap-python additional wrapper
   # argument

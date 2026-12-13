@@ -37,6 +37,7 @@ stdenv.mkDerivation rec {
     libxml2
     libarchive
   ];
+  strictDeps = true;
 
   doCheck = true;
 

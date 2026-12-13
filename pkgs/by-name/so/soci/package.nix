@@ -32,6 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
     libpq
     boost
   ];
+  strictDeps = true;
 
   meta = {
     description = "Database access library for C++";

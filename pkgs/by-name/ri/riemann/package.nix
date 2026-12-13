@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   makeWrapper,
   jre,
 }:
@@ -15,7 +16,11 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-gsJMfLo7zpaVfyVmHznGFiomK6dq7yTphuc9vyp5t6Y=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
+  # Shebang of riemann
+  buildInputs = [ bashNonInteractive ];
 
   installPhase = ''
     substituteInPlace bin/riemann --replace '$top/lib/riemann.jar' "$out/share/java/riemann.jar"

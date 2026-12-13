@@ -30,6 +30,7 @@ stdenv.mkDerivation (finalAttrs: {
     libvorbis
     ffmpeg.dev
   ];
+  strictDeps = true;
 
   enableParallelBuilding = true;
 

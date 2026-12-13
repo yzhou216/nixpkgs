@@ -14,6 +14,8 @@ stdenv.mkDerivation (finalAttrs: {
     tag = "V${finalAttrs.version}";
     hash = "sha256-akExYUp59Y0XA/MWif+/agz7DcsY/8Y6UI7jt/qMdwk=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   patches = [ ./package.patch ]; # upstream builds for windows
 

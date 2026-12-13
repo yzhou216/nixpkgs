@@ -50,15 +50,17 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     copyDesktopItems
-    curl
     makeBinaryWrapper
     pkg-config
     which
   ];
 
   buildInputs = [
+    curl
     freetype
     libglvnd
     libjpeg

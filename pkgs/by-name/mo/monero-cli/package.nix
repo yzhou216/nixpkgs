@@ -60,10 +60,12 @@ stdenv.mkDerivation rec {
     cp -r . $source
   '';
 
+  strictDeps = true;
   nativeBuildInputs = [
     cmake
     pkg-config
-  ];
+  ]
+  ++ lib.optional trezorSupport python3; # Generates Trezor protobuf messages
 
   buildInputs = [
     boost186 # uses boost/asio/io_service.hpp

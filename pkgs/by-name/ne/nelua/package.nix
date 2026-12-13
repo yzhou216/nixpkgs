@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   lua52Packages,
   unstableGitUpdater,
 }:
@@ -24,6 +25,11 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   makeFlags = [ "PREFIX=$(out)" ];
+
+  strictDeps = true;
+
+  # Shebang of the nelua launcher script
+  buildInputs = [ bashNonInteractive ];
 
   nativeCheckInputs = [ lua52Packages.luacheck ];
 

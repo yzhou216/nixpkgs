@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   libGL,
   libxxf86vm,
   jre,
@@ -81,7 +82,14 @@ let
       hash = "sha256-cL4ERKZpE9Y6IdOjvYiX3nIIW3E2qoqkpMyTszvFseM=";
     };
 
+    strictDeps = true;
+    __structuredAttrs = true;
+
     nativeBuildInputs = [ makeWrapper ];
+
+    buildInputs = [
+      bashNonInteractive # Shebang of libexec/geogebra/geogebra
+    ];
 
     installPhase = ''
       install -D geogebra/* -t "$out/libexec/geogebra/"

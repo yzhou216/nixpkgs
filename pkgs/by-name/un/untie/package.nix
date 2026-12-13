@@ -11,6 +11,8 @@ stdenv.mkDerivation (finalAttrs: {
     url = "http://guichaz.free.fr/untie/files/untie-${finalAttrs.version}.tar.bz2";
     sha256 = "1334ngvbi4arcch462mzi5vxvxck4sy1nf0m58116d9xmx83ak0m";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   patches = [
     # fix build with gcc14

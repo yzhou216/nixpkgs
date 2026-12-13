@@ -10,6 +10,7 @@ buildGoModule rec {
   rev = "b37376c5da6aeb900611837098f40f81972e63e4";
 
   vendorHash = null;
+  __structuredAttrs = true;
 
   doCheck = false;
 

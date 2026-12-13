@@ -36,6 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optionals enableCurrenciesUpdater [
     pythonEnv
   ];
+  strictDeps = true;
 
   postInstall = lib.optionalString enableCurrenciesUpdater ''
     cp units_cur ${placeholder "out"}/bin/

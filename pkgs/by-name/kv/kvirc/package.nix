@@ -26,12 +26,19 @@ stdenv.mkDerivation {
     libsForQt5.qtx11extras
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     cmake
     gettext
     libsForQt5.wrapQtAppsHook
   ];
+
+  # kvirc-config runs on the build platform
+  postFixup = ''
+    patchShebangs --build $out/bin/kvirc-config
+  '';
 
   meta = {
     description = "Advanced IRC Client";

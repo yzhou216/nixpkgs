@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   fetchurl,
+  bashNonInteractive,
   makeWrapper,
   installShellFiles,
   python3,
@@ -34,10 +35,15 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail "@apkPath@" "$out/share/audiosource/audiosource.apk"
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     makeWrapper
     installShellFiles
   ];
+
+  # Shebang of audiosource
+  buildInputs = [ bashNonInteractive ];
 
   installPhase = ''
     runHook preInstall

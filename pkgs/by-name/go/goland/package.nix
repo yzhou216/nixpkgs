@@ -1,5 +1,6 @@
 {
   # keep-sorted start
+  bashNonInteractive,
   fetchurl,
   fsnotifier,
   jetbrains,
@@ -37,7 +38,10 @@ in
   ];
   buildInputs = [
     libgcc
+    bashNonInteractive # Shebangs of the bundled shell scripts
   ];
+
+  strictDeps = true;
 
   # NOTE: meta attrs are used for the Linux desktop entries and may cause rebuilds when changed
   meta = {

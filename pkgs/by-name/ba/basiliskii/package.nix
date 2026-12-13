@@ -4,6 +4,7 @@
   fetchFromGitHub,
   autoconf,
   automake,
+  glib,
   pkg-config,
   SDL2,
   gtk3,
@@ -23,9 +24,11 @@ stdenv.mkDerivation (finalAttrs: {
   };
   sourceRoot = "${finalAttrs.src.name}/BasiliskII/src/Unix";
   patches = [ ./remove-redhat-6-workaround-for-scsi-sg.h.patch ];
+  strictDeps = true;
   nativeBuildInputs = [
     autoconf
     automake
+    glib # glib-compile-resources
     pkg-config
   ];
   buildInputs = [

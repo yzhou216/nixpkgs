@@ -17,6 +17,7 @@ buildGo127Module (finalAttrs: {
   };
 
   vendorHash = "sha256-LQjpn5fKADbYPIsRshzdMNViw4j43hOdWeerB3GRRkY=";
+  __structuredAttrs = true;
 
   subPackages = [ "cmd/kamal-proxy" ];
 

@@ -16,6 +16,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   cargoHash = "sha256-9VybBzW+saOjtQiyGu2pKHm94yCPw35Y56mhayCeW/c=";
+  __structuredAttrs = true;
 
   meta = {
     description = "CLI text viewer tool that works like less command on small pane within the terminal window";

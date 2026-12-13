@@ -23,6 +23,7 @@ stdenv.mkDerivation rec {
     glibcLocales
     libfaketime
   ];
+  strictDeps = true;
 
   dontUnpack = true;
 

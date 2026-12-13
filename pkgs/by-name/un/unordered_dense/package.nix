@@ -16,6 +16,7 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   nativeBuildInputs = [ cmake ];
+  strictDeps = true;
 
   meta = {
     description = "Fast & densely stored hashmap and hashset based on robin-hood backward shift deletion";

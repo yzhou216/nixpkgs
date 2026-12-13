@@ -3,6 +3,7 @@
   stdenvNoCC,
   fetchurl,
   makeBinaryWrapper,
+  bashNonInteractive,
   jre_headless,
   jvmOptions ? [ ],
 }:
@@ -16,7 +17,12 @@ stdenvNoCC.mkDerivation rec {
     sha256 = "sha256-AnVafsUqEoffYFp8u0eaVWHvlqiQIOUbWh5sskFx1t4=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeBinaryWrapper ];
+
+  # Shebangs of ltex-ls-plus and ltex-cli-plus
+  buildInputs = [ bashNonInteractive ];
 
   installPhase =
     let

@@ -38,6 +38,9 @@ stdenv.mkDerivation (finalAttrs: {
   ]
   ++ lib.optionals pythonSupport [
     swig
+    # CMake's find_package(Python3) needs the interpreter on PATH to build
+    # the pyCecClient bindings; python3 stays in buildInputs for the output.
+    python3
     python3.pkgs.wrapPython
   ];
 
@@ -47,6 +50,8 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optional pythonSupport python3
   ++ lib.optional stdenv.hostPlatform.isLinux udev
   ++ lib.optional withLibraspberrypi libraspberrypi;
+
+  strictDeps = true;
 
   cmakeFlags = [
     "-DBUILD_SHARED_LIBS=1"

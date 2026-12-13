@@ -44,6 +44,7 @@ buildGoModule {
     fetcherVersion = 3;
     hash = "sha256-irtyrx4gK2G6eZdscG+yghzgxnjbpAp0sGhkuaPt3/A=";
   };
+  __structuredAttrs = true;
   pnpmRoot = "../frontend";
 
   env.NUXT_TELEMETRY_DISABLED = 1;

@@ -2,6 +2,7 @@
   stdenv,
   lib,
   fetchFromGitHub,
+  bashNonInteractive,
   cmake,
   boost,
   gmp,
@@ -62,13 +63,19 @@ stdenv.mkDerivation (finalAttrs: {
       ]
     else
       [ boost ]
-  );
+  )
+  # Shebangs of the scripts in share/contrib
+  ++ lib.optional (lib.meta.availableOn stdenv.hostPlatform bashNonInteractive) bashNonInteractive;
+
+  strictDeps = true;
 
   nativeBuildInputs = [
     cmake
     texinfo
     installShellFiles
-  ];
+  ]
+  # FindPython needs the interpreter
+  ++ lib.optional usePython python3;
 
   cmakeFlags = [
     (lib.cmakeFeature "CMAKE_INSTALL_LIBDIR" "lib")

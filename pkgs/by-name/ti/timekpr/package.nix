@@ -1,6 +1,7 @@
 {
   fetchgit,
   gitUpdater,
+  bashNonInteractive,
   glib,
   gobject-introspection,
   gtk3,
@@ -23,6 +24,7 @@ python3Packages.buildPythonApplication rec {
   };
 
   buildInputs = [
+    bashNonInteractive # Shebangs of bin/timekpra, bin/timekprc and bin/timekprd
     glib
     gtk3
     libayatana-appindicator

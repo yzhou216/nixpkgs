@@ -12,6 +12,8 @@ buildOctavePackage rec {
     url = "mirror://sourceforge/octave/${pname}-${version}.tar.gz";
     hash = "sha256-S7eueN7MDX9xu1U7oScKO2nvqr7QCnDGasUVf8jwGUU=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   meta = {
     homepage = "https://gnu-octave.github.io/packages/bsltl/";

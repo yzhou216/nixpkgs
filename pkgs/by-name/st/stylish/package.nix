@@ -2,6 +2,7 @@
   lib,
   stdenvNoCC,
   fetchFromGitHub,
+  bashNonInteractive,
   makeWrapper,
   curl,
   feh,
@@ -14,7 +15,12 @@ stdenvNoCC.mkDerivation rec {
   pname = "stylish";
   version = "0-unstable-2022-12-05";
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
+
+  # Shebang of styli.sh
+  buildInputs = [ bashNonInteractive ];
 
   src = fetchFromGitHub {
     owner = "thevinter";

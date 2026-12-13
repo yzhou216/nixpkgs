@@ -30,7 +30,10 @@ stdenv.mkDerivation {
     hash = "sha256-iMJNMDytNXpEkUhL0RILSd25ixkm8HL/edtOZta0Pf4=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
+    ntk # ntk-fluid
     pkg-config
     wafHook
   ];

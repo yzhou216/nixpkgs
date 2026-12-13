@@ -12,6 +12,8 @@ stdenv.mkDerivation (finalAttrs: {
     url = "http://gregory.kokanosky.free.fr/v4/linux/nrg2iso-${finalAttrs.version}.tar.gz";
     hash = "sha256-O+NqQWdY/BkQRztJqNrfKiqj1R8ZdhlzNrwXS8HjBuU=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   patches = [ ./c-compiler.patch ];
 

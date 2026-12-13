@@ -13,6 +13,7 @@ mkLibretroCore {
     rev = "69dbebafa1bd71e873a054c1751636907044f0fe";
     hash = "sha256-bGQuOwfADvTYG88bs3QmuOOZXTv3AsOjH0byDCoD6g4=";
   };
+  __structuredAttrs = true;
 
   dontConfigure = true;
 

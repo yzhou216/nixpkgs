@@ -28,6 +28,7 @@ stdenv.mkDerivation rec {
   };
 
   nativeBuildInputs = [ cmake ];
+  strictDeps = true;
 
   propagatedBuildInputs = [
     qtbase

@@ -14,6 +14,8 @@ mkNginxPlugin (finalAttrs: {
     tag = finalAttrs.version;
     hash = "sha256-EF/psh+aXUc1FRPrGUqczYFjsHYhX8wkV7hpVzEDssU=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   meta = {
     description = "Collection of small and useful nginx add-ons";

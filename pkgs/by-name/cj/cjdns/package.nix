@@ -42,6 +42,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     lib.optional stdenv.hostPlatform.isLinux util-linux;
 
   buildInputs = [ libsodium ];
+  __structuredAttrs = true;
 
   env.SODIUM_USE_PKG_CONFIG = 1;
   env.NIX_CFLAGS_COMPILE = toString (

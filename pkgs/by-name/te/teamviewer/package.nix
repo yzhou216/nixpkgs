@@ -14,6 +14,7 @@
   libxdamage,
   libxtst,
   libsm,
+  libice,
   libxfixes,
   coreutils,
   libsForQt5,
@@ -21,6 +22,9 @@
   nss,
   minizip,
   pipewire,
+  bashNonInteractive,
+  libuuid,
+  wayland,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -53,6 +57,8 @@ stdenv.mkDerivation (finalAttrs: {
     tar xf data.tar.*
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoPatchelfHook
     makeWrapper
@@ -62,6 +68,15 @@ stdenv.mkDerivation (finalAttrs: {
     minizip
     icu63
     nss
+    # X11, GL, font, GLib and D-Bus libraries of the bundled Qt for
+    # auto-patchelf, Qt plugin path of the wrappers
+    libsForQt5.qtbase
+    # Other libraries of the bundled Qt and TeamViewer_Desktop
+    libsm
+    libice
+    libuuid
+    wayland
+    bashNonInteractive # Shebangs of tv_bin/script/teamviewer and execscript
   ];
 
   installPhase = ''

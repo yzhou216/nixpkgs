@@ -35,6 +35,8 @@ stdenv.mkDerivation (finalAttrs: {
     ./schema-override-variable.patch
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     desktop-file-utils
     meson

@@ -33,6 +33,7 @@ clangStdenv.mkDerivation (finalAttrs: {
   env.CXXFLAGS = "-include cstdint";
 
   nativeBuildInputs = [ cmake ];
+  strictDeps = true;
 
   installPhase = ''
     runHook preInstall

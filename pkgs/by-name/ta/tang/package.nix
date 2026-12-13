@@ -4,6 +4,7 @@
   fetchFromGitHub,
   pkg-config,
   asciidoc-full,
+  bashNonInteractive,
   jansson,
   jose,
   http-parser,
@@ -28,6 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-nlC2hdNzQZrfirjS2gX4oFp2OD1OdxmLsN03hfxD3ug=";
   };
 
+  strictDeps = true;
   nativeBuildInputs = [
     asciidoc-full
     meson
@@ -37,6 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of tang-show-keys, tangd-keygen and tangd-rotate-keys
     jansson
     jose
     http-parser

@@ -9,6 +9,7 @@
   curl,
   flex,
   getopt,
+  gettext,
   glib,
   gnupg,
   hivex,
@@ -16,6 +17,7 @@
   libguestfs-with-appliance,
   libosinfo,
   libvirt,
+  libxcrypt,
   libxml2,
   makeWrapper,
   ncurses,
@@ -38,12 +40,16 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-0xLCwj6TXU5b+tUewhKE9X0E+FN0MpX6+V+WHFxmiEc=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     bison
     cdrkit
     cpio
     flex
     getopt
+    gettext # msgfmt and xgettext for the translations
+    hivex # Win::Hivex Perl modules checked by configure for virt-win-reg
     makeWrapper
     pkg-config
     qemu
@@ -69,6 +75,7 @@ stdenv.mkDerivation (finalAttrs: {
     libguestfs-with-appliance
     libosinfo
     libvirt
+    libxcrypt # crypt() for virt-customize
     libxml2
     ncurses
     openssl

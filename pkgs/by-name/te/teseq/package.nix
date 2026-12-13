@@ -15,6 +15,8 @@ stdenv.mkDerivation {
     url = "mirror://gnu/teseq/teseq-${version}.tar.gz";
     sha256 = "08ln005qciy7f3jhv980kfhhfmh155naq59r5ah9crz1q4mx5yrj";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   meta = {
     homepage = "https://www.gnu.org/software/teseq/";

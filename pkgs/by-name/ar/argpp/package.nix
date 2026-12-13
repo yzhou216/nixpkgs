@@ -23,6 +23,7 @@ stdenv.mkDerivation {
     gtest
     tinycmmc
   ];
+  strictDeps = true;
 
   postPatch = ''
     substituteInPlace CMakeLists.txt \

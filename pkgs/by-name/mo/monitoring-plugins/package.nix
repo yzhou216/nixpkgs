@@ -4,6 +4,7 @@
   fetchFromGitHub,
   autoreconfHook,
   pkg-config,
+  bashNonInteractive,
   runCommand,
   coreutils,
   gnugrep,
@@ -62,6 +63,11 @@ stdenv.mkDerivation rec {
     configureFlagsArray+=(
       --with-ping-command='${lib.getBin unixtools.ping}/bin/ping -4 -n -U -w %d -c %d %s'
       --with-ping6-command='${lib.getBin unixtools.ping}/bin/ping -6 -n -U -w %d -c %d %s'
+      --with-nslookup-command='${lib.getExe' dnsutils "nslookup"} -sil'
+      --with-ps-command="${lib.getExe' procps "ps"} axwo 'stat uid pid ppid vsz rss pcpu etime comm args'"
+      --with-ps-format='%s %d %d %d %d %d %f %s %s %n'
+      --with-ps-cols=10
+      --with-ps-varlist='procstat,&procuid,&procpid,&procppid,&procvsz,&procrss,&procpcpu,procetime,procprog,&pos'
     )
   '';
 
@@ -69,9 +75,16 @@ stdenv.mkDerivation rec {
     "--libexecdir=${placeholder "out"}/bin"
     "--with-mailq-command=/run/wrappers/bin/mailq"
     "--with-sudo-command=/run/wrappers/bin/sudo"
+    "--with-perl=${lib.getExe perl}"
+    "--with-mysql=${lib.getDev libmysqlclient}"
+    "--with-ssh-command=${lib.getExe' openssh "ssh"}"
+    "--with-snmpget-command=${lib.getExe' net-snmp "snmpget"}"
+    "--with-snmpgetnext-command=${lib.getExe' net-snmp "snmpgetnext"}"
+    "--with-dig-command=${lib.getExe' dnsutils "dig"}"
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of check_log, check_oracle, check_sensors and utils.sh
     dnsutils
     libdbi
     libmysqlclient
@@ -85,6 +98,8 @@ stdenv.mkDerivation rec {
     uriparser
     zlib
   ];
+
+  strictDeps = true;
 
   nativeBuildInputs = [
     autoreconfHook

@@ -31,6 +31,8 @@ stdenv.mkDerivation rec {
     qtbase
     qtsvg
   ];
+  strictDeps = true;
+
   propagatedBuildInputs = [ kcolorpicker ];
 
   cmakeFlags = [

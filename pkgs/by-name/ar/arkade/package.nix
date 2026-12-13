@@ -22,6 +22,7 @@ buildGoModule (finalAttrs: {
   nativeBuildInputs = [ installShellFiles ];
 
   vendorHash = null;
+  __structuredAttrs = true;
 
   # Exclude pkg/get: tests downloading of binaries which fail when sandbox=true
   subPackages = [

@@ -26,6 +26,7 @@ stdenv.mkDerivation (finalAttrs: {
     pkg-config
   ];
   buildInputs = [ wayland ];
+  strictDeps = true;
 
   passthru.updateScript = nix-update-script { };
 

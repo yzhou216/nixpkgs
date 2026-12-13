@@ -29,6 +29,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     libgit2
     openssl
   ];
+  __structuredAttrs = true;
 
   nativeCheckInputs = [ gitMinimal ];
 

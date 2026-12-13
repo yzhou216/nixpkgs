@@ -5,6 +5,7 @@
   writeText,
   nixosTests,
   dokuwiki,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -17,6 +18,12 @@ stdenv.mkDerivation (finalAttrs: {
     rev = "release-${finalAttrs.version}";
     sha256 = "sha256-84kMuFTWYo6Cjd6qpkZsLZoECIP9IzSrc9dX1uKMp0M=";
   };
+
+  strictDeps = true;
+
+  buildInputs = [
+    bashNonInteractive # Shebang of lib/scripts/jquery/update.sh
+  ];
 
   preload = writeText "preload.php" ''
     <?php

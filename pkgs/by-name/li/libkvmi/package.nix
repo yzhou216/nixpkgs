@@ -37,6 +37,7 @@ stdenv.mkDerivation {
     glib
     libuuid
   ];
+  strictDeps = true;
 
   passthru.updateScript = unstableGitUpdater { tagPrefix = "v"; };
 

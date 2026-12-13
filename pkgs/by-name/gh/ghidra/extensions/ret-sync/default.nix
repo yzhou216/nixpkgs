@@ -15,6 +15,9 @@ buildGhidraExtension {
     rev = "0617c75746ddde7fe2bdbbf880175af8ad27553e";
     hash = "sha256-+G5ccdHnFL0sHpueuIYwLRU9FhzN658CYqQCHCBwxV4=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
+
   patches = [
     # This patch is needed to get the extension compiling with Ghidra 11.2.
     # Once it's fixed upstream, the src can be updated and this can be removed.

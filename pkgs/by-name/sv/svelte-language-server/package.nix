@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   fetchPnpmDeps,
   pnpmConfigHook,
   pnpm_10,
@@ -37,11 +38,17 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-QVoU6z8ws9eazxqBj1Aa5oXYLB8JKdoCXy0ykRqWvMw=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     nodejs
     pnpmConfigHook
     pnpm
     makeBinaryWrapper
+  ];
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of the node_modules/.bin shims
   ];
 
   buildPhase = ''

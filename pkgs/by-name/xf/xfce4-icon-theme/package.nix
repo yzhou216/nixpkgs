@@ -19,10 +19,13 @@ stdenv.mkDerivation rec {
     sha256 = "sha256-1HhmktVrilY/ZqXyYPHxOt4R6Gx4y8slqfml/EfPZvo=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     intltool
     gtk3
+    hicolor-icon-theme # Setup hook symlinks inherited parent icon themes
   ];
 
   buildInputs = [

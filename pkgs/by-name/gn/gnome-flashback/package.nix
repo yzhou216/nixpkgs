@@ -92,6 +92,8 @@ stdenv.mkDerivation (finalAttrs: {
     pam
     xkeyboard_config
   ];
+  strictDeps = true;
+  __structuredAttrs = true;
 
   doCheck = true;
 

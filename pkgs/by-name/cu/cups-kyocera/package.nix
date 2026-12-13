@@ -31,6 +31,8 @@ stdenv.mkDerivation {
   };
 
   nativeBuildInputs = [ patchPpdFilesHook ];
+  strictDeps = true;
+  __structuredAttrs = true;
 
   installPhase = ''
     runHook preInstall

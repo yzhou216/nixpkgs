@@ -21,6 +21,7 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [ pkg-config ];
 
   buildInputs = [ netsurf-buildsystem ];
+  strictDeps = true;
 
   makeFlags = [
     "PREFIX=$(out)"

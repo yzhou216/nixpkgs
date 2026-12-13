@@ -15,6 +15,7 @@ mkLibretroCore {
     rev = "7adbf440d5f554097f58f8c6ebb673adc4320a31";
     hash = "sha256-H11R/8JgBRISTHBxrXSiPSxY2a/P2xdbDXPwpyf6dBQ=";
   };
+  __structuredAttrs = true;
 
   makeFlags = [ "PYTHON=python3" ];
   extraNativeBuildInputs = [ python3 ];

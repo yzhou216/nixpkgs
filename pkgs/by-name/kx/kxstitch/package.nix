@@ -19,6 +19,8 @@ stdenv.mkDerivation {
   };
 
   buildInputs = with kdePackages; [
+    extra-cmake-modules
+    imagemagick
     qtbase
     kconfig
     kconfigwidgets
@@ -28,13 +30,13 @@ stdenv.mkDerivation {
     kxmlgui
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
-    imagemagick
     pkg-config
   ]
   ++ (with kdePackages; [
-    extra-cmake-modules
     wrapQtAppsHook
   ]);
 

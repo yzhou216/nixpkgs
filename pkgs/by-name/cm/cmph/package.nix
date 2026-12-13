@@ -12,6 +12,8 @@ stdenv.mkDerivation (finalAttrs: {
     url = "https://deac-ams.dl.sourceforge.net/project/cmph/v${finalAttrs.version}/cmph-${finalAttrs.version}.tar.gz";
     hash = "sha256-Nl8egFZADUYPHue/r9vzfV7mx46PRyO/SzwIHIlzPx4=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   meta = {
     description = "Free minimal perfect hash C library, providing several algorithms in the literature in a consistent, ease to use, API";

@@ -16,6 +16,7 @@ buildDunePackage (finalAttrs: {
   pname = "graphql-cohttp";
 
   inherit (graphql) version src;
+  __structuredAttrs = true;
 
   duneVersion = "3";
 

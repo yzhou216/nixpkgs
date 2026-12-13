@@ -61,6 +61,7 @@ stdenv.mkDerivation (finalAttrs: {
   sourceRoot = ".";
 
   strictDeps = true;
+  __structuredAttrs = true;
 
   nativeBuildInputs = [
     unzip
@@ -127,7 +128,10 @@ stdenv.mkDerivation (finalAttrs: {
     target="$out/lib/dotnet/keepass"
     mkdir -p "$target"
 
-    cp -rv $outputFiles "$target"
+    local -a outputFilesArray=()
+    concatTo outputFilesArray outputFiles
+    # Unquoted to expand the globs
+    cp -rv ''${outputFilesArray[@]} "$target"
 
     makeWrapper \
       "${mono}/bin/mono" \

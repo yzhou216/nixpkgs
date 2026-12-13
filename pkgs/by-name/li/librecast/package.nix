@@ -20,6 +20,8 @@ stdenv.mkDerivation (finalAttrs: {
     lcrq
     libsodium
   ];
+  strictDeps = true;
+
   installFlags = [ "PREFIX=$(out)" ];
 
   passthru.updateScript = nix-update-script { };

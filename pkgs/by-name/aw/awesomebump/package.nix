@@ -44,6 +44,8 @@ stdenv.mkDerivation {
 
   inherit src;
 
+  strictDeps = true;
+
   buildInputs = [
     libsForQt5.qtbase
     libsForQt5.qtscript

@@ -17,8 +17,12 @@ stdenv.mkDerivation {
     sha256 = "phu1x0yahK/B2bSOCvlze7UJw8smX9zw6dJTpDD9chM=";
   };
 
-  nativeBuildInputs = [ perl ];
-  buildInputs = [ mlton ];
+  strictDeps = true;
+
+  nativeBuildInputs = [
+    mlton
+    perl
+  ];
 
   patchPhase = "patchShebangs .";
 

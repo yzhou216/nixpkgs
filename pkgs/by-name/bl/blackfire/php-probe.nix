@@ -92,6 +92,8 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [
     autoPatchelfHook
   ];
+  strictDeps = true;
+  __structuredAttrs = true;
 
   sourceRoot = ".";
 

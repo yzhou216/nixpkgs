@@ -3,6 +3,7 @@
   git,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   makeDesktopItem,
   copyDesktopItems,
   openjdk21,
@@ -27,12 +28,16 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-eVBRogdS9BbSxIb8F97fws4R504PEQpObns5k15hui8=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     wrapGAppsHook3
     copyDesktopItems
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of smartgit, askpass.sh and the ssh helper scripts
     jre
     adwaita-icon-theme
     gtk3

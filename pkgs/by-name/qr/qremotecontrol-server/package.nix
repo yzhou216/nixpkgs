@@ -28,7 +28,12 @@ stdenv.mkDerivation {
   buildInputs = [
     qt5.qtbase
     libxtst
+    # wrapQtAppsHook propagates qtwayland.dev only for native inputs, so the
+    # strict wrapper would otherwise lose the Wayland QPA plugins
+    qt5.qtwayland
   ];
+
+  strictDeps = true;
 
   postPatch = ''
     substituteInPlace QRemoteControl-Server.pro \

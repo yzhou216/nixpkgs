@@ -46,6 +46,7 @@ buildGoLatestModule (finalAttrs: {
   };
 
   nativeBuildInputs = [ installShellFiles ];
+  strictDeps = true;
 
   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
     installShellCompletion --cmd updatecli \

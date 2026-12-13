@@ -15,6 +15,7 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   nativeBuildInputs = [ cmake ];
+  strictDeps = true;
 
   cmakeFlags = [
     "-Dmomentum:STRING=GEV"

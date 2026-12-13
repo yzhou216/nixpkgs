@@ -73,6 +73,7 @@ stdenv.mkDerivation (finalAttrs: {
     # adjust configure check to work with libtiff > 4.1
     ./libtiff-4.patch
   ];
+  strictDeps = true;
   # Note that `configure` (and maybe `faxsetup`) are looking
   # for a couple of standard binaries in the `PATH` and
   # hardcode their absolute paths in the new package.
@@ -90,6 +91,13 @@ stdenv.mkDerivation (finalAttrs: {
     lcms2 # optional
     openldap # optional
     pam # optional
+  ];
+  # Host programs, which are not on `PATH` with strictDeps
+  configureFlags = [
+    "--with-FUSER=${lib.getExe' psmisc "fuser"}"
+    "--with-OPENSSL=${lib.getExe openssl}"
+    "--with-PATH_GETTY=${lib.getExe' util-linux "agetty"}"
+    "--with-UUENCODE=${lib.getExe' sharutils "uuencode"}"
   ];
 
   postPatch = ". ${postPatch}";

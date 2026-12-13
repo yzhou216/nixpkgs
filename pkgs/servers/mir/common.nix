@@ -3,6 +3,7 @@
   rustPlatform,
   lib,
   common-updater-scripts,
+  bashNonInteractive,
   fetchFromGitHub,
   genericUpdater,
   gitUpdater,
@@ -148,6 +149,7 @@ stdenv.mkDerivation (
     ];
 
     buildInputs = [
+      bashNonInteractive # Shebangs of bin/miral-app, bin/miral-terminal and the other helper scripts
       boost
       egl-wayland
       freetype

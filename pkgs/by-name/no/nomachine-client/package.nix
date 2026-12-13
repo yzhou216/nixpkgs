@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   file,
   fetchurl,
   makeWrapper,
@@ -44,12 +45,15 @@ stdenv.mkDerivation rec {
     rm NX/bin/nxusbd-legacy NX/lib/libnxusb-legacy.so
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     file
     makeWrapper
     autoPatchelfHook
   ];
   buildInputs = [
+    bashNonInteractive # Shebang of NX/bin/nxprint
     jsoncpp
     libpulseaudio
   ];

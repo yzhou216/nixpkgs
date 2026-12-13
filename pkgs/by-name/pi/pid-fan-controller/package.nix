@@ -17,6 +17,7 @@ rustPlatform.buildRustPackage {
     hash = "sha256-2LylkjhWYMHGG/dSkbBoKv2Dpf6yNqfvsUdmJlwqPzU=";
   };
   cargoHash = "sha256-AN7EbjKZBxb8UP0MEbJUw5Y8E/rE35MByKVmxX2ctko=";
+  __structuredAttrs = true;
 
   postPatch = ''
     substituteInPlace resources/pid-fan-controller.service \

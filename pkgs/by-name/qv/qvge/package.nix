@@ -31,6 +31,8 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-warn "Exec=qvgeapp" "Exec=qvge"
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     libsForQt5.wrapQtAppsHook
     libsForQt5.qmake

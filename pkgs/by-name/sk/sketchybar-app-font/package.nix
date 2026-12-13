@@ -1,5 +1,6 @@
 {
   fetchFromGitHub,
+  bashNonInteractive,
   lib,
   pnpm_11,
   fetchPnpmDeps,
@@ -26,11 +27,16 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     hash = "sha256-zFheFcVSCZWDrThn5PnxhJscRhLG/psSI8Q8g48nXNU=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     nodejs
     pnpmConfigHook
     pnpm_11
   ];
+
+  # Shebang of icon_map.sh
+  buildInputs = [ bashNonInteractive ];
 
   buildPhase = ''
     runHook preBuild

@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   autoreconfHook,
+  bashNonInteractive,
   openssl,
 }:
 
@@ -17,8 +18,13 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-7ph7YaY8rbfzvEh1ABgl3Jg15d6WBP4pywFn/nXjPKY=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ autoreconfHook ];
-  buildInputs = [ openssl ];
+  buildInputs = [
+    bashNonInteractive # Shebangs of blitz, gs-mount, gs-sftp and gsocket
+    openssl
+  ];
   dontDisableStatic = true;
 
   meta = {

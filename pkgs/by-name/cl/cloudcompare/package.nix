@@ -64,6 +64,7 @@ stdenv.mkDerivation (finalAttrs: {
     qt6Packages.qttools
     xercesc
   ];
+  strictDeps = true;
 
   cmakeFlags = [
     "-DCCCORELIB_USE_TBB=ON"

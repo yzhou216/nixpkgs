@@ -16,6 +16,7 @@ buildDunePackage (finalAttrs: {
     tag = finalAttrs.version;
     hash = "sha256-BJBweeWcOuiu82rp+QoLZ0QvGHAXXOJ5wkycfaxVXJQ=";
   };
+  __structuredAttrs = true;
 
   minimalOCamlVersion = "4.11";
 

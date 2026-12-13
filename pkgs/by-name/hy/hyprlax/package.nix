@@ -20,6 +20,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-FsWi+0rvGY/FASPD1MIEQXJbHGma0LoqKyWZsIvafbM=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     wayland-scanner
@@ -33,6 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   makeFlags = [
     "PREFIX=${placeholder "out"}"
+    "WAYLAND_SCANNER=wayland-scanner"
   ];
 
   meta = {

@@ -44,6 +44,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-JCaKcE7jkTxT57KKePs8gmgQedoOcP5NEQ2FwIDS2Ho=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     bison
     docbook_xml_dtd_412
@@ -72,6 +74,15 @@ stdenv.mkDerivation (finalAttrs: {
   ++ optionals dvdisasterSupport [ dvdisaster ]
   ++ optionals udevSupport [ udev ]
   ++ optionals dbusSupport [ dbus ];
+
+  configureFlags = [
+    "--with-wx-config=${lib.getExe' (lib.getDev wxwidgets_3_2) "wx-config"}"
+    # Runtime tools that configure requires in PATH
+    "ac_cv_path_FFMPEG_PATH=${lib.getExe' ffmpeg_7 "ffmpeg"}"
+    "ac_cv_path_DVDAUTHOR_PATH=${lib.getExe' dvdauthor "dvdauthor"}"
+    "ac_cv_path_MKISOFS_PATH=${lib.getExe' cdrtools "mkisofs"}"
+    "ac_cv_path_GROWISOFS_PATH=${lib.getExe' dvdplusrwtools "growisofs"}"
+  ];
 
   enableParallelBuilding = true;
 

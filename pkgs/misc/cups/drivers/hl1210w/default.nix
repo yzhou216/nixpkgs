@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   pkgsi686Linux,
   fetchurl,
   cups,
@@ -33,12 +34,19 @@ stdenv.mkDerivation {
     lprdeb
     cupsdeb
   ];
-  nativeBuildInputs = [ makeWrapper ];
+
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  nativeBuildInputs = [
+    dpkg
+    makeWrapper
+  ];
   buildInputs = [
     cups
     ghostscript
-    dpkg
     a2ps
+    bashNonInteractive # Shebangs of the packaged scripts
   ];
   dontUnpack = true;
 

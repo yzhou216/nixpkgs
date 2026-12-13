@@ -19,6 +19,7 @@ buildGoModule (finalAttrs: {
   };
 
   vendorHash = "sha256-j8Sq8j99APyOmfgpqkaVTgawJ0ahToHQt71TMBoafm0=";
+  __structuredAttrs = true;
 
   subPackages = [ "cmd/piv-agent" ];
 

@@ -54,18 +54,20 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-0FPxU3rUoT3/Xy3mQjjQGmxkNjs++sQxjCJ1/UuRQlc=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     cmake
     ninja
     cargo
     rustc
-    corrosion
     rustPlatform.cargoSetupHook
     rustPlatform.bindgenHook
   ];
 
   buildInputs = [
+    corrosion
     gpac
     protobufc
     libpng

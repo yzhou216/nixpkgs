@@ -24,6 +24,7 @@ stdenv.mkDerivation {
   };
 
   nativeBuildInputs = [ makeWrapper ];
+  strictDeps = true;
 
   installPhase = ''
     install -Dm644 lib/tr-patcher-all.jar $out/lib/tr-patcher.jar

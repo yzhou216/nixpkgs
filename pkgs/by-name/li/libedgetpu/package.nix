@@ -67,7 +67,12 @@ stdenv.mkDerivation {
 
   doInstallCheck = true;
 
-  nativeBuildInputs = [ xxd ];
+  strictDeps = true;
+
+  nativeBuildInputs = [
+    flatbuffers_23_5_26 # flatc
+    xxd
+  ];
 
   env = {
     NIX_CXXSTDLIB_COMPILE = "-std=c++17";

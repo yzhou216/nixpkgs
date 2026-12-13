@@ -1,6 +1,7 @@
 {
   stdenv,
   lib,
+  bashNonInteractive,
   fetchFromGitHub,
   zlib,
   openssl,
@@ -39,7 +40,10 @@ stdenv.mkDerivation rec {
         --replace-fail "-lcurses" "-lncurses"
     '';
 
+  strictDeps = true;
+
   buildInputs = [
+    bashNonInteractive # Shebangs of hydra-wizard.sh and dpl4hydra.sh
     zlib
     openssl
     ncurses

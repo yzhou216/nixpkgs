@@ -22,6 +22,7 @@
   runtimeShell,
   fetchpatch,
   nixosTests,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -43,6 +44,8 @@ stdenv.mkDerivation (finalAttrs: {
     "-DCMAKE_INSTALL_SYSCONF_PREFIX=${placeholder "out"}/etc"
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
@@ -53,6 +56,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of autostart, panel.sh and the example scripts
     libx11
     libxext
     libxinerama

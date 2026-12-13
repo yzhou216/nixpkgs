@@ -21,6 +21,7 @@ buildGoModule (finalAttrs: {
   # every build tag and fails; `go mod download` does not.
   proxyVendor = true;
   vendorHash = "sha256-iCf0QFon23Hb7aB6flOj/XQ0u/a0sWXZvzRFArf1wi8=";
+  __structuredAttrs = true;
 
   ldflags = [
     "-s"

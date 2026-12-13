@@ -21,6 +21,7 @@ buildGoModule (finalAttrs: {
   sourceRoot = "${finalAttrs.src.name}/caddy";
 
   vendorHash = "sha256-qas5UMEL8FUtWwXTc+4RCNR52bVO20AEl8qp1yEgdJQ=";
+  __structuredAttrs = true;
 
   subPackages = [ "mercure" ];
   excludedPackages = [ "../cmd/mercure" ];

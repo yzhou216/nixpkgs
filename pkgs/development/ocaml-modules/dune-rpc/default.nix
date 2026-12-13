@@ -14,6 +14,7 @@
 buildDunePackage {
   pname = "dune-rpc";
   inherit (dune) src version;
+  __structuredAttrs = true;
 
   dontAddPrefix = true;
 

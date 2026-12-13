@@ -43,6 +43,7 @@ buildGoModule (finalAttrs: {
   doCheck = false;
 
   nativeBuildInputs = [ git ];
+  __structuredAttrs = true;
 
   meta = {
     description = "CodeCrafters CLI to run tests";

@@ -23,6 +23,7 @@ stdenv.mkDerivation {
     appstream
     qtbase
   ];
+  strictDeps = true;
 
   nativeBuildInputs = appstream.nativeBuildInputs ++ [ qttools ];
 

@@ -25,6 +25,7 @@ buildGoModule (finalAttrs: {
   ];
 
   nativeBuildInputs = [ installShellFiles ];
+  __structuredAttrs = true;
 
   preBuild = ''
     rm -rf fixtures

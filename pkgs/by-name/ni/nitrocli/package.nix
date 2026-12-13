@@ -31,6 +31,7 @@ rustPlatform.buildRustPackage {
   nativeBuildInputs = [ installShellFiles ];
 
   buildInputs = [ libnitrokey ];
+  __structuredAttrs = true;
 
   postInstall =
     (lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''

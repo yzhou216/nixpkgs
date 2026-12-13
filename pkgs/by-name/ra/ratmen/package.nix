@@ -14,8 +14,9 @@ stdenv.mkDerivation (finalAttrs: {
     url = "http://www.update.uu.se/~zrajm/programs/ratmen/ratmen-${finalAttrs.version}.tar.gz";
     sha256 = "0gnfqhnch9x8jhr87gvdjcp1wsqhchfjilpnqcwx5j0nlqyz6wi6";
   };
+  strictDeps = true;
+  nativeBuildInputs = [ perl ];
   buildInputs = [
-    perl
     xorgproto
     libx11
   ];

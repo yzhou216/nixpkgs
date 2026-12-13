@@ -48,6 +48,9 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-XboJDhFGvtht1ECFabrsXOUORY4zlawqMyHmH1QjImA=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     cmake
     qt5.wrapQtAppsHook
@@ -85,6 +88,9 @@ stdenv.mkDerivation (finalAttrs: {
     libxmu
     libxt
     udev
+    # wrapQtAppsHook only sees this native propagation without strictDeps, so
+    # the Wayland QPA plugins would otherwise be missing from QT_PLUGIN_PATH
+    qt5.qtwayland
   ];
 
   cmakeFlags = lib.optional stdenv.hostPlatform.isDarwin (

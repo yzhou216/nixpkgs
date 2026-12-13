@@ -2,6 +2,7 @@
   lib,
   fetchFromGitLab,
   buildGoModule,
+  bashNonInteractive,
   ruby,
   libkrb5,
 }:
@@ -21,6 +22,7 @@ buildGoModule (finalAttrs: {
   buildInputs = [
     ruby
     libkrb5
+    bashNonInteractive # Shebangs of support/*.sh and support/ssh-audit/run.sh
   ];
 
   patches = [

@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -12,6 +13,12 @@ stdenv.mkDerivation (finalAttrs: {
     url = "https://s48.org/${finalAttrs.version}/scheme48-${finalAttrs.version}.tgz";
     sha256 = "bvWp8/yhQRCw+DG0WAHRH5vftnmdl2qhLk+ICdrzkEw=";
   };
+
+  strictDeps = true;
+
+  buildInputs = [
+    bashNonInteractive # Shebang of scheme48
+  ];
 
   # Make more reproducible by removing build user and date.
   postPatch = ''

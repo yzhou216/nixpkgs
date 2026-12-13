@@ -28,6 +28,7 @@ stdenv.mkDerivation {
     kmod
     zlib
   ];
+  strictDeps = true;
 
   hardeningDisable = [ "pic" ];
 

@@ -13,6 +13,8 @@ stdenv.mkDerivation (finalAttrs: {
     url = "https://bricxcc.sourceforge.net/nqc/release/nqc-${finalAttrs.version}.tgz";
     sha256 = "sha256-v9XmVPY5r3pYjP3vTSK9Xvz/9UexClbOvr3ljvK/52Y=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   sourceRoot = ".";
 

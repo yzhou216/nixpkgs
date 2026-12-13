@@ -33,10 +33,13 @@ stdenv.mkDerivation (finalAttrs: {
     ./python-path.patch
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     meson
     pkg-config
     ninja
+    python3 # python3-config
   ];
 
   buildInputs = [

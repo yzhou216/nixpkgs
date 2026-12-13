@@ -27,6 +27,7 @@ stdenv.mkDerivation rec {
   };
 
   enableParallelBuilding = true;
+  strictDeps = true;
   nativeBuildInputs =
     lib.optional stdenv.hostPlatform.isDarwin pkg-config
     ++ lib.optional (enableMspds && stdenv.hostPlatform.isLinux) autoPatchelfHook;
@@ -57,7 +58,7 @@ stdenv.mkDerivation rec {
     "PREFIX=$(out)"
     "INSTALL=install"
   ];
-  makeFlags = [ "UNAME_S=$(unameS)" ] ++ lib.optional (!enableReadline) "WITHOUT_READLINE=1";
+  makeFlags = [ "UNAME_S=${unameS}" ] ++ lib.optional (!enableReadline) "WITHOUT_READLINE=1";
   unameS = lib.optionalString stdenv.hostPlatform.isDarwin "Darwin";
 
   meta = {

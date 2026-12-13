@@ -1,6 +1,7 @@
 {
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   lib,
   fzf,
   xclip,
@@ -17,7 +18,10 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-Br9nCK5eWoSN1i4LM2F31B62L9vuN5KzjS9pC9lq9oM=";
   };
 
+  strictDeps = true;
+
   buildInputs = [
+    bashNonInteractive # Shebang of unipicker
     fzf
     xclip
   ];

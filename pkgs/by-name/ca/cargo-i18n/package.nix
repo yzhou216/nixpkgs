@@ -17,6 +17,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   cargoHash = "sha256-7rqfJ3l4qdVcmfMZgZpL8qomnytiOSqWtFFZFeB047I=";
+  __structuredAttrs = true;
 
   # Devendor gettext in the gettext-sys crate. The paths to the bin/lib/include folders have to be specified because
   # setting `GETTEXT_SYSTEM` only works on some platforms (i.e., not Darwin).

@@ -3,6 +3,7 @@
   stdenv,
   fetchgit,
   makeWrapper,
+  bashNonInteractive,
   surf,
   wmctrl,
   matchbox,
@@ -24,9 +25,11 @@ stdenv.mkDerivation rec {
     hash = "sha256-wiyFh1te3afASIODn0cA5QXcqnrP/8Bk6hBAZYbKJQQ=";
   };
 
+  strictDeps = true;
   nativeBuildInputs = [ makeWrapper ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of surf-display
     surf
     wmctrl
     matchbox

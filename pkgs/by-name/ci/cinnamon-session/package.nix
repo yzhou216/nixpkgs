@@ -1,5 +1,6 @@
 {
   fetchFromGitHub,
+  bashNonInteractive,
   cinnamon-desktop,
   cinnamon-settings-daemon,
   cinnamon-translations,
@@ -66,18 +67,21 @@ stdenv.mkDerivation (finalAttrs: {
     libxtst
     libxrender
     xtrans
+    libexecinfo
 
     # other (not meson.build)
+    bashNonInteractive # Shebangs of the bin scripts
     cinnamon-settings-daemon
     gsettings-desktop-schemas
     pythonEnv # for cinnamon-session-quit
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     meson
     ninja
     wrapGAppsHook3
-    libexecinfo
     python3
     pkg-config
     libxslt

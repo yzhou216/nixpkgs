@@ -16,6 +16,7 @@ buildDunePackage (finalAttrs: {
     tag = "v${finalAttrs.version}";
     hash = "sha256-CTIjZbDM6LX6/dR6hF9f8ipb99CDHLV0y9qfsuiI/wo=";
   };
+  __structuredAttrs = true;
 
   propagatedBuildInputs = [
     gnuplot

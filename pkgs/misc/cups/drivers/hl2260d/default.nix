@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   cups,
   dpkg,
   gnused,
@@ -30,11 +31,15 @@ stdenv.mkDerivation {
   pname = "cups-brother-hl2260d";
   inherit version;
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     makeWrapper
     dpkg
   ];
   buildInputs = [
+    bashNonInteractive # Shebang of setupPrintcap
     cups
     ghostscript
     perl

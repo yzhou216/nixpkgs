@@ -35,6 +35,8 @@ stdenv.mkDerivation rec {
     telepathy-glib
   ];
   buildInputs = [ dbus-glib ];
+  strictDeps = true;
+
   nativeCheckInputs = [
     dbus
     dbus-python

@@ -20,6 +20,7 @@ stdenv.mkDerivation (finalAttrs: {
     cmake
     gfortran
   ];
+  strictDeps = true;
 
   cmakeFlags = [
     (lib.cmakeBool "BUILD_SHARED_LIBS" (!stdenv.hostPlatform.isStatic))

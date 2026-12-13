@@ -21,8 +21,11 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-glT8UDk934N4Qb7ip57yGGTudhyfpU2Hz1mptZeBhmI=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
+    mpi # mpicc and mpicxx for FindMPI
   ]
   ++ lib.optional pythonSupport python3Packages.python;
 

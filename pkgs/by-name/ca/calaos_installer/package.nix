@@ -16,6 +16,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-e/f58VtGmKukdv4rIrGljXhA9d/xUycM5V6I1FT5qeY=";
   };
 
+  strictDeps = true;
+
   buildInputs = [ libsForQt5.qtbase ];
   nativeBuildInputs = with libsForQt5; [
     qmake

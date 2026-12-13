@@ -12,6 +12,8 @@ stdenv.mkDerivation rec {
     url = "https://download.cdn.yandex.net/mystem/${pname}-${version}-linux-64bit.tar.gz";
     sha256 = "0qha7jvkdmil3jiwrpsfhkqsbkqn9dzgx3ayxwjdmv73ikmg95j6";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   buildCommand = ''
     tar -xaf "$src"

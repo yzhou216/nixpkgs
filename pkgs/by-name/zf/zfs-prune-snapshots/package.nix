@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   go-md2man,
 }:
 
@@ -16,7 +17,12 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-gCf/ZIeIh84WQNs5wZO1/l3zpnl2sNxsFO7cOa92JUM=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ go-md2man ];
+
+  # Shebang of zfs-prune-snapshots
+  buildInputs = [ bashNonInteractive ];
 
   makeTargets = [ "man" ];
 

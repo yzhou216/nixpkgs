@@ -6,6 +6,7 @@
   patchelf,
   makeWrapper,
   libusb-compat-0_1,
+  bashNonInteractive,
 }:
 let
   myPatchElf = file: ''
@@ -38,12 +39,16 @@ stdenv.mkDerivation rec {
     tar xfvz data.tar.gz
   '';
 
+  strictDeps = true;
   nativeBuildInputs = [
     makeWrapper
     patchelf
     udevRules
   ];
-  buildInputs = [ libusb-compat-0_1 ];
+  buildInputs = [
+    libusb-compat-0_1
+    bashNonInteractive # Shebang of setupSaneScan4
+  ];
   dontBuild = true;
 
   postPatch = ''

@@ -2,6 +2,7 @@
   lib,
   stdenv,
   gccStdenv,
+  bashNonInteractive,
   coreutils,
   fetchFromGitHub,
   openjdk,
@@ -26,12 +27,17 @@ stdenv'.mkDerivation (finalAttrs: {
     hash = "sha256-b5YjG/69ZcFxLtW5L6WJOmQBiMegywKgkIiZT42uthQ=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     openjdk
     copyDesktopItems
     makeWrapper
   ]
   ++ lib.optionals stdenv'.hostPlatform.isDarwin [ cctools ];
+
+  # Shebangs of prism, xprism and share/scripts
+  buildInputs = [ bashNonInteractive ];
 
   desktopItems = [
     (makeDesktopItem {

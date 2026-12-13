@@ -5,6 +5,7 @@
   fetchFromGitHub,
   exiftool,
   makeWrapper,
+  bashNonInteractive,
 }:
 let
   pythonEnv = python3.withPackages (p: with p; [ tqdm ]);
@@ -20,7 +21,13 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-44UjxTbC2XK+NThvesROdd7aGP7zr7g7bQiQZv2TvvM=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of opt/phockup.sh and opt/entrypoint.sh
+  ];
 
   installPhase = ''
     runHook preInstall

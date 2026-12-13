@@ -3,6 +3,7 @@
   stdenv,
   fetchurl,
   makeWrapper,
+  bashNonInteractive,
   jre,
 }:
 
@@ -15,9 +16,14 @@ stdenv.mkDerivation rec {
     sha256 = "sha256-tShksMQqNjitsIlbl1QqPKggoMPe/ameum5FwvjKSWo=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
 
-  buildInputs = [ jre ];
+  buildInputs = [
+    bashNonInteractive # Shebangs of the scripts in opt/flink
+    jre
+  ];
 
   installPhase = ''
     rm bin/*.bat || true

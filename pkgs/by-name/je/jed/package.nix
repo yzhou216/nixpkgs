@@ -20,6 +20,8 @@ stdenv.mkDerivation rec {
     sha256 = "sha256-vzeX0P+2+IuKtrX+2lQDeJj7VMDS6XurD2pb2jhxy2Q=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ pkg-config ];
   buildInputs = [
     gpm
@@ -34,6 +36,7 @@ stdenv.mkDerivation rec {
     "CC=${stdenv.cc.targetPrefix}cc"
     "--with-slang=${slang}"
     "JED_ROOT=${placeholder "out"}/share/jed"
+    "ac_cv_path_nc5config=${lib.getExe' (lib.getDev ncurses5) "ncurses-config"}"
   ];
 
   makeFlags = [

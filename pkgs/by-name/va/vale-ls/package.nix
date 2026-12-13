@@ -31,6 +31,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     openssl
     zstd
   ];
+  __structuredAttrs = true;
 
   checkFlags = [
     # The following tests are reaching to the network.

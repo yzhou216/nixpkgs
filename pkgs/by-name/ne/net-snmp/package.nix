@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   file,
   openssl,
   perl,
@@ -71,12 +72,18 @@ stdenv.mkDerivation (finalAttrs: {
       -e "/NETSNMP_CONFIGURE_OPTIONS/ s|$NIX_STORE/[a-z0-9]\{32\}-|$NIX_STORE/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-|g"
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     net-tools
     file
     autoreconfHook
   ];
-  buildInputs = [ openssl ] ++ lib.optional withPerlTools perlWithPkgs;
+  buildInputs = [
+    bashNonInteractive # Shebang of net-snmp-create-v3-user
+    openssl
+  ]
+  ++ lib.optional withPerlTools perlWithPkgs;
 
   enableParallelBuilding = true;
   # Missing dependencies during relinking:

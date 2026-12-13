@@ -2,6 +2,7 @@
   lib,
   stdenv,
 
+  bashNonInteractive,
   buildNpmPackage,
   fetchFromGitHub,
   makeDesktopItem,
@@ -51,6 +52,10 @@ buildNpmPackage (finalAttrs: {
   ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [ copyDesktopItems ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [ xcbuild ];
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of the httptoolkit-ctl and httptoolkit-mcp launcher scripts
+  ];
 
   npmBuildScript = "build:src";
 

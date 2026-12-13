@@ -22,6 +22,8 @@ clangStdenv.mkDerivation (finalAttrs: {
     hash = "sha256-3MdQG2pVjlBdbmBzTrrKdkbSzsvjZWZRoSPsN+MURCQ=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     automake
     autogen
@@ -34,6 +36,12 @@ clangStdenv.mkDerivation (finalAttrs: {
   ];
 
   doCheck = true;
+
+  # objfw-config and the objfw-compile and objfw-embed tools that use it run on
+  # the build platform
+  postFixup = ''
+    patchShebangs --build $out/bin/objfw-{compile,config,embed}
+  '';
 
   passthru.tests = {
     build-hello-world = (import ./test-build-and-run.nix) { inherit clangStdenv objfw writeTextDir; };

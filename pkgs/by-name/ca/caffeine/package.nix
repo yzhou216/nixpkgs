@@ -37,9 +37,13 @@ stdenv.mkDerivation (finalAttrs: {
     apple-sdk
   ];
 
+  strictDeps = true;
+
   xcbuildFlags = [
-    "-target Caffeine"
-    "-configuration Release"
+    "-target"
+    "Caffeine"
+    "-configuration"
+    "Release"
   ];
 
   installPhase = ''

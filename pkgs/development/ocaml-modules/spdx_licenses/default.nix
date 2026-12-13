@@ -13,6 +13,7 @@ buildDunePackage (finalAttrs: {
     url = "https://github.com/kit-ty-kate/spdx_licenses/releases/download/v${finalAttrs.version}/spdx_licenses-${finalAttrs.version}.tar.gz";
     hash = "sha256-ciUka6XWRg2bYqzXWOGsNc62J5OshtXNSDCqbPooGVA=";
   };
+  __structuredAttrs = true;
 
   doCheck = true;
 

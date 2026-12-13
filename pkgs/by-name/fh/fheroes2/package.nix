@@ -27,10 +27,21 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-I/zneZVvUN2WjnNsIb8cmeAbsxu4gu4zZFEsau/SRQg=";
   };
 
-  nativeBuildInputs = [ imagemagick ];
+  postPatch = ''
+    substituteInPlace src/dist/Makefile \
+      --replace-fail "sdl2-config" "${lib.getExe' (lib.getDev SDL2) "sdl2-config"}"
+  '';
+
+  strictDeps = true;
+
+  nativeBuildInputs = [
+    gettext
+    imagemagick
+  ]
+  # iconv for the translations, glibc provides it on Linux
+  ++ lib.optionals stdenv.buildPlatform.isDarwin [ libiconv ];
 
   buildInputs = [
-    gettext
     glibcLocalesUtf8
     libpng
     SDL2

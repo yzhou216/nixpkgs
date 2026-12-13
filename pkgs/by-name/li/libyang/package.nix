@@ -39,6 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     xxhash
   ];
+  strictDeps = true;
 
   propagatedBuildInputs = [
     pcre2

@@ -28,6 +28,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   cargoHash = "sha256-cvBVIkIqBjXFifYNpL2DqZpQcBaX/59Xw0ZJKUvUcIs=";
+  __structuredAttrs = true;
   buildFeatures = [
     "no-downloads"
   ]

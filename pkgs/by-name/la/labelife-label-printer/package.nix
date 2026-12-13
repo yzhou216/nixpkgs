@@ -35,6 +35,8 @@ stdenv.mkDerivation (finalAttrs: {
     autoPatchelfHook
   ];
   buildInputs = [ cups ];
+  strictDeps = true;
+  __structuredAttrs = true;
 
   unpackPhase = ''
     runHook preUnpack

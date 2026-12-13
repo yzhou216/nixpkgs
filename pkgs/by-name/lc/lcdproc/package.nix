@@ -60,9 +60,12 @@ stdenv.mkDerivation (finalAttrs: {
     ncurses
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     doxygen
+    freetype # freetype2.m4 and freetype-config
     makeWrapper
     pkg-config
   ];

@@ -1,6 +1,7 @@
 {
   autoreconfHook,
   autoconf-archive,
+  bashNonInteractive,
   doxygen,
   ell,
   fetchFromGitHub,
@@ -29,6 +30,8 @@ stdenv.mkDerivation (finalAttrs: {
     "out"
     "doc"
   ];
+
+  strictDeps = true;
 
   nativeBuildInputs = [
     autoreconfHook
@@ -60,6 +63,7 @@ stdenv.mkDerivation (finalAttrs: {
   env.FONTCONFIG_FILE = "${fontconfig.out}/etc/fonts/fonts.conf";
 
   buildInputs = [
+    bashNonInteractive # Shebang of mptcp-get-debug
     ell
     systemdLibs
   ];

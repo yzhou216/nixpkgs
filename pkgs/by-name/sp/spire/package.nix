@@ -29,6 +29,7 @@ buildGoModule (finalAttrs: {
   vendorHash = "sha256-h4NVzDZFypZbBM4WIh6bRTRe0gs0H6FDsGCdgDBlii8=";
 
   buildInputs = [ openssl ];
+  __structuredAttrs = true;
 
   ldflags = [
     "-s"

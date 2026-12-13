@@ -20,6 +20,7 @@ rustPlatform.buildRustPackage {
   };
 
   cargoHash = "sha256-loHsF4fCefT6I0WAbUuP2wmFAdXHNuZokoBQG65ZyoA=";
+  __structuredAttrs = true;
 
   # Setup symlinks for all the utilities,
   # busybox style

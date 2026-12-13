@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchurl,
   cmake,
   boost,
@@ -28,6 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
   # note: optional component libCGAL_ImageIO would need zlib and opengl;
   #   there are also libCGAL_Qt{3,4} omitted ATM
   buildInputs = [
+    bashNonInteractive # Shebangs of bin/cgal_create_CMakeLists and bin/cgal_create_cmake_script
     gmp
     mpfr
   ];

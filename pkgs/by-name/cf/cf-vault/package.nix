@@ -23,6 +23,7 @@ buildGoModule (finalAttrs: {
   ];
 
   vendorHash = "sha256-7qFB1Y1AnqMgdu186tAXCdoYOhCMz8pIh6sY02LbIgs=";
+  __structuredAttrs = true;
 
   passthru.tests.version = testers.testVersion {
     package = cf-vault;

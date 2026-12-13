@@ -3,6 +3,7 @@
   stdenv,
   callPackage,
   fetchFromGitHub,
+  bashNonInteractive,
   turingplus,
   bootstrap ? callPackage ./bootstrap.nix { },
 }:
@@ -17,7 +18,12 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-jiMbSuNg2o9fNCPNoLpyAdMCxgMVBiDjRhC0HgKwmqk=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ bootstrap ];
+
+  # Shebangs of tssl and the as, cc and ld scripts in lib
+  buildInputs = [ bashNonInteractive ];
 
   # Using -std=gnu89 to prevent errors that occur with default args
   env.NIX_CFLAGS_COMPILE = "-std=gnu89 -Wno-int-conversion";
@@ -46,7 +52,10 @@ stdenv.mkDerivation (finalAttrs: {
     "TPC=${bootstrap}/bin/tpc"
   ];
 
-  checkFlags = [ "-C test" ];
+  checkFlags = [
+    "-C"
+    "test"
+  ];
   checkTarget = "all";
 
   installPhase = ''

@@ -14,6 +14,8 @@ stdenv.mkDerivation (finalAttrs: {
     tag = "v${finalAttrs.version}";
     hash = "sha256-WMgqDc+XAY3g2wwlefjJ0ATxR5r/jL971FZKtxsunnU=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   # tests call no-arg-declared functions with args; pre-C23 allows it
   env.NIX_CFLAGS_COMPILE = "-std=gnu17";

@@ -27,6 +27,8 @@ stdenv.mkDerivation {
     url = "https://download.scrolls.com/client/linux.tar.gz";
     sha256 = "ead1fd14988aa07041fedfa7f845c756cd5077a5a402d85bfb749cb669ececec";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   libPath = lib.makeLibraryPath [
     gcc

@@ -49,6 +49,8 @@ let
 in
 stdenv.mkDerivation {
   inherit pname version src;
+  strictDeps = true;
+  __structuredAttrs = true;
 
   sourceRoot = "${src.name}/src";
 

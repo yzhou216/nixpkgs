@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   cmake,
   kwindowsystem,
   liblxqt,
@@ -27,6 +28,8 @@ stdenv.mkDerivation rec {
     hash = "sha256-vnJs1Uy4BNrVrNobQa5Prp5o0p8f+lC5xjbJ3joGrb8=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     lxqt-build-tools
@@ -35,6 +38,7 @@ stdenv.mkDerivation rec {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of lxqt-admin-user-helper
     kwindowsystem
     liblxqt
     libqtxdg

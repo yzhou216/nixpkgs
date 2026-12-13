@@ -21,6 +21,8 @@ stdenv.mkDerivation rec {
     url = "mirror://kernel/linux/kernel/v${lib.versions.major version}.x/linux-${version}.tar.xz";
     hash = "sha256-5/dRhqoGQhFK+PGdmVWZNzAMonrK90UbNtT5sPhc8fU=";
   };
+  strictDeps = true;
+
   allFiles = [
     "linux/cec.h"
     "linux/cec-funcs.h"
@@ -47,7 +49,9 @@ stdenv.mkDerivation rec {
   buildPhase = ":";
 
   installPhase = ''
-    for f in $allFiles; do
+    local -a files
+    concatTo files allFiles
+    for f in "''${files[@]}"; do
       mkdir -p $(dirname $out/include/$f)
       cp include/uapi/$f $out/include/$f
     done

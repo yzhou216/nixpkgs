@@ -53,6 +53,8 @@ mkRocqDerivation {
   release."1.7.2".hash = "sha256-f4oNjXspNMEz3AvhIeYO3avbUa1AThoC9DbcHMb5A2o=";
   release."1.7.1".hash = "sha256-WWVMcR6z8rT4wzZPb8SlaVWGe7NC8gScPqawd7bltQA=";
 
+  strictDeps = true;
+
   propagatedBuildInputs = [
     aac-tactics
     mathcomp-boot

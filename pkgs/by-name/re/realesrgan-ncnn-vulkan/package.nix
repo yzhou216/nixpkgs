@@ -42,7 +42,12 @@ stdenv.mkDerivation rec {
     "-DGLSLANG_TARGET_DIR=${glslang}/lib/cmake"
   ];
 
-  nativeBuildInputs = [ cmake ];
+  strictDeps = true;
+
+  nativeBuildInputs = [
+    cmake
+    glslang # glslangValidator
+  ];
   buildInputs = [
     vulkan-headers
     vulkan-loader

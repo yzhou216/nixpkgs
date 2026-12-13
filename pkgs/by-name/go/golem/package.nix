@@ -64,7 +64,7 @@ rustPlatform.buildRustPackage rec {
 
   # Tests are failing in the sandbox because of some redis integration tests
   doCheck = false;
-  checkInputs = [ redis ];
+  nativeCheckInputs = [ redis ];
 
   nativeInstallCheckInputs = [
     versionCheckHook

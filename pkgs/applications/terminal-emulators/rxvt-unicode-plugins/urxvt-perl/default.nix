@@ -15,6 +15,8 @@ stdenv.mkDerivation {
     rev = "c3beb9ff09a7139591416c61f8e9458c8a23bea5";
     hash = "sha256-GmRTGddSR0MpO18fqRsctPhxgPuBynyVhQXzdZ5FN/A=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   installPhase = ''
     substituteInPlace fullscreen \

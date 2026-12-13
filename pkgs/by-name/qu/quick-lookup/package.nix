@@ -30,6 +30,8 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail 'gtk-update-icon-cache' 'gtk4-update-icon-cache'
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     meson
     ninja

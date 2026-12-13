@@ -14,6 +14,8 @@ stdenv.mkDerivation {
     rev = "d65923fd17e8b158350d3ccd6a4e32b89b15014a";
     hash = "sha256-wcNtKPklYcB7z6O5dgwQflyXvQMflJLzf+POGNmhBkA=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   installPhase = ''
     install -Dm644 u9fs.man "$out/share/man/man4/u9fs.4"

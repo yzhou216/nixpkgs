@@ -65,6 +65,8 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [ cmake ];
 
   buildInputs = [ SDL2 ];
+  strictDeps = true;
+  __structuredAttrs = true;
 
   hardeningDisable = [ "format" ];
 

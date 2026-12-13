@@ -76,6 +76,7 @@ stdenv.mkDerivation (finalAttrs: {
     pipewire
     (lib.getLib stdenv.cc.cc)
   ];
+  strictDeps = true;
 
   patches = lib.optional withSystemVencord (
     replaceVars ./use_system_vencord.patch {

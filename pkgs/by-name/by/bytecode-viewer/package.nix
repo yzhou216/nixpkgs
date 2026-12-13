@@ -46,6 +46,7 @@ maven.buildMavenPackage rec {
     makeWrapper
     copyDesktopItems
   ];
+  strictDeps = true;
 
   installPhase = ''
     runHook preInstall

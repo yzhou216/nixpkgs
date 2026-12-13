@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchFromGitHub,
   cmake,
   pkg-config,
@@ -143,7 +144,9 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs =
-    lib.optional javaSupport jdk
+    # Shebangs of bin/h5cc and bin/h5c++ in the bin output
+    [ bashNonInteractive ]
+    ++ lib.optional javaSupport jdk
     ++ lib.optionals ros3Support [
       curl
       aws-c-s3

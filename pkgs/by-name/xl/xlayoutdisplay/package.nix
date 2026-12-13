@@ -21,6 +21,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-gJucWffchhTFdYEQqjbj1OdPTBSmGDDcKbOyIWdWQig=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ pkg-config ];
   buildInputs = [
     libx11
@@ -28,7 +30,7 @@ stdenv.mkDerivation (finalAttrs: {
     libxcursor
     boost
   ];
-  nativeCheckInputs = [ gtest ];
+  checkInputs = [ gtest ];
 
   doCheck = true;
   checkTarget = "gtest";

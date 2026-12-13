@@ -14,6 +14,8 @@ stdenv.mkDerivation (finalAttrs: {
     url = "mirror://gnu/jwhois/jwhois-${finalAttrs.version}.tar.gz";
     hash = "sha256-+pu4Z4K5FcbXMLtyP4dtybNFphfbN1qvNBbsIlU81k4=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   patches = [
     ./connect.patch

@@ -54,9 +54,9 @@ stdenv.mkDerivation {
   nativeBuildInputs = [
     autoconf
     automake
+    libtool # autogen.sh runs libtoolize
   ];
   buildInputs = [
-    libtool
     cups
     popt
     libtiff
@@ -66,6 +66,8 @@ stdenv.mkDerivation {
     libusb1
     libxml2
   ];
+
+  strictDeps = true;
 
   env.NIX_CFLAGS_COMPILE = " -std=gnu90";
 

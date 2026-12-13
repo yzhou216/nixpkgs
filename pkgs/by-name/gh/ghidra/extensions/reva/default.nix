@@ -14,6 +14,8 @@ buildGhidraExtension (finalAttrs: {
     tag = "v${finalAttrs.version}";
     hash = "sha256-rCLaC2VZyKpgFsAgY9gxWmHCMccyRsoRncynur4zvhs=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   mitmCache = gradle.fetchDeps {
     pkg = finalAttrs.finalPackage;

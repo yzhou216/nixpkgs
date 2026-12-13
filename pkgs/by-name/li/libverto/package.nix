@@ -33,6 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   buildInputs =
     optional glibSupport glib ++ optional libevSupport libev ++ optional libeventSupport libevent;
+  strictDeps = true;
 
   meta = {
     homepage = "https://github.com/latchset/libverto";

@@ -34,6 +34,7 @@ buildGo127Module rec {
   ];
 
   nativeBuildInputs = [ installShellFiles ];
+  strictDeps = true;
 
   postInstall = ''
     for shell in bash zsh fish; do

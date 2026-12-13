@@ -152,6 +152,8 @@ stdenv.mkDerivation (finalAttrs: {
   ]
   ++ lib.optionals hexagonSupport [ pkg-config ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     makeWrapper
     removeReferencesTo
@@ -161,6 +163,7 @@ stdenv.mkDerivation (finalAttrs: {
     meson
     ninja
     perl
+    glib # gdbus-codegen for the D-Bus display and qemu-vnc
 
     # For python changes other than simple package additions, ping @dramforever for review.
     # Don't change `python3Packages` to `python3.pkgs.*`, breaks cross-compilation.
@@ -176,7 +179,6 @@ stdenv.mkDerivation (finalAttrs: {
     python3Packages.sphinx
     python3Packages.sphinx-rtd-theme
   ]
-  ++ lib.optionals hexagonSupport [ glib ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     darwin.sigtool
   ]

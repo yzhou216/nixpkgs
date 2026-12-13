@@ -16,6 +16,8 @@ stdenv.mkDerivation (finalAttrs: {
     tag = "v${finalAttrs.version}";
     hash = "sha256-2f8eGgLXx/VTQp2E4btqzCFavlldKSirrnLccC5jsys=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   dontWrapQtApps = true;
 

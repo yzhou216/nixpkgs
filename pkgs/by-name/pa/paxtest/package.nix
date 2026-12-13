@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   which,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -16,7 +17,12 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-ynlLIcIJm22Padl5Rmw7bq62Vm3orrs/nr4iJE64jXc=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ which ];
+
+  # Shebang of paxtest
+  buildInputs = [ bashNonInteractive ];
 
   enableParallelBuilding = true;
 

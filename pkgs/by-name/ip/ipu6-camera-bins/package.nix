@@ -18,8 +18,14 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-YPPzuK13o2jnRSB3ORoMUU5E9/IifKVSetAqZHRofhw=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     autoPatchelfHook
+  ];
+
+  buildInputs = [
     (lib.getLib stdenv.cc.cc)
     expat
     zlib

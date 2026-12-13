@@ -15,6 +15,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-3TAiVvKi50JQRrVG6J7LUJKTiuOTDyKt4DhoA1QmbrM=";
     sparseCheckout = [ "native/fsNotifier/linux" ];
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   # fix for hard-links in nix-store, https://github.com/JetBrains/intellij-community/pull/2171
   patches = [ ./fsnotifier.patch ];

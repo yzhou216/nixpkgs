@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   meson,
   ninja,
   pkg-config,
@@ -90,6 +91,8 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    # for the shebangs of the scripts under share/portproton/scripts
+    bashNonInteractive
     sdl3
     vulkan-headers
     vulkan-loader

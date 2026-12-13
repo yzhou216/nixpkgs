@@ -29,19 +29,22 @@ stdenvNoCC.mkDerivation {
 
   nativeBuildInputs = [ cabextract ];
 
-  unpackPhase = ''
-    srcs=($srcs)
+  strictDeps = true;
+  __structuredAttrs = true;
 
-    cabextract -F FW_ACC_00U.bin ''${srcs[0]}
+  unpackPhase = ''
+    concatTo cabs srcs
+
+    cabextract -F FW_ACC_00U.bin ''${cabs[0]}
     mv FW_ACC_00U.bin xone_dongle_02e6.bin
 
-    cabextract -F FW_ACC_00U.bin ''${srcs[1]}
+    cabextract -F FW_ACC_00U.bin ''${cabs[1]}
     mv FW_ACC_00U.bin xone_dongle_02fe.bin
 
-    cabextract -F FW_ACC_CL.bin ''${srcs[2]}
+    cabextract -F FW_ACC_CL.bin ''${cabs[2]}
     mv FW_ACC_CL.bin xone_dongle_02f9.bin
 
-    cabextract -F FW_ACC_BR.bin ''${srcs[3]}
+    cabextract -F FW_ACC_BR.bin ''${cabs[3]}
     mv FW_ACC_BR.bin xone_dongle_091e.bin
   '';
 

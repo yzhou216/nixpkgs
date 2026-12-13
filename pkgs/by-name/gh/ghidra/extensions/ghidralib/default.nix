@@ -13,6 +13,8 @@ buildGhidraScripts {
     rev = "f3e33e444b4a8682c240c87f8754542e2e338731";
     hash = "sha256-Dz7CWHkszHq5HT/S9cBGOfkoamnf9T1l2IbaAZXEGf0=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   meta = {
     description = "A Pythonic Ghidra standard library";

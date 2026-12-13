@@ -67,6 +67,9 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [
     m4
     python3
+    bdftopcf # Compiles the fonts
+    mkfontdir # fonts.dir for the installed fonts
+    tcl # tclsh, required by the tcl3270 configure check
   ];
   buildInputs = [
     expat
@@ -74,8 +77,6 @@ stdenv.mkDerivation (finalAttrs: {
     libxt
     libxaw
     libxmu
-    bdftopcf
-    mkfontdir
     font-adobe-100dpi
     font-adobe-utopia-100dpi
     font-bh-100dpi
@@ -90,6 +91,8 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     libiconv
   ];
+
+  strictDeps = true;
 
   meta = {
     description = "IBM 3270 terminal emulator for the X Window System";

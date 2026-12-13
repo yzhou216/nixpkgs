@@ -30,6 +30,7 @@ stdenv.mkDerivation (finalAttrs: {
     gnutls
     libmicrohttpd
   ];
+  strictDeps = true;
 
   enableParallelBuilding = true;
 

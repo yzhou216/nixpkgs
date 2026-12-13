@@ -15,6 +15,7 @@
   alsa-lib,
   apple-sdk,
   autoreconfHook,
+  bashNonInteractive,
   cairo,
   dbus,
   emacsPackagesFor,
@@ -255,6 +256,7 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optionals stdenv.hostPlatform.isDarwin [ sigtool ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of libexec/emacs/*/rcs2log
     gnutls
     (lib.getDev harfbuzz)
   ]

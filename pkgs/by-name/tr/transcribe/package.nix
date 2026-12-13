@@ -46,6 +46,8 @@ stdenv.mkDerivation rec {
     gst-plugins-bad
     gst-plugins-ugly
   ];
+  strictDeps = true;
+  __structuredAttrs = true;
 
   dontPatchELF = true;
 

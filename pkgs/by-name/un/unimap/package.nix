@@ -35,6 +35,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   buildInputs = lib.optionals (stdenv.hostPlatform.isAarch && stdenv.hostPlatform.isLinux) [
     openssl
   ];
+  __structuredAttrs = true;
 
   env = lib.optionalAttrs (stdenv.hostPlatform.isAarch && stdenv.hostPlatform.isLinux) {
     OPENSSL_NO_VENDOR = true;

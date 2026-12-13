@@ -36,7 +36,9 @@ stdenvNoCC.mkDerivation rec {
   # Complains about not being able to find the fontconfig config file otherwise
   env.FONTCONFIG_FILE = makeFontsConf { fontDirectories = [ ]; };
 
-  buildInputs = [
+  strictDeps = true;
+
+  nativeBuildInputs = [
     inkscape
     xcursorgen
     bc

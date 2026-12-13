@@ -48,6 +48,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     libiconv
     curl
   ];
+  __structuredAttrs = true;
 
   nativeCheckInputs = [ gitMinimal ];
 

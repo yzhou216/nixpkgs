@@ -16,6 +16,7 @@ buildGoModule (finalAttrs: {
   };
 
   vendorHash = "sha256-tJjhHZT91vomGLM4IjMYBD4WfKo7eBcGu/osL6NTMwc=";
+  __structuredAttrs = true;
 
   ldflags = [ "-X github.com/ddworken/hishtory/client/lib.Version=${finalAttrs.version}" ];
 

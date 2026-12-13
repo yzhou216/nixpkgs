@@ -14,6 +14,8 @@ stdenv.mkDerivation (finalAttrs: {
     rev = "30eb61bc1c36a439b344276110e4942a42b0e7a4";
     hash = "sha256-qLnV6ABc0m/QcZxlNSHS94DbDaaZfpwmfbQznJikg8c=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   doCheck = true;
 

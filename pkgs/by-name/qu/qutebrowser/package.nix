@@ -1,6 +1,7 @@
 {
   stdenv,
   lib,
+  bashNonInteractive,
   fetchurl,
   fetchzip,
   python3,
@@ -49,6 +50,7 @@ python3.pkgs.buildPythonApplication {
   doCheck = false;
 
   buildInputs = [
+    bashNonInteractive # Shebang of share/qutebrowser/scripts/open_url_in_instance.sh
     qt6Packages.qtbase
     glib-networking
   ]

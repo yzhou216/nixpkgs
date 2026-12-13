@@ -1,6 +1,7 @@
 {
   autoconf,
   automake,
+  bashNonInteractive,
   cunit,
   docbook5,
   fetchFromGitHub,
@@ -50,6 +51,8 @@ postgresqlBuildExtension (finalAttrs: {
   };
 
   buildInputs = [
+    bashNonInteractive # Shebangs of bin/pgtopo_export and bin/pgtopo_import
+    perl # Shebangs of bin/postgis and bin/postgis_restore
     geos
     proj
     gdal

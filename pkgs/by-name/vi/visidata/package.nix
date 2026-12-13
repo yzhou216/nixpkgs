@@ -147,6 +147,13 @@ python3Packages.buildPythonApplication (finalAttrs: {
     install -Dm644 _visidata -t $out/share/zsh/site-functions
   '';
 
+  # bin/vd2to3.vdx is a plugin that runs through vd itself, so point its shebang
+  # at the installed vd.
+  postFixup = ''
+    substituteInPlace $out/bin/vd2to3.vdx \
+      --replace-fail '#!/usr/bin/env -S vd -p' "#!$out/bin/vd -p"
+  '';
+
   pythonImportsCheck = [ "visidata" ];
 
   meta = {

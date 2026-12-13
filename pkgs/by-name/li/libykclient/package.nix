@@ -24,6 +24,7 @@ stdenv.mkDerivation {
     help2man
   ];
   buildInputs = [ curl ];
+  strictDeps = true;
 
   meta = {
     description = "Yubikey C client library";

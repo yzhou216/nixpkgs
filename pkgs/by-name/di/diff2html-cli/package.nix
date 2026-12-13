@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   fetchYarnDeps,
+  bashNonInteractive,
   yarnConfigHook,
   yarnBuildHook,
   yarnInstallHook,
@@ -31,12 +32,17 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-9JkzWhsXUrjnMcDDJfqm+tZ+WV5j3CHJbpn9j7v/KLg=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     yarnConfigHook
     yarnBuildHook
     yarnInstallHook
     nodejs
   ];
+
+  # Shebang of the xdg-open copy that the open module runs
+  buildInputs = [ bashNonInteractive ];
 
   passthru.updateScript = nix-update-script { };
 

@@ -23,6 +23,7 @@ buildGoModule (finalAttrs: {
   ];
 
   vendorHash = "sha256-3z3SPJ5xsz0LRjzOeOQnAuCpIAAtEkn9itoslvJhmTo=";
+  __structuredAttrs = true;
 
   # The print-cache tool is not an end-user tool (https://github.com/Necoro/feed2imap-go/issues/94)
   postInstall = ''

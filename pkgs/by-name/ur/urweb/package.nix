@@ -29,9 +29,12 @@ stdenv.mkDerivation rec {
     })
   ];
 
+  strictDeps = true;
+
+  nativeBuildInputs = [ mlton ];
+
   buildInputs = [
     openssl
-    mlton
     libmysqlclient
     libpq
     sqlite

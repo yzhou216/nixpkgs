@@ -16,6 +16,7 @@ buildGoModule (finalAttrs: {
   };
 
   vendorHash = "sha256-8L4q0IAvmNk5GCAC5agNfWFtokIkddO1Dec4m6/sWfg=";
+  __structuredAttrs = true;
 
   meta = {
     description = "Best way to tail AWS CloudWatch Logs from your terminal";

@@ -14,6 +14,8 @@ mkNginxPlugin (finalAttrs: {
     rev = "5e4a1e3a718e65e5206c24eba00d42b0d1c4b7dd";
     hash = "sha256-n4ZEnl84smKF138WtBTakmDXfcdQCfEJqvGDsgiF9s4=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   meta = {
     description = "HTTP live module";

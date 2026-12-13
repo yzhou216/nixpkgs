@@ -3,6 +3,7 @@
   fetchgit,
   lib,
   stdenv,
+  bashNonInteractive,
   gtk3,
   pkg-config,
   libxml2,
@@ -31,10 +32,14 @@ stdenv.mkDerivation {
 
   makeFlags = [
     "PREFIX=${placeholder "out"}"
+    "LLVM_CONFIG=${lib.getExe' llvm.dev "llvm-config"}"
   ];
+
+  strictDeps = true;
 
   nativeBuildInputs = [ pkg-config ];
   buildInputs = [
+    bashNonInteractive # Shebang of sparsec
     gtk3
     libxml2
     llvm

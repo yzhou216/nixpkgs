@@ -28,6 +28,8 @@ stdenv.mkDerivation (finalAttrs: {
     "QT_TOOL.lrelease.binary=${lib.getDev qt6Packages.qttools}/bin/lrelease"
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     qt6Packages.wrapQtAppsHook

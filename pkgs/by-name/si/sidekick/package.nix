@@ -19,6 +19,7 @@ buildGoModule (finalAttrs: {
   };
 
   nativeBuildInputs = [ installShellFiles ];
+  __structuredAttrs = true;
 
   doInstallCheck = true;
 

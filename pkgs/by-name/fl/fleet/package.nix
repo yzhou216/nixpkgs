@@ -66,6 +66,7 @@ buildGoModule (finalAttrs: {
   ];
 
   nativeBuildInputs = [ go-bindata ];
+  __structuredAttrs = true;
 
   preBuild = ''
     cp -r ${frontend}/assets/* assets

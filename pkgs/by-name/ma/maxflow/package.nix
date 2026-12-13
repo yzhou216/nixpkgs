@@ -22,6 +22,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   nativeBuildInputs = [ cmake ];
+  strictDeps = true;
 
   meta = {
     description = "Software for computing mincut/maxflow in a graph";

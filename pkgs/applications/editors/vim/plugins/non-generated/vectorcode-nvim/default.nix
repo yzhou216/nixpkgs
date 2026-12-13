@@ -21,8 +21,6 @@ vimUtils.buildVimPlugin {
     vimPlugins.plenary-nvim
   ];
 
-  buildInputs = [ vectorcode ];
-
   postPatch = ''
     cp -r ../lua .
   '';
@@ -30,6 +28,11 @@ vimUtils.buildVimPlugin {
   checkInputs = [
     vimPlugins.codecompanion-nvim
   ];
+
+  # The require check runs the vectorcode CLI
+  nativeCheckInputs = [ vectorcode ];
+
+  strictDeps = true;
 
   meta = {
     description = "Index and navigate your code repository using vectorcode";

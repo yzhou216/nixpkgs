@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchFromGitHub,
   webos,
   cmake,
@@ -18,10 +19,16 @@ stdenv.mkDerivation rec {
     sha256 = "12s6g7l20kakyjlhqpli496miv2kfsdp17lcwhdrzdxvxl6hnf4n";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
     webos.cmake-modules
+  ];
+
+  buildInputs = [
+    bashNonInteractive # Shebang of bin/novaterm
   ];
 
   postPatch = ''

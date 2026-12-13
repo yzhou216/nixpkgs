@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchFromGitLab,
   autoreconfHook,
   pkg-config,
@@ -35,6 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of bin/.hall-wrapped
     guile
     guile-config
     guile-lib

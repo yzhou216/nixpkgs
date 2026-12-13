@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   autoconf,
   automake,
   libtool,
@@ -21,6 +22,8 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-/bqo5r9pVt7vg29xaRRO/9k21AMlmoe2327Ot5gVIwc=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoconf
     automake
@@ -29,7 +32,10 @@ stdenv.mkDerivation (finalAttrs: {
     flex
   ];
 
-  buildInputs = [ rdma-core ];
+  buildInputs = [
+    bashNonInteractive # Shebang of the opensmd init script
+    rdma-core
+  ];
 
   preConfigure = ''
     patchShebangs ./autogen.sh

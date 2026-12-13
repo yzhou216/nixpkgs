@@ -7,6 +7,7 @@
   flex,
   gputils,
   zlib,
+  python3,
   withGputils ? false,
   excludePorts ? [ ],
 }:
@@ -75,6 +76,7 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     boost
     zlib
+    python3 # Shebang of bin/as2gbmap
   ];
 
   configureFlags =

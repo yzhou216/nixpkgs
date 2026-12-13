@@ -12,6 +12,8 @@ stdenv.mkDerivation {
     url = "https://acme.com/software/micro_httpd/micro_httpd_14Aug2014.tar.gz";
     sha256 = "0mlm24bi31s0s8w55i0sysv2nc1n2x4cfp6dm47slz49h2fz24rk";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   preBuild = ''
     makeFlagsArray=(BINDIR="$out/bin" MANDIR="$out/share/man/man8")

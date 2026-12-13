@@ -1,4 +1,5 @@
 {
+  bashNonInteractive,
   fetchFromGitHub,
   lib,
   stdenv,
@@ -48,8 +49,10 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of bin/lou_maketable
     # lou_checkYaml
     libyaml
+    perl # Shebangs of bin/lou_maketable.d/substrings.pl
   ];
 
   nativeCheckInputs = [

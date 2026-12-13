@@ -13,6 +13,8 @@ stdenv.mkDerivation (finalAttrs: {
     rev = "v${finalAttrs.version}";
     hash = "sha256-4nhhvq871mgbpKYhAAVkIi2+MaO1jlt3d3lIXNGkh6I=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   makeFlags = [
     "debug=no"

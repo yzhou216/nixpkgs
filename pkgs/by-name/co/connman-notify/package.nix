@@ -32,8 +32,6 @@ python3Packages.buildPythonApplication {
     pygobject3
   ];
 
-  strictDeps = false;
-
   installPhase = ''
     install -D -t $out/bin connman-notify
     install -D -t $out/share/doc README.rst

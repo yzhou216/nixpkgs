@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   darwin,
   fetchzip,
   makeBinaryWrapper,
@@ -73,6 +74,9 @@ stdenv.mkDerivation (finalAttrs: {
     ]
     ++ lib.optionals withZeroMQ [
       zmq
+    ]
+    ++ [
+      bashNonInteractive # Shebangs of bin/e-acsl-gcc, bin/frama-c-config, bin/frama-c-script, bin/frama-c-test.sh
     ];
 
   buildPhase = ''

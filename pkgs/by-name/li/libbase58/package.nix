@@ -18,12 +18,17 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-CU55V89GbcYnrhwTPFMd13EGeCk/x9nQswUZ2JsYsUU=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     pkg-config
+    libgcrypt # AM_PATH_LIBGCRYPT
   ];
 
   buildInputs = [ libgcrypt ];
+
+  configureFlags = [ "--with-libgcrypt-prefix=${lib.getDev libgcrypt}" ];
 
   meta = {
     description = "C library for Bitcoin's base58 encoding";

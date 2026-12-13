@@ -22,6 +22,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = [ pkg-config ];
   buildInputs = [ libmnl ];
+  strictDeps = true;
 
   meta = {
     description = "Userspace library that provides the programming interface to the connection tracking timeout infrastructure";

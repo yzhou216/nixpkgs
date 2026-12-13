@@ -36,6 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
     pcre2
     libfastjson
   ];
+  strictDeps = true;
 
   configureFlags = [ "--enable-regexp" ];
 

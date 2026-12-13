@@ -55,6 +55,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-C4zh2NHqP4bwKMi5s+3AfEtKqxRlzL66H8OyNonGzxE=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     intltool
     pkg-config

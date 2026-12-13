@@ -18,6 +18,7 @@ stdenv.mkDerivation rec {
   };
 
   nativeBuildInputs = [ ocaml ];
+  strictDeps = true;
 
   # build fails otherwise
   enableParallelBuilding = false;

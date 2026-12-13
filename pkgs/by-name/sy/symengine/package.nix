@@ -47,6 +47,7 @@ stdenv.mkDerivation (finalAttrs: {
     mpfr
     libmpc
   ];
+  strictDeps = true;
 
   cmakeFlags = [
     (lib.cmakeBool "WITH_FLINT" true)

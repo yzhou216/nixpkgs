@@ -4,7 +4,7 @@
   fetchFromCodeberg,
   python3Packages,
   qt6,
-  bash,
+  bashNonInteractive,
 }:
 let
   pythonWithPyqt6 = python3Packages.python.withPackages (ps: [
@@ -22,6 +22,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-JDDscKjRbqQXinEwlrwYNwzzuLm9aokNAu8sZY7hGQk=";
   };
 
+  strictDeps = true;
+
   postPatch = ''
     # after copying the layouts folder from the nix store
     # add write permissions to the folder, so saving profiles works
@@ -29,7 +31,7 @@ stdenv.mkDerivation (finalAttrs: {
     --replace-fail 'cp -r /usr/share/lxqt-panel-profiles/layouts $XDG_DATA_HOME/lxqt-panel-profiles' 'cp -r /usr/share/lxqt-panel-profiles/layouts $XDG_DATA_HOME/lxqt-panel-profiles; chmod -R u+w,g+w $XDG_DATA_HOME/lxqt-panel-profiles;'
 
     substituteInPlace usr/bin/lxqt-panel-profiles \
-    --replace-fail "/bin/bash" "${bash}/bin/bash" \
+    --replace-fail "/bin/bash" "${bashNonInteractive}/bin/bash" \
     --replace-fail "/usr/lib/" "$out/lib/" \
     --replace-fail "python3" "${pythonWithPyqt6}/bin/python"
 

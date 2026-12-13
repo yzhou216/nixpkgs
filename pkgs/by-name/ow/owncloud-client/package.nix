@@ -29,18 +29,21 @@ stdenv.mkDerivation rec {
     hash = "sha256-RNa3i+Qf/cPE+TvYFt5FjbQcHgep3z/XBzno/EyJ3EQ==";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     cmake
-    kdePackages.extra-cmake-modules
     qt6Packages.qttools
     qt6Packages.wrapQtAppsHook
   ];
 
   buildInputs = [
+    kdePackages.extra-cmake-modules
     sqlite
     libsecret
     qt6Packages.qtbase
+    qt6Packages.qtdeclarative # Qt6Quick, otherwise only propagated by qttools
     qt6Packages.qtsvg # Needed for the systray icon
     qt6Packages.qtkeychain
     libre-graph-api-cpp-qt-client

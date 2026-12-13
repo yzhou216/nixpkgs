@@ -64,6 +64,7 @@ stdenv.mkDerivation (finalAttrs: {
     wayland
   ]
   ++ lib.optional enableHybridCodec vaapi-intel-hybrid;
+  strictDeps = true;
 
   enableParallelBuilding = true;
 

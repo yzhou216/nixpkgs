@@ -48,6 +48,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.hostPlatform.is32bit "-D_FILE_OFFSET_BITS=64";
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     doxygen
@@ -58,6 +60,10 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
+    # find_package(Intl) needs libintl.h and libintl; gettext is otherwise
+    # only a native build input for the NLS tools, which strictDeps keeps
+    # off the host search paths.
+    gettext
     libiconv
   ];
 

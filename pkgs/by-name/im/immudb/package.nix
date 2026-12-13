@@ -42,6 +42,7 @@ buildGoModule (finalAttrs: {
   vendorHash = "sha256-Z/OpODVgqKkIJQdRb8TPu3YIm+5xwYmbAaxkPc1djsM=";
 
   nativeBuildInputs = [ installShellFiles ];
+  __structuredAttrs = true;
 
   tags = [ "webconsole" ];
 

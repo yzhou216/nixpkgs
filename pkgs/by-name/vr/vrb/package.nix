@@ -12,6 +12,8 @@ stdenv.mkDerivation (finalAttrs: {
     url = "http://vrb.sourceforge.net/download/vrb-${finalAttrs.version}.tar.bz2";
     sha256 = "d579ed1998ef2d78e2ef8481a748d26e1fa12cdda806d2e31d8ec66ffb0e289f";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   patches = [
     ./removed_options.patch

@@ -15,6 +15,7 @@
   runtimeShell,
   ghostscript,
   a2ps,
+  bashNonInteractive,
 }:
 
 # Why:
@@ -44,13 +45,19 @@ stdenv.mkDerivation rec {
     hash = "sha256-zXj8ZPketNAw356p0QJwOstiI/35RdT+01vhO9Lom7E=";
   };
 
-  nativeBuildInputs = [ makeWrapper ];
+  nativeBuildInputs = [
+    makeWrapper
+    dpkg # dpkg-deb in installPhase
+  ];
   buildInputs = [
     cups
     ghostscript
-    dpkg
     a2ps
+    bashNonInteractive # Shebangs of the filter and setup scripts
   ];
+
+  strictDeps = true;
+  __structuredAttrs = true;
 
   dontUnpack = true;
 

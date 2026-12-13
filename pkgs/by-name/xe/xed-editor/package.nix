@@ -7,6 +7,7 @@
   glib,
   gtk3,
   gtksourceview4,
+  gobject-introspection,
   gspell,
   xapp,
   xapp-symbolic-icons,
@@ -38,7 +39,10 @@ stdenv.mkDerivation (finalAttrs: {
     ./correct-gir-lib-path.patch
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
+    gobject-introspection
     meson
     pkg-config
     intltool

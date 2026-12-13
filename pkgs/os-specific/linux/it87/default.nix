@@ -23,6 +23,7 @@ stdenv.mkDerivation rec {
   hardeningDisable = [ "pic" ];
 
   nativeBuildInputs = kernel.moduleBuildDependencies;
+  strictDeps = true;
 
   preConfigure = ''
     sed -i 's|depmod|#depmod|' Makefile

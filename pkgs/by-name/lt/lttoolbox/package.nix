@@ -22,13 +22,15 @@ stdenv.mkDerivation rec {
     hash = "sha256-g9mWHd9MzVKg/6zF7Fh7owFM3uX9vOQzX0IkrEzr5LY=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
-    utf8cpp
     libtool
   ];
   buildInputs = [
+    utf8cpp
     libxml2
     icu
   ];

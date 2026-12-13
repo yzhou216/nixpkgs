@@ -5,6 +5,7 @@
   fetchFromCodeberg,
   kwin,
   kpackage,
+  python3,
   zip,
 }:
 buildNpmPackage (finalAttrs: {
@@ -21,6 +22,10 @@ buildNpmPackage (finalAttrs: {
   npmDepsHash = "sha256-KurScPcdLUcNe/czL9QIxjPLmkeyHUDckHrMGDVFH1s=";
 
   dontWrapQtApps = true;
+
+  buildInputs = [
+    python3 # Shebangs of share/kwin/scripts/krohnkite/contents/code/collect-diagnostics.py and install-icons.py
+  ];
 
   nativeBuildInputs = [
     kpackage

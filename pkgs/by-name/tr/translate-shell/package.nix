@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   makeWrapper,
   curl,
   fribidi,
@@ -23,7 +24,12 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-ILXE8cSrivYqMruE+xtNIInLdwdRfMX5dneY9Nn12Uk=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
+
+  # Shebang of trans
+  buildInputs = [ bashNonInteractive ];
 
   installFlags = [ "PREFIX=$(out)" ];
 

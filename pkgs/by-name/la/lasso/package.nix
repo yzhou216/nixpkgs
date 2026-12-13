@@ -39,16 +39,18 @@ stdenv.mkDerivation (finalAttrs: {
       cp ${printVersion} tools/git-version-gen
     '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     pkg-config
     python3
     gobject-introspection
+    gtk-doc
   ];
 
   buildInputs = [
     glib
-    gtk-doc
     libtool
     libxml2
     libxslt

@@ -12,6 +12,8 @@ stdenvNoCC.mkDerivation rec {
     url = "mirror://sourceforge/culmus/culmus/${version}/culmus-${version}.tar.gz";
     hash = "sha256-wMaHN0LQdUT2us8q1S65yzkpdNVkJ5ONwd+8g5nGTQU=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   installPhase = ''
     runHook preInstall

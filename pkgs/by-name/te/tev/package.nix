@@ -47,11 +47,16 @@ stdenv.mkDerivation rec {
     ''
   );
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     nasm
     perl
     pkg-config
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isLinux [
+    wayland-scanner
   ];
 
   buildInputs = [
@@ -64,7 +69,6 @@ stdenv.mkDerivation rec {
     libxkbcommon
     wayland
     wayland-protocols
-    wayland-scanner
     libx11
     libxcursor
     libxi

@@ -2,6 +2,7 @@
   lib,
   stdenvNoCC,
   fetchFromGitHub,
+  bashNonInteractive,
   gradle_8,
   jre,
   dart-sass,
@@ -100,7 +101,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     nodejs
     npmHooks.npmConfigHook
   ];
-  buildInputs = [ jre ];
+  buildInputs = [
+    bashNonInteractive # Shebang of bin/quarkdown
+    jre
+  ];
 
   mitmCache = gradle.fetchDeps {
     pkg = finalAttrs.finalPackage;

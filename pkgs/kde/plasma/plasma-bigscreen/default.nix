@@ -1,4 +1,5 @@
 {
+  bashNonInteractive,
   lib,
   mkKdeDerivation,
   plasma-workspace,
@@ -30,6 +31,7 @@ mkKdeDerivation {
   ];
 
   extraBuildInputs = [
+    bashNonInteractive # Shebangs of bin/plasma-bigscreen-common-env, -swap-session and -wayland
     qtwebengine
 
     kdeconnect-kde

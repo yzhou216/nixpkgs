@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   cmake,
   gfortran,
   mpi,
@@ -29,14 +30,18 @@ stdenv.mkDerivation {
 
   hardeningDisable = [ "format" ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     gfortran
+    mpi # mpicc, mpicxx and mpif90
     pkg-config
     qt6Packages.wrapQtAppsHook
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of elmerf90 and elmerld
     mpi
     blas
     liblapack

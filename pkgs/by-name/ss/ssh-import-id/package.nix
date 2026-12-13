@@ -1,5 +1,6 @@
 {
   lib,
+  bashNonInteractive,
   extraHandlers ? [ ],
   fetchgit,
   installShellFiles,
@@ -24,6 +25,10 @@ python3Packages.buildPythonApplication (finalAttrs: {
   '';
 
   build-system = with python3Packages; [ setuptools ];
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of bin/ssh-import-id-gh and bin/ssh-import-id-lp
+  ];
 
   nativeBuildInputs = [
     makeWrapper

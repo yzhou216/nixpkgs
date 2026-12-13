@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   autoconf,
   automake,
   libtool,
@@ -27,6 +28,8 @@ stdenv.mkDerivation {
     sha256 = "00f341274hwwil8mlgcgq331vfca9sscvpdbgkxsjvbhcqd8qa52";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     autoconf
@@ -34,6 +37,7 @@ stdenv.mkDerivation {
     libtool
   ];
   buildInputs = [
+    bashNonInteractive # Shebangs of the dydisnix scripts
     glib
     libxml2
     libxslt
@@ -43,6 +47,8 @@ stdenv.mkDerivation {
     libiconv
     gettext
   ];
+
+  configureFlags = [ "ac_cv_path_getopt=${lib.getExe' getopt "getopt"}" ];
 
   preConfigure = ''
     ./bootstrap

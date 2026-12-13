@@ -25,6 +25,8 @@ stdenv.mkDerivation {
     mv bin $out
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     qt5.wrapQtAppsHook
   ];

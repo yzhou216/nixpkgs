@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitea,
+  bashNonInteractive,
   makeWrapper,
   pkg-config,
   alsa-lib,
@@ -26,6 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-PZKGhHmPMf0AucPruOLB9DniM5A3BKdghFCrd5pTzeM=";
   };
 
+  strictDeps = true;
   nativeBuildInputs = [
     pkg-config
     makeWrapper
@@ -33,6 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
     ninja
   ];
   buildInputs = [
+    bashNonInteractive # Shebang of a2j
     alsa-lib
     dbus
     libjack2

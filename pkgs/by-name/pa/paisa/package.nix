@@ -25,6 +25,8 @@ buildGoModule (finalAttrs: {
   subPackages = [ "." ];
 
   vendorHash = "sha256-th2jxlYseQjkIvu0mbUnNRzAFgHHTrm/lh4+CvonfWc=";
+  __structuredAttrs = true;
+
   frontend = buildNpmPackage' {
     pname = "paisa-frontend";
     inherit (finalAttrs) version src;

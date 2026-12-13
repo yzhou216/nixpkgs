@@ -2,6 +2,7 @@
   stdenvNoCC,
   lib,
   fetchFromGitHub,
+  bashNonInteractive,
   makeBinaryWrapper,
   makeDesktopItem,
   jdk17,
@@ -37,12 +38,17 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     })
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     makeBinaryWrapper
     jdk
     gradle
     copyDesktopItems
   ];
+
+  # Shebang of freeplane.sh
+  buildInputs = [ bashNonInteractive ];
 
   mitmCache = gradle.fetchDeps {
     inherit pname;

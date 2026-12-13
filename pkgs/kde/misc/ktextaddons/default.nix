@@ -2,6 +2,7 @@
   lib,
   mkKdeDerivation,
   fetchurl,
+  python3,
   qtspeech,
   qttools,
   kxmlgui,
@@ -16,6 +17,7 @@ mkKdeDerivation rec {
   };
 
   extraBuildInputs = [
+    python3 # Shebangs of bin/kokoro_helper.py and bin/whisper_helper.py
     qtspeech
     qttools
     kxmlgui

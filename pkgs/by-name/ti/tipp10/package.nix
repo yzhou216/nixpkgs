@@ -17,6 +17,8 @@ stdenv.mkDerivation rec {
     hash = "sha256-q5D+8Z9dNpCXgRQtVC+0RBHK2szv7M+dwlmW4H7j2qg=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     qt6.qttools

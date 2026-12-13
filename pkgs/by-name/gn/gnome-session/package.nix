@@ -65,6 +65,7 @@ stdenv.mkDerivation (finalAttrs: {
     gsettings-desktop-schemas
     systemdLibs
   ];
+  strictDeps = true;
 
   postPatch = ''
     # Use our provided `gnome-session-ctl`

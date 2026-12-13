@@ -61,6 +61,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     zstd
   ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [ rust-jemalloc-sys-unprefixed ];
+  __structuredAttrs = true;
 
   checkInputs = [
     cacert

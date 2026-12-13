@@ -1,5 +1,6 @@
 {
   # Derivation stuff
+  bashNonInteractive,
   fetchFromGitHub,
   lib,
   makeWrapper,
@@ -27,7 +28,12 @@ stdenv.mkDerivation {
     hash = "sha256-jwPAEgti5DrjNnNVW/61GGTP+QedGAjz9kPwYhMAdTk=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
+
+  # Shebang of wrapped-simple-dlna-browser
+  buildInputs = [ bashNonInteractive ];
 
   installPhase = ''
     outputWrapper="$out/bin/simple-dlna-browser"

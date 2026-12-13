@@ -20,6 +20,8 @@ stdenv.mkDerivation rec {
     hash = "sha256-+iL5Gl7k4lPikRwkyhaXSEcFYmhXV4ubAvP3iTBXDO8=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     qt5.wrapQtAppsHook
@@ -28,6 +30,9 @@ stdenv.mkDerivation rec {
   buildInputs = [
     libGLU
     qt5.qtbase
+    # Wayland QPA plugin: wrapQtAppsHook does not pick it up from qtbase
+    # propagation under strictDeps
+    qt5.qtwayland
   ];
 
   desktopItems = [

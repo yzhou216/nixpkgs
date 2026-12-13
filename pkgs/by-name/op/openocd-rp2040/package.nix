@@ -21,6 +21,8 @@ openocd.overrideAttrs (
     nativeBuildInputs = old.nativeBuildInputs ++ [
       autoreconfHook
     ];
+    strictDeps = true;
+
     meta = openocd.meta // {
       description = "Raspberry Pi's downstream fork of OpenOCD for use with Pico-series devices";
       homepage = "https://github.com/raspberrypi/openocd";

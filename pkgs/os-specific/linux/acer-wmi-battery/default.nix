@@ -23,6 +23,7 @@ stdenv.mkDerivation {
   };
 
   nativeBuildInputs = [ pahole ];
+  strictDeps = true;
 
   makeFlags = kernelModuleMakeFlags ++ [
     "INSTALL_MOD_PATH=${placeholder "out"}"

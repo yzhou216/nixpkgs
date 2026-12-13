@@ -29,6 +29,8 @@ stdenv.mkDerivation (finalAttrs: {
       hash
       ;
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   dontUnpack = true;
 

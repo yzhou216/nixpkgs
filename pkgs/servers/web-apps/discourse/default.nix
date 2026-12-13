@@ -493,6 +493,7 @@ let
       rubyEnv
       rubyEnv.wrappedRuby
       rubyEnv.bundler
+      nodejs-slim_22 # Shebang of share/discourse/bin/dev
     ];
 
     strictDeps = true;

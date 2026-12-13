@@ -21,6 +21,7 @@ stdenv.mkDerivation (finalAttrs: {
     libxpm
     libdockapp
   ];
+  strictDeps = true;
 
   env.NIX_CFLAGS_COMPILE = "-std=gnu89";
 

@@ -8,6 +8,7 @@
 buildGo127Module {
   pname = "tailscale-nginx-auth";
   inherit (tailscale) version src vendorHash;
+  __structuredAttrs = true;
 
   env.CGO_ENABLED = 0;
 

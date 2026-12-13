@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   perl,
   cmake,
   ninja,
@@ -67,6 +68,7 @@ stdenv.mkDerivation (finalAttrs: {
     patchShebangs cmake/install/post/{generate-adios2-config,adios2-config.pre}.sh.in
   '';
 
+  strictDeps = true;
   nativeBuildInputs = [
     perl
     cmake
@@ -74,6 +76,8 @@ stdenv.mkDerivation (finalAttrs: {
     gfortran
     pkg-config
   ]
+  # mpicc, mpicxx and mpifort for FindMPI
+  ++ lib.optional mpiSupport mpi
   ++ lib.optionals pythonSupport [
     python3Packages.python
     python3Packages.nanobind
@@ -81,6 +85,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of adios2-config, bp2h5 and other scripts
     bzip2
     c-blosc2
     adios2Packages.catalyst
@@ -190,10 +195,11 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeCheckInputs = [
     python3Packages.python
-    gtest
     ctestCheckHook
     mpiCheckPhaseHook
   ];
+
+  checkInputs = [ gtest ];
 
   pythonImportsCheck = [ "adios2" ];
 

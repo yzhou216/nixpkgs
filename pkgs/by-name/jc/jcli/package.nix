@@ -29,6 +29,7 @@ buildGoModule (finalAttrs: {
   doCheck = false;
 
   nativeBuildInputs = [ installShellFiles ];
+  __structuredAttrs = true;
 
   postInstall =
     let

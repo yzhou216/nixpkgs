@@ -37,6 +37,8 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
   ];
@@ -44,6 +46,10 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     wxwidgets_3_2
     SDL2
+  ];
+
+  configureFlags = [
+    "--with-wx-config=${lib.getExe' (lib.getDev wxwidgets_3_2) "wx-config"}"
   ];
 
   meta = {

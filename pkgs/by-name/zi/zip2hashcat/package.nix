@@ -15,6 +15,8 @@ stdenv.mkDerivation (finalAttrs: {
     rev = "462bd94ea30d69a0810ca9bb3d056aa0f5393d57";
     hash = "sha256-+hbDTGSDUxA7M8gBI/TViJ2ZvheNxlonYC/aFLvgPW8=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   buildPhase = ''
     runHook preBuild

@@ -17,6 +17,7 @@ buildDunePackage (finalAttrs: {
     tag = "v${finalAttrs.version}";
     hash = "sha256-yWBWMbk1anXaF4hIakTOcRZFCYmxI0xG3bHFFOAyEDA=";
   };
+  __structuredAttrs = true;
 
   propagatedBuildInputs = [ result ];
 

@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchFromGitHub,
   fetchpatch2,
   fontconfig,
@@ -52,6 +53,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of share/notion/ion-completeman, ion-runinxterm and notion-lock
     fontconfig
     libsm
     libx11

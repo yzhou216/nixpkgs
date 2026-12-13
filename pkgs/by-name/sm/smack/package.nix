@@ -14,6 +14,8 @@ stdenv.mkDerivation (finalAttrs: {
     }.tar.gz";
     sha256 = "009x0qcxd4dkvwcjz2nla470pwbabwvg37wc21pslpw42ldi0bzp";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   sourceRoot = ".";
 

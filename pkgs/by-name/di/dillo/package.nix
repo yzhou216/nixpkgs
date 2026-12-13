@@ -9,6 +9,7 @@
   libressl,
   mbedtls,
   openssl,
+  perl,
   pkg-config,
   stdenv,
   which,
@@ -48,6 +49,7 @@ stdenv.mkDerivation (finalAttrs: {
     libjpeg
     libpng
     libwebp
+    perl # Shebang of bin/dillo-install-hyphenation
     ssl
     fltk_1_3
   ];

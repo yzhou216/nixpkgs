@@ -2,6 +2,7 @@
   stdenv,
   lib,
   fetchurl,
+  bashNonInteractive,
   iptables-legacy,
   libuuid,
   linuxHeaders,
@@ -56,6 +57,7 @@ stdenv.mkDerivation rec {
   };
 
   buildInputs = [
+    bashNonInteractive # Shebangs of init and firewall scripts
     iptables-legacy
     libuuid
     openssl
@@ -64,6 +66,7 @@ stdenv.mkDerivation rec {
     libmnl
     libnftnl
   ];
+  strictDeps = true;
   nativeBuildInputs = [
     pkg-config
     makeWrapper

@@ -6,6 +6,7 @@
 
   lib,
   stdenv,
+  bashNonInteractive,
   makeWrapper,
   makeDesktopItem,
   copyDesktopItems,
@@ -42,6 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
     ELECTRON_SKIP_BINARY_DOWNLOAD = 1;
   };
 
+  strictDeps = true;
   nativeBuildInputs = [
     makeWrapper
     nodejs
@@ -53,6 +55,10 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optionals stdenv.hostPlatform.isLinux [ copyDesktopItems ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     darwin.autoSignDarwinBinariesHook
+  ];
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of the node_modules/.bin shims
   ];
 
   buildPhase = ''

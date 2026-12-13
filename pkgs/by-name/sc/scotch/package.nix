@@ -48,13 +48,16 @@ stdenv.mkDerivation (finalAttrs: {
     gfortran
     bison
     flex
-  ];
+  ]
+  # FindMPI runs the mpicc and mpif90 compiler wrappers from PATH
+  ++ lib.optionals withPtScotch [ mpi ];
 
   buildInputs = [
     bzip2
     xz
     zlib
   ];
+  strictDeps = true;
 
   propagatedBuildInputs = lib.optionals withPtScotch [
     mpi

@@ -18,6 +18,7 @@ buildDunePackage rec {
     tag = "v${version}";
     hash = "sha256-tAvzVr0PW1o0kKFxdi/ks4obqnyBm8YfiiFupXZkUho=";
   };
+  __structuredAttrs = true;
 
   minimalOCamlVersion = "4.05.0"; # Documented version 4.02.0. 4.05.0 actually required.
 

@@ -11,6 +11,7 @@ buildDunePackage {
   pname = "mirage-flow-combinators";
 
   inherit (mirage-flow) version src;
+  __structuredAttrs = true;
 
   propagatedBuildInputs = [
     lwt

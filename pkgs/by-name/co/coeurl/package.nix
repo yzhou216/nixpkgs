@@ -33,6 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
     curl
     spdlog
   ];
+  strictDeps = true;
 
   meta = {
     description = "Simple async wrapper around CURL for C++";

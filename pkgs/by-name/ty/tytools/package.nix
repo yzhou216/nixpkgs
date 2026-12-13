@@ -17,6 +17,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-nQZaNYOTkx79UC0RHencKIQFSYUnQ9resdmmWTmgQxA=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     installShellFiles
     qt6.wrapQtAppsHook
@@ -29,7 +31,7 @@ stdenv.mkDerivation (finalAttrs: {
     runHook preBuild
 
     ./bootstrap.sh
-    ./felix -pFast tycmd tycommander tyuploader
+    ./felix -pFast --qmake_path ${lib.getExe' qt6.qtbase "qmake6"} tycmd tycommander tyuploader
 
     runHook postBuild
   '';

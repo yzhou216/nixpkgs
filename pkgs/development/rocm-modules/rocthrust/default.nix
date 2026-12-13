@@ -39,14 +39,21 @@ stdenv.mkDerivation (finalAttrs: {
   };
   sourceRoot = "${finalAttrs.src.name}/projects/rocthrust";
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     rocm-cmake
-    rocprim
     clr
   ];
 
-  buildInputs = lib.optionals buildTests [
+  # cmake package configs, found through CMAKE_PREFIX_PATH
+  buildInputs = [
+    rocm-cmake
+    rocprim
+    clr
+  ]
+  ++ lib.optionals buildTests [
     gtest
   ];
 

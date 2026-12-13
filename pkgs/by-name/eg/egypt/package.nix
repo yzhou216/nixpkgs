@@ -12,6 +12,8 @@ perlPackages.buildPerlPackage rec {
     sha256 = "0r0wj6v8z9fzlh9pb5617kyjdf92ppmlbzajaarrq729bbb6ln5m";
     url = "https://www.gson.org/egypt/download/egypt-${version}.tar.gz";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   outputs = [ "out" ];
 

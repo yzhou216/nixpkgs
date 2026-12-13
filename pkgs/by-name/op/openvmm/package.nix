@@ -34,6 +34,7 @@ rustPlatform.buildRustPackage {
     openssl
     sqlite
   ];
+  __structuredAttrs = true;
 
   cargoHash = "sha256-u0E09yFssd71wUS1BD766ztDImauu90T/jIWOb2v0mE=";
 

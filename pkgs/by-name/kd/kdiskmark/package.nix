@@ -18,13 +18,15 @@ stdenv.mkDerivation (finalAttrs: {
     fetchSubmodules = true;
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = with kdePackages; [
     cmake
-    extra-cmake-modules
     wrapQtAppsHook
   ];
 
   buildInputs = with kdePackages; [
+    extra-cmake-modules
     qtbase
     qttools
     polkit-qt-1

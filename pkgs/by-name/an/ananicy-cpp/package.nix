@@ -65,8 +65,8 @@ clangStdenv.mkDerivation (finalAttrs: {
     "zerocallusedregs"
   ];
 
-  cmakeFlags = [
-    (lib.mapAttrsToList lib.cmakeBool {
+  cmakeFlags =
+    lib.mapAttrsToList lib.cmakeBool {
       "USE_EXTERNAL_JSON" = true;
       "USE_EXTERNAL_SPDLOG" = true;
       "USE_EXTERNAL_FMTLIB" = true;
@@ -74,9 +74,10 @@ clangStdenv.mkDerivation (finalAttrs: {
       "BPF_BUILD_LIBBPF" = false;
       "ENABLE_SYSTEMD" = true;
       "ENABLE_REGEX_SUPPORT" = true;
-    })
-    (lib.cmakeFeature "VERSION" finalAttrs.version)
-  ];
+    }
+    ++ [
+      (lib.cmakeFeature "VERSION" finalAttrs.version)
+    ];
 
   postInstall = ''
     rm -rf "$out"/include

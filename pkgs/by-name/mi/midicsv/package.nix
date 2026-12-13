@@ -12,6 +12,8 @@ stdenv.mkDerivation (finalAttrs: {
     url = "https://www.fourmilab.ch/webtools/midicsv/midicsv-${finalAttrs.version}.tar.gz";
     sha256 = "1vvhk2nf9ilfw0wchmxy8l13hbw9cnpz079nsx5srsy4nnd78nkw";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   patches = [
     ./fix-gcc15.patch

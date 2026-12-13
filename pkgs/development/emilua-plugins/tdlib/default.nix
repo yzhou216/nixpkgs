@@ -52,6 +52,7 @@ stdenv.mkDerivation rec {
     luajit_openresty
     openssl
     boost
+    zlib
     td-wrap
     trial-circular-wrap
   ];
@@ -62,8 +63,9 @@ stdenv.mkDerivation rec {
     pkg-config
     asciidoctor
     cmake
-    zlib
   ];
+
+  strictDeps = true;
 
   postPatch = ''
     substituteInPlace CMakeLists.txt \

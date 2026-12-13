@@ -18,6 +18,7 @@ buildGoModule {
   };
 
   vendorHash = "sha256-LOXPs/3qkP3GJZZ7W4rPOfAjmvNh1mowRuQ1tlV1uC4=";
+  __structuredAttrs = true;
 
   doCheck = false;
 

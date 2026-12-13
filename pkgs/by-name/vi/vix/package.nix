@@ -17,10 +17,16 @@ stdenv.mkDerivation {
     sha256 = "1y0a2sajkrsg36px21b8lgx1irf0pyj7hccyd6k806bm4zhgxw1z";
   };
 
-  nativeBuildInputs = [ autoreconfHook ];
+  strictDeps = true;
+
+  nativeBuildInputs = [
+    autoreconfHook
+    SDL # AM_PATH_SDL macro
+  ];
 
   configureFlags = [
     (lib.enableFeature (!stdenv.hostPlatform.isDarwin) "sdltest")
+    "SDL_CONFIG=${lib.getExe' (lib.getDev SDL) "sdl-config"}"
   ];
 
   buildInputs = [ SDL ];

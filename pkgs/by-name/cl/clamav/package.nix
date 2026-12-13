@@ -40,6 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   enableParallelBuilding = true;
+  strictDeps = true;
   nativeBuildInputs = [
     cmake
     pkg-config
@@ -77,9 +78,14 @@ stdenv.mkDerivation (finalAttrs: {
   # Fails on darwin with sandboxing
   doCheck = !(stdenv.hostPlatform.isDarwin);
 
-  checkInputs = [
+  nativeCheckInputs = [
     python3.pkgs.pytest
   ];
+
+  # clamav-config runs on the build platform
+  postFixup = ''
+    patchShebangs --build $out/bin/clamav-config
+  '';
 
   meta = {
     homepage = "https://www.clamav.net";

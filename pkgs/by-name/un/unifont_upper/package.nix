@@ -12,6 +12,8 @@ stdenvNoCC.mkDerivation rec {
     url = "mirror://gnu/unifont/unifont-${version}/unifont_upper-${version}.otf";
     hash = "sha256-ACW+6xiQAd9QMidqJ2MQGTkYbW9fvateIR2FyoM7rIs=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   dontUnpack = true;
 

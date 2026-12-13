@@ -20,6 +20,7 @@ buildGoModule (finalAttrs: {
   vendorHash = "sha256-hVAiWJKdDQB+6UlARFdjVATCMiGrEK2US62KAxCquvU=";
 
   nativeBuildInputs = [ makeBinaryWrapper ];
+  __structuredAttrs = true;
 
   ldflags = [
     "-s"

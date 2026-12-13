@@ -12,6 +12,8 @@ stdenv.mkDerivation (finalAttrs: {
     url = "https://f00l.de/pcapfix/pcapfix-${finalAttrs.version}.tar.gz";
     sha256 = "sha256-bL6/b5npdrGrdok5JK65DNh8MWUILRUmTBkz8POz4Ow=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   postPatch = ''sed -i "s|/usr|$out|" Makefile'';
 

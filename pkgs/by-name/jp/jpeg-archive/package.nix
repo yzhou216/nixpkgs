@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   mozjpeg,
   makeWrapper,
   coreutils,
@@ -22,8 +23,13 @@ stdenv.mkDerivation {
     sha256 = "1639y9qp2ls80fzimwmwds792q8rq5p6c14c0r4jswx4yp6dcs33";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
-  buildInputs = [ mozjpeg ];
+  buildInputs = [
+    bashNonInteractive # Shebang of jpeg-archive
+    mozjpeg
+  ];
 
   prePatch = ''
     # allow override LIBJPEG

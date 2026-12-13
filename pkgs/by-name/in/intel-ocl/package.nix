@@ -23,7 +23,9 @@ stdenv.mkDerivation rec {
     stripRoot = false;
   };
 
-  buildInputs = [ rpmextract ];
+  nativeBuildInputs = [ rpmextract ]; # postUnpack
+
+  strictDeps = true;
 
   sourceRoot = ".";
 

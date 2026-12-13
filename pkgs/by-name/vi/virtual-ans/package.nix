@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchzip,
+  bashNonInteractive,
   libx11,
   libxi,
   libGL,
@@ -19,11 +20,15 @@ stdenv.mkDerivation rec {
     hash = "sha256-QrYWTRYCh1YYJFtBukC2kUNoiRlsAJOD1NdB9rcx7yM=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     autoPatchelfHook
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of START_LINUX_X86_64
     (lib.getLib stdenv.cc.cc)
     libx11
     libxi

@@ -21,9 +21,12 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-ASsEPS8l3E3ReerIrVRQ1ICyMKMFa1XE+WYqxxsXhv4=";
   };
 
-  nativeBuildInputs = [ makeWrapper ];
+  strictDeps = true;
 
-  buildInputs = [ jdk8 ];
+  nativeBuildInputs = [
+    makeWrapper
+    jdk8
+  ];
 
   patches = [ ./wait.patch ];
 

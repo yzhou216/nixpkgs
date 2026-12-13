@@ -3,6 +3,7 @@
   stdenv,
   fetchurl,
   libx11,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -14,8 +15,11 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-ecRDfG+MqQT0bTOsNgYqZf3PSpKiSEeOQIqxEpXPjoM=";
   };
 
+  strictDeps = true;
+
   buildInputs = [
     libx11
+    bashNonInteractive # Shebang of share/doc/gxemul/generate_machine_doc.sh
   ];
 
   patches = [

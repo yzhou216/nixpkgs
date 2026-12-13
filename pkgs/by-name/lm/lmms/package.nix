@@ -81,6 +81,12 @@ stdenv.mkDerivation (finalAttrs: {
   ]
   ++ lib.optionals withZyn [
     fltk
+  ]
+  ++ lib.optionals (withSWH || withSID) [
+    # find_package(Perl) and the SWH/SID plugin generators run at build time
+    perl5
+    perl5Packages.ListMoreUtils
+    perl5Packages.XMLParser
   ];
 
   buildInputs = [
@@ -122,11 +128,6 @@ stdenv.mkDerivation (finalAttrs: {
   ]
   ++ lib.optionals withSoundFont [
     fluidsynth
-  ]
-  ++ lib.optionals (withSWH || withSID) [
-    perl5
-    perl5Packages.ListMoreUtils
-    perl5Packages.XMLParser
   ]
   ++ lib.optionals withGIG [
     libgig

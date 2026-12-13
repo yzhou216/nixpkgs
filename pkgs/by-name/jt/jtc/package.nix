@@ -15,6 +15,8 @@ stdenv.mkDerivation (finalAttrs: {
     rev = finalAttrs.version;
     sha256 = "sha256-VATRlOOV4wBInLOm9J0Dp2vhtL5mb0Yxdl/ya0JiqEU=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   patches = [
     # Fix building with Clang. Removing with next release.

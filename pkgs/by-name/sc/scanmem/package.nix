@@ -26,10 +26,13 @@ stdenv.mkDerivation (finalAttrs: {
     ./gettext-0.25.patch
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     gobject-introspection
     intltool
+    python3 # configure requires a Python interpreter
     wrapGAppsHook3
   ];
   buildInputs = [

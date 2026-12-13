@@ -58,6 +58,7 @@ buildGoModule {
   doCheck = false; # tries to modify filesystem
 
   nativeBuildInputs = [ makeWrapper ];
+  __structuredAttrs = true;
 
   postInstall = ''
     wrapProgram $out/bin/photofield \

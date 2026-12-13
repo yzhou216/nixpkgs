@@ -15,6 +15,8 @@ stdenv.mkDerivation {
     rev = "3bedd7cab7fe1bcfc2def208f87fbf10a013efc7";
     hash = "sha256-9gvulDEaEFZdGl/x5oNHTuMNbBK56dgOydQRyzGO29Q=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   buildPhase = ''
     $CC -o onesixtyone onesixtyone.c

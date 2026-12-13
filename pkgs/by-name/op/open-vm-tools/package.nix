@@ -5,6 +5,7 @@
   makeWrapper,
   autoreconfHook,
   bash,
+  bashNonInteractive,
   fuse3,
   libmspack,
   openssl,
@@ -80,6 +81,8 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    # for the shebangs of the installed scripts under etc/vmware-tools
+    bashNonInteractive
     fuse3
     glib
     icu

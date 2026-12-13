@@ -59,6 +59,7 @@ stdenv.mkDerivation rec {
     glib
     gtk3
   ];
+  strictDeps = true;
 
   mesonFlags = [
     "-Denable_gtk_doc=true"

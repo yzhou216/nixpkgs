@@ -43,6 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
     libx11
     libxtst
   ];
+  strictDeps = true;
   nativeBuildInputs = [
     cmake
     qt6.qttools

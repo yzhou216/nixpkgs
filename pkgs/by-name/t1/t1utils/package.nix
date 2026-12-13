@@ -12,6 +12,8 @@ stdenv.mkDerivation (finalAttrs: {
     url = "https://www.lcdf.org/type/t1utils-${finalAttrs.version}.tar.gz";
     sha256 = "YYd5NbGYcETd/0u5CgUgDKcWRnijVeFwv18aVVbMnyk=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   meta = {
     description = "Collection of simple Type 1 font manipulation programs";

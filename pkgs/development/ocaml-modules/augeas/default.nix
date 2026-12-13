@@ -36,14 +36,16 @@ stdenv.mkDerivation {
     autoreconfHook
     makeWrapper
     pkg-config
+    ocaml
+    findlib
   ];
 
   buildInputs = [
-    ocaml
-    findlib
     augeas
     libxml2
   ];
+
+  strictDeps = true;
 
   createFindlibDestdir = true;
 

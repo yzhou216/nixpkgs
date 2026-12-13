@@ -37,6 +37,8 @@ stdenv.mkDerivation (finalAttrs: {
   # Make "#!/usr/bin/env bash" work in tests
   postPatch = "patchShebangs tests";
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     gettext
     meson
@@ -62,7 +64,7 @@ stdenv.mkDerivation (finalAttrs: {
     export SOURCE_DATE_EPOCH
   '';
 
-  mesonFlags = [ "--unity on" ];
+  mesonFlags = [ "--unity=on" ];
   doCheck = true;
 
   meta = {

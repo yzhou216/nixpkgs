@@ -1,5 +1,6 @@
 {
   lib,
+  bashNonInteractive,
   python3,
   fetchFromSourcehut,
   gtk3,
@@ -44,6 +45,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of bin/pk-thumbdrive-action
     gtk3
     libhandy_0
   ];

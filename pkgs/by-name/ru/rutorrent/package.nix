@@ -2,6 +2,7 @@
   stdenv,
   lib,
   fetchFromGitHub,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -14,6 +15,11 @@ stdenv.mkDerivation (finalAttrs: {
     tag = "v${finalAttrs.version}";
     hash = "sha256-I8yQZ1EdevEMWBqBZf1C+5YquJsr34SoQCHadHlMmgo=";
   };
+
+  strictDeps = true;
+
+  # Shebangs of the plugin scripts, such as plugins/unpack/unzip_file.sh
+  buildInputs = [ bashNonInteractive ];
 
   installPhase = ''
     runHook preInstall

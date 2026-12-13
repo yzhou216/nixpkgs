@@ -26,6 +26,8 @@ stdenv.mkDerivation {
     gtk3
     sqlite
   ];
+  strictDeps = true;
+
   makeFlags = [ "gtk3" ];
 
   installPhase = ''

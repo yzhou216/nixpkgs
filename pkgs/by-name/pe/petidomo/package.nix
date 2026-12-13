@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   flex,
   bison,
   sendmailPath ? "/run/wrappers/bin/sendmail",
@@ -22,10 +23,15 @@ stdenv.mkDerivation (finalAttrs: {
     ./fix-gcc15.patch
   ];
 
-  buildInputs = [
+  strictDeps = true;
+
+  nativeBuildInputs = [
     flex
     bison
   ];
+
+  # Shebangs of the libexec filter scripts
+  buildInputs = [ bashNonInteractive ];
 
   configureFlags = [ "--with-mta=${sendmailPath}" ];
 

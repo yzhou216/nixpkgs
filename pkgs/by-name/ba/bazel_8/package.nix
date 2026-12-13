@@ -14,6 +14,7 @@
   zip,
   unzip,
   bash,
+  bashNonInteractive,
   coreutils,
   which,
   gawk,
@@ -236,6 +237,8 @@ stdenv.mkDerivation rec {
     platforms = lib.platforms.linux ++ lib.platforms.darwin;
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     makeWrapper
     jdk_headless
@@ -250,6 +253,10 @@ stdenv.mkDerivation rec {
   # Needed for execlog
   ++ lib.optional (!stdenv.hostPlatform.isDarwin) stdenv.cc
   ++ lib.optional (stdenv.hostPlatform.isDarwin) cctools.libtool;
+
+  buildInputs = [
+    bashNonInteractive # Shebang of bin/bazel
+  ];
 
   buildPhase = ''
     runHook preBuild

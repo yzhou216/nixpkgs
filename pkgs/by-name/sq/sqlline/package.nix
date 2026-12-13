@@ -24,6 +24,7 @@ maven.buildMavenPackage rec {
     makeWrapper
     docbook_xml_dtd_42
   ];
+  strictDeps = true;
 
   mvnParameters = "-DskipTests";
 

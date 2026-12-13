@@ -19,6 +19,7 @@ buildGoModule (finalAttrs: {
   subPackages = [ "cmd/grpcurl" ];
 
   vendorHash = "sha256-lUCuP4B+O0S90StTirOmhBncNieZkH4mL9SO2BOogxk=";
+  __structuredAttrs = true;
 
   ldflags = [
     "-s"

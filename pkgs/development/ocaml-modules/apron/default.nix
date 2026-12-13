@@ -28,6 +28,10 @@ stdenv.mkDerivation (finalAttrs: {
     ocaml
     findlib
     perl
+    # Configure runs camlidl and gives up on OCaml support when it is not on
+    # PATH.  It stays in propagatedBuildInputs because configure also runs
+    # `ocamlfind query camlidl` and dependents compile the generated stubs.
+    camlidl
   ];
   buildInputs = [
     gmp
@@ -40,6 +44,8 @@ stdenv.mkDerivation (finalAttrs: {
     mlgmpidl
     mpfr
   ];
+
+  strictDeps = true;
 
   outputs = [
     "out"

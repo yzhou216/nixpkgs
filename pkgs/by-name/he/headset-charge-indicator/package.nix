@@ -23,6 +23,8 @@ stdenv.mkDerivation rec {
     sha256 = "sha256-eaAbqeFY+B3CcKJywC3vaRsWZNQENTbALc7L7uW0W6U=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     wrapGAppsHook3
     gobject-introspection

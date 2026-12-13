@@ -17,6 +17,7 @@ buildGoModule (finalAttrs: {
   };
 
   vendorHash = "sha256-iYrI2NJohPs7s5KMvw22buaw9OchvwPLKe6Ev8ESuw8=";
+  __structuredAttrs = true;
 
   subPackages = [ "cmd/mmdbinspect" ];
 

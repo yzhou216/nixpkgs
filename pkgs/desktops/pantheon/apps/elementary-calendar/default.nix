@@ -33,6 +33,8 @@ stdenv.mkDerivation rec {
     hash = "sha256-YFO+tMJsidp5Tq8mAobdc1VBHR2DuMJlEnwSg+mVScM=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     meson
     ninja

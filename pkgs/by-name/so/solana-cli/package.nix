@@ -17,6 +17,7 @@
   rocksdb,
   rust-jemalloc-sys-unprefixed,
   zstd,
+  bashNonInteractive,
   # Taken from https://github.com/anza-xyz/agave/blob/master/scripts/agave-build-lists.sh
   solanaPkgs ? [
     "solana"
@@ -85,6 +86,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ++ lib.optionals stdenv.hostPlatform.isDarwin [ darwin.DarwinTools ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of bin/platform-tools-sdk/sbf/scripts/*.sh
     openssl
     clang
     libclang

@@ -34,6 +34,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     zstd
   ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [ openssl ];
+  __structuredAttrs = true;
 
   meta = {
     description = "Sync server for Taskwarrior 3";

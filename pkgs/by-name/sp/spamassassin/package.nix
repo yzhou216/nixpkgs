@@ -81,14 +81,17 @@ perlPackages.buildPerlPackage rec {
 
   __darwinAllowLocalNetworking = true;
 
+  nativeCheckInputs = [
+    coreutils # date, t/basic_meta.t
+    poppler-utils # pdftotext, t/extracttext.t
+    tesseract # tesseract, t/extracttext.t
+  ];
+
   checkInputs =
     (with perlPackages; [
       TextDiff # t/strip2.t
     ])
     ++ [
-      coreutils # date, t/basic_meta.t
-      poppler-utils # pdftotext, t/extracttext.t
-      tesseract # tesseract, t/extracttext.t
       iana-etc # t/dnsbl_subtests.t (/etc/protocols used by Net::DNS::Nameserver)
       re2c
       gcc

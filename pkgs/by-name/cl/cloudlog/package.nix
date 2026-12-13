@@ -5,6 +5,7 @@
   nix-update-script,
   nixosTests,
   php,
+  bashNonInteractive,
 }:
 
 stdenvNoCC.mkDerivation rec {
@@ -17,6 +18,12 @@ stdenvNoCC.mkDerivation rec {
     rev = version;
     hash = "sha256-x40+h6tRfcp2YewPvzkHAZAj6jSLtcjiQyA73sBPugo=";
   };
+
+  strictDeps = true;
+
+  buildInputs = [
+    bashNonInteractive # Shebang of script.sh
+  ];
 
   postPatch = ''
     substituteInPlace index.php \

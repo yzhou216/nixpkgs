@@ -39,10 +39,14 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail "@out@" "$out"
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = with libsForQt5; [
     qmake
     wrapQtAppsHook
   ];
+
+  buildInputs = [ libsForQt5.qtbase ];
 
   meta = {
     changelog = "https://github.com/parisolab/mathmod/releases/tag/${finalAttrs.version}";

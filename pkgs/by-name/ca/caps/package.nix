@@ -10,6 +10,8 @@ stdenv.mkDerivation (finalAttrs: {
     url = "https://www.quitte.de/dsp/caps_${finalAttrs.version}.tar.bz2";
     sha256 = "1jcq9y51vdnk93q27r566y9qmddvadhr4ddnvkiypaq5rrdnqjg7";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   configurePhase = ''
     runHook preConfigure

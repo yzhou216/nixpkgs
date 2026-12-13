@@ -14,6 +14,8 @@ mkNginxPlugin (finalAttrs: {
     tag = "v${finalAttrs.version}";
     hash = "sha256-5Cwjy3vrhyBohsroSB43qMvxZjIJtP/QHSK5QWnplzw=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   passthru = {
     dynamic = true;

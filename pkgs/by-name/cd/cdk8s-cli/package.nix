@@ -8,6 +8,7 @@
   yarnInstallHook,
   nodejs,
   nix-update-script,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -26,11 +27,17 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-q0q1Ob7bjpdDzTiFDkGqC+UZycsD4ZqEobC3smgS68c=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     yarnConfigHook
     yarnBuildHook
     yarnInstallHook
     nodejs
+  ];
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of the cdk8s and cdk8s-plus-33 git-hooks scripts
   ];
 
   # Skip tests, they need network access

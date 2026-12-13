@@ -24,6 +24,8 @@ stdenv.mkDerivation rec {
       }
     else
       throw "nvidia-cg-toolkit does not support platform ${stdenv.hostPlatform.system}";
+  strictDeps = true;
+  __structuredAttrs = true;
 
   installPhase = ''
     for b in cgc cgfxcat cginfo

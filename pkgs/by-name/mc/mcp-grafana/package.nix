@@ -18,6 +18,7 @@ buildGoModule (finalAttrs: {
   };
 
   vendorHash = "sha256-f11QYSBm6+2+hcHGoPIvV8xKsTFryQ+ecPJdS1ZxTsY=";
+  __structuredAttrs = true;
 
   subPackages = [ "cmd/mcp-grafana" ];
 

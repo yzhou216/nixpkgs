@@ -31,11 +31,18 @@ stdenv.mkDerivation (finalAttrs: {
     gmp
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [ cmake ];
 
   cmakeFlags = [
     (lib.cmakeBool "SFCGAL_WITH_EIGEN" true)
   ];
+
+  # sfcgal-config runs on the build platform
+  postFixup = ''
+    patchShebangs --build $out/bin/sfcgal-config
+  '';
 
   meta = {
     description = "C++ wrapper library around CGAL with the aim of supporting ISO 191007:2013 and OGC Simple Features for 3D operations";

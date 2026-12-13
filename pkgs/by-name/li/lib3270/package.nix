@@ -21,7 +21,10 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-AGS7RkMeVKe2Ed5Aj3oHdbiGMoYGmq2Wlkcd4wSm4J8=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
+    gettext # msgfmt
     meson
     ninja
     pkg-config

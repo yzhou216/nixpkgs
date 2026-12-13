@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchFromGitHub,
   callPackage,
   installShellFiles,
@@ -61,6 +62,10 @@ stdenv.mkDerivation rec {
   # Upstream CMake build wants its own specific versions of
   # zlib, zstd, brotli, nghttp2, ngtcp2, nghttp3, boringssl.
   # These come from passthru.deps, instead of buildInputs.
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of the bin/curl_* wrapper scripts
+  ];
 
   cmakeFlags =
     lib.optionals stdenv.hostPlatform.isLinux [

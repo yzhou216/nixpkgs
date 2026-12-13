@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   appstream-glib,
+  bashNonInteractive,
   blueprint-compiler,
   desktop-file-utils,
   gobject-introspection,
@@ -30,6 +31,8 @@ stdenv.mkDerivation (finalAttrs: {
     fetchSubmodules = true;
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     appstream-glib
     blueprint-compiler
@@ -39,9 +42,11 @@ stdenv.mkDerivation (finalAttrs: {
     ninja
     pkg-config
     wrapGAppsHook4
+    gjs # Required by find_program
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of junction launcher script
     gjs
     gtk4
     libadwaita

@@ -15,6 +15,8 @@ stdenv.mkDerivation {
   };
 
   buildInputs = [ perl ];
+  strictDeps = true;
+  __structuredAttrs = true;
 
   patchPhase = ''
     patchShebangs lib/

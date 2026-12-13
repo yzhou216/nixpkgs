@@ -11,6 +11,8 @@ stdenv.mkDerivation rec {
     url = "https://support.hdfgroup.org/ftp/lib-external/szip/${version}/src/szip-${version}.tar.gz";
     sha256 = "04nlhkzzf1gihvrfbzc6rq4kc13p92ly39dzrb4y4jrd9y5rbvi1";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   meta = {
     description = "Compression library that can be used with the hdf5 library";

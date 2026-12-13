@@ -27,6 +27,7 @@ buildGoModule (finalAttrs: {
   subPackages = [ "cmd/infracost" ];
 
   nativeBuildInputs = [ installShellFiles ];
+  __structuredAttrs = true;
 
   preCheck = ''
     # Feed in all tests for testing

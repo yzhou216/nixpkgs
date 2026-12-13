@@ -43,10 +43,15 @@ stdenv.mkDerivation (finalAttrs: {
     "doc"
   ];
 
+  strictDeps = true;
+
+  # CMake's FindPython3 searches PATH for the interpreter and derives the
+  # include and library directories from it.
   nativeBuildInputs = [
     cmake
     unzip
-  ];
+  ]
+  ++ lib.optional enablePython python3Packages.python;
 
   buildInputs = [
     boost

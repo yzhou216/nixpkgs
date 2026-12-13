@@ -39,6 +39,7 @@ stdenv.mkDerivation rec {
   ];
 
   buildInputs = [ libusb-compat-0_1 ];
+  strictDeps = true;
 
   # Workaround build failure on -fno-common toolchains:
   #   ld: src/host/usb-linux.c:82: multiple definition of `t_recovery_queue';

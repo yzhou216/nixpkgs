@@ -16,6 +16,8 @@ stdenv.mkDerivation (finalAttrs: {
     rev = finalAttrs.version;
     sha256 = "15cpd49ccvzsmmr3gk8svm2nz461rvs4ybczckyf4yla0xzp06gj";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   patches = [
     ./backward-compat.patch

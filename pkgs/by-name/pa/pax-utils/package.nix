@@ -3,6 +3,7 @@
   lib,
   fetchgit,
   buildPackages,
+  bashNonInteractive,
   docbook_xml_dtd_44,
   docbook_xsl,
   withFuzzing ? stdenv.hostPlatform.isLinux,
@@ -45,7 +46,11 @@ stdenv.mkDerivation (finalAttrs: {
     pkg-config
     xmlto
   ];
-  buildInputs = lib.optionals withLibcap [ libcap ];
+  buildInputs = [
+    # for the shebang of bin/symtree
+    bashNonInteractive
+  ]
+  ++ lib.optionals withLibcap [ libcap ];
   # Needed for lddtree
   propagatedBuildInputs = [ (python3.withPackages (p: with p; [ pyelftools ])) ];
 

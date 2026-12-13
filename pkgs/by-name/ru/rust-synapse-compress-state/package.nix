@@ -38,6 +38,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     openssl
     rust-jemalloc-sys
   ];
+  __structuredAttrs = true;
 
   meta = {
     broken = stdenv.hostPlatform.isDarwin;

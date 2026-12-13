@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   ncurses,
   libjpeg,
   libx11,
@@ -35,7 +36,12 @@ stdenv.mkDerivation (finalAttrs: {
 
   env.NIX_CFLAGS_COMPILE = "-Wno-error=implicit-function-declaration";
 
+  strictDeps = true;
+
+  nativeBuildInputs = [ perl ];
+
   buildInputs = [
+    bashNonInteractive # Shebang of subtitles
     ncurses
     libjpeg
     libx11
@@ -43,7 +49,6 @@ stdenv.mkDerivation (finalAttrs: {
     libxft
     xorgproto
     libfs
-    perl
     alsa-lib
     aalib
     libxaw

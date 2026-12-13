@@ -30,6 +30,8 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail '-lcurses' '-lncurses'
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     pkg-config

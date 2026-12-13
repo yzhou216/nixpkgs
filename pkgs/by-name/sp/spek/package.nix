@@ -28,11 +28,14 @@ stdenv.mkDerivation (finalAttrs: {
     ./ffmpeg8-compat.patch
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     intltool
     pkg-config
     wrapGAppsHook3
+    wxwidgets_3_2 # AM_PATH_WXCONFIG
   ];
 
   buildInputs = [

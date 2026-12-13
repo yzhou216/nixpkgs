@@ -61,6 +61,8 @@ let
 
     useCoqifVersion = v: v != null && v != "dev" && lib.versions.isLe "2.1.2" v;
 
+    strictDeps = true;
+
     propagatedBuildInputs = [
       mathcomp.algebra
       bignums

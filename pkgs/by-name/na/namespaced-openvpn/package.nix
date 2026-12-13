@@ -1,5 +1,6 @@
 {
   lib,
+  bashNonInteractive,
   python3Packages,
   fetchFromGitHub,
   openvpn,
@@ -21,6 +22,7 @@ python3Packages.buildPythonPackage rec {
   };
 
   buildInputs = [
+    bashNonInteractive # Shebang of bin/seal-unseal-gateway
     openvpn
     iproute2
     util-linux

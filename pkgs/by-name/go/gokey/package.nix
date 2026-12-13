@@ -15,6 +15,7 @@ buildGoModule (finalAttrs: {
   };
 
   vendorHash = "sha256-ntDQi2+7TGVdfgyOhKgaNCfCBK1o5sRC9gVVxonNU6c=";
+  __structuredAttrs = true;
 
   meta = {
     homepage = "https://github.com/cloudflare/gokey";

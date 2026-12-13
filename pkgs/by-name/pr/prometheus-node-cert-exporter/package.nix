@@ -26,6 +26,7 @@ buildGoModule (finalAttrs: {
   patches = [ ./gomod.patch ];
 
   vendorHash = "sha256-Y/JgjWb2eFe4aCTU/v05rB5xH9TgZgZt2WITalj1nwc=";
+  __structuredAttrs = true;
 
   ldflags = [
     "-s"

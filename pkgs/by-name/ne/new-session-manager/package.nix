@@ -21,7 +21,10 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-5G2GlBuKjC/r1SMm78JKia7bMA97YcvUR5l6zBucemw=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
+    fltk # fluid
     meson
     pkg-config
     ninja

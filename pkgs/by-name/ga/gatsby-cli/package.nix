@@ -38,6 +38,8 @@ stdenv.mkDerivation (finalAttrs: {
     "--include-dependencies"
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     yarnConfigHook
     yarnBuildHook

@@ -11,6 +11,8 @@ buildDotnetGlobalTool (finalAttrs: {
 
   nugetHash = "sha256-EcYiaCBEyWysP/QKegeu2nPTV3RNNZl3Q5bGuh1uk6k=";
 
+  strictDeps = true;
+
   dotnet-sdk = dotnetCorePackages.sdk_10_0;
   dotnet-runtime = dotnetCorePackages.runtime_10_0;
 

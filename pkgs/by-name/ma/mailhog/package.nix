@@ -22,6 +22,7 @@ buildGoModule (finalAttrs: {
   ];
 
   vendorHash = "sha256-YfqC8MEdiLcucOaXOsLI9H4NDQ/4T0newb6q7v0uDbw=";
+  __structuredAttrs = true;
 
   deleteVendor = true;
 

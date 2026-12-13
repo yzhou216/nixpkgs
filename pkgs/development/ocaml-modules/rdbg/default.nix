@@ -2,6 +2,7 @@
   lib,
   ocaml,
   buildDunePackage,
+  bashNonInteractive,
   fetchurl,
   num,
   lutils,
@@ -31,6 +32,7 @@ buildDunePackage (finalAttrs: {
   buildInputs = [
     num
     ounit
+    bashNonInteractive # Shebangs of bin/ecexe-rif, bin/luciole-rif, bin/read-rif.sh and bin/simec_trap
   ];
 
   propagatedBuildInputs = [

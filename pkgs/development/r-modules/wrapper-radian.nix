@@ -15,15 +15,18 @@ runCommand (radian.name + "-wrapper")
     allowSubstitutes = false;
 
     __structuredAttrs = true;
+    strictDeps = true;
 
     buildInputs = [
-      R
       radian
     ]
     ++ recommendedPackages
     ++ packages;
 
-    nativeBuildInputs = [ makeBinaryWrapper ];
+    nativeBuildInputs = [
+      makeBinaryWrapper
+      R # Setup hook that collects R_LIBS_SITE from buildInputs
+    ];
 
     passthru = { inherit recommendedPackages; };
 

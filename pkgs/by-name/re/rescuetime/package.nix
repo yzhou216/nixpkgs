@@ -36,9 +36,18 @@ stdenv.mkDerivation rec {
   inherit version;
   pname = "rescuetime";
   inherit src;
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     dpkg
     qt5.wrapQtAppsHook
+  ];
+  buildInputs = [
+    qt5.qtbase
+    # wrapQtAppsHook only sees this native propagation without strictDeps, so
+    # the Wayland QPA plugins would otherwise be missing from QT_PLUGIN_PATH
+    qt5.qtwayland
   ];
   # avoid https://github.com/NixOS/patchelf/issues/99
   dontStrip = true;

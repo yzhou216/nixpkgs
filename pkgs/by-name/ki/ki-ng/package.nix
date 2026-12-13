@@ -1,4 +1,5 @@
 {
+  bashNonInteractive,
   lib,
   fetchFromGitHub,
   python3Packages,
@@ -24,6 +25,10 @@ python3Packages.buildPythonApplication (finalAttrs: {
 
   build-system = with python3Packages; [
     setuptools
+  ];
+
+  buildInputs = [
+    bashNonInteractive # Shebang of bin/subdeck
   ];
 
   dependencies = [

@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   sassc,
   gdk-pixbuf,
   glib,
@@ -30,6 +31,8 @@ stdenv.mkDerivation {
     fetchSubmodules = true;
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     gobject-introspection
     py
@@ -38,6 +41,7 @@ stdenv.mkDerivation {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of oomox-gui, themix-gui and gui.sh
     gdk-pixbuf
     glib
     gtk3

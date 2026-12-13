@@ -10,6 +10,7 @@
   wget,
   which,
   ffmpeg-headless,
+  bashNonInteractive,
   llama-cpp,
   makeWrapper,
   nix-update-script,
@@ -103,7 +104,11 @@ effectiveStdenv.mkDerivation (finalAttrs: {
     makeWrapper
   ];
 
-  buildInputs = optional withSDL SDL2 ++ optional withFFmpegSupport ffmpeg-headless;
+  buildInputs = [
+    bashNonInteractive # Shebang of bin/whisper-cpp-download-ggml-model
+  ]
+  ++ optional withSDL SDL2
+  ++ optional withFFmpegSupport ffmpeg-headless;
 
   # whisper.h includes ggml.h and whisper.pc links to libggml.
   propagatedBuildInputs = [ llama-cpp' ];

@@ -12,6 +12,7 @@
   zstd,
   kdePackages,
   rustc-demangle,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation {
@@ -31,6 +32,8 @@ stdenv.mkDerivation {
     ./cmake-minimum-required.patch
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     kdePackages.extra-cmake-modules
@@ -39,6 +42,7 @@ stdenv.mkDerivation {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of heaptrack
     zlib
     boost
     libunwind

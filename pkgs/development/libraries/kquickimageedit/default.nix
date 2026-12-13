@@ -40,6 +40,8 @@ stdenv.mkDerivation rec {
       runAccuracyTests = false; # tests will fail because of missing plugins but that's okay
     })
   ];
+  strictDeps = true;
+
   dontWrapQtApps = true;
 
   meta = {

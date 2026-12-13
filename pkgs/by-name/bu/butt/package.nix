@@ -37,8 +37,11 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail 'live365_logo, 124, 61, 4,' 'nullptr, 0, 0, 0,'
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoPatchelfHook
+    fltk_1_3 # fltk-config, called by name from configure
     pkg-config
   ];
 

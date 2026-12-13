@@ -22,6 +22,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-W8W1PX+A4i3BOCqmX/k7dY+/YPmzw6wu6C+4l7x2LkE=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
   ];
@@ -40,7 +42,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
-  nativeCheckInputs = [
+  checkInputs = [
     doctest
   ];
   checkTarget = "xtest";

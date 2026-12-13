@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -12,6 +13,11 @@ stdenv.mkDerivation (finalAttrs: {
     url = "mirror://sourceforge/gt5/gt5-${finalAttrs.version}.tar.gz";
     sha256 = "0gm0gzyp4d9rxqddbaskbz5zvmlhyr4nyb5x9g7x4abyyxqjlnkq";
   };
+
+  strictDeps = true;
+
+  # Shebang of bin/gt5
+  buildInputs = [ bashNonInteractive ];
 
   patchPhase = ''
     sed 's/-o root -g root//' -i Makefile

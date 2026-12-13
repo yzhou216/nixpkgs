@@ -15,6 +15,7 @@ gccStdenv.mkDerivation rec {
   };
 
   buildInputs = [ gmp ];
+  strictDeps = true;
 
   meta = {
     description = "C/C++ library for numbers, a part of GiNaC";

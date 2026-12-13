@@ -1,6 +1,7 @@
 {
   lib,
   stdenvNoCC,
+  bashNonInteractive,
   dockerTools,
   makeBinaryWrapper,
   jdk21_headless,
@@ -27,7 +28,14 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     cd source
   '';
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [ makeBinaryWrapper ];
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of youtrack.sh and the launcher scripts
+  ];
 
   dontConfigure = true;
   dontBuild = true;

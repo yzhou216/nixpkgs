@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   dosfstools,
   libseccomp,
   makeWrapper,
@@ -29,11 +30,16 @@ stdenv.mkDerivation {
   pname = "solo5";
   inherit version;
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     makeWrapper
     pkg-config
   ];
-  buildInputs = lib.optional (stdenv.hostPlatform.isLinux) libseccomp;
+  buildInputs = [
+    bashNonInteractive # Shebangs of solo5-virtio-* and toolchain wrapper scripts
+  ]
+  ++ lib.optional (stdenv.hostPlatform.isLinux) libseccomp;
 
   src = fetchurl {
     url = "https://github.com/Solo5/solo5/releases/download/v${version}/solo5-v${version}.tar.gz";

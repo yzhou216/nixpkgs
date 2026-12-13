@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchFromGitHub,
   cmake,
   libxml2,
@@ -29,7 +30,10 @@ stdenv.mkDerivation rec {
     hash = "sha256-3YtZwP/ugWOSfUa4uaEAEEsk9i5j93eLt5lHgAu5qqI=";
   };
 
+  strictDeps = true;
+
   buildInputs = [
+    bashNonInteractive # Shebang of twinkle-uri-handler
     libxml2
     file # libmagic
     libsndfile
@@ -42,13 +46,13 @@ stdenv.mkDerivation rec {
     alsa-lib
     speex
     ilbc
+    bcg729
   ];
 
   nativeBuildInputs = [
     cmake
     bison
     flex
-    bcg729
     libsForQt5.wrapQtAppsHook
   ];
 

@@ -58,6 +58,7 @@ buildGo127Module (finalAttrs: {
   nativeBuildInputs = [
     versionCheckHook
   ];
+  strictDeps = true;
 
   # required for testing
   __darwinAllowLocalNetworking = true;

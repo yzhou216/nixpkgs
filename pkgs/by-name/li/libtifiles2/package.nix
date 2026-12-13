@@ -27,6 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
     libarchive
     libticonv
   ];
+  strictDeps = true;
 
   meta = {
     changelog = "http://lpg.ticalc.org/prj_tilp/news.html";

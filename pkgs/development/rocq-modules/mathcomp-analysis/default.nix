@@ -140,6 +140,8 @@ let
           "mathcomp"
         ];
 
+        strictDeps = true;
+
         propagatedBuildInputs =
           intra-deps
           ++ lib.optionals (lib.elem package [

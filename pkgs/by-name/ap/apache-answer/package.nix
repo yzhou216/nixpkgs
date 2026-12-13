@@ -61,6 +61,7 @@ buildGoModule (finalAttrs: {
   };
 
   vendorHash = "sha256-ZZ+6OS967qtstMxdBzDxTU2wvyieZJM+/g9V96rXPVI=";
+  __structuredAttrs = true;
 
   doCheck = false; # TODO checks are currently broken upstream
 

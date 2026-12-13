@@ -22,6 +22,7 @@ stdenv.mkDerivation {
   };
 
   nativeBuildInputs = [ kmod ] ++ kernel.moduleBuildDependencies;
+  strictDeps = true;
 
   hardeningDisable = [
     "format"

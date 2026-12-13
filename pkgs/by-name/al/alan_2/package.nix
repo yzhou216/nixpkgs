@@ -14,6 +14,8 @@ stdenv.mkDerivation {
     rev = "71f23ec79f7f5d66aa5ae9fd3f9b8dae41a89f15";
     hash = "sha256-lqrMnfANgQtXTAmzxzHaJMAyqHNOdrerjtrs8LGd0hg=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   makefile = "Makefile.unix";
 

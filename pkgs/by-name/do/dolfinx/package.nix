@@ -35,9 +35,13 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-brmU6AA7lN4TyHjHcg4mHUIj/OvJ16pfspEN95M4oOE=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
+    dolfinxPackages.mpi # mpicc and mpicxx for FindMPI
+    python3Packages.python # Asked for the locations of Basix and UFCx
   ];
 
   buildInputs = [

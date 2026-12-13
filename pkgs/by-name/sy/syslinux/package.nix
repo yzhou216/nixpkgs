@@ -77,6 +77,7 @@ stdenv.mkDerivation {
     libuuid
     gnu-efi
   ];
+  strictDeps = true;
 
   # Fails very rarely with 'No rule to make target: ...'
   enableParallelBuilding = false;

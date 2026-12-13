@@ -25,6 +25,7 @@
 
   arrow-cpp,
   babeltrace,
+  bashNonInteractive,
   ceph-boost,
   bzip2,
   cryptsetup,
@@ -34,6 +35,7 @@
   getopt,
   gperf,
   graphviz,
+  gawk,
   gnugrep,
   gtest,
   icu,
@@ -150,14 +152,18 @@ stdenv.mkDerivation {
   inherit (ceph-src) version;
   src = ceph-src;
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoconf # `autoreconf` is called, e.g. for `qatlib_ext`
     automake # `aclocal` is called, e.g. for `qatlib_ext`
     cmake
     fmt
+    gperf
     git
     makeWrapper
     libtool # used e.g. for `qatlib_ext`
+    lttng-ust # lttng-gen-tp
     nasm
     pkg-config
     ceph-python-env
@@ -174,6 +180,7 @@ stdenv.mkDerivation {
     cryptoLibsMap.${cryptoStr}
     ++ [
       arrow-cpp
+      bashNonInteractive # Shebangs of installed scripts
       babeltrace
       ceph-boost
       bzip2
@@ -184,7 +191,7 @@ stdenv.mkDerivation {
       cryptsetup
       cunit
       e2fsprogs # according to `debian/control` file, `ceph-volume` is supposed to use it
-      gperf
+      gawk # Shebang of rgw-gap-list-comparator
       gtest
       icu
       libcap

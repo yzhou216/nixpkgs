@@ -23,6 +23,7 @@ stdenv.mkDerivation rec {
     "udev"
   ];
 
+  strictDeps = true;
   nativeBuildInputs = [
     pkg-config
     libsForQt5.qmake

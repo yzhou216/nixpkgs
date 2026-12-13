@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   libiconv,
 }:
 
@@ -20,7 +21,13 @@ stdenv.mkDerivation (finalAttrs: {
     "man"
   ];
 
-  buildInputs = lib.optional stdenv.hostPlatform.isDarwin libiconv;
+  buildInputs = [
+    # Shebangs of bin/amuFormat.sh, mcheck, mcomp, mxtar, tgz and uz
+    bashNonInteractive
+  ]
+  ++ lib.optional stdenv.hostPlatform.isDarwin libiconv;
+
+  strictDeps = true;
 
   enableParallelBuilding = true;
 

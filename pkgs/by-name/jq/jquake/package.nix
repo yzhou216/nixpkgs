@@ -6,6 +6,7 @@
   makeDesktopItem,
   unzip,
   jre8,
+  bashNonInteractive,
   logOutput ? false,
 }:
 
@@ -22,6 +23,11 @@ stdenv.mkDerivation rec {
     unzip
     copyDesktopItems
   ];
+  buildInputs = [
+    bashNonInteractive # Shebang of bin/JQuake
+  ];
+
+  strictDeps = true;
 
   sourceRoot = ".";
 

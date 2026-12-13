@@ -20,6 +20,7 @@ buildGoModule (finalAttrs: {
   vendorHash = null;
 
   nativeBuildInputs = [ installShellFiles ];
+  __structuredAttrs = true;
 
   ldflags = [
     "-s"

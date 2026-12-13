@@ -63,6 +63,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-GvC5Jv5k/uicRkoYw/YuGwlLPcCiAL1ALTel2KObwL0=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     appstream
     desktop-file-utils

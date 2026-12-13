@@ -14,6 +14,8 @@ stdenv.mkDerivation {
     rev = "acdf0e1491204ae30622a60fde0bcae4769f78be";
     sha256 = "1inf9ngrbxmkkdhqf1xday12nf0hxjxlx1810phkmivyyp6fl3nj";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   postInstall = ''
     serviceDir=$out/share/dbus-1/system-services

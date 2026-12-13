@@ -29,6 +29,7 @@ buildGoModule (finalAttrs: {
   nativeBuildInputs = [
     makeWrapper
   ];
+  __structuredAttrs = true;
 
   tags = [
     "seccomp"

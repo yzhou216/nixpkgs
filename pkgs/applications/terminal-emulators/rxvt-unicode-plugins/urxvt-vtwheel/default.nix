@@ -14,6 +14,8 @@ stdenv.mkDerivation {
     rev = "36d3e861664aeae36a45f96100f10f8fe2218035";
     hash = "sha256-JyIlyf9iCzPeHUNshuiAlF9Id1wyFklQngmXSJfOe8A=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   installPhase = ''
     sed -i 's|#! perl|#! ${perl}/bin/perl|g' vtwheel

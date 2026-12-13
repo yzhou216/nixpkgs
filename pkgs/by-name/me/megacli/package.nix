@@ -19,11 +19,16 @@ stdenv.mkDerivation rec {
     sha256 = "1sdn58fbmd3fj4nzbajq3gcyw71ilgdh45r5p4sa6xmb7np55cfr";
   };
 
-  nativeBuildInputs = [ unzip ];
-  buildInputs = [
+  nativeBuildInputs = [
+    unzip
     rpmextract
+  ];
+  buildInputs = [
     ncurses5
   ];
+
+  strictDeps = true;
+
   libPath = lib.makeLibraryPath [
     stdenv.cc.cc
     stdenv.cc.libc

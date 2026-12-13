@@ -34,6 +34,7 @@ buildGo127Module (finalAttrs: {
   };
 
   nativeBuildInputs = [ installShellFiles ];
+  strictDeps = true;
 
   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
     installShellCompletion --cmd cf-terraforming \

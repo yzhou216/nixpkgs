@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   git,
   ronn,
 }:
@@ -19,10 +20,15 @@ stdenv.mkDerivation (finalAttrs: {
 
   patchPhase = "sed -i s#/usr##g Makefile";
 
-  buildInputs = [
+  strictDeps = true;
+
+  nativeBuildInputs = [
     git
     ronn
   ];
+
+  # Shebang of automirror
+  buildInputs = [ bashNonInteractive ];
 
   installFlags = [ "DESTDIR=$(out)" ];
 

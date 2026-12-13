@@ -18,6 +18,8 @@ stdenv.mkDerivation (finalAttrs: {
       cp -r snap7-full-${finalAttrs.version}/* $out/
     '';
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   outputs = [
     "out"

@@ -31,6 +31,7 @@ stdenv.mkDerivation (finalAttrs: {
     xercesc
     xqilla
   ];
+  strictDeps = true;
 
   propagatedBuildInputs = [
     db62

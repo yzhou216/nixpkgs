@@ -35,6 +35,7 @@ stdenv.mkDerivation {
     nsplist
     pugixml
   ];
+  strictDeps = true;
 
   meta = {
     maintainers = [ ];

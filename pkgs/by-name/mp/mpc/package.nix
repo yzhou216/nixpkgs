@@ -1,5 +1,6 @@
 {
   lib,
+  bashNonInteractive,
   fetchFromGitHub,
   installShellFiles,
   libiconv,
@@ -23,9 +24,12 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   buildInputs = [
+    bashNonInteractive # Shebangs of the scripts in share/doc/mpc/contrib
     libmpdclient
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [ libiconv ];
+
+  strictDeps = true;
 
   nativeBuildInputs = [
     installShellFiles

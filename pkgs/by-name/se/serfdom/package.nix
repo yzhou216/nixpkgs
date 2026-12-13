@@ -17,6 +17,7 @@ buildGoModule rec {
   };
 
   vendorHash = "sha256-8QnGF5RVN32Q/R9m32BM6LGxqCRajV+5C+HKw4WuVE0=";
+  __structuredAttrs = true;
 
   subPackages = [ "cmd/serf" ];
 

@@ -42,6 +42,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-PNFWviNG77Bfs0R08jCUDVQ/1O/1Q82iLWK+2tYLHg0=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     (python3.withPackages (ps: with ps; [ packaging ]))
     makeWrapper
@@ -49,6 +51,7 @@ stdenv.mkDerivation (finalAttrs: {
     node-gyp-build
     nodejs
     pkg-config
+    pnpm
     pnpmConfigHook
   ];
 
@@ -57,7 +60,6 @@ stdenv.mkDerivation (finalAttrs: {
     libsecret
     libx11
     libxkbfile
-    pnpm
     xorgproto
   ];
 

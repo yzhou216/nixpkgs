@@ -41,6 +41,7 @@ stdenv.mkDerivation rec {
       (ps.toPythonModule ibus)
     ]))
   ];
+  strictDeps = true;
 
   configureFlags = [
     "--with-gtk=3.0"

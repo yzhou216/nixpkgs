@@ -1,5 +1,6 @@
 {
   lib,
+  bashNonInteractive,
   python314,
   fetchFromGitLab,
   callPackage,
@@ -97,9 +98,14 @@ stdenv.mkDerivation (finalAttrs: {
 
   propagatedBuildInputs = pythonPackages;
 
+  strictDeps = true;
   nativeBuildInputs = [
     makeWrapper
     python
+  ];
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of bin/*.sh and other shell scripts
   ];
 
   buildPhase = ''

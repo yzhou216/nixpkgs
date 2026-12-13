@@ -44,6 +44,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     openssl
     zstd
   ];
+  __structuredAttrs = true;
 
   nativeBuildInputs = [
     installShellFiles

@@ -12,6 +12,8 @@ stdenv.mkDerivation (finalAttrs: {
     url = "https://github.com/downloads/chokkan/liblbfgs/liblbfgs-${finalAttrs.version}.tar.gz";
     sha256 = "1kv8d289rbz38wrpswx5dkhr2yh4fg4h6sszkp3fawxm09sann21";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   meta = {
     # last successful hydra build on darwin was in 2024

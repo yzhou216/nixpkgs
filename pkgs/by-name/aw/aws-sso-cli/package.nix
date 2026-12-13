@@ -25,6 +25,7 @@ buildGoModule (finalAttrs: {
     makeWrapper
     installShellFiles
   ];
+  __structuredAttrs = true;
 
   ldflags = [
     "-X main.Version=${finalAttrs.version}"

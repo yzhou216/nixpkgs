@@ -13,6 +13,8 @@ stdenv.mkDerivation (finalAttrs: {
     rev = "v${finalAttrs.version}";
     sha256 = "075swv6ajx8m424dbmgbf6fs6nd5q004gjpvx48gkxmnf9spvykl";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   makeFlags = [ "prefix=${placeholder "out"}" ];
 

@@ -87,6 +87,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     sqlite
     zstd
   ];
+  __structuredAttrs = true;
 
   nativeCheckInputs = [
     postgresql

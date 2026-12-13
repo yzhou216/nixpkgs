@@ -35,6 +35,8 @@ stdenv.mkDerivation (finalAttrs: {
     talloc
   ]
   ++ lib.optional enablePython python3;
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     docutils

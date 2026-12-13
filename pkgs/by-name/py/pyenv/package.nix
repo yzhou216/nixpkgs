@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   installShellFiles,
 }:
 
@@ -16,9 +17,14 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-cQaVywDl4KHxabZhp5WY4GGC7SpTZrJ5G65vToFnTPs=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     installShellFiles
   ];
+
+  # Shebangs of the libexec and plugin scripts
+  buildInputs = [ bashNonInteractive ];
 
   configureScript = "src/configure";
 

@@ -46,6 +46,7 @@ maven.buildMavenPackage rec {
   ];
 
   buildInputs = [ gtk3 ];
+  strictDeps = true;
 
   # don't double-wrap
   dontWrapGApps = true;

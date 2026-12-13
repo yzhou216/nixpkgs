@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   binutils,
   fetchurl,
   ncurses5,
@@ -15,7 +16,12 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-7qQw91Y9uAXJnk0aQnymDXrvAc7HZpmGUpz+LCYpY1Y=";
   };
 
-  buildInputs = [ binutils ];
+  strictDeps = true;
+
+  buildInputs = [
+    bashNonInteractive # Shebang of extractors/javac-wrapper.sh
+    binutils
+  ];
 
   doCheck = false;
 

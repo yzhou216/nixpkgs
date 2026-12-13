@@ -37,6 +37,8 @@ mkFranzDerivation rec {
     url = "https://github.com/ferdium/ferdium-app/releases/download/v${version}/Ferdium-linux-${version}-${arch}.deb";
     inherit hash;
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   extraBuildInputs = [ libxshmfence ];
 

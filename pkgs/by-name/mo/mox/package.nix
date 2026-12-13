@@ -20,6 +20,7 @@ buildGoModule (finalAttrs: {
   patches = [ ./version.patch ];
 
   vendorHash = null;
+  __structuredAttrs = true;
 
   ldflags = [
     "-s"

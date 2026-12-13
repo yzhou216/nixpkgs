@@ -16,7 +16,11 @@ stdenv.mkDerivation {
     sha256 = "1iriix3cfcpbkjb5xjb4ysh592xppgprwzp3b6qhwcx44g7kdvxq";
   };
 
+  strictDeps = true;
+
   buildInputs = [ SDL2 ];
+
+  makeFlags = [ "SDL2_CONFIG=${lib.getExe' (lib.getDev SDL2) "sdl2-config"}" ];
 
   installPhase = ''
     mkdir -p $out/bin

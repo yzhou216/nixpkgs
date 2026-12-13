@@ -69,6 +69,8 @@ stdenv.mkDerivation {
     gst_all_1.gst-plugins-base
     libdrm
   ];
+  strictDeps = true;
+  __structuredAttrs = true;
 
   postPatch = ''
     substituteInPlace src/platformdata/PlatformData.h \

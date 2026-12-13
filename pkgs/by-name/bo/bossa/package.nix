@@ -43,8 +43,11 @@ stdenv.mkDerivation (finalAttrs: {
 
   postPatch = ''
     substituteInPlace Makefile \
-      --replace "-arch x86_64" ""
+      --replace "-arch x86_64" "" \
+      --replace-fail "wx-config" "${lib.getExe' (lib.getDev wxwidgets_3_2) "wx-config"}"
   '';
+
+  strictDeps = true;
 
   nativeBuildInputs = [ bin2c ];
   buildInputs = [

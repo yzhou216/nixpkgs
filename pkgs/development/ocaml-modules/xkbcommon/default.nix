@@ -17,6 +17,7 @@ buildDunePackage {
     rev = "bcb74feb2a32a41e612ef28c26755181a9ddcff9";
     hash = "sha256-tyR+X6H7F9U7ylnxoGulmQEe5VANvb0vKqitFT+zxUc=";
   };
+  __structuredAttrs = true;
 
   minimalOCamlVersion = "4.14";
 

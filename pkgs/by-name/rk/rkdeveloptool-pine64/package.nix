@@ -28,6 +28,13 @@ stdenv.mkDerivation {
       "udev_rules_dir = '$out/lib/udev/rules.d'"
   '';
 
+  strictDeps = true;
+
+  depsBuildBuild = [
+    # To find native scdoc
+    pkg-config
+  ];
+
   nativeBuildInputs = [
     meson
     ninja

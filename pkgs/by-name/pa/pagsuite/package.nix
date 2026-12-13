@@ -26,6 +26,8 @@ stdenv.mkDerivation {
     gmp
     scalp
   ];
+  strictDeps = true;
+  __structuredAttrs = true;
 
   # make[2]: ***  No rule to make target 'lib/libpag.dylib', needed by 'bin/osr'.  Stop.
   enableParallelBuilding = false;

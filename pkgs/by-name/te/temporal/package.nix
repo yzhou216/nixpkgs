@@ -2,6 +2,7 @@
   lib,
   fetchFromGitHub,
   buildGoModule,
+  bashNonInteractive,
   nixosTests,
   testers,
   temporal,
@@ -34,6 +35,9 @@ buildGoModule (finalAttrs: {
 
   # There too many integration tests.
   doCheck = false;
+
+  # Shebangs of the schema upgrade scripts in share/schema/elasticsearch
+  buildInputs = [ bashNonInteractive ];
 
   installPhase = ''
     runHook preInstall

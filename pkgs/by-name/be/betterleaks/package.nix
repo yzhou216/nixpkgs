@@ -33,6 +33,7 @@ buildGoModule (finalAttrs: {
   nativeBuildInputs = [
     installShellFiles
   ];
+  __structuredAttrs = true;
 
   env.CGO_ENABLED = 0;
 

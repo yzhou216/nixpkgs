@@ -8,6 +8,7 @@
   pkg-config,
   curl,
   libiconv,
+  libintl,
   speex,
   flac,
   autoreconfHook,
@@ -22,6 +23,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-of493Gd3vc6/a3l+ft/gQ3lUskdW/8yMa4FrY+BGDd4=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     pkg-config
@@ -34,7 +37,10 @@ stdenv.mkDerivation (finalAttrs: {
     speex
     flac
   ]
-  ++ lib.optionals stdenv.hostPlatform.isDarwin [ libiconv ];
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+    libiconv
+    libintl
+  ];
 
   configureFlags = [ "CFLAGS=-std=gnu17" ];
 

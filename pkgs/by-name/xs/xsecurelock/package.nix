@@ -4,6 +4,7 @@
   fetchFromGitHub,
   autoreconfHook,
   pkg-config,
+  bashNonInteractive,
   libx11,
   libxcomposite,
   libxft,
@@ -37,6 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-OPasi5zmvmcWnVCj/dU2KprzNmar51zDElD23750yk4=";
   };
 
+  strictDeps = true;
   nativeBuildInputs = [
     autoreconfHook
     pkg-config
@@ -45,6 +47,7 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optional withDocs pandoc;
 
   buildInputs = [
+    bashNonInteractive # Shebangs of saver_blank and saver_xscreensaver
     libx11
     libxcomposite
     libxft

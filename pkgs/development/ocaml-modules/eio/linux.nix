@@ -22,6 +22,7 @@ buildDunePackage {
   dontStrip = true;
 
   buildInputs = [ dune-configurator ];
+  __structuredAttrs = true;
 
   propagatedBuildInputs = [
     eio

@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   dpkg,
   autoPatchelfHook,
   makeWrapper,
@@ -35,12 +36,18 @@ stdenv.mkDerivation rec {
   pname = "cups-brother-hll2375dw";
   version = "4.0.0-1";
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     dpkg
     makeWrapper
     autoPatchelfHook
   ];
-  buildInputs = [ perl ];
+  buildInputs = [
+    bashNonInteractive # Shebang of setupPrintcap
+    perl
+  ];
 
   src = fetchurl {
     url = "https://download.brother.com/welcome/dlf103535//hll2375dwpdrv-${version}.i386.deb";

@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchurl,
   cmake,
   openssl,
@@ -40,12 +41,15 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail 'datarootdir=''${prefix}/@CMAKE_INSTALL_DATAROOTDIR@' "datarootdir=@CMAKE_INSTALL_FULL_DATAROOTDIR@"
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of znc-buildmod
     openssl
   ]
   ++ lib.optional withPerl perl

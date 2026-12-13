@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   alsa-lib,
   libjack2,
   pkg-config,
@@ -22,12 +23,15 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-fR8LvQ19MD/HfGuVSbYXCNeoO03AB4GAEbH1XR+pIro=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     copyDesktopItems
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of startBristol
     alsa-lib
     libjack2
     libpulseaudio

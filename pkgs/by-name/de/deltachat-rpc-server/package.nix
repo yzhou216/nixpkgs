@@ -14,6 +14,7 @@ rustPlatform.buildRustPackage {
     cargoDeps
     buildInputs
     ;
+  __structuredAttrs = true;
 
   nativeBuildInputs = [
     pkg-config

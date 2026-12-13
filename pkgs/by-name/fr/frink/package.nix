@@ -25,6 +25,8 @@ stdenv.mkDerivation rec {
     jdk
     rlwrap
   ];
+  strictDeps = true;
+  __structuredAttrs = true;
 
   installPhase = ''
     runHook preInstall

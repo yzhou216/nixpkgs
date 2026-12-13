@@ -27,7 +27,9 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
-  buildInputs = [ fasm ];
+  strictDeps = true;
+
+  nativeBuildInputs = [ fasm ];
   sourceRoot = "src";
   hardeningDisable = [ "fortify" ];
 

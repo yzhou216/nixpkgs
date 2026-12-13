@@ -55,13 +55,15 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-1dRLxqkOSoP9bpS9D2pP8S2E1k2BylBYhXfTgsPmlKc=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     autoreconfHook
+    fpc
   ];
 
   buildInputs = [
-    fpc
     libpng
   ]
   ++ sharedLibs;

@@ -26,6 +26,7 @@ buildGoModule rec {
   ldflags = [ "-X main.version=${version}" ];
 
   nativeBuildInputs = [ installShellFiles ];
+  __structuredAttrs = true;
 
   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
     installShellCompletion --cmd tilt \

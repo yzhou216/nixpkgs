@@ -17,6 +17,8 @@ mkNginxPlugin (finalAttrs: {
   };
 
   buildInputs = [ libkrb5 ];
+  strictDeps = true;
+  __structuredAttrs = true;
 
   meta = {
     description = "SPNEGO HTTP Authentication Module";

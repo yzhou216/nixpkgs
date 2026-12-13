@@ -101,12 +101,15 @@ stdenv.mkDerivation (finalAttrs: {
     ps.systemd-python
   ]);
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     meson
     ninja
     pkg-config
     cmake
     git
+    protobuf # protoc
     unzip
 
     python3.pkgs.wrapPython

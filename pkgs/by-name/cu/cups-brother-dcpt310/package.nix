@@ -3,6 +3,7 @@
   stdenvNoCC,
   lib,
   fetchurl,
+  bashNonInteractive,
   perl,
   gnused,
   dpkg,
@@ -25,6 +26,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     sha256 = "0g9hylmpgmzd6k9lxjy32c7pxbzj6gr9sfaahxj3xzqyar05amdx";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     dpkg
     makeWrapper
@@ -32,6 +36,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of setupPrintcapij
     perl
     gnused
     libredirect

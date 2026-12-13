@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   makeWrapper,
   nix,
   skopeo,
@@ -11,7 +12,12 @@
 stdenv.mkDerivation {
   name = "nix-prefetch-docker";
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
+
+  # Shebang of nix-prefetch-docker
+  buildInputs = [ bashNonInteractive ];
 
   dontUnpack = true;
 

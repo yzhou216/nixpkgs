@@ -15,6 +15,8 @@ stdenv.mkDerivation (finalAttrs: {
     rev = "v${finalAttrs.version}";
     hash = "sha256-+IX0QyeYwbCqy3ewMEMCFjfFA1RfEgULfr+gxSLQrFw=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   # Binaries are booted directly by BIOS/UEFI or bootloader
   # and should not be patched/stripped

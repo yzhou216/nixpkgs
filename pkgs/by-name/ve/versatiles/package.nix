@@ -39,6 +39,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     zstd
     sqlite
   ];
+  __structuredAttrs = true;
 
   # Needed to get openssl-sys to use pkg-config.
   env.OPENSSL_NO_VENDOR = 1;

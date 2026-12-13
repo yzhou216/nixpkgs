@@ -100,6 +100,8 @@ let
 
         mlPlugin = package == "validsdp";
 
+        strictDeps = true;
+
         propagatedBuildInputs =
           intra-deps
           ++ lib.optionals (package == "libvalidsdp") libvalidsdp-deps

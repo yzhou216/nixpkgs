@@ -3,6 +3,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   dpkg,
   makeWrapper,
   coreutils,
@@ -22,9 +23,16 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-EKK8ZyvVTnGLR486/H5H1FFVf31VExZ9OtNJo9AL/68=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     dpkg
     makeWrapper
+  ];
+
+  buildInputs = [
+    bashNonInteractive # Shebang of setupPrintcap
   ];
 
   unpackPhase = "dpkg-deb -x $src $out";

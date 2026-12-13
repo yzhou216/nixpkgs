@@ -49,6 +49,8 @@ stdenv.mkDerivation (finalAttrs: {
     lua5_2_compat
     love
   ];
+  strictDeps = true;
+  __structuredAttrs = true;
 
   buildPhase = ''
     runHook preBuild

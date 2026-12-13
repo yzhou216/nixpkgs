@@ -42,6 +42,8 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail "/app/share/iaito/translations" "$out/share/iaito/translations"
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     meson
     ninja
@@ -53,6 +55,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   buildInputs = [
     qt6Packages.qtbase
+    qt6Packages.qtsvg
     radare2
   ];
 

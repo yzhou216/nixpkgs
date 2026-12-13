@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   alsa-lib,
+  bashNonInteractive,
   ffmpeg,
   libjack2,
   libx11,
@@ -46,6 +47,8 @@ stdenv.mkDerivation {
       --replace-fail "libssr-glinject.so" "$out/lib/libssr-glinject.so"
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     cmake
@@ -55,6 +58,7 @@ stdenv.mkDerivation {
 
   buildInputs = [
     alsa-lib
+    bashNonInteractive # Shebang of ssr-glinject
     ffmpeg
     libjack2
     libx11

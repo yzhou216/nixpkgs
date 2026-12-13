@@ -39,6 +39,8 @@ stdenv.mkDerivation (finalAttrs: {
     libxcb
     wayland
   ];
+  strictDeps = true;
+  __structuredAttrs = true;
 
   # Help vulkan-loader find the validation layers
   setupHook = writeText "setup-hook" ''

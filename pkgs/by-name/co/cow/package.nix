@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchFromCodeberg,
   bison,
   cairo,
@@ -36,6 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
   __structuredAttrs = true;
 
   buildInputs = [
+    bashNonInteractive # Shebang of bin/cow-start
     cairo
     libbsd
     libevent

@@ -84,6 +84,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-oDVJn2vwSoLxrA5ynRduZ3uRR8XhBa0pAf3Vyx7o3HE=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     cmake
@@ -103,6 +105,9 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    # cmake package configs, found through CMAKE_PREFIX_PATH
+    clr
+    rocm-cmake
     openmp
     rocblas
     hipblas-common

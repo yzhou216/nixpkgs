@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   autoreconfHook,
   pkg-config,
   libglvnd,
@@ -32,6 +33,7 @@ stdenv.mkDerivation {
     pkg-config
   ];
   buildInputs = [
+    bashNonInteractive # for the shebang of bin/pinball-config
     libglvnd
     libtool
     SDL2

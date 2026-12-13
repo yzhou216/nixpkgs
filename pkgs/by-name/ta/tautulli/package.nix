@@ -1,5 +1,6 @@
 {
   lib,
+  bashNonInteractive,
   cacert,
   fetchFromGitHub,
   python3Packages,
@@ -17,6 +18,10 @@ python3Packages.buildPythonApplication (finalAttrs: {
   nativeBuildInputs = [
     python3Packages.wrapPython
     makeWrapper
+  ];
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of the contrib shell scripts
   ];
 
   src = fetchFromGitHub {

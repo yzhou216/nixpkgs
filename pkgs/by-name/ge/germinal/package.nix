@@ -25,7 +25,10 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-HUi+skF4bJj5CY2cNTOC4tl7jhvpXYKqBx2rqKzjlo0=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
+    appstream-glib # APPSTREAM_XML macro
     autoreconfHook
     pkg-config
     wrapGAppsHook3

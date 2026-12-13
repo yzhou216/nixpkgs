@@ -34,6 +34,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ++ (lib.optionals stdenv.hostPlatform.isDarwin [
     zlib
   ]);
+  __structuredAttrs = true;
 
   # libgit2-sys 0.16 requires libgit2 1.7.x, older than pkgs.libgit2, so
   # override cargoSetupHook's LIBGIT2_NO_VENDOR=1 and use the vendored copy.

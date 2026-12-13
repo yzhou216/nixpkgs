@@ -9,6 +9,7 @@
   python3,
   ocamlPackages,
   makeWrapper,
+  bashNonInteractive,
   gpr2,
 }:
 let
@@ -111,6 +112,8 @@ stdenvNoCC.mkDerivation {
 
   patches = thisSpark.patches or [ ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     gnat
     gprbuild
@@ -125,6 +128,7 @@ stdenvNoCC.mkDerivation {
   ++ lib.optional stdenvNoCC.targetPlatform.isDarwin clang;
 
   buildInputs = [
+    bashNonInteractive # Shebangs of fake provers and why3-call-pvs
     gnatcoll-core
   ]
   ++ (with ocamlPackages; [

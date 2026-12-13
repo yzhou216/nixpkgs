@@ -40,6 +40,8 @@ stdenv.mkDerivation (finalAttrs: {
     libx11
     libxcursor
   ];
+  strictDeps = true;
+  __structuredAttrs = true;
 
   nativeBuildInputs = [
     dpkg

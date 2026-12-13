@@ -120,6 +120,7 @@ buildRustPackage {
     nix_components.nix-main-c
     zstd
   ];
+  __structuredAttrs = true;
 
   nativeCheckInputs = [
     gitMinimal

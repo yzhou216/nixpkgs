@@ -1,4 +1,5 @@
 {
+  bashNonInteractive,
   fetchFromGitHub,
   lib,
   stdenvNoCC,
@@ -14,6 +15,11 @@ stdenvNoCC.mkDerivation rec {
     rev = "v${version}";
     sha256 = "1l09zy87033v7hd17lhkxikwikqz5nj9x6c2w80rqpad4lp9ihwz";
   };
+
+  strictDeps = true;
+
+  # Shebang of bin/ssh-agents
+  buildInputs = [ bashNonInteractive ];
 
   installFlags = [ "PREFIX=$(out)" ];
 

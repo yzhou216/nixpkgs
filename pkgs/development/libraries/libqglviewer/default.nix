@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   qmake,
   qtbase,
   libGLU,
@@ -18,11 +19,15 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-T8KAcw3cXbp0FZm53OjlQBnUvLRFdoj80dIQzQY0/yw=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ qmake ];
   buildInputs = [
     qtbase
     libGLU
-  ];
+  ]
+  # Shebang of share/doc/QGLViewer/images/frame.sh
+  ++ lib.optional (lib.meta.availableOn stdenv.hostPlatform bashNonInteractive) bashNonInteractive;
 
   dontWrapQtApps = true;
 

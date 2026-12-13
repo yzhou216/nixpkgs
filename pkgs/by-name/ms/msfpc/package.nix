@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   makeWrapper,
+  bashNonInteractive,
   metasploit,
   curl,
   inetutils,
@@ -20,9 +21,14 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "UIdE0oSaNu16pf+M96x8AnNju88hdzokv86wm8uBYDQ=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     makeWrapper
   ];
+
+  # Shebang of msfpc
+  buildInputs = [ bashNonInteractive ];
 
   installPhase = ''
     runHook preInstall

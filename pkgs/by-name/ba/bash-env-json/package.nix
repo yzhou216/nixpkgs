@@ -2,6 +2,7 @@
   stdenvNoCC,
   lib,
   fetchFromGitHub,
+  bashNonInteractive,
   coreutils,
   gnused,
   jq,
@@ -18,6 +19,11 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     rev = finalAttrs.version;
     hash = "sha256-zT8Iy1HlzrasOGLvSJL+fUp959t9G4X5esXfAmRIgg0=";
   };
+
+  strictDeps = true;
+
+  # Shebang of bin/bash-env-json
+  buildInputs = [ bashNonInteractive ];
 
   installPhase = ''
     runHook preInstall

@@ -17,13 +17,14 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-Ef7Fce+597Okf+oyS04qaCieC3OyJI0jfszxObUhgZA=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = with ocamlPackages; [
     ocaml
     findlib
     dune
     menhir
     camlidl
-    cmdliner
   ];
 
   buildInputs = [
@@ -32,6 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
   ]
   ++ (with ocamlPackages; [
     apron
+    cmdliner
     yojson
   ]);
 

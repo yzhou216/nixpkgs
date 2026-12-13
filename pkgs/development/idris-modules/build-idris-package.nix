@@ -34,6 +34,7 @@ let
       "version"
       "ipkgName"
       "extraBuildInputs"
+      "nativeBuildInputs"
     ]
     // {
       meta = attrs.meta // {
@@ -46,11 +47,11 @@ stdenv.mkDerivation (
     pname = "idris-${pname}";
     inherit version;
 
-    buildInputs = [
-      idris-with-packages
-      gmp
-    ]
-    ++ extraBuildInputs;
+    strictDeps = true;
+
+    nativeBuildInputs = [ idris-with-packages ] ++ attrs.nativeBuildInputs or [ ];
+
+    buildInputs = [ gmp ] ++ extraBuildInputs;
     propagatedBuildInputs = allIdrisDeps;
 
     # Some packages use the style

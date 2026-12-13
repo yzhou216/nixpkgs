@@ -87,6 +87,7 @@ rustPlatform.buildRustPackage rec {
     openssl
     webkitgtk_4_1
   ];
+  __structuredAttrs = true;
 
   env.OPENSSL_NO_VENDOR = 1;
 

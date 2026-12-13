@@ -16,6 +16,8 @@ stdenvNoCC.mkDerivation {
   };
 
   nativeBuildInputs = [ installFonts ];
+  strictDeps = true;
+  __structuredAttrs = true;
 
   meta = {
     homepage = "https://pedroreina.net/apostrophiclab/0052-Komikazba/komikazba.html";

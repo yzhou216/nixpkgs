@@ -18,7 +18,13 @@ stdenv.mkDerivation rec {
     tag = version;
   };
 
-  buildInputs = [ qt5.qtbase ];
+  strictDeps = true;
+
+  buildInputs = [
+    qt5.qtbase
+    # wrapQtAppsHook collects the wayland plugins from host inputs
+    qt5.qtwayland
+  ];
   nativeBuildInputs = [
     qt5.qmake
     cmake

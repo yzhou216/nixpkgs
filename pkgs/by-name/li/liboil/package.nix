@@ -24,6 +24,7 @@ stdenv.mkDerivation (finalAttrs: {
   outputBin = "dev"; # oil-bugreport
 
   nativeBuildInputs = [ pkg-config ];
+  strictDeps = true;
 
   # fixes a cast in inline asm: easier than patching
   buildFlags = lib.optional stdenv.hostPlatform.isDarwin "CFLAGS=-fheinous-gnu-extensions";

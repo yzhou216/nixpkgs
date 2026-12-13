@@ -62,6 +62,7 @@ stdenv.mkDerivation rec {
     # applications-menu needs a version of switchboard with all
     # its plugins for search.
     switchboard-with-plugs.buildInputs;
+  strictDeps = true;
 
   mesonFlags = [
     "--sysconfdir=${placeholder "out"}/etc"

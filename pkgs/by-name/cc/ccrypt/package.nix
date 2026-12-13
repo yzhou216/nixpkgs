@@ -14,6 +14,8 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "0kx4a5mhmp73ljknl2lcccmw9z3f5y8lqw0ghaymzvln1984g75i";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ perl ];
 
   hardeningDisable = [ "format" ];

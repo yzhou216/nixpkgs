@@ -1,5 +1,6 @@
 {
   lib,
+  bashNonInteractive,
   fetchFromGitHub,
   libsixel,
   pkg-config,
@@ -19,7 +20,10 @@ stdenv.mkDerivation {
 
   nativeBuildInputs = [ pkg-config ];
 
-  buildInputs = [ libsixel ];
+  buildInputs = [
+    bashNonInteractive # Shebang of bin/sdl-config
+    libsixel
+  ];
 
   configureFlags = [
     (lib.enableFeature true "video-sixel")

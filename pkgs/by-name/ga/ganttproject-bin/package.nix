@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchzip,
+  bashNonInteractive,
   makeDesktopItem,
   makeWrapper,
   openjdk17,
@@ -21,8 +22,13 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-tiEq/xdC0gXiUInLS9xGR/vI/BpdSA+mSf5yukuejc4=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
-  buildInputs = [ jre ];
+  buildInputs = [
+    bashNonInteractive # Shebangs of ganttproject and ganttproject.command
+    jre
+  ];
 
   installPhase =
     let

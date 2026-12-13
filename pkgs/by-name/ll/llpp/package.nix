@@ -1,6 +1,7 @@
 {
   stdenv,
   lib,
+  bashNonInteractive,
   makeWrapper,
   fetchFromGitHub,
   ocaml,
@@ -52,6 +53,7 @@ stdenv.mkDerivation (finalAttrs: {
     pkg-config
   ];
   buildInputs = [
+    bashNonInteractive # Shebangs of bin/.llpp.inotify-wrapped
     mupdf
     libx11
     freetype

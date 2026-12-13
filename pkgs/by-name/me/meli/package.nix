@@ -61,6 +61,7 @@ rustPlatform.buildRustPackage rec {
     sqlite
     nettle
   ];
+  __structuredAttrs = true;
 
   nativeCheckInputs = [
     file

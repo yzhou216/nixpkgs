@@ -28,6 +28,8 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-Om+VwU7nK8QyB4s61oMNODOorSHpoH8UEMoOdh2dwXM=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     qt6.qmake
     itstool

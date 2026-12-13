@@ -31,6 +31,8 @@ stdenv.mkDerivation {
 
   env.CLANG_INSTALL_DIR = llvmPackages.libclang.out;
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     (python.withPackages (
@@ -42,9 +44,12 @@ stdenv.mkDerivation {
     qt5.qmake
   ];
 
+  # The CMake site-packages probe and setup.py in postInstall run with the
+  # plain interpreter, which reaches these modules only through PYTHONPATH.
   buildInputs = [
     llvmPackages.libclang
     python.pkgs.setuptools
+    python.pkgs.distutils
     qt5.qtbase
     qt5.qtxmlpatterns
   ];

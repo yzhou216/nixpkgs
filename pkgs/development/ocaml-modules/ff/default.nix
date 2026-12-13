@@ -9,6 +9,8 @@
 buildDunePackage {
   pname = "ff";
   inherit (ff-sig) version src;
+  __structuredAttrs = true;
+
   duneVersion = "3";
 
   propagatedBuildInputs = [

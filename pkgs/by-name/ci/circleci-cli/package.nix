@@ -29,6 +29,7 @@ buildGo127Module (finalAttrs: {
     installShellFiles
     writableTmpDirAsHomeHook
   ];
+  strictDeps = true;
 
   doCheck = false;
 

@@ -48,6 +48,7 @@ let
           rev = "8d60f71a2f0411f5fbbb1f88a57791cee0848f35";
           hash = "sha256-5fe8TjefSiGMaeZkurxSJjX8qEEa1ArhJxDztp7ZNZc=";
         };
+        strictDeps = true;
         meta = {
           description = "FreshRSS Extension for the demo version";
           homepage = "https://github.com/FreshRSS/xExtension-Demo";

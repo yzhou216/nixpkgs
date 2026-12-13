@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   buildGoModule,
   callPackage,
   installShellFiles,
@@ -55,7 +56,10 @@ buildGoModule (finalAttrs: {
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [ darwin.sigtool ];
 
-  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ apple-sdk_15 ];
+  buildInputs = [
+    bashNonInteractive # Shebangs of bin/lima* and libexec/lima/limactl-url-fedora-rawhide
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [ apple-sdk_15 ];
 
   postPatch = ''
     substituteInPlace Makefile \

@@ -13,6 +13,7 @@
   util-linux,
   getopt,
   dejavu_fonts,
+  bashNonInteractive,
 }:
 let
   version = "1.13.4";
@@ -38,13 +39,15 @@ stdenv.mkDerivation {
 
   unpackCmd = "mkdir src; cp $curSrc src/vcs";
   patches = [ ./fonts.patch ];
+  strictDeps = true;
   nativeBuildInputs = [ makeWrapper ];
+  buildInputs = [ bashNonInteractive ];
 
   inherit dejavu_fonts;
   installPhase = ''
     mkdir -p $out/bin
     mv vcs $out/bin/vcs
-    substituteAllInPlace $out/bin/vcs
+    substituteInPlace $out/bin/vcs --subst-var dejavu_fonts
     chmod +x $out/bin/vcs
     wrapProgram $out/bin/vcs --argv0 vcs --set PATH "${lib.makeBinPath runtimeDeps}"
   '';

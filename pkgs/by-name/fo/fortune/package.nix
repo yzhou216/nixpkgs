@@ -39,6 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [ recode ];
+  strictDeps = true;
 
   cmakeFlags = [
     "-DLOCALDIR=${placeholder "out"}/share/fortunes"

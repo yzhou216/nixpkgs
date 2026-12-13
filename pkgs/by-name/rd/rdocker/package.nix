@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   makeWrapper,
   openssh,
 }:
@@ -17,7 +18,11 @@ stdenv.mkDerivation {
     sha256 = "1mwg9zh144q4fqk9016v2d347vzch8sxlixaxrz0ci9dxvs6ibd4";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
+  # Shebang of rdocker
+  buildInputs = [ bashNonInteractive ];
 
   installPhase = ''
     install -Dm755 rdocker.sh $out/bin/rdocker

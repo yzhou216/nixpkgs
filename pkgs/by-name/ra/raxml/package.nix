@@ -17,6 +17,11 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-w+Eqi0GhVira1H6ZnMNeZGBMzDjiGT7JSFpQEVXONyk=";
   };
 
+  strictDeps = true;
+
+  # mpicc for Makefile.MPI.gcc
+  nativeBuildInputs = lib.optionals useMpi [ mpi ];
+
   buildInputs = lib.optionals useMpi [ mpi ];
 
   # TODO darwin, AVX and AVX2 makefile targets

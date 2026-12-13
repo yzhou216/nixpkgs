@@ -1,5 +1,6 @@
 {
   autoreconfHook,
+  bashNonInteractive,
   lib,
   pkg-config,
   stdenv,
@@ -19,10 +20,15 @@ stdenv.mkDerivation (finalAttrs: {
 
   separateDebugInfo = true;
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     pkg-config
   ];
+
+  # Shebangs of ethercatctl and the init script
+  buildInputs = [ bashNonInteractive ];
 
   configureFlags = [
     "--enable-userlib=yes"

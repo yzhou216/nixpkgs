@@ -35,6 +35,8 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "adw-bluetooth";
   inherit version src;
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     meson
     ninja

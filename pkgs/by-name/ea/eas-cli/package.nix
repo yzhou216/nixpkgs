@@ -6,6 +6,7 @@
   yarn-berry_4,
   nodejs,
   jq,
+  bashNonInteractive,
   makeWrapper,
   pkg-config,
   python3,
@@ -51,6 +52,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-cvr/hSI7VZepRt6uz7J2gkzPaWXq9kjJImTDM+dfOGs=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     yarn-berry_4
     yarn-berry_4.yarnBerryConfigHook
@@ -67,6 +70,9 @@ stdenv.mkDerivation (finalAttrs: {
     pkg-config
     python3
   ];
+
+  # Shebangs of the set-env and set-output step helpers and other scripts
+  buildInputs = [ bashNonInteractive ];
 
   postPatch = ''
     # Disable Nx integration in Lerna to avoid the native pseudo terminal panic in the sandbox.

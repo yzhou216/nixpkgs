@@ -10,6 +10,7 @@
   help2man,
   intltool,
   lib,
+  libintl,
   pkg-config,
   SDL2,
   SDL2_gfx,
@@ -43,6 +44,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   patches = [ ./freedink.patch ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     cxxtest
@@ -56,6 +59,7 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     fontconfig
     glm
+    libintl # NLS where libc has no gettext
     SDL2
     SDL2_gfx
     SDL2_image

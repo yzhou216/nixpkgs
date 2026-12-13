@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   kernel,
   kernelModuleMakeFlags,
 }:
@@ -29,7 +30,12 @@ stdenv.mkDerivation {
     sed 's/depmod /true /' -i Makefile
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = kernel.moduleBuildDependencies;
+  buildInputs = [
+    bashNonInteractive # Shebangs of hid-rebind and digimend-debug
+  ];
 
   makeFlags = kernelModuleMakeFlags ++ [
     "KVERSION=${kernel.modDirVersion}"

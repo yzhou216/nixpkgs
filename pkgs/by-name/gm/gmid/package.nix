@@ -24,6 +24,7 @@ stdenv.mkDerivation (finalAttrs: {
     libressl
     libevent
   ];
+  strictDeps = true;
 
   configureFlags = [
     "PREFIX=${placeholder "out"}"

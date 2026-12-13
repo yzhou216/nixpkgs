@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchFromGitHub,
   autoreconfHook,
   pkg-config,
@@ -46,6 +47,7 @@ stdenv.mkDerivation (finalAttrs: {
     docbook_xml_dtd_45
   ];
   buildInputs = [
+    bashNonInteractive # Shebangs of the pam_snapper helpers and the testsuite scripts
     acl
     attr
     boost

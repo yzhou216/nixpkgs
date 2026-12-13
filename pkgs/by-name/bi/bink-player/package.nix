@@ -35,6 +35,8 @@ stdenv.mkDerivation (finalAttrs: {
     libGL
     libx11
   ];
+  strictDeps = true;
+  __structuredAttrs = true;
 
   installPhase = ''
     runHook preInstall

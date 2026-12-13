@@ -24,11 +24,13 @@ stdenv.mkDerivation (finalAttrs: {
     "-DUSE_EXTERNAL_GTEST=1"
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [ cmake ];
-  nativeCheckInputs = [ gtest ];
   buildInputs = [
     pe-parse
     openssl
+    gtest # BUILD_TESTS is always on
   ];
 
   doCheck = true;

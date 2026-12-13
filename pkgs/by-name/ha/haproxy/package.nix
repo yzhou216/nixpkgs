@@ -7,6 +7,7 @@
   lib,
   fetchpatch2,
   fetchurl,
+  bashNonInteractive,
   nixosTests,
   zlib,
   libxcrypt,
@@ -46,7 +47,10 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-iWxVtgKewqhBYX6SoyejNfNqiWjn1RpH6toVlnPC8yA=";
   };
 
+  strictDeps = true;
+
   buildInputs = [
+    bashNonInteractive # Shebangs of haproxy-dump-certs and haproxy-reload
     sslPkg
     zlib
     libxcrypt

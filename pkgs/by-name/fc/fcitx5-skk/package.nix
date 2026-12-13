@@ -25,14 +25,16 @@ stdenv.mkDerivation rec {
     hash = "sha256-DM0QNAgXnzOhrcNsnBPdI6hrKejMxPbYZCK+yaFqVPA=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
-    kdePackages.extra-cmake-modules
     gettext
     pkg-config
   ];
 
   buildInputs = [
+    kdePackages.extra-cmake-modules
     fcitx5
     libskk
   ]

@@ -21,6 +21,7 @@ stdenv.mkDerivation (finalAttrs: {
   enableParallelBuilding = true;
 
   nativeBuildInputs = [ copyPkgconfigItems ];
+  strictDeps = true;
 
   pkgconfigItems = [
     (makePkgconfigItem {

@@ -16,6 +16,7 @@ buildGoModule (finalAttrs: {
   };
 
   vendorHash = "sha256-3CXp4W3SYnRTpZlksWy+oz4uTVoqJ9FG41jePQPfx/Y=";
+  __structuredAttrs = true;
 
   excludedPackages = [ "sdk/java/libjfs" ];
 

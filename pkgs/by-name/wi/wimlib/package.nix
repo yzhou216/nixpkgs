@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   makeWrapper,
   pkg-config,
   cabextract ? null,
@@ -16,11 +17,17 @@ stdenv.mkDerivation (finalAttrs: {
   version = "1.14.5";
   pname = "wimlib";
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     makeWrapper
   ];
-  buildInputs = [ ntfs3g ] ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [ fuse3 ];
+  buildInputs = [
+    bashNonInteractive # Shebang of mkwinpeimg
+    ntfs3g
+  ]
+  ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [ fuse3 ];
 
   src = fetchurl {
     url = "https://wimlib.net/downloads/wimlib-${finalAttrs.version}.tar.gz";
@@ -56,6 +63,8 @@ stdenv.mkDerivation (finalAttrs: {
     '';
 
   doCheck = (!stdenv.hostPlatform.isDarwin);
+
+  nativeCheckInputs = [ ntfs3g ]; # mkntfs
 
   preCheck = ''
     patchShebangs tests

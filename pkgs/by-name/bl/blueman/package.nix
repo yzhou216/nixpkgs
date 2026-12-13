@@ -35,6 +35,8 @@ stdenv.mkDerivation rec {
     sha256 = "sha256-xxKnN/mFWQZoTAdNFm1PEMfxZTeK+WYSgYu//Pv45WY=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     gobject-introspection
     intltool
@@ -78,18 +80,27 @@ stdenv.mkDerivation rec {
   dontWrapGApps = true;
 
   makeWrapperArgs = [
-    "--prefix PATH ':' ${
-      lib.makeBinPath [
-        dnsmasq
-        dhcpcd
-        iproute2
-      ]
-    }"
-    "--suffix PATH ':' ${lib.makeBinPath [ xdg-utils ]}"
-    "\${gappsWrapperArgs[@]}"
+    "--prefix"
+    "PATH"
+    ":"
+    (lib.makeBinPath [
+      dnsmasq
+      dhcpcd
+      iproute2
+    ])
+    "--suffix"
+    "PATH"
+    ":"
+    (lib.makeBinPath [ xdg-utils ])
   ];
 
   postFixup = ''
+    # Turn makeWrapperArgs into an unexported array with gappsWrapperArgs appended
+    local -a wrapperArgs
+    concatTo wrapperArgs makeWrapperArgs gappsWrapperArgs
+    unset makeWrapperArgs
+    makeWrapperArgs=("''${wrapperArgs[@]}")
+
     # This mimics ../../../development/interpreters/python/wrap.sh
     wrapPythonProgramsIn "$out/bin" "$out ''${pythonPath[*]}"
     wrapPythonProgramsIn "$out/libexec" "$out ''${pythonPath[*]}"

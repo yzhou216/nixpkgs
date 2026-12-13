@@ -1,4 +1,5 @@
 {
+  bashNonInteractive,
   coreutils,
   curl,
   fetchFromGitHub,
@@ -25,10 +26,15 @@ stdenvNoCC.mkDerivation rec {
     hash = "sha256-Z8jtuO1GTk7md9iXOiE2poAY1D9YOIqzSlEY7Eai/pg=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     makeWrapper
     scdoc
   ];
+
+  # Shebang of hdrop
+  buildInputs = [ bashNonInteractive ];
 
   makeFlags = [ "PREFIX=$(out)" ];
 

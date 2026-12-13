@@ -23,11 +23,12 @@ stdenv.mkDerivation (finalAttrs: {
     cp ${catch2}/include/catch2/catch.hpp src/test/c/catch/catch2/catch.hpp
   '';
 
-  nativeBuildInputs = [ cmake ];
-  buildInputs = [
-    zlib
+  strictDeps = true;
+  nativeBuildInputs = [
+    cmake
     python3
   ];
+  buildInputs = [ zlib ];
 
   doCheck = true;
 

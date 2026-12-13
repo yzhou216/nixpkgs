@@ -11,8 +11,18 @@
   ibus,
   python3,
   wrapGAppsHook3,
+  bashNonInteractive,
 }:
 
+let
+  pythonEnv = python3.withPackages (
+    pypkgs: with pypkgs; [
+      dbus-python
+      pygobject3
+      (toPythonModule ibus)
+    ]
+  );
+in
 stdenv.mkDerivation rec {
   pname = "ibus-table";
   version = "1.17.19";
@@ -46,14 +56,11 @@ stdenv.mkDerivation rec {
     dconf
     gtk3
     ibus
-    (python3.withPackages (
-      pypkgs: with pypkgs; [
-        dbus-python
-        pygobject3
-        (toPythonModule ibus)
-      ]
-    ))
+    pythonEnv
+    bashNonInteractive # Shebangs of the launcher scripts in bin and libexec
   ];
+
+  strictDeps = true;
 
   nativeBuildInputs = [
     autoreconfHook
@@ -61,6 +68,9 @@ stdenv.mkDerivation rec {
     pkg-config
     gobject-introspection
     wrapGAppsHook3
+    # configure writes the Python interpreter it finds on PATH into the
+    # launcher scripts, so it must be the one with the runtime modules
+    pythonEnv
   ];
 
   postUnpack = ''

@@ -1,4 +1,5 @@
 {
+  bashNonInteractive,
   fetchFromGitHub,
   groonga,
   lib,
@@ -33,6 +34,7 @@ postgresqlBuildExtension (finalAttrs: {
     msgpack-c
     groonga
     xxhash
+    bashNonInteractive # Shebangs of the bin/pgroonga-*.sh maintainer scripts
   ];
 
   mesonFlags = [

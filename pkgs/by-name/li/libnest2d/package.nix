@@ -36,6 +36,7 @@ stdenv.mkDerivation {
     boost
   ];
   nativeBuildInputs = [ cmake ];
+  strictDeps = true;
 
   env.CLIPPER_PATH = clipper.out;
 

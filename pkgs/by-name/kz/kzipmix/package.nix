@@ -14,6 +14,8 @@ stdenv.mkDerivation (finalAttrs: {
     url = "https://www.jonof.id.au/files/kenutils/kzipmix-${finalAttrs.version}-linux.tar.gz";
     hash = "sha256-ePgye0D6/ED53zx6xffLnYhkjed7SPU4BLOZQr9E3yA=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   installPhase = ''
     mkdir -p $out/bin

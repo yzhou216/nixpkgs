@@ -50,6 +50,7 @@ rustPlatform.buildRustPackage rec {
     zstd
     sqlite
   ];
+  __structuredAttrs = true;
 
   checkType = "debug";
 

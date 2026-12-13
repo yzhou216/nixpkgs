@@ -14,6 +14,8 @@ stdenv.mkDerivation (finalAttrs: {
     url = "mirror://sourceforge/mailcheck/mailcheck_${finalAttrs.version}.tar.gz";
     sha256 = "0p0azaxsnjvjbg41ycicc1i0kzw6jiynq8k49cfkdhlckxfdm9kc";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   meta = {
     description = "Simple command line tool to check for new messages";

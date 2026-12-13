@@ -25,6 +25,9 @@ stdenv.mkDerivation {
     inherit url hash;
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     autoPatchelfHook
     qt5.wrapQtAppsHook
@@ -32,6 +35,9 @@ stdenv.mkDerivation {
 
   buildInputs = [
     qt5.qtbase
+    # wrapQtAppsHook only sees this native propagation without strictDeps, so
+    # the Wayland QPA plugins would otherwise be missing from QT_PLUGIN_PATH
+    qt5.qtwayland
     libusb1
   ]
   ++ lib.optionals (lib.versionAtLeast version "4") [

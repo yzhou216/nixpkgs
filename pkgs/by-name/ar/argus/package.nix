@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   libpcap,
   bison,
   flex,
@@ -25,12 +26,15 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "1zzf688dbbcb5z2r9v1p28rddns6znzx35nc05ygza6lp7aknkna";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     bison
     flex
   ];
   buildInputs = [
+    bashNonInteractive # Shebangs of argusbug, argus-snmp and argus-vmstat
     libpcap
     cyrus_sasl
     tcp_wrappers

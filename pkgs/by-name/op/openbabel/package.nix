@@ -35,15 +35,18 @@ stdenv.mkDerivation {
     ./fix-cmake-4.patch
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     ninja
     swig
     pkg-config
+    perl
+    python3 # FindPythonInterp and FindPythonLibs
   ];
 
   buildInputs = [
-    perl
     zlib
     libxml2
     eigen

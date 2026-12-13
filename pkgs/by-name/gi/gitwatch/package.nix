@@ -3,6 +3,7 @@
   lib,
   makeWrapper,
   fetchFromGitHub,
+  bashNonInteractive,
 
   coreutils,
   git,
@@ -21,7 +22,10 @@ runCommand "gitwatch"
       rev = "v${version}";
       hash = "sha256-O8Qk2fGBAT7NGJYd+PIGOaiDQAnexsDm1y+KFHabQEM=";
     };
+    strictDeps = true;
     nativeBuildInputs = [ makeWrapper ];
+    # Shebang of gitwatch
+    buildInputs = [ bashNonInteractive ];
 
     meta = {
       description = "Watch a filesystem and automatically stage changes to a git";

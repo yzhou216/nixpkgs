@@ -66,6 +66,9 @@ stdenv.mkDerivation (finalAttrs: {
     '';
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   postPatch = lib.optionalString stdenv.hostPlatform.isMinGW ''
     substituteInPlace CPP/7zip/7zip_gcc.mak C/7zip_gcc_c.mak \
       --replace-fail windres.exe ${stdenv.cc.targetPrefix}windres
@@ -140,7 +143,9 @@ stdenv.mkDerivation (finalAttrs: {
   preBuild = "cd CPP/7zip/Bundles/Alone2";
 
   postBuild = ''
-    make $makeFlags -j $NIX_BUILD_CORES -C ../Format7zF -f ${makefile}
+    local flagsArray=()
+    concatTo flagsArray makeFlags
+    make "''${flagsArray[@]}" -j $NIX_BUILD_CORES -C ../Format7zF -f ${makefile}
   '';
 
   installPhase = ''

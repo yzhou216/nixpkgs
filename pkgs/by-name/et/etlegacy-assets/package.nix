@@ -32,13 +32,16 @@ stdenv.mkDerivation {
       })
     ];
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   sourceRoot = ".";
   unpackCmd = "cp -r $curSrc \${curSrc##*-}";
 
   installPhase = ''
     runHook preInstall
     mkdir -p $out/lib/etlegacy/etmain
-    cp -r . $out/lib/etlegacy/etmain/
+    cp *.pk3 $out/lib/etlegacy/etmain/
     runHook postInstall
   '';
 

@@ -14,6 +14,8 @@ buildKodiAddon rec {
     rev = "v${version}";
     hash = "sha256-J93poR5VO9fAgNCEGftJVYnpXOsJSxnhHI6TAJZ2LeI=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   passthru.pythonPath = "lib/api";
 

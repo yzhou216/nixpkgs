@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   nix-update-script,
   fetchYarnDeps,
   fetchFromGitHub,
@@ -56,6 +57,8 @@ stdenv.mkDerivation (finalAttrs: {
       }
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     yarnConfigHook
     npmHooks.npmInstallHook
@@ -64,6 +67,9 @@ stdenv.mkDerivation (finalAttrs: {
     nodejs
     file
   ];
+
+  # Shebang of the wrapped viv
+  buildInputs = [ bashNonInteractive ];
 
   # Stripping 'unneeded symbols' causes vivify-server executable to break
   # (segmentation fault)

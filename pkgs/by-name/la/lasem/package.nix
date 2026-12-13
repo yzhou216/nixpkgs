@@ -36,6 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
     intltool
     gobject-introspection
   ];
+  strictDeps = true;
 
   propagatedBuildInputs = [
     glib

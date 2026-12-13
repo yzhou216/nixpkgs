@@ -29,6 +29,7 @@ buildGoModule (finalAttrs: {
   subPackages = [ "cmd/fastly" ];
 
   vendorHash = "sha256-0pY87lieJWDeeb4wo1lpU+1P+cH/wUMEh0QNVB+FpRw=";
+  __structuredAttrs = true;
 
   nativeBuildInputs = [
     installShellFiles

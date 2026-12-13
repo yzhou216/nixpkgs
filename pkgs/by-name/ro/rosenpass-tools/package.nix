@@ -3,6 +3,7 @@
   stdenv,
   makeWrapper,
   installShellFiles,
+  bashNonInteractive,
   coreutils,
   findutils,
   gawk,
@@ -13,10 +14,15 @@ stdenv.mkDerivation {
   inherit (rosenpass) version src;
   pname = "rosenpass-tools";
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     makeWrapper
     installShellFiles
   ];
+
+  # Shebang of the wrapped rp
+  buildInputs = [ bashNonInteractive ];
 
   postInstall = ''
     install -D $src/rp $out/bin/rp

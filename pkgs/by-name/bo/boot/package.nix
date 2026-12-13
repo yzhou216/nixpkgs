@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   jdk,
 }:
 
@@ -17,6 +18,12 @@ stdenv.mkDerivation (finalAttrs: {
   inherit jdk;
 
   builder = ./builder.sh;
+
+  strictDeps = true;
+
+  buildInputs = [
+    bashNonInteractive # Shebang of boot
+  ];
 
   propagatedBuildInputs = [ jdk ];
 

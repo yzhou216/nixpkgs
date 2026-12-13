@@ -18,6 +18,8 @@ stdenvNoCC.mkDerivation {
     stripRoot = false;
     extension = "zip";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   installPhase = ''
     runHook preInstall

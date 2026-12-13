@@ -1,5 +1,6 @@
 {
   lib,
+  bashNonInteractive,
   fetchFromGitHub,
   nix-update-script,
   pkg-config,
@@ -145,6 +146,7 @@ effectiveBuildPythonApplication (finalAttrs: {
   ++ lib.optionals withNvenc [ cudaPackages.cuda_nvcc ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of bin/xpra_Xdummy and the libexec/xpra helper scripts
     libx11
     libxcomposite
     libxdamage

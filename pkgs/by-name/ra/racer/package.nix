@@ -25,6 +25,8 @@ stdenv.mkDerivation (finalAttrs: {
     else
       throw "System not supported";
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
   buildInputs = [
     allegro
@@ -34,6 +36,8 @@ stdenv.mkDerivation (finalAttrs: {
   prePatch = ''
     sed -i s,/usr/local,$out, Makefile src/HGFX.cpp src/STDH.cpp
     sed -i s,/usr/share,$out/share, src/HGFX.cpp src/STDH.cpp
+    substituteInPlace src/Makefile \
+      --replace-fail "allegro-config" "${lib.getExe' allegro "allegro-config"}"
   '';
 
   patches = [ ./mkdir.patch ];

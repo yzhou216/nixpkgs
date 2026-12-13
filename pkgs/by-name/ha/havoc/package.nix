@@ -20,18 +20,17 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-Hn0HrAgxrkfN+iXAt+C4rOd3/Z+ZKFVk3GGNgVtro7A=";
   };
 
-  depsBuildBuild = [
-    pkg-config
-  ];
+  strictDeps = true;
 
   nativeBuildInputs = [
-    wayland-protocols
+    pkg-config
     wayland-scanner
   ];
 
   buildInputs = [
     libxkbcommon
     wayland
+    wayland-protocols
   ];
 
   dontConfigure = true;

@@ -15,6 +15,15 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-3C0P9lHCsnW8SvOvi6WYUab7bh6t3CCudftgsekBJuw=";
   };
 
+  # configure-alt takes the release notes file name from $version, which is
+  # not exported with structuredAttrs; use its own VERSION instead.
+  postPatch = ''
+    substituteInPlace configure-alt \
+      --replace-fail 'newLISP-''${version}-Release.html' 'newLISP-''${VERSION}-Release.html'
+  '';
+
+  strictDeps = true;
+
   buildInputs = [
     libffi
     readline

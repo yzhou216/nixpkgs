@@ -26,6 +26,7 @@ stdenv.mkDerivation {
   ];
 
   buildInputs = [ libusb1 ];
+  strictDeps = true;
 
   meta = {
     description = "User mode driver for Airspy HF+";

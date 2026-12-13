@@ -33,6 +33,8 @@ stdenv.mkDerivation (finalAttrs: {
     perl
     rustPlatform.cargoSetupHook
   ];
+  strictDeps = true;
+  __structuredAttrs = true;
 
   meta = {
     description = "C++ bindings for the vodozemac cryptographic library.";

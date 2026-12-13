@@ -2,6 +2,7 @@
   lib,
   stdenv,
 
+  bashNonInteractive,
   coreutils,
   fetchFromGitHub,
   nix-update-script,
@@ -53,6 +54,10 @@ python3Packages.buildPythonApplication (finalAttrs: {
     rpm
     notify2
     requests
+  ];
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of bin/gbp-builder-mock and bin/git-pbuilder
   ];
 
   pythonImportsCheck = [

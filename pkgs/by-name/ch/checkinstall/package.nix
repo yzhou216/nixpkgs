@@ -10,6 +10,7 @@
   which,
   nix-update-script,
   runtimeShell,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -45,7 +46,12 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [ gettext ];
+
+  # Shebangs of checkinstall, installwatch and makepak
+  buildInputs = [ bashNonInteractive ];
 
   hardeningDisable = [ "fortify" ];
 

@@ -11,6 +11,7 @@ buildDotnetModule (finalAttrs: {
   pname = "technitium-dns-server";
   version = "15.6.2";
 
+  strictDeps = true;
   __structuredAttrs = true;
 
   src = fetchFromGitHub {

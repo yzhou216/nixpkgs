@@ -29,6 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     rapidjson
   ];
+  strictDeps = true;
 
   cmakeFlags = [
     "-DOTIO_DEPENDENCIES_INSTALL=0"

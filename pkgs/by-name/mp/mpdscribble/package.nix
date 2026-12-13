@@ -48,6 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
     fmt
   ]
   ++ lib.optional stdenv.hostPlatform.isLinux systemdLibs;
+  strictDeps = true;
 
   doInstallCheck = true;
 

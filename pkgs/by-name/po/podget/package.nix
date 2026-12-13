@@ -4,6 +4,7 @@
   fetchFromGitHub,
   makeWrapper,
   installShellFiles,
+  bashNonInteractive,
   coreutils,
   findutils,
   gawk,
@@ -22,12 +23,14 @@ stdenvNoCC.mkDerivation rec {
   };
 
   buildInputs = [
+    bashNonInteractive # Shebang of podget
     coreutils
     findutils
     gawk
     iconv
     wget
   ];
+  strictDeps = true;
   nativeBuildInputs = [
     makeWrapper
     installShellFiles

@@ -14,6 +14,8 @@ mkNginxPlugin (finalAttrs: {
     tag = finalAttrs.version;
     hash = "sha256-i7TJGC4E6AX3+BYCK/NfYEx976h7Txu03+QgbOUWNKk=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   meta = {
     description = "Adds ability to purge content from FastCGI, proxy, SCGI and uWSGI caches";

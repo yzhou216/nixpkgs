@@ -19,6 +19,7 @@ lib:
   lib,
   stdenv,
   buildGoModule,
+  bashNonInteractive,
   go,
   makeWrapper,
   fetchzip,
@@ -85,6 +86,7 @@ buildGoModule (finalAttrs: {
   # See: https://github.com/kubernetes/kubernetes/issues/26093#issuecomment-237202494
   # Notice the list in that issue is stale, but as a redundancy reservation.
   buildInputs = [
+    bashNonInteractive # Shebang of bin/rke2-killall.sh
     procps # pidof pkill
     coreutils # uname touch env nice du
     util-linux # lsblk fsck mkfs nsenter mount umount

@@ -36,9 +36,12 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-af0Ml6JULE0+jBSeB7CSrv+8/1XasSv+fbUYqDoe4/4=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     appstream
     appstream-glib
+    blueprint-compiler
     desktop-file-utils
     gettext
     glib
@@ -50,7 +53,6 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
-    blueprint-compiler
     glycin-loaders
     gtk4
     json-glib

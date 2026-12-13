@@ -18,6 +18,8 @@ stdenv.mkDerivation {
   };
 
   nativeBuildInputs = [ mlton ];
+  strictDeps = true;
+  __structuredAttrs = true;
 
   installPhase = ''
     runHook preInstall

@@ -16,7 +16,10 @@ stdenv.mkDerivation rec {
     sha256 = "sha256-okvG7X2uHtZ1p+HUoFOmslrWvYjk0QWBAvAMAW2E40c=";
   };
 
-  buildInputs = [ erlang ];
+  nativeBuildInputs = [ erlang ]; # escript
+  buildInputs = [ erlang ]; # shebang of the installed rebar script
+
+  strictDeps = true;
 
   buildPhase = "escript bootstrap";
   installPhase = ''

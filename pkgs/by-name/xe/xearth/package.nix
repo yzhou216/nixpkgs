@@ -28,6 +28,8 @@ stdenv.mkDerivation (finalAttrs: {
     libxt
     libxext
   ];
+  strictDeps = true;
+  __structuredAttrs = true;
 
   installFlags = [
     "DESTDIR=$(out)/"

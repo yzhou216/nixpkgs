@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   makeWrapper,
   git,
   bc,
@@ -19,12 +20,17 @@ stdenv.mkDerivation {
     sha256 = "sha256-7bBVWJdgAnXLWzjQGZxVqhku2rsxX2kMxU4xkI9/DHE=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     makeWrapper
     git
     bc
   ];
-  buildInputs = [ bspwm ];
+  buildInputs = [
+    bashNonInteractive # Shebangs of layout.sh and the layouts
+    bspwm
+  ];
 
   makeFlags = [ "PREFIX=$(out)" ];
 

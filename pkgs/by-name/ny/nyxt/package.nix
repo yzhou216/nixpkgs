@@ -36,15 +36,19 @@ stdenv.mkDerivation (finalAttrs: {
     stripRoot = false;
   };
 
-  nativeBuildInputs = [ wrapGAppsHook3 ];
+  strictDeps = true;
+
+  nativeBuildInputs = [
+    wrapGAppsHook3
+    sbcl_2_4_6
+    pkg-config # Groveller
+    gobject-introspection # GI_TYPELIB_PATH for gappsWrapper
+  ];
 
   buildInputs = [
-    sbcl_2_4_6
     # for groveller
-    pkg-config
     libfixposix
     # for gappsWrapper
-    gobject-introspection
     gsettings-desktop-schemas
     glib-networking
     gtk3

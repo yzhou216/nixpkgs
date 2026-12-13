@@ -25,9 +25,14 @@ stdenv.mkDerivation rec {
       --replace-fail "-m64" ""
   '';
 
-  buildInputs = [
+  strictDeps = true;
+
+  nativeBuildInputs = [
     beamPackages.erlang
     rebar3
+  ];
+
+  buildInputs = [
     opencl-headers
     ocl-icd
   ];

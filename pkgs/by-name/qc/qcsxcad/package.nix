@@ -56,6 +56,7 @@ stdenv.mkDerivation (finalAttrs: {
     qt6.qt5compat
     qt6.qtwayland
   ];
+  strictDeps = true;
 
   dontWrapQtApps = true;
 

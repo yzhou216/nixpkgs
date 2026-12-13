@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   autoreconfHook,
   zlib,
   lzo,
@@ -25,6 +26,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-6nNGmruJBim34EqbgJ+hnLTfylEz6t6jLh3O9RcUY34=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     perl
@@ -32,6 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optionals isx86 [ nasm ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of lrztar
     zlib
     lzo
     bzip2

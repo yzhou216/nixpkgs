@@ -8,6 +8,7 @@
   wmctrl,
   xprop,
   net-tools,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation rec {
@@ -22,11 +23,13 @@ stdenv.mkDerivation rec {
   };
 
   makeFlags = [ "PREFIX=$(out)" ];
+  strictDeps = true;
   nativeBuildInputs = [
     pandoc
     perl
   ];
   buildInputs = [
+    bashNonInteractive # Shebangs of jumpapp and jumpappify-desktop-entry
     xdotool
     wmctrl
     xprop
@@ -35,7 +38,7 @@ stdenv.mkDerivation rec {
   ];
   postFixup =
     let
-      runtimePath = lib.makeBinPath buildInputs;
+      runtimePath = lib.makeBinPath (lib.remove bashNonInteractive buildInputs);
     in
     ''
       sed -i "2 i export PATH=${runtimePath}:\$PATH" $out/bin/jumpapp

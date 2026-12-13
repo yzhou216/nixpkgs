@@ -80,6 +80,8 @@ mkRocqDerivation {
     patchShebangs configure || true
   '';
 
+  strictDeps = true;
+
   propagatedBuildInputs = [
     mathcomp.boot
     mathcomp.algebra

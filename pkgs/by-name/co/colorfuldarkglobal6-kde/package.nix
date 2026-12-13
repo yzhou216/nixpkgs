@@ -14,6 +14,8 @@ stdenvNoCC.mkDerivation {
     rev = "67fe0058dc44c3b86898fee1c930d718fcc834dc";
     hash = "sha256-bC4uAHnR4xZ50nEmG4Xyr0APvgL2r0BMD6b4a8UJbD0=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   installPhase = ''
     mkdir -p "$out/share/plasma/desktoptheme/Colorful-Dark-Global-6"

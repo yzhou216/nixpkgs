@@ -1,6 +1,7 @@
 {
   stdenv,
   lib,
+  bashNonInteractive,
   fetchFromGitHub,
   gobject-introspection,
   pkg-config,
@@ -49,6 +50,8 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    # for the shebangs of the installed tests in libexec/installed-tests
+    bashNonInteractive
     cairo
     readline
     libsysprof-capture

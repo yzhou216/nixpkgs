@@ -24,6 +24,8 @@ stdenv.mkDerivation (finalAttrs: {
     ninja
     pkg-config
   ];
+  strictDeps = true;
+
   propagatedBuildInputs = lib.optional stdenv.hostPlatform.isLinux gtk3;
 
   patches = [

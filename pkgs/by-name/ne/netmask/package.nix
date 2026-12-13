@@ -20,14 +20,17 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-BXCZsk+52nygxtY1s4C79WCwy/iOSwgRnQYnauWGipQ=";
   };
 
-  buildInputs = [ texinfo ];
+  strictDeps = true;
+
+  buildInputs = [
+    check # Linked into netmask through netmask_LDADD
+  ];
   nativeBuildInputs = [
     autoreconfHook
     autoconf-archive
     pkg-config
+    texinfo
   ];
-
-  nativeCheckInputs = [ check ];
 
   doCheck = true;
 

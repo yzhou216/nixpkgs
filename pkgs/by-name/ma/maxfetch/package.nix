@@ -2,6 +2,7 @@
   lib,
   stdenvNoCC,
   fetchFromGitHub,
+  bashNonInteractive,
   makeBinaryWrapper,
   gnused,
   ncurses,
@@ -23,6 +24,10 @@ stdenvNoCC.mkDerivation {
   };
 
   nativeBuildInputs = [ makeBinaryWrapper ];
+
+  buildInputs = [
+    bashNonInteractive # Shebang of bin/maxfetch
+  ];
 
   installPhase = ''
     runHook preInstall

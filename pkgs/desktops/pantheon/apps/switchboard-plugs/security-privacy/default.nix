@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   nix-update-script,
+  bashNonInteractive,
   meson,
   ninja,
   pkg-config,
@@ -31,6 +32,8 @@ stdenv.mkDerivation rec {
     hash = "sha256-OlLeeS0b4IMCvOMyHlIRaQl11ivn4Y2+vYdXOzIlvaw=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     gettext # msgfmt
     meson
@@ -40,6 +43,7 @@ stdenv.mkDerivation rec {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of security-privacy-plug-helper
     elementary-settings-daemon # settings schema
     gala
     glib

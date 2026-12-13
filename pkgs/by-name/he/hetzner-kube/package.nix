@@ -34,6 +34,7 @@ buildGoModule (finalAttrs: {
   nativeBuildInputs = [
     installShellFiles
   ];
+  __structuredAttrs = true;
 
   postInstall = ''
     # Need a writable home, because it fails if unable to write config.

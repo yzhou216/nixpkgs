@@ -1,4 +1,5 @@
 {
+  bashNonInteractive,
   coreutils,
   fetchurl,
   fping,
@@ -14,6 +15,11 @@ stdenvNoCC.mkDerivation rec {
     url = "https://ytrizja.de/distfiles/zs-wait4host-${version}.tar.gz";
     sha256 = "9F1264BDoGlRR7bWlRXhfyvxWio4ydShKmabUQEIz9I=";
   };
+
+  strictDeps = true;
+
+  # Shebangs of bin/zs-wait4host and bin/zs-wait4host-inf
+  buildInputs = [ bashNonInteractive ];
 
   postPatch = ''
     for i in zs-wait4host zs-wait4host-inf; do

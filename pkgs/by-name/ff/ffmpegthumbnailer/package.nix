@@ -30,6 +30,7 @@ stdenv.mkDerivation (finalAttrs: {
     libjpeg
     libpng
   ];
+  strictDeps = true;
 
   cmakeFlags = [
     "-DENABLE_THUMBNAILER=ON"

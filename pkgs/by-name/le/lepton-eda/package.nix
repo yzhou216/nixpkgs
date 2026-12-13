@@ -6,6 +6,7 @@
   texinfo,
   fetchurl,
   autoreconfHook,
+  bashNonInteractive,
   guile,
   flex,
   gtk3,
@@ -27,11 +28,20 @@ stdenv.mkDerivation rec {
     hash = "sha256-X9yNuosNR1Jf3gYWQZeOnKdxzJLld29Sn9XYsPGWYYI=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     makeWrapper
     texinfo
     autoreconfHook
+    flex # AM_PROG_LEX
+    groff # AX_PROG_GROFF
+    guile # AX_CHECK_GUILE
+  ];
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of the Guile scripts in bin
   ];
 
   propagatedBuildInputs = [

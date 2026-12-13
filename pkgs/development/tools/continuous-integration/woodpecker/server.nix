@@ -14,6 +14,7 @@ buildGo127Module (finalAttrs: {
     postInstall
     vendorHash
     ;
+  __structuredAttrs = true;
 
   subPackages = "cmd/server";
 

@@ -53,6 +53,7 @@ buildGoModule (finalAttrs: {
   ];
 
   buildInputs = [ webkitgtk_4_1 ];
+  __structuredAttrs = true;
 
   buildPhase = ''
     runHook preBuild

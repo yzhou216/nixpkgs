@@ -11,6 +11,7 @@
   a2ps,
   coreutils,
   gawk,
+  bashNonInteractive,
 }:
 
 let
@@ -38,13 +39,19 @@ stdenv.mkDerivation {
     cupssrc
     cupsdeb
   ];
-  nativeBuildInputs = [ makeWrapper ];
+  nativeBuildInputs = [
+    makeWrapper
+    dpkg # dpkg-deb in installPhase
+  ];
   buildInputs = [
     cups
     ghostscript
-    dpkg
     a2ps
+    bashNonInteractive # Shebangs of the filter and wrapper scripts
   ];
+
+  strictDeps = true;
+
   unpackPhase = ''
     tar -xvf ${cupssrc}
   '';

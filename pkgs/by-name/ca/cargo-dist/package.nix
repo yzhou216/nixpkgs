@@ -36,6 +36,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     xz
     zstd
   ];
+  __structuredAttrs = true;
 
   nativeCheckInputs = [
     git

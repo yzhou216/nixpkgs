@@ -6,6 +6,7 @@
   makeWrapper,
   wrapGAppsHook3,
   stripJavaArchivesHook,
+  bashNonInteractive,
   ant,
   jdk,
   jre,
@@ -48,6 +49,8 @@ stdenv.mkDerivation rec {
     hash = "sha256-7KpQas8ttL2DP+gFH87uLQyx4PMwVQ+FaqXpZBPWV5U=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     ant
     jdk
@@ -56,11 +59,15 @@ stdenv.mkDerivation rec {
     stripJavaArchivesHook
   ];
 
-  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
-    gtk3
-    glib
-    libxtst
-  ];
+  buildInputs =
+    lib.optionals stdenv.hostPlatform.isLinux [
+      gtk3
+      glib
+      libxtst
+    ]
+    ++ lib.optionals stdenv.hostPlatform.isDarwin [
+      bashNonInteractive # Shebang of jameica-macos-aarch64.sh
+    ];
 
   dontWrapGApps = true;
 

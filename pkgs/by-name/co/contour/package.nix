@@ -65,6 +65,8 @@ stdenv.mkDerivation (finalAttrs: {
     "terminfo"
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config

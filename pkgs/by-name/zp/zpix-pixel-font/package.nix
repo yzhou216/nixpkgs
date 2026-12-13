@@ -21,6 +21,7 @@ stdenvNoCC.mkDerivation rec {
   };
 
   dontUnpack = true;
+  strictDeps = true;
   __structuredAttrs = true;
 
   installPhase = ''

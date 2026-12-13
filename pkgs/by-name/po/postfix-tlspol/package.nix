@@ -17,6 +17,7 @@ buildGo127Module (finalAttrs: {
   };
 
   vendorHash = null;
+  __structuredAttrs = true;
 
   # don't run tests, they perform checks via the network
   doCheck = false;

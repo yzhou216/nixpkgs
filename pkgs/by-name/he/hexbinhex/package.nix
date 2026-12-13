@@ -14,6 +14,8 @@ stdenv.mkDerivation (finalAttrs: {
     rev = "v${finalAttrs.version}";
     hash = "sha256-nfOmiF+t5QtAl1I7CSz26C9SGo7ZkdSziO2eiHbk6pA=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   preBuild = ''
     substituteInPlace Makefile --replace '/usr/local' $out

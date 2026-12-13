@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchurl,
   ocamlPackages,
 }:
@@ -19,6 +20,10 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = with ocamlPackages; [
     ocaml
     ocamlbuild
+  ];
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of bin/imagen
   ];
 
   makeFlags = [ "PREFIX=$(out)" ];

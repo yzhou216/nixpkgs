@@ -18,6 +18,8 @@ stdenv.mkDerivation (finalAttrs: {
     ];
     hash = "sha256-bh/ejuetilwVOCMWhj/WtMbSP6t4HdWrAXf/o+6arlw=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   depsBuildBuild = [ buildPackages.stdenv.cc ];
 

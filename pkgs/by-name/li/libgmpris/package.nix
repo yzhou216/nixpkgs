@@ -22,6 +22,7 @@ stdenv.mkDerivation rec {
   ];
 
   buildInputs = [ glib ];
+  strictDeps = true;
 
   postInstall = ''
     mkdir -p $out/share/doc/${pname}

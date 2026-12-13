@@ -21,6 +21,8 @@ stdenv.mkDerivation (finalAttrs: {
     ./fix-gcc15.patch
   ];
 
+  strictDeps = true;
+
   buildInputs = [ ncurses ];
 
   makefile =
@@ -37,7 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   makeFlags = [
     "CC=${stdenv.cc.targetPrefix}cc"
-    "-C src/"
+    "--directory=src/"
   ];
 
   installPhase = ''

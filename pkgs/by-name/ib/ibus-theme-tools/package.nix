@@ -1,5 +1,6 @@
 {
   lib,
+  bashNonInteractive,
   python3Packages,
   fetchFromGitHub,
   gettext,
@@ -17,7 +18,10 @@ python3Packages.buildPythonApplication (finalAttrs: {
     sha256 = "0i8vwnikwd1bfpv4xlgzc51gn6s18q58nqhvcdiyjzcmy3z344c2";
   };
 
-  buildInputs = [ gettext ];
+  buildInputs = [
+    bashNonInteractive # Shebang of merge-gresource.sh, which ibus-theme-tools executes
+    gettext
+  ];
 
   build-system = with python3Packages; [
     setuptools

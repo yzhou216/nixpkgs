@@ -14,6 +14,7 @@ buildGoModule (finalAttrs: {
     hash = "sha256-P7d8qVvZQCkqavgkyJOY5WuwMzg1lURzWKt71XzThpg=";
   };
   vendorHash = "sha256-HGjaS2Sqsjk/pilt8wtx5Ect8Y8S5638PWEpXCqeZ6w=";
+  __structuredAttrs = true;
 
   env.CGO_ENABLED = 1;
   # These tests use internet, so are failing in Nix build.

@@ -10,6 +10,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     url = "https://github.com/outloudvi/mw2fcitx/releases/download/${finalAttrs.version}/moegirl.dict.yaml";
     hash = "sha256-FhFH9wfUab5/X2DyRzWqwr+geCE84ijmfVloEOM1Lg0=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   dontUnpack = true;
   installPhase = ''

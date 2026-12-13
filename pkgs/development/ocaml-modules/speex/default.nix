@@ -10,6 +10,7 @@
 buildDunePackage {
   pname = "speex";
   inherit (ogg) version src;
+  __structuredAttrs = true;
 
   buildInputs = [ dune-configurator ];
   propagatedBuildInputs = [

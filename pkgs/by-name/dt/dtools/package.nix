@@ -27,6 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = [ ldc ];
   buildInputs = [ curl ];
+  strictDeps = true;
 
   makeFlags = [
     "CC=${stdenv.cc}/bin/cc"

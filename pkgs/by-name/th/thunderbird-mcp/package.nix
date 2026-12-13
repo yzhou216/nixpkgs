@@ -15,6 +15,7 @@ buildNpmPackage (finalAttrs: {
     tag = "v${finalAttrs.version}";
     hash = "sha256-FD2LIjexc8/qOlfX6fL/3/HWf0kdjx+gNug6WBW9unw=";
   };
+  __structuredAttrs = true;
 
   postPatch = ''
     cp ${./package-lock.json} package-lock.json

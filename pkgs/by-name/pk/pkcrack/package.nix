@@ -12,6 +12,9 @@ stdenv.mkDerivation (finalAttrs: {
     url = "https://www.unix-ag.uni-kl.de/~conrad/krypto/pkcrack/pkcrack-${finalAttrs.version}.tar.gz";
     hash = "sha256-j0n6OHlio3oUyavVSQFnIaY0JREFv0uDfMcvC61BPTg=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
+
   sourceRoot = "pkcrack-${finalAttrs.version}/src";
 
   postPatch = ''

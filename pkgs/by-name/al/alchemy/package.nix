@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   jre,
   runtimeShell,
 }:
@@ -16,6 +17,11 @@ stdenv.mkDerivation (finalAttrs: {
     url = "http://al.chemy.org/files/Alchemy-${finalAttrs.version}.tar.gz";
     sha256 = "0449bvdccgx1jqnws1bckzs4nv2d230523qs0jx015gi81s1q7li";
   };
+
+  strictDeps = true;
+
+  # Shebangs of the upstream launcher scripts
+  buildInputs = [ bashNonInteractive ];
 
   installPhase = ''
     mkdir -p $out/bin $out/share

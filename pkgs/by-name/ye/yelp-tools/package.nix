@@ -27,6 +27,9 @@ python3.pkgs.buildPythonApplication rec {
     pkg-config
     meson
     ninja
+    itstool # meson.build find_program
+    libxml2 # meson.build find_program for xmllint
+    libxslt # meson.build find_program for xsltproc
   ];
 
   propagatedBuildInputs = [
@@ -35,15 +38,12 @@ python3.pkgs.buildPythonApplication rec {
   ];
 
   buildInputs = [
-    itstool # build script checks for its presence but I am not sure if anything uses it
     yelp-xsl
   ];
 
   pythonPath = [
     python3.pkgs.lxml
   ];
-
-  strictDeps = false; # TODO: Meson cannot find xmllint otherwise. Maybe add it to machine file?
 
   doCheck = true;
 

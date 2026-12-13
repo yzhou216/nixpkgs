@@ -14,6 +14,8 @@ stdenv.mkDerivation (finalAttrs: {
     rev = "v${finalAttrs.version}";
     sha256 = "sha256-cedeKsZgEyu0jqN4kBSgMJzFNUfCVXCEwH3M54miSG4=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   buildPhase = ''
     $CC mcrcon.c -o mcrcon

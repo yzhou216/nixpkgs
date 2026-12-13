@@ -1,5 +1,6 @@
 {
   stdenv,
+  bashNonInteractive,
   config,
   lib,
   fetchFromGitLab,
@@ -98,6 +99,7 @@ stdenv.mkDerivation (finalAttrs: {
   # build inputs.
 
   buildInputs = [
+    bashNonInteractive # Shebang of bin/cleanup_digikamdb
     opencv.cxxdev
     libtiff
     libpng

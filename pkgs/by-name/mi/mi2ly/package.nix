@@ -12,6 +12,8 @@ stdenv.mkDerivation (finalAttrs: {
     url = "mirror://savannah/mi2ly/mi2ly.${finalAttrs.version}.tar.bz2";
     hash = "sha256-lFbqH+syFaQDMbXfb+OUcWnyKnjfVz9yl7DbTTn7JKw=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   sourceRoot = ".";
 

@@ -37,6 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
     xxhash
     xz
   ];
+  strictDeps = true;
 
   nativeCheckInputs = [
     python3

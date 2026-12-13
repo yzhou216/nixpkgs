@@ -37,6 +37,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
       hash = color.hash;
     })
   ) colors;
+  strictDeps = true;
+  __structuredAttrs = true;
 
   postInstall = ''
     mkdir -p $out/share/icons

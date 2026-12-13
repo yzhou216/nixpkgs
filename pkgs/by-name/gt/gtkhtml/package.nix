@@ -5,6 +5,7 @@
   fetchpatch,
   autoreconfHook,
   pkg-config,
+  glib,
   gtk3,
   intltool,
   gnome,
@@ -40,9 +41,12 @@ stdenv.mkDerivation (finalAttrs: {
     updateScript = gnome.updateScript { packageName = "gtkhtml"; };
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     autoreconfHook
     pkg-config
+    glib # glib-gettext.m4, glib-genmarshal
     intltool
   ];
 

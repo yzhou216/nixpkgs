@@ -22,6 +22,8 @@ stdenv.mkDerivation (finalAttrs: {
     dpkg
     makeWrapper
   ];
+  strictDeps = true;
+  __structuredAttrs = true;
 
   fhsEnv = buildFHSEnv {
     pname = "unityhub-fhs-env";

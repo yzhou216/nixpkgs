@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchFromGitHub,
   rocmUpdateScript,
   cmake,
@@ -33,6 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
     llvm.llvm
     llvm.clang-unwrapped
     perl
+    bashNonInteractive # Shebangs of the libexec/hipify/*.sh scripts
     zlib
     zstd
   ];

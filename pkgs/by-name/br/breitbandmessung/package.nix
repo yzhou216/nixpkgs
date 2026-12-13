@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   asar,
   dpkg,
   electron_43,
@@ -22,10 +23,17 @@ let
       x86_64-linux = {
         src = fetchurl sources.x86_64-linux;
 
+        strictDeps = true;
+        __structuredAttrs = true;
+
         nativeBuildInputs = [
           asar
           dpkg
           makeWrapper
+        ];
+
+        buildInputs = [
+          bashNonInteractive # Shebangs of the bundled node_modules scripts
         ];
 
         installPhase = ''

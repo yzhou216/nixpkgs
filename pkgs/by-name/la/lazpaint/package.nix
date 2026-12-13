@@ -33,6 +33,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-HqX9n4VpOyMwTz3fTweTTqzW+jA2BU62mm/X7Iwjd/8=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     lazarus-qt5
     fpc

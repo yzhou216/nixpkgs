@@ -17,6 +17,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-4Qj5JreEA1LkCAunGRTTQD7YEYNk+HcQ4iH97DIO4gA=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ gfortran ];
   buildInputs = [ zlib ];
 
@@ -25,6 +27,11 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   enableParallelBuilding = true;
+
+  # qcdnum-config runs on the build platform
+  postFixup = ''
+    patchShebangs --build $out/bin/qcdnum-config
+  '';
 
   meta = {
     description = "Very fast QCD evolution program written in FORTRAN77";

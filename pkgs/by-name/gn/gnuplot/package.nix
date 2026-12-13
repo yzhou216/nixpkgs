@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  libiconv,
   makeWrapper,
   pkg-config,
   texinfo,
@@ -44,10 +45,15 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-cyN/N/AzBtaL+uEzqaUNXpNBOE4ZjVqzfuypq1NN7tg=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     makeWrapper
     pkg-config
     texinfo
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+    libiconv # iconv for allterm-ja.h in docs
   ]
   ++ lib.optionals withQt [
     qt5.qttools

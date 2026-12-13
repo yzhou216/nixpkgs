@@ -36,6 +36,7 @@ buildGoModule (finalAttrs: {
     installShellFiles
     makeWrapper
   ];
+  __structuredAttrs = true;
 
   postInstall = ''
     mv $out/bin/{stackit-cli,stackit} # rename the binary

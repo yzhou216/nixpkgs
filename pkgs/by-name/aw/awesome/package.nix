@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   fetchpatch,
+  bashNonInteractive,
   lua5_2_compat,
   cairo,
   librsvg,
@@ -100,6 +101,8 @@ stdenv.mkDerivation rec {
       --replace-warn 'cmake_policy(VERSION 2.6)' 'cmake_policy(VERSION 3.10)'
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     doxygen
@@ -112,6 +115,8 @@ stdenv.mkDerivation rec {
     findXMLCatalogs
     asciidoctor
     gobject-introspection
+    gdk-pixbuf # Setup hook for GDK_PIXBUF_MODULE_FILE
+    luaEnv # lua and ldoc
   ];
 
   outputs = [
@@ -122,6 +127,7 @@ stdenv.mkDerivation rec {
   propagatedUserEnvPkgs = [ hicolor-icon-theme ];
   buildInputs = [
     (cairo.override { xcbSupport = true; })
+    bashNonInteractive # Shebang of awesome-client
     librsvg
     dbus
     gdk-pixbuf

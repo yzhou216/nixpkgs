@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   bash,
 }:
 
@@ -20,6 +21,13 @@ stdenv.mkDerivation (finalAttrs: {
     # so future attempts to update it with bare "cp" will fail.
     # So, use "cp -f" to force an overwrite.
     ./force-overwrite-bootstrap.patch
+  ];
+
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  buildInputs = [
+    bashNonInteractive # Shebang of bin_steam.sh
   ];
 
   makeFlags = [

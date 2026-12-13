@@ -22,10 +22,13 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-IIUM2NloEgy/Lf6KQqKxsibEEbAJEVpWdofXOxgFfds=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     perl
     autoreconfHook
     gfortran
+    mpi # mpicc, mpicxx, mpif77 and mpif90 wrappers
   ];
 
   buildInputs = [ mpi ];
@@ -57,6 +60,11 @@ stdenv.mkDerivation (finalAttrs: {
   enableParallelChecking = false;
 
   enableParallelBuilding = true;
+
+  # pnetcdf-config runs on the build platform
+  postFixup = ''
+    patchShebangs --build $out/bin/pnetcdf-config
+  '';
 
   passthru.updateScript = gitUpdater {
     rev-prefix = "checkpoint.";

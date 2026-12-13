@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   dpkg,
   autoPatchelfHook,
   makeWrapper,
@@ -40,13 +41,19 @@ stdenv.mkDerivation rec {
     hash = "sha256-gGW8KDXlmYSMxvI29pfXd/lusg4rd4HaXiGkbBnUuQY=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     dpkg
     makeWrapper
     autoPatchelfHook
   ];
 
-  buildInputs = [ perl ];
+  buildInputs = [
+    bashNonInteractive # Shebang of setupPrintcap
+    perl
+  ];
 
   dontUnpack = true;
 

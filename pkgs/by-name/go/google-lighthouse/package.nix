@@ -1,6 +1,7 @@
 {
   stdenv,
   lib,
+  bashNonInteractive,
   chromium, # Can be overwritten to be (potentially) any Chromium implementation
   fetchFromGitHub,
   fetchYarnDeps,
@@ -29,11 +30,17 @@ stdenv.mkDerivation (finalAttrs: {
 
   yarnBuildScript = "build-report";
 
-  nativeBuildInputs = [ makeWrapper ];
-  buildInputs = [
+  strictDeps = true;
+
+  nativeBuildInputs = [
+    makeWrapper
+    nodejs
     yarnConfigHook
     yarnBuildHook
     yarnInstallHook
+  ];
+  buildInputs = [
+    bashNonInteractive # Shebangs of scripts in node_modules
     chromium
     nodejs
   ];

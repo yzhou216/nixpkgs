@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchgit,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -13,6 +14,11 @@ stdenv.mkDerivation (finalAttrs: {
     tag = "v${finalAttrs.version}";
     hash = "sha256-pQrQy+S9fVFl8Mop4QmwEAXGiBSheQE4HgAZ4srFz64=";
   };
+
+  strictDeps = true;
+
+  # Shebang of bin/ustr-import
+  buildInputs = [ bashNonInteractive ];
 
   # Fixes bogus warnings that failed libsemanage
   patches = [ ./va_args.patch ];

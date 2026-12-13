@@ -22,6 +22,8 @@ stdenv.mkDerivation rec {
     rpmextract
     makeWrapper
   ];
+  strictDeps = true;
+  __structuredAttrs = true;
 
   libPath = lib.makeLibraryPath [
     openssl

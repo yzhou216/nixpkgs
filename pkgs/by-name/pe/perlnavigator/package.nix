@@ -46,6 +46,7 @@ in
 buildNpmPackage rec {
   pname = "perlnavigator";
   inherit version src;
+  __structuredAttrs = true;
 
   npmDepsHash = "sha256-MkkuasIZ2QGX0keD2B3xpQ3jRCfyTL1hbVSfTn0seiQ=";
 

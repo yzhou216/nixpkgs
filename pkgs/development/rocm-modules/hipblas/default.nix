@@ -56,6 +56,8 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail "find_package(Git REQUIRED)" ""
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     rocm-cmake
@@ -66,6 +68,9 @@ stdenv.mkDerivation (finalAttrs: {
   propagatedBuildInputs = [ hipblas-common ];
 
   buildInputs = [
+    # cmake package configs, found through CMAKE_PREFIX_PATH
+    rocm-cmake
+    clr
     rocblas
     rocprim
     rocsparse

@@ -36,6 +36,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-y0VzTnHobW36/25/nTV49OKnUMpnsjImioMdNKoTyYA=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config

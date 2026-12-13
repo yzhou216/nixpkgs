@@ -40,10 +40,11 @@ buildPythonPackage rec {
     pytz
   ];
 
-  checkInputs = [ taskwarrior2 ];
+  # The import runs `task --version`
+  nativeCheckInputs = [ taskwarrior2 ];
 
-  # TODO: doesn't pass because `can_use` fails and `task --version` seems not to be answering.
-  # pythonImportsCheck = [ "taskw_ng" ];
+  pythonImportsCheck = [ "taskw_ng" ];
+
   passthru.skipBulkUpdate = true;
 
   meta = {

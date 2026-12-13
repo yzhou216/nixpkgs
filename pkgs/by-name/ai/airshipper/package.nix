@@ -67,6 +67,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
     vulkan-loader
     libGL
   ];
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     pkg-config
     makeWrapper

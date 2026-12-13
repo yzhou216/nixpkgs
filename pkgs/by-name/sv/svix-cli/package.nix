@@ -24,6 +24,7 @@ rustPlatform.buildRustPackage rec {
   nativeBuildInputs = [ pkg-config ];
 
   buildInputs = [ aws-lc ];
+  __structuredAttrs = true;
 
   env.AWS_LC_SYS_USE_SYSTEM = true;
 

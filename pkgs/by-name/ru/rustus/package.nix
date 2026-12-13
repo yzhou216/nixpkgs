@@ -44,6 +44,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     rust-jemalloc-sys
     zstd
   ];
+  __structuredAttrs = true;
 
   passthru.updateScript = nix-update-script { };
 

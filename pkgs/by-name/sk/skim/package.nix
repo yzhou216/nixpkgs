@@ -1,5 +1,6 @@
 {
   lib,
+  bashNonInteractive,
   zellij,
   ncurses,
   hexdump,
@@ -36,6 +37,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoHash = "sha256-BBgrhqynqVYX2Tfytm7cN/wKHePblDqm79GEX8qyvgk=";
 
   nativeBuildInputs = [ installShellFiles ];
+  # Shebang of bin/sk-tmux
+  buildInputs = [ bashNonInteractive ];
   nativeCheckInputs = [
     zellij
     ncurses

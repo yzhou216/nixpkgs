@@ -26,6 +26,7 @@ buildGoModule rec {
   ];
 
   vendorHash = "sha256-Nrw7l3nV1sMVWs1HECQJYohKiD0gPvWQOLD7eohEd1A=";
+  __structuredAttrs = true;
 
   ldflags = [
     "-X github.com/arduino/arduino-create-agent/version.versionString=${version}"

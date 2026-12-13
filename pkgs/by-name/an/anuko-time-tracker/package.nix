@@ -20,6 +20,8 @@ stdenvNoCC.mkDerivation {
     rev = "43a19fcb51a21f6e3169084ac81308a6ef751e63";
     hash = "sha256-ZRF9FFbntYY01JflCXkYZyXfyu/x7LNdyOB94UkVFR0=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   # There's nothing to build.
   dontBuild = true;

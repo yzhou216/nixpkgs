@@ -10,6 +10,9 @@ stdenv.mkDerivation (finalAttrs: {
     url = "mirror://sourceforge/watchdog/watchdog-${finalAttrs.version}.tar.gz";
     hash = "sha256-ecXsnPvAhlRB8jiTgK+i1j6m/0idNqmzjSqi6UGCydE=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
+
   makeFlags = [
     "CONFIG_FILENAME:=${placeholder "out"}/etc/watchdog.conf"
   ];

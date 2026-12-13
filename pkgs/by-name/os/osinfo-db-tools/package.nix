@@ -46,6 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
     xz
     libsoup_3
   ];
+  strictDeps = true;
 
   meta = {
     description = "Tools for managing the osinfo database";

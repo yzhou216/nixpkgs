@@ -42,6 +42,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     nspr
     nss
   ];
+  strictDeps = true;
+  __structuredAttrs = true;
 
   nativeBuildInputs = lib.optionals stdenvNoCC.hostPlatform.isLinux [
     autoPatchelfHook

@@ -13,6 +13,8 @@ stdenv.mkDerivation rec {
     sha256 = "1xqbam8vf04q5fasb0m2n1pn5dbp2yw763sj492ncq04c5mqcglx";
   };
 
+  strictDeps = true;
+
   dontUnpack = true;
 
   installPhase = ''

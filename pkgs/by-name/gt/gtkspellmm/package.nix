@@ -30,6 +30,7 @@ stdenv.mkDerivation rec {
     glibmm_2_4
     gtkmm3
   ];
+  strictDeps = true;
 
   meta = {
     description = "C++ binding for the gtkspell library";

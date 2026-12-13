@@ -85,6 +85,7 @@ buildGoModule (finalAttrs: {
     pipewire
     wayland
   ];
+  __structuredAttrs = true;
 
   env.CGO_ENABLED = 1;
 

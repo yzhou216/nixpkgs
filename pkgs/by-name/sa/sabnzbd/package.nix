@@ -11,6 +11,7 @@
   p7zip,
   util-linux,
   makeWrapper,
+  bashNonInteractive,
   nixosTests,
 }:
 
@@ -86,8 +87,12 @@ stdenv.mkDerivation rec {
     hash = "sha256-Ya7AagLwupKmkeOWPbsQB/lWyl/7egTGbcxXqM5yY54=";
   };
 
+  strictDeps = true;
   nativeBuildInputs = [ makeWrapper ];
-  buildInputs = [ pythonEnv ];
+  buildInputs = [
+    pythonEnv
+    bashNonInteractive # Shebangs of scripts/Sample-PostProc.sh and tests/data/generate_test_data.sh
+  ];
 
   installPhase = ''
     runHook preInstall

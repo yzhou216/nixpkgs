@@ -2,6 +2,8 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
+  gnused,
 }:
 
 # this package is working only as root
@@ -17,6 +19,14 @@ stdenv.mkDerivation (finalAttrs: {
     rev = "v${finalAttrs.version}";
     sha256 = "sha256-gDgGI9F+wW2cN89IwP93PkMv6vixJA2JckF78nxZ+TU=";
   };
+
+  strictDeps = true;
+
+  # Shebangs of the contrib example scripts
+  buildInputs = [
+    bashNonInteractive
+    gnused
+  ];
 
   makeFlags = [ "prefix=${placeholder "out"}" ];
 

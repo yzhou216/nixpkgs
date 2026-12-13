@@ -26,6 +26,7 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     fmt
   ];
+  strictDeps = true;
 
   checkInputs = [
     catch2_3

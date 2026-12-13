@@ -9,6 +9,8 @@ let
 in
 stdenv.mkDerivation {
   inherit (kernel) version src;
+  strictDeps = true;
+  __structuredAttrs = true;
 
   pname = "freefall";
 

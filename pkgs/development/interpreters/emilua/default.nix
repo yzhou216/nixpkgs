@@ -7,6 +7,7 @@
   re2c,
   gperf,
   gawk,
+  coreutils,
   pkg-config,
   boost,
   fmt,
@@ -51,6 +52,8 @@ stdenv.mkDerivation (finalAttrs: {
     cereal
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     re2c
     gperf
@@ -61,6 +64,12 @@ stdenv.mkDerivation (finalAttrs: {
     cmake
     ninja
     makeWrapper
+  ];
+
+  buildInputs = [
+    # Shebang of the installed emilua_gperf.awk (env -S gawk)
+    coreutils
+    gawk
   ];
 
   dontUseCmakeConfigure = true;

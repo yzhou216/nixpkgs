@@ -49,6 +49,7 @@ buildGoModule {
     makeWrapper
     installShellFiles
   ];
+  __structuredAttrs = true;
 
   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
     installShellCompletion --cmd dependabot \

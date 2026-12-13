@@ -23,6 +23,8 @@ vimUtils.buildVimPlugin rec {
 
   dependencies = [ vimPlugins.nui-nvim ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [ cmake ] ++ lib.optionals stdenv.hostPlatform.isLinux [ autoPatchelfHook ];
   buildInputs =
     lib.optionals stdenv.hostPlatform.isLinux [ stdenv.cc.cc.lib ]

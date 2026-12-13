@@ -40,6 +40,7 @@ buildGoModule (finalAttrs: {
     installShellFiles
   ]
   ++ lib.optional stdenv.hostPlatform.isDarwin libredirect.hook;
+  __structuredAttrs = true;
 
   tags = [ "jsoniter" ];
 

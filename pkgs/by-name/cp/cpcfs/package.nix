@@ -22,11 +22,16 @@ stdenv.mkDerivation (finalAttrs: {
 
   sourceRoot = "${finalAttrs.src.name}/src";
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     makeWrapper
+    ronn
+  ];
+
+  buildInputs = [
     ncurses
     readline
-    ronn
   ];
 
   env.NIX_CFLAGS_COMPILE = "-std=gnu89";

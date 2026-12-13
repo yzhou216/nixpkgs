@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitLab,
+  bashNonInteractive,
   pkg-config,
   gtk4,
   ibus,
@@ -81,6 +82,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   buildInputs = [
     adwaita-icon-theme
+    bashNonInteractive # Shebang of bin/convey-attach
     enchant
     folks
     gcr_4

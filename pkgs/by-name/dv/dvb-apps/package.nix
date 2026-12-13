@@ -49,7 +49,9 @@ stdenv.mkDerivation {
     })
   ];
 
-  buildInputs = [ perl ];
+  strictDeps = true;
+
+  nativeBuildInputs = [ perl ];
 
   installFlags = [ "prefix=$(out)" ];
 

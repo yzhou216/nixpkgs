@@ -50,6 +50,8 @@ maven.buildMavenPackage rec {
     makeWrapper
     zip
   ];
+  strictDeps = true;
+
   runtimeDeps = [
     xdg-utils
     zlib

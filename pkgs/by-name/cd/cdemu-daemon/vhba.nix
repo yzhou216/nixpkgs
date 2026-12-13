@@ -21,6 +21,7 @@ stdenv.mkDerivation (finalAttrs: {
     "INSTALL_MOD_PATH=$(out)"
   ];
   nativeBuildInputs = kernel.moduleBuildDependencies;
+  strictDeps = true;
 
   passthru = {
     updateScript = writeScript "update-vhba-module" ''

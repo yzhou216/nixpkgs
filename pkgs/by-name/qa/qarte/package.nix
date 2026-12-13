@@ -25,6 +25,8 @@ stdenv.mkDerivation {
     sha256 = "sha256-+Ixe4bWKubH/XBESwmP2NWS8bH0jq611c3MZn7W87Jw=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ libsForQt5.wrapQtAppsHook ];
 
   buildInputs = [ pythonEnv ];

@@ -36,6 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   buildInputs = [ libpng ];
+  strictDeps = true;
 
   meta = {
     homepage = "http://pmt.sourceforge.net/pngcrush";

@@ -233,6 +233,9 @@ runCommand "xonotic${variant}-${version}"
       makeWrapper
       copyDesktopItems
     ];
+    strictDeps = true;
+    __structuredAttrs = true;
+
     desktopItems = [ desktopItem ];
     meta = meta // {
       hydraPlatforms = [ ];

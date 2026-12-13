@@ -40,6 +40,7 @@ buildDotnetModule rec {
 
   dontDotnetFixup = true;
 
+  strictDeps = true;
   nativeBuildInputs = [ unzip ];
 
   postPatch = ''

@@ -18,6 +18,7 @@ buildGoModule rec {
   };
 
   vendorHash = "sha256-zTuqSPjKJng7Gf/RHo4KYpSzlGRrOVa/AEpz7ZDePyc=";
+  __structuredAttrs = true;
 
   subPackages = [ "." ];
 

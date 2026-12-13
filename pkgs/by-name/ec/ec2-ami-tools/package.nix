@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   unzip,
   ruby,
   openssl,
@@ -13,9 +14,16 @@ stdenv.mkDerivation rec {
 
   version = "1.5.19";
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     makeWrapper
     unzip
+  ];
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of the ec2 commands
   ];
 
   src = fetchurl {

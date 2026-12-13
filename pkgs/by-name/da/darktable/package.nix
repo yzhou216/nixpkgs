@@ -19,6 +19,7 @@
   SDL2,
   adwaita-icon-theme,
   alsa-lib,
+  bashNonInteractive,
   cairo,
   curl,
   exiv2,
@@ -110,6 +111,7 @@ stdenv.mkDerivation rec {
   buildInputs = [
     SDL2
     adwaita-icon-theme
+    bashNonInteractive # Shebangs of the scripts in share/darktable/tools
     cairo
     curl
     exiv2
@@ -173,6 +175,8 @@ stdenv.mkDerivation rec {
   ]
   ++ lib.optional stdenv.hostPlatform.isDarwin gtk-mac-integration
   ++ lib.optional stdenv.cc.isClang llvmPackages.openmp;
+
+  strictDeps = true;
 
   cmakeFlags = [
     # Prevents -march=native.

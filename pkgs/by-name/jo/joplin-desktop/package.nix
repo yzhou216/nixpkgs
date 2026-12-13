@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   nodejs,
   makeDesktopItem,
   copyDesktopItems,
@@ -67,10 +68,19 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
-  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
+  buildInputs = [
+    bashNonInteractive # Shebangs of scripts left in node_modules
+    pango
+    cairo
+    pixman
+    libsecret
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isLinux [
     libGL
     libnotify
   ];
+
+  strictDeps = true;
 
   nativeBuildInputs = [
     nodejs
@@ -78,10 +88,6 @@ stdenv.mkDerivation (finalAttrs: {
     yarn-berry.yarnBerryConfigHook
     (python3.withPackages (ps: with ps; [ distutils ]))
     pkg-config
-    pango
-    cairo
-    pixman
-    libsecret
     makeWrapper
     jq
   ]

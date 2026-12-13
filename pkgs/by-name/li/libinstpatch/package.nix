@@ -19,8 +19,11 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-4SQi1quUoPnj477HBsfqNt3cbQw0eGVfQTHYSqXEmUU=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
+    glib # For glib-genmarshal and glib-mkenums
     pkg-config
   ];
 

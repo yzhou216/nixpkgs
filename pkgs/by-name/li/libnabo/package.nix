@@ -23,6 +23,7 @@ stdenv.mkDerivation (finalAttrs: {
     eigen
     boost
   ];
+  strictDeps = true;
 
   cmakeFlags = [
     "-DEIGEN_INCLUDE_DIR=${eigen}/include/eigen3"

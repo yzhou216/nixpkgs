@@ -53,11 +53,14 @@ stdenv.mkDerivation (finalAttrs: {
                      'find_package(Boost COMPONENTS filesystem regex REQUIRED)'
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     xmlstarlet
     doxygen
     python3
+    gettext
   ];
   buildInputs = [
     boost
@@ -66,7 +69,6 @@ stdenv.mkDerivation (finalAttrs: {
     SDL2_ttf
     libpng
     glew
-    gettext
     libsndfile
     libvorbis
     libogg

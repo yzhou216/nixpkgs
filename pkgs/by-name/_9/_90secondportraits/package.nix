@@ -38,6 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
     strip-nondeterminism
     zip
   ];
+  strictDeps = true;
 
   desktopItems = [
     (makeDesktopItem {

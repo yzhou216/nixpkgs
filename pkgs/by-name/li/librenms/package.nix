@@ -1,5 +1,6 @@
 {
   lib,
+  bashNonInteractive,
   fetchFromGitHub,
   unixtools,
   php,
@@ -38,6 +39,7 @@ phpPackage.buildComposerProject2 rec {
   php = phpPackage;
 
   buildInputs = [
+    bashNonInteractive # Shebangs of daily.sh and cronic, which the cron jobs execute
     graphviz
     ipmitool
     libvirt

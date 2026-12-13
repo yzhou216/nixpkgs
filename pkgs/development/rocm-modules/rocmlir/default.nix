@@ -58,6 +58,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-1qADqYI5pilXHr/vrS9SvgmTW6KUWXNpG1G+brwD/HI=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     clr
     cmake
@@ -67,6 +69,9 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    # cmake package configs, found through CMAKE_PREFIX_PATH
+    rocm-cmake
+    clr
     libxml2
     libedit
     rocm-comgr

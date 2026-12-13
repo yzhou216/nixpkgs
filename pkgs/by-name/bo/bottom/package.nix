@@ -27,6 +27,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     autoAddDriverRunpath
     installShellFiles
   ];
+  __structuredAttrs = true;
 
   env = {
     BTM_GENERATE = true;

@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchFromGitHub,
   fetchpatch,
   coreutils,
@@ -75,6 +76,10 @@ stdenv.mkDerivation (finalAttrs: {
     gradle
     makeBinaryWrapper
     gitMinimal
+  ];
+
+  buildInputs = [
+    bashNonInteractive # Shebang of lib/structurizr-cli/bin/structurizr-cli
   ];
 
   mitmCache = gradle.fetchDeps {

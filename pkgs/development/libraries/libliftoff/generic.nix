@@ -21,6 +21,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [ libdrm ];
+  strictDeps = true;
 
   meta = {
     description = "Lightweight KMS plane library";

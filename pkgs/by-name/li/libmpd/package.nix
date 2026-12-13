@@ -28,6 +28,7 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     glib
   ];
+  strictDeps = true;
 
   postInstall = ''
     make doc

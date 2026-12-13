@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   appstream,
+  bashNonInteractive,
   coreutils,
   curl,
   desktop-file-utils,
@@ -39,10 +40,14 @@ stdenv.mkDerivation {
     hash = "sha256-xml6jOE0tJBz1CwE+0ecSbiGAajh398bw+leFapctiE=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
+    glib # glib-compile-schemas in post_install.py
     meson
     ninja
     pkg-config
+    python3 # post_install.py
     vala
     wrapGAppsHook3
     gobject-introspection
@@ -50,6 +55,7 @@ stdenv.mkDerivation {
 
   buildInputs = [
     appstream
+    bashNonInteractive # Shebang of com.github.babluboy.bookworm.search.sh
     desktop-file-utils
     glib
     gtk3

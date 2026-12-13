@@ -17,6 +17,8 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   buildInputs = [ libmnl ];
+  strictDeps = true;
+
   propagatedBuildInputs = [ libnfnetlink ];
   nativeBuildInputs = [ pkg-config ];
 

@@ -15,7 +15,9 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-B0yOX8MGJHY0HOeQ/RWtgATTIta2YnhEvSdoqIML1K4=";
   };
 
-  buildInputs = [ which ];
+  nativeBuildInputs = [
+    which # probed by development_tools/configure_tools
+  ];
 
   strictDeps = true;
 

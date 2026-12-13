@@ -17,7 +17,16 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-IngVHeYgPUwSsboTZ5h55iLUxtdBSdugiLk5HbyHIvI=";
   };
 
+  strictDeps = true;
+
   buildInputs = [ libusb-compat-0_1 ];
+
+  # Host libusb-config, which is not on PATH with strictDeps
+  postPatch = ''
+    substituteInPlace Makefile \
+      --replace-fail libusb-config ${lib.getDev libusb-compat-0_1}/bin/libusb-config
+  '';
+
   makeFlags = [
     "CC=${stdenv.cc.targetPrefix}cc"
     "STATIC="

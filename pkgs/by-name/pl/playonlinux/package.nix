@@ -30,6 +30,7 @@
   glib,
   wrapGAppsHook3,
   hicolor-icon-theme,
+  bashNonInteractive,
 }:
 
 let
@@ -95,9 +96,13 @@ stdenv.mkDerivation (finalAttrs: {
     ./0001-fix-locale.patch
   ];
 
+  strictDeps = true;
   nativeBuildInputs = [
     makeWrapper
     wrapGAppsHook3
+    glib # GSETTINGS_SCHEMAS_PATH of the wrapper
+    hicolor-icon-theme # XDG_ICON_DIRS of the wrapper
+    python # py_compile and patchShebangs in postPatch
   ];
 
   preBuild = ''
@@ -111,6 +116,7 @@ stdenv.mkDerivation (finalAttrs: {
     python
     gsettings-desktop-schemas
     hicolor-icon-theme
+    bashNonInteractive # Shebangs of the installed bash scripts
   ];
 
   postPatch = ''

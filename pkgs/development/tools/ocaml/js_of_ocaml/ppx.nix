@@ -10,5 +10,7 @@ buildDunePackage {
   inherit (js_of_ocaml) version src meta;
 
   buildInputs = [ js_of_ocaml ];
+  __structuredAttrs = true;
+
   propagatedBuildInputs = [ ppxlib ];
 }

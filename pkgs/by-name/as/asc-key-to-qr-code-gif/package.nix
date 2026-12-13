@@ -2,6 +2,7 @@
   lib,
   stdenvNoCC,
   fetchFromGitHub,
+  bashNonInteractive,
   imagemagick,
   qrencode,
   testQR ? false,
@@ -18,6 +19,13 @@ stdenvNoCC.mkDerivation {
     rev = "5d36a1bada8646ae0f61b04356e62ba5ef10a1aa";
     hash = "sha256-DwxYgBsioL86WM6KBFJ+DuSJo3/1pwD1Fl156XD98RY=";
   };
+
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  buildInputs = [
+    bashNonInteractive # Shebang of asc-to-gif
+  ];
 
   dontBuild = true;
 

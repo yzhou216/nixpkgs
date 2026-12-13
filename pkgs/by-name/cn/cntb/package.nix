@@ -23,6 +23,7 @@ buildGoModule (finalAttrs: {
   subPackages = [ "." ];
 
   vendorHash = "sha256-uM7RaVF95WsNok3W7smfX952+Ojl2saGO41QRIFG824=";
+  __structuredAttrs = true;
 
   ldflags = [
     "-X contabo.com/cli/cntb/cmd.version=${finalAttrs.src.rev}"

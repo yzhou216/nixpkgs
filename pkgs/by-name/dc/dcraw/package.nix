@@ -17,7 +17,11 @@ stdenv.mkDerivation rec {
     sha256 = "1fdl3xa1fbm71xzc3760rsjkvf0x5jdjrvdzyg2l9ka24vdc7418";
   };
 
-  nativeBuildInputs = lib.optional stdenv.hostPlatform.isDarwin libiconv;
+  strictDeps = true;
+  nativeBuildInputs = [
+    gettext # msgfmt
+  ]
+  ++ lib.optional stdenv.hostPlatform.isDarwin libiconv;
   buildInputs = [
     libjpeg
     lcms2

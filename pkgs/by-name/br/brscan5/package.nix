@@ -2,6 +2,7 @@
   stdenv,
   lib,
   fetchurl,
+  bashNonInteractive,
   patchelf,
   makeWrapper,
   libusb1,
@@ -19,6 +20,12 @@ let
   '';
   system = stdenv.hostPlatform.system;
 
+  libs = [
+    libusb1
+    avahi-compat
+    stdenv.cc.cc
+    glib
+  ];
 in
 stdenv.mkDerivation rec {
   pname = "brscan5";
@@ -43,16 +50,16 @@ stdenv.mkDerivation rec {
     tar xfv data.tar.xz
   '';
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     makeWrapper
     patchelf
     udevCheckHook
   ];
-  buildInputs = [
-    libusb1
-    avahi-compat
-    stdenv.cc.cc
-    glib
+  buildInputs = libs ++ [
+    bashNonInteractive # Shebangs of setupSaneScan5 and udev_install
   ];
   dontBuild = true;
 
@@ -76,7 +83,7 @@ stdenv.mkDerivation rec {
 
       for file in opt/brother/scanner/brscan5/*.so.* opt/brother/scanner/brscan5/brscan_[cg]netconfig; do
         if ! test -L $file; then
-          patchelf --set-rpath ${lib.makeLibraryPath buildInputs}:$out/opt/brother/scanner/brscan5 $file
+          patchelf --set-rpath ${lib.makeLibraryPath libs}:$out/opt/brother/scanner/brscan5 $file
         fi
       done
 

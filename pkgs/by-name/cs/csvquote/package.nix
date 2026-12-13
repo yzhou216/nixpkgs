@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   coreutils,
   patsh,
 }:
@@ -22,12 +23,18 @@ stdenv.mkDerivation (finalAttrs: {
     ./csvquote-path.patch
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     patsh
   ];
 
   # needed for cross
-  buildInputs = [ coreutils ];
+  buildInputs = [
+    coreutils
+  ]
+  # Shebang of csvheader
+  ++ lib.optional (lib.meta.availableOn stdenv.hostPlatform bashNonInteractive) bashNonInteractive;
 
   makeFlags = [
     "BINDIR=$(out)/bin"

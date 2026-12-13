@@ -3,6 +3,7 @@
   fetchFromGitHub,
   stdenvNoCC,
   makeWrapper,
+  bashNonInteractive,
   gh,
   gnugrep,
   fzf,
@@ -35,9 +36,14 @@ stdenvNoCC.mkDerivation {
     hash = "sha256-WKv/1AW8wtl7kQ3PE7g2N0ELvdHtons7pYb0K8wsfWg=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     makeWrapper
   ];
+
+  # Shebang of gh-notify
+  buildInputs = [ bashNonInteractive ];
 
   installPhase = ''
     install -D -m755 "gh-notify" "$out/bin/gh-notify"

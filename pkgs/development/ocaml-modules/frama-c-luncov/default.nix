@@ -25,6 +25,7 @@ buildDunePackage (finalAttrs: {
   nativeBuildInputs = [
     menhir
   ];
+  __structuredAttrs = true;
 
   propagatedBuildInputs = [
     dune-site

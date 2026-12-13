@@ -41,6 +41,8 @@ lib.checkListOfEnum "${pname}: theme accent"
       rev = "71105d224fef95dd023691303477ce3eea487457";
       hash = "sha256-gcvCVZjVbj5fRZWaM+mZTwH/g158MH36JmMuMgCBuqQ=";
     };
+    strictDeps = true;
+    __structuredAttrs = true;
 
     installPhase = ''
       runHook preInstall

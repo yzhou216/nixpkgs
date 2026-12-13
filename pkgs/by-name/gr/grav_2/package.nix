@@ -3,6 +3,7 @@
   lib,
   fetchzip,
   nixosTests,
+  php,
 }:
 
 stdenvNoCC.mkDerivation (finalAttrs: {
@@ -11,6 +12,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
 
   __structuredAttrs = true;
   strictDeps = true;
+
+  buildInputs = [
+    php # Shebangs of bin/gpm, bin/grav, bin/plugin
+  ];
 
   src =
     let

@@ -19,7 +19,16 @@ stdenv.mkDerivation {
     sha256 = "00aydg8f28sgy8l3rd2a7jvp56lx3b63hhak43p7g7vjdikv495w";
   };
 
-  buildInputs = lib.optional localBios nasm ++ lib.optional sdlSupport SDL;
+  postPatch = lib.optionalString sdlSupport ''
+    substituteInPlace Makefile \
+      --replace-fail "sdl-config" "${lib.getExe' (lib.getDev SDL) "sdl-config"}"
+  '';
+
+  strictDeps = true;
+
+  nativeBuildInputs = lib.optional localBios nasm;
+
+  buildInputs = lib.optional sdlSupport SDL;
 
   makeFlags = [ "8086tiny" ];
 

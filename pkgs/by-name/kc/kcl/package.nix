@@ -37,6 +37,7 @@ buildGoModule (finalAttrs: {
     kclvm
     kclvm_cli
   ];
+  __structuredAttrs = true;
 
   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
     export HOME=$(mktemp -d)

@@ -69,6 +69,8 @@ let
         hash = "sha256-jphu2IVhtNpunv4MVPpMqJIwNcmSZN8LBGRJfF+5Tp4=";
       };
 
+      strictDeps = true;
+
       nativeBuildInputs = [
         pkg-config
         autoreconfHook

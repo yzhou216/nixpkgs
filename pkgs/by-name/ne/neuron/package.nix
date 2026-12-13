@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   readline,
   libxext,
   libxcomposite,
@@ -31,11 +32,17 @@ stdenv.mkDerivation (finalAttrs: {
   # pyproject is for pythonModule conversion
   pyproject = false;
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     bison
     flex
     git
+    python3
+  ]
+  ++ optionals useMpi [
+    mpi
   ]
   ++ optionals useCore [
     perl
@@ -43,11 +50,14 @@ stdenv.mkDerivation (finalAttrs: {
   ]
   ++ optionals stdenv.hostPlatform.isDarwin [ xcbuild ];
 
-  buildInputs = optionals useIv [
-    libx11.dev
-    libxcomposite.dev
-    libxext.dev
-  ];
+  buildInputs =
+    # Shebang of share/nrn/lib/cleanup, which libnrniv runs
+    lib.optional (lib.meta.availableOn stdenv.hostPlatform bashNonInteractive) bashNonInteractive
+    ++ optionals useIv [
+      libx11.dev
+      libxcomposite.dev
+      libxext.dev
+    ];
 
   propagatedBuildInputs = [
     readline

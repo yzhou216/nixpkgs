@@ -20,6 +20,7 @@ buildGoModule (finalAttrs: {
   ldflags = [ "-X main.Version=${finalAttrs.version}" ];
 
   vendorHash = "sha256-0UwEQBplwnH33h7vgW8gUZoK+Ruuwnru9/PmVEJqoes=";
+  __structuredAttrs = true;
 
   nativeInstallCheckInputs = [
     versionCheckHook

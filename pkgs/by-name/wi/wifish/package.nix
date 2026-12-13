@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   dialog,
   gawk,
   wpa_supplicant,
@@ -19,7 +20,12 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-eTErN6CfKDey/wV+9o9cBVaG5FzCRBiA9UicrMz3KBc=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [ makeWrapper ];
+
+  # Shebang of the wrapped wifish
+  buildInputs = [ bashNonInteractive ];
 
   postPatch = ''
     sed -i -e 's|/var/lib/wifish|${placeholder "out"}/var/lib/wifish|' wifish

@@ -36,6 +36,8 @@ stdenv.mkDerivation (finalAttrs: {
     fi
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     installShellFiles
     pkg-config

@@ -17,7 +17,10 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-7onozq/Kud0O8/wazJsQ9NIbpLJW0ynYQtYYPmP41zM=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
+    guile # guild compiles the modules
     pkg-config
   ];
   buildInputs = [

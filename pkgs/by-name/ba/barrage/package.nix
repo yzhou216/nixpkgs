@@ -20,7 +20,12 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail "void refresh_screen()" "void refresh_screen(SDL_Surface *screen)"
   '';
 
-  configureFlags = lib.optionals stdenv.hostPlatform.isDarwin [ "--disable-sdltest" ];
+  configureFlags = [
+    "SDL_CONFIG=${lib.getExe' (lib.getDev SDL) "sdl-config"}"
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [ "--disable-sdltest" ];
+
+  strictDeps = true;
 
   buildInputs = [
     SDL

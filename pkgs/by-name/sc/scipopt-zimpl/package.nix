@@ -34,6 +34,8 @@ stdenv.mkDerivation (finalAttrs: {
     gmp
     zlib
   ];
+  strictDeps = true;
+
   doCheck = true;
 
   checkPhase = ''

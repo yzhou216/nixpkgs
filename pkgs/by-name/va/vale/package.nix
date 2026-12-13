@@ -25,6 +25,7 @@ buildGoModule (finalAttrs: {
   # headers-only. see https://github.com/golang/go/issues/26366
   proxyVendor = true;
   vendorHash = "sha256-0saUjaPuUzMBBLbo4p4McH5YFYq5vvjuuCZRT0lvvMU=";
+  __structuredAttrs = true;
 
   ldflags = [
     "-s"

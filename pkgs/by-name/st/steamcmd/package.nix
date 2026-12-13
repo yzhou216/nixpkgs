@@ -2,6 +2,7 @@
   lib,
   stdenvNoCC,
   fetchurl,
+  bashNonInteractive,
   steam-run,
   coreutils,
   steamRoot ? "$HOME/.local/share/Steam",
@@ -34,6 +35,13 @@ stdenvNoCC.mkDerivation {
     cd $name
     sourceRoot=.
   '';
+
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of steamcmd and steamcmd.sh
+  ];
 
   dontBuild = true;
 

@@ -4,6 +4,7 @@
   makeDesktopItem,
   makeWrapper,
   copyDesktopItems,
+  bashNonInteractive,
   coreutils,
   findutils,
   zenity,
@@ -24,7 +25,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     hash = "sha256-eckWKtvBzJ1UNB4aAwkWSiHtCCLq9RZiLyMUwuOp9N0=";
   };
 
+  strictDeps = true;
+
   buildInputs = [
+    bashNonInteractive # Shebang of lug-helper
     coreutils
     findutils
     zenity

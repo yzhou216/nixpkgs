@@ -2,6 +2,7 @@
   lib,
   stdenvNoCC,
   fetchFromGitHub,
+  bashNonInteractive,
   makeWrapper,
   installShellFiles,
   jq,
@@ -20,10 +21,15 @@ stdenvNoCC.mkDerivation {
     hash = "sha256-UgsB+jldwkMicmacfUHMeGPiY6QLcOHqYDuRqAx8Rdg=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     makeWrapper
     installShellFiles
   ];
+
+  # Shebang of xdg-ninja.sh
+  buildInputs = [ bashNonInteractive ];
 
   installPhase = ''
     runHook preInstall

@@ -43,11 +43,12 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeCheckInputs = [
     dbus
+    dbus-test-runner
     (python3.withPackages (ps: with ps; [ python-dbusmock ]))
   ];
 
   checkInputs = [
-    dbus-test-runner
+    dbus-test-runner # Tests link the dbustest-1 library
     gtest
   ];
 

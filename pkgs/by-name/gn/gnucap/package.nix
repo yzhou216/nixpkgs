@@ -20,6 +20,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-l9FA/7Kl8MgbrbWMQPplo5ohvKcNeriJEgLzZrUTEw8=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     installShellFiles
   ];
@@ -33,6 +35,11 @@ stdenv.mkDerivation (finalAttrs: {
 
   postInstall = ''
     installManPage man/*
+  '';
+
+  # Config script runs on the build platform when plugins are built
+  postFixup = ''
+    patchShebangs --build $out/bin/gnucap-conf
   '';
 
   passthru = {

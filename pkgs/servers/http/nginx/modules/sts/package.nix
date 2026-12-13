@@ -14,6 +14,8 @@ mkNginxPlugin (finalAttrs: {
     tag = "v${finalAttrs.version}";
     hash = "sha256-M1PXnLWniyZVjp3pjobmt23KMfGWNb9aPTH0QEwSa1s=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   meta = {
     description = "Stream server traffic status module";

@@ -23,7 +23,11 @@ stdenv.mkDerivation {
   # Game.h is missing #include <cstdint>, which GCC 15 no longer provides transitively.
   postPatch = ''
     sed -i '/^#include <memory>/a #include <cstdint>' Src/Game.h
+    substituteInPlace Makefiles/Makefile.UNIX \
+      --replace-fail "sdl2-config" "${lib.getExe' (lib.getDev SDL2) "sdl2-config"}"
   '';
+
+  strictDeps = true;
 
   buildInputs = [
     libGLU

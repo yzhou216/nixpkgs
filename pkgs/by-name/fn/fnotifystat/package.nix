@@ -14,6 +14,8 @@ stdenv.mkDerivation (finalAttrs: {
     rev = "V${finalAttrs.version}";
     hash = "sha256-UGww0/m+JMftQyAguc8UpPrtIphjCq9TINabFaAKN0A=";
   };
+  strictDeps = true;
+  __structuredAttrs = true;
 
   installFlags = [
     "BINDIR=${placeholder "out"}/bin"

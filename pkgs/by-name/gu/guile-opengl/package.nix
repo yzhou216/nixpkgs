@@ -15,10 +15,14 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-uPCH7CiCPQmfuELDupQQS7BPqecIFmSHpHGYnhwXbGU=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
-    guile
+    guile # guild compiles the modules
   ];
+
+  buildInputs = [ guile ];
 
   meta = {
     homepage = "https://www.gnu.org/software/guile-opengl/";

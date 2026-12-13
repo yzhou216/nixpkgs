@@ -56,6 +56,7 @@ buildGo127Module (finalAttrs: {
   });
 
   vendorHash = "sha256-j4KkQXCJFy+m9GG09CtPGIlBdHdsxhE/6Vn/vWr8ykQ=";
+  __structuredAttrs = true;
 
   preBuild = ''
     cp -r ${finalAttrs.qui-web}/* web/dist

@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   zfs,
 }:
 
@@ -15,6 +16,11 @@ stdenv.mkDerivation {
     rev = "5f961442315a6f7eb8ca5b705bd52fe1e6d7dc42";
     sha256 = "sha256-jiKdpwuw0Oil0sxUr/3KJ6Nbfxh8DvBei0yy0nRM+Vs=";
   };
+
+  strictDeps = true;
+
+  # Shebangs of bin/easysnap and bin/easysnapRecv
+  buildInputs = [ bashNonInteractive ];
 
   installPhase = ''
     runHook preInstall

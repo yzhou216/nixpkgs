@@ -32,6 +32,8 @@ stdenv.mkDerivation (finalAttrs: {
     mandoc
   ];
   buildInputs = [ popt ];
+  strictDeps = true;
+
   depsBuildBuild = [ buildPackages.stdenv.cc ];
 
   patches = [

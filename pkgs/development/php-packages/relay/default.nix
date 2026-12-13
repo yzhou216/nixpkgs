@@ -81,6 +81,9 @@ stdenv.mkDerivation (finalAttrs: {
     zstd
     lz4
   ];
+  strictDeps = true;
+  __structuredAttrs = true;
+
   internalDeps = [ php.extensions.session ];
   installPhase = ''
     runHook preInstall

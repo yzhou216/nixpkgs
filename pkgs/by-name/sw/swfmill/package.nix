@@ -18,7 +18,12 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-2yT2OWOVf67AK7FLi2HNr3CWd0+M/eudNXPi4ZIxVI4=";
   };
 
-  nativeBuildInputs = [ pkg-config ];
+  strictDeps = true;
+
+  nativeBuildInputs = [
+    pkg-config
+    libxslt # xsltproc
+  ];
   buildInputs = [
     libxslt
     freetype

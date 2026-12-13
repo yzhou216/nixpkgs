@@ -3,6 +3,7 @@
   stdenv,
   fetchurl,
   cmake,
+  libxslt,
   ninja,
   qt6Packages,
   protobuf,
@@ -55,7 +56,15 @@ stdenv.mkDerivation (finalAttrs: {
     ninja
     qt6Packages.wrapQtAppsHook
     vtk-full.vtkPackages.python3Packages.pythonRecompileBytecodeHook
+    # CMake needs the interpreter for PARAVIEW_USE_PYTHON
+    vtk-full.vtkPackages.python3Packages.python
+    # FindMPI runs the mpicc compiler wrapper from PATH
+    vtk-full.vtkPackages.mpi
+    # xsltproc for the plugin documentation
+    libxslt
   ];
+
+  strictDeps = true;
 
   # propagation required by paraview-config.cmake
   propagatedBuildInputs = [

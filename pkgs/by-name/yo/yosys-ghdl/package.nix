@@ -25,6 +25,8 @@ stdenv.mkDerivation {
   # need libghdl > 6.0.0.
   patches = [ ./yosys-0.71.patch ];
 
+  strictDeps = true;
+
   buildInputs = [
     yosys
     readline
@@ -33,6 +35,11 @@ stdenv.mkDerivation {
   ];
   nativeBuildInputs = [
     pkg-config
+  ];
+
+  makeFlags = [
+    "GHDL=${lib.getExe ghdl}"
+    "YOSYS_CONFIG=${lib.getExe' yosys "yosys-config"}"
   ];
 
   doCheck = true;

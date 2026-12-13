@@ -31,6 +31,12 @@ stdenv'.mkDerivation (finalAttrs: {
     sha256 = "1kyy6knkr42k34rs661r0f5sf6l1s2jdbphdg89n73ynijqmzjhk";
   };
 
+  strictDeps = true;
+
+  nativeBuildInputs = [
+    wine_custom # wineg++
+  ];
+
   buildInputs = [
     wine_custom
     libx11

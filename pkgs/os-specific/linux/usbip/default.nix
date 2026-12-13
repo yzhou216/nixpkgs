@@ -31,6 +31,7 @@ stdenv.mkDerivation {
     libtool
   ];
   buildInputs = [ udev ];
+  strictDeps = true;
 
   env.NIX_CFLAGS_COMPILE = toString [ "-Wno-error=address-of-packed-member" ];
 

@@ -14,6 +14,7 @@ buildDunePackage rec {
     url = "https://github.com/mirage/mirage-block-ramdisk/releases/download/${version}/mirage-block-ramdisk-${version}.tbz";
     hash = "sha256-zA6BT9VO/npbeoxescBOLeznUbfY3uLZWQigdoiW6K8=";
   };
+  __structuredAttrs = true;
 
   # Make compatible with cstruct 6.1.0
   postPatch = ''

@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   fetchYarnDeps,
+  bashNonInteractive,
   yarnConfigHook,
   nodejs,
   makeBinaryWrapper,
@@ -26,11 +27,16 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-e51t2ODoBU19ADUZ4IJBsRs92XipmWCywJWMJ4EzRf8=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     yarnConfigHook
     nodejs
     makeBinaryWrapper
   ];
+
+  # Shebangs of scripts in node_modules
+  buildInputs = [ bashNonInteractive ];
 
   buildPhase = ''
     runHook preBuild

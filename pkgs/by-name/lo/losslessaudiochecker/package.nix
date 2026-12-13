@@ -15,6 +15,8 @@ stdenv.mkDerivation {
   };
 
   nativeBuildInputs = [ autoPatchelfHook ];
+  strictDeps = true;
+  __structuredAttrs = true;
 
   sourceRoot = ".";
 

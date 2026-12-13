@@ -3,6 +3,7 @@
   fetchurl,
   stdenv,
   autoPatchelfHook,
+  bashNonInteractive,
   zlib,
 }:
 
@@ -29,13 +30,17 @@ stdenv.mkDerivation {
 
   src = sources.${hostPlatform.system};
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   buildInputs = lib.optionals hostPlatform.isLinux [
+    bashNonInteractive # Shebangs of cursor-agent and cursor-askpass
+    stdenv.cc.cc.lib
     zlib
   ];
 
   nativeBuildInputs = lib.optionals hostPlatform.isLinux [
     autoPatchelfHook
-    stdenv.cc.cc.lib
   ];
 
   installPhase = ''

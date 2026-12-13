@@ -52,6 +52,7 @@ maven.buildMavenPackage rec {
   ];
 
   buildInputs = [ gtk3 ];
+  strictDeps = true;
 
   installPhase = ''
     runHook preInstall

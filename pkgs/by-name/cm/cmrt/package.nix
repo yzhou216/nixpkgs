@@ -28,6 +28,7 @@ stdenv.mkDerivation (finalAttrs: {
     libdrm
     libva
   ];
+  strictDeps = true;
 
   meta = {
     broken = (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64);

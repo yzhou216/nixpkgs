@@ -75,6 +75,8 @@ stdenv.mkDerivation (finalAttrs: {
     gst-plugins-good
   ]);
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config

@@ -15,7 +15,13 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-QWWqC10bENemG5FYEog87tT7IxDaBJUDqu6j/sO3sYE=";
   };
 
-  buildFlags = lib.optional stdenv.hostPlatform.isDarwin "LDFLAGS= LDFLAGS_EXTRA= CFLAGS_EXTRA=";
+  strictDeps = true;
+
+  buildFlags = lib.optionals stdenv.hostPlatform.isDarwin [
+    "LDFLAGS="
+    "LDFLAGS_EXTRA="
+    "CFLAGS_EXTRA="
+  ];
 
   installFlags = [ "PREFIX=$(out)" ];
   installTargets = lib.optional stdenv.hostPlatform.isDarwin "install-osx";

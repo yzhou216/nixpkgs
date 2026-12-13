@@ -39,6 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
     libargs
     zlib
   ];
+  strictDeps = true;
 
   cmakeFlags = [
     (lib.cmakeBool "USE_SYSTEM_CPR" true)

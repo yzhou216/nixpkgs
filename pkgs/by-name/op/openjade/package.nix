@@ -17,10 +17,11 @@ stdenv.mkDerivation (finalAttrs: {
 
   patches = [ ./msggen.patch ];
 
-  buildInputs = [
-    opensp
-    perl
-  ];
+  strictDeps = true;
+
+  nativeBuildInputs = [ perl ];
+
+  buildInputs = [ opensp ];
 
   configureFlags = [
     "--enable-spincludedir=${opensp}/include/OpenSP"

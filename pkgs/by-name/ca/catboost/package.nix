@@ -53,6 +53,8 @@ stdenv.mkDerivation (finalAttrs: {
     "dev"
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     buildPythonBindingsEnv
     cmake

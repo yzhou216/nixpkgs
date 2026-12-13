@@ -32,6 +32,8 @@ stdenv.mkDerivation (finalAttrs: {
       --replace 'APP_GIT_VERSION = ?' 'APP_GIT_VERSION = ${finalAttrs.src.rev}'
   '';
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     qmake
     wrapQtAppsHook

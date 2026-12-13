@@ -14,7 +14,9 @@ npmBuildHook() {
         exit 1
     fi
 
-    if ! npm run ${npmWorkspace+--workspace=$npmWorkspace} "$npmBuildScript" $npmBuildFlags "${npmBuildFlagsArray[@]}" $npmFlags "${npmFlagsArray[@]}"; then
+    local -a npmBuildFlagsAll=()
+    concatTo npmBuildFlagsAll npmBuildFlags npmBuildFlagsArray npmFlags npmFlagsArray
+    if ! npm run ${npmWorkspace+--workspace=$npmWorkspace} "$npmBuildScript" "${npmBuildFlagsAll[@]}"; then
         echo
         echo "ERROR: \`npm run $npmBuildScript [...]\` failed"
         echo

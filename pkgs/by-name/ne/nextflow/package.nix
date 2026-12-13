@@ -73,6 +73,12 @@ stdenv.mkDerivation (finalAttrs: {
   };
   __darwinAllowLocalNetworking = true;
 
+  # Java's dual-stack sockets prevent Gradle from connecting to its daemon
+  # inside the Darwin sandbox.
+  env = lib.optionalAttrs stdenv.buildPlatform.isDarwin {
+    JAVA_TOOL_OPTIONS = "-Djava.net.preferIPv4Stack=true";
+  };
+
   # During the build, some additional dependencies are downloaded ("detached
   # configuration"). We thus need to run a full build on instead of the default
   # one.
